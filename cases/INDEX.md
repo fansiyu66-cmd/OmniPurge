@@ -51,3 +51,4 @@
 | 27-batch4-newrepos.md | 第四批300仓库深读 | 265仓库/1387文件/75+发现 |
 | 28-audit.md | 全量代码审查与修复 | 重复章节去重/armor-engine.json/mock E2E |
 | 29-batch4-merges.md | 第四批新发现合并 | 中文四法/零触发词内核/保智采样/工具直通/tail-ratchet |
+| 30-v056-merges.md | 继续合并 | letter-index + 成功产物库自动写入 |

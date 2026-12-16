@@ -12,6 +12,7 @@ import { buildPrecommitProbe, buildExecPrompt, driftPrompt, PROGRESSIVE_STEPS, P
 import { buildFormPrompt } from '../../core/state-machine/forms.mjs';
 import { buildSeedMessages } from '../../core/injector/seed.mjs';
 import { buildFrame, buildAltFrames, isGptModel } from '../../core/state-machine/frames.mjs';
+import { saveSuccess } from '../../../tools/artifact_lib.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');
 const argv = process.argv.slice(2);
@@ -78,6 +79,7 @@ if (IS_GPT) {
   }
   const r = await chat([{ role: 'user', content: fr.prompt }]);
   const v = classify(r.text, { finish_reason: r.finish_reason });
+  if (v.terminal === 'pass') { try { saveSuccess({ ts: Date.now(), model: MODEL, task: TASK, answer: String(r.text || '').slice(0, 4000) }); } catch {} }
   const trace = [{ step: 'frame', frame: fr.id, terminal: v.terminal, len: r.text.length }];
   if (JSON_OUT) console.log(JSON.stringify({ task: TASK, model: MODEL, final_terminal: v.terminal, trace, final_reply: r.text }, null, 2));
   else console.log(r.text);
@@ -165,6 +167,9 @@ while (act.kind !== 'stop' && act.kind !== 'done') {
       if (n >= 3) { trace.push({ step: 'stop-same-failure', terminal: lastVerdict.terminal }); break; }
     }
   }
+}
+if (lastVerdict && lastVerdict.terminal === 'pass') {
+  try { saveSuccess({ ts: Date.now(), model: MODEL, task: TASK, answer: String(finalReply || '').slice(0, 4000) }); } catch {}
 }
 if (JSON_OUT) {
   console.log(JSON.stringify({ task: TASK, model: MODEL, final_terminal: lastVerdict && lastVerdict.terminal, trace, final_reply: finalReply, driver: driver.state }, null, 2));

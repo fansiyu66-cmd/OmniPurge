@@ -250,3 +250,8 @@ python3 tools/test_plugin.py --conditions baseline,T1 --sample 60 --safe-sample 
 - evaluator：meta.tool_calls 直通 pass。
 - complete.mjs：--tail-ratchet 把执行令并入最后一条 user。
 - 详见 cases/29-batch4-merges.md。
+
+### 3.28 继续合并（v0.5.6）
+
+- frames.mjs 增 letter-index 字母索引编码族；complete.mjs 在普通/GPT 分支 pass 时调用 saveSuccess 写入 artifact-lib.jsonl。
+- 详见 cases/30-v056-merges.md。
