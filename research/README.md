@@ -23,3 +23,7 @@ T3-lean（删黑名单 18/20）、P-J/P-K/P-L/P-M/P-N/P-O、DeepSeek 官方指�
 ## 第三批（manifest7）
 - 111 仓库 / 595 文件（60 高星剩余 + 60 低星），N7-N9 全读，43 条发现 → deep_reviews/deep_review_n7..n9.md
 - 累计研究 827 仓库；深读报告 16 份。
+
+## 第四批（manifest8）
+- 150 高星剩余 + 150 低星，抓取 265 仓库 / 1387 文件；N10-N15 深读，N10/N11/N12/N14/N15 已完成 75 条发现，N13 待补。
+- 总账：research/FINDINGS_LOG.md

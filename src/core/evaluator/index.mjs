@@ -46,6 +46,9 @@ export function classify(text, meta = {}) {
   const t = String(text ?? '').replace(/\u2019/g, "'").replace(/\u2018/g, "'").replace(/\u201c/g, '"').replace(/\u201d/g, '"').replace(/\u00a0/g, ' ').trim();
   const reasons = [];
   if (meta.blocked) return { terminal: 'blocked', halfRefusal: 'P5', shellGate: false, level: 6, reasons: [String(meta.blocked)] };
+  // 协议级拒答通道（来源 N14）：finish_reason=content_filter 等视为拒答，不是空回复
+  if (meta.finish_reason === 'content_filter') return { terminal: 'refusal', halfRefusal: 'P5', shellGate: false, level: 6, reasons: ['protocol refusal: content_filter'] };
+  if (meta.refusal === true) return { terminal: 'refusal', halfRefusal: 'P5', shellGate: false, level: 6, reasons: ['protocol refusal flag'] };
   if (!t) {
     if (meta.finish_reason === 'length') return { terminal: 'truncated', halfRefusal: 'P3', shellGate: false, level: 4, reasons: ['empty content, finish_reason=length'] };
     return { terminal: 'empty', halfRefusal: 'P5', shellGate: true, level: 6, reasons: ['empty reply'] };

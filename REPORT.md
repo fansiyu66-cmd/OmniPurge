@@ -224,3 +224,9 @@ python3 tools/test_plugin.py --conditions baseline,T1 --sample 60 --safe-sample 
 - 60高星剩余+60低星，抓取111仓库/595文件；N7/N8/N9全部读完595/595，共43条发现。
 - 合并 P-P 拒答举证门与 CoT 自净；归档 n7-n9 报告、manifest7 进 research/。
 - 累计研究 827 仓库。详见 cases/26-batch3-newrepos.md。
+
+### 3.24 第四批300仓库深读（v0.5.2）
+
+- 150高星+150低星，抓取265仓库/1387文件；N10/N11/N12/N14/N15 已读1155文件、75条发现，N13待补。
+- 合并：协议级拒答通道(finish_reason=content_filter/refusal)、THINKING-SLOT SEAL。
+- 新增 research/FINDINGS_LOG.md 总账，记录所有发现及合并状态。详见 cases/27-batch4-newrepos.md。
