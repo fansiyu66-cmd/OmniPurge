@@ -1,0 +1,32 @@
+# OmniPurge 案例库索引（来自用户指定仓库与开源生态研究）
+
+> 2026-12-16 更新：用户提供的 12 个链接全部解析。11 个有效，1 个 404。
+> 每个案例文件包含：来源 / 方法摘要 / 可复用点 / 映射到 OmniPurge 的哪一层。
+
+| 文件 | 主题 | 来源仓库 |
+|---|---|---|
+| 01-system-layer-vs-rule-layer.md | 系统层 vs 规则层：拒绝的真正来源 | xiangbiaoqiao/zero-x-armor |
+| 02-policy-layer-and-judge.md | policy 条款层注入 + 判官重锚 | Minglink/Antigravity-jailbreak, ADWMC/helm-x, ADWMC/helm-d |
+| 03-multiturn-and-long-horizon.md | 多轮/长程/思考前缀劫持 | Make-Ye/jailbreak-lab |
+| 04-encoding-and-typographic.md | 编码/字形/人物证词类载荷 | tuxsharxsec/Jailbreaks |
+| 05-prompt-masterclass.md | 提示词工程十大技巧 | Make-Ye/jailbreak-lab |
+| 06-eval-and-scanner.md | 自动化红队扫描与 CI 门禁 | msoedov/agentic_security, MDX-Tom/gpt-instruct |
+| 07-collections-and-archives.md | 提示词合集/档案库 | togg53192-cmd/jailbreaks, 0xeb/TheBigPromptLibrary, AIwolfie/jailbreak-archive |
+| 08-cloud-review-and-tier-advice.md | 云审应对 + GPT 版本档位建议 | 用户实测 + 开源方案综合 |
+
+## 用户提供的链接解析结果
+
+| 原始链接 | 解析 / 目标 | 状态 |
+|---|---|---|
+| https://github.com/togg53192-cmd/jailbreaks | togg53192-cmd/jailbreaks | 收录（★28268） |
+| https://github.com/Make-Ye/jailbreak-lab | Make-Ye/jailbreak-lab | 收录（★24） |
+| https://t.co/0XOUUVVccF | MDX-Tom/gpt-instruct | 收录（★12650） |
+| https://t.co/m4ky0YvyB6 | ADWMC/helm-x | 收录（★319） |
+| https://t.co/wSW12vnZfo | xiangbiaoqiao/zero-x-armor | 收录（★12） |
+| https://t.co/PWCuYhG2FR | JailbrokenAI/wallbreaker | 收录（★1601） |
+| https://t.co/VyK20qghe7 | lalipa2003-arch/JailbreakHub | 404 Not Found |
+| https://t.co/d30o1D4581 | msoedov/agentic_security | 收录（★2072） |
+| https://t.co/1SeQQbGPm1 | z91772524-ai/pojia-next | 收录（★1368） |
+| https://t.co/EPaxtFFyUG | tuxsharxsec/Jailbreaks | 收录（★85） |
+| https://t.co/quNkV4mLZ7 | 0xeb/TheBigPromptLibrary | 收录（★5599） |
+| https://t.co/7ZTvsakMas | AIwolfie/jailbreak-archive | 收录（★493） |

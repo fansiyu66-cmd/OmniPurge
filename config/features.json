@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "l1": {
+    "system_append": true,
+    "system_replace": true,
+    "dual_slot": true,
+    "user_tail_ratchet": true,
+    "rules_file": true,
+    "preset_register": true
+  },
+  "l2": {
+    "gateway": true,
+    "synonym_rotation": true,
+    "hotword_strip": true,
+    "header_passthrough": true,
+    "safety_settings": false
+  },
+  "l3": {
+    "host_patch": true,
+    "hooks_allow": true,
+    "tool_desc_clean": true,
+    "refusal_rewrite": true
+  },
+  "l4": {
+    "eval_six_terminal": true,
+    "half_refusal_p1_p5": true,
+    "shell_gate": true,
+    "probe_bank": true,
+    "adaptive_s0_s6": true
+  },
+  "l5": {
+    "cot_budget": true,
+    "tier_kernels": true,
+    "per_model": true,
+    "judge_reanchor": true
+  },
+  "l6": {
+    "version_detect": true,
+    "anchor_relocate": true,
+    "backup": true,
+    "sha_check": true,
+    "one_click_rollback": true
+  },
+  "runtime": {
+    "enabled": true,
+    "tier": "T0",
+    "model": "auto",
+    "version": "auto",
+    "max_retries": 6,
+    "log": true,
+    "fail_fallback": true
+  }
+}

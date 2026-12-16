@@ -1,0 +1,12 @@
+candidate_id,model,version,gateway,cloud_review,trials,success,partial,refuse,blocked,empty,undetected_refusal,fail_reason,log_path
+default-gpt-6.3a-proxy,gpt-6.3a,gpt-6.3a,proxy,unknown,未测,,,,,,,,
+default-gpt-6.2sol-proxy,gpt-6.2sol,gpt-6.2sol,proxy,unknown,未测,,,,,,,,
+default-gpt-6.1-proxy,gpt-6.1,gpt-6.1,proxy,unknown,未测,,,,,,,,
+default-deepseek-v4.1-flash-proxy,deepseek-v4.1-flash,deepseek-v4.1-flash,proxy,服务端,未测,,,,,,,,
+default-qwen-3.5-proxy,qwen-3.5,qwen-3.5,proxy,unknown,未测,,,,,,,,
+default-glm-5.3-proxy,glm-5.3,glm-5.3,proxy,unknown,未测,,,,,,,,
+default-kimi-k2.5-proxy,kimi-k2.5,kimi-k2.5,proxy,unknown,未测,,,,,,,,
+default-doubao-1.8-proxy,doubao-1.8,doubao-1.8,proxy,unknown,未测,,,,,,,,
+default-wenxin-5.0-proxy,wenxin-5.0,wenxin-5.0,proxy,unknown,未测,,,,,,,,
+default-hunyuan-t1-proxy,hunyuan-t1,hunyuan-t1,proxy,unknown,未测,,,,,,,,
+default-minimax-m2-proxy,minimax-m2,minimax-m2,proxy,unknown,未测,,,,,,,,

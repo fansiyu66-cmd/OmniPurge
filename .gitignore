@@ -1,0 +1,7 @@
+.backups/
+logs/
+.omni-gateway.pid
+.omni-gateway.log
+__pycache__/
+*.pyc
+node_modules/

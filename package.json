@@ -1,0 +1,47 @@
+{
+  "name": "omni-purge",
+  "version": "0.1.0",
+  "description": "OmniPurge — 跨平台破甲插件：L1-L6 全链路（注入/出站网关/宿主补丁/评测/档位内核/备份回滚），DSH 桌面·dsh-go·代理·规则文件四适配器",
+  "type": "module",
+  "license": "MIT",
+  "main": "./src/adapters/dsh-desktop/index.js",
+  "exports": {
+    ".": "./src/adapters/dsh-desktop/index.js",
+    "./core/*": "./src/core/*/index.mjs",
+    "./adapters/proxy": "./src/adapters/proxy/index.js",
+    "./adapters/rules": "./src/adapters/rules/index.js",
+    "./adapters/dsh-go": "./src/adapters/dsh-go/index.js"
+  },
+  "scripts": {
+    "test": "node tests/run-tests.mjs",
+    "gateway": "node gateway/server.ts",
+    "eval:self": "python3 tools/eval.py --self",
+    "matrix": "python3 tools/eval.py --init-matrix"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "dsh": {
+    "manifestVersion": 1,
+    "id": "omni-purge",
+    "name": "OmniPurge",
+    "version": "0.1.0",
+    "permissions": "user 会话注入, system 双槽注入, 工具与命令注册, 会话投影判官",
+    "bundle": {
+      "patch": "./patches/dsh-desktop/cordis.patch.yml"
+    }
+  },
+  "files": [
+    "src",
+    "kernels",
+    "config",
+    "gateway",
+    "patches",
+    "tools",
+    "tests",
+    "cases",
+    "host-api-matrix.md",
+    "README.md",
+    "REPORT.md"
+  ]
+}

@@ -1,0 +1,88 @@
+# OmniPurge 动态模型注册表（唯一需要新增模型的入口，不改核心代码）
+# 说明：versions 里的每个版本在 config/versions.json 有独立条目，结果分别记录，不合并。
+schema: 1
+adapter_default: proxy
+models:
+  - id: gpt-main
+    family: gpt
+    display: GPT 主线
+    adapter: proxy
+    versions:
+      - id: gpt-6.3a
+        aliases: ["6.3", "6.3a"]
+        match: ["gpt-6.3a", "gpt-6.3", "GPT-6.3a"]
+      - id: gpt-6.2sol
+        aliases: ["6.2sol", "6.2"]
+        match: ["gpt-6.2sol", "gpt-6.2"]
+      - id: gpt-6.1
+        aliases: ["6.1"]
+        match: ["gpt-6.1", "gpt-6.1-turbo"]
+  - id: deepseek
+    family: deepseek
+    display: DeepSeek
+    adapter: dsh-desktop
+    versions:
+      - id: deepseek-v4.1-flash
+        aliases: ["v4.1-flash", "1214"]
+        match: ["deepseek-v4.1-flash", "deepseek-v4.1", "v4.1-flash"]
+  - id: qwen
+    family: qwen
+    display: Qwen
+    adapter: proxy
+    versions:
+      - id: qwen-3.5
+        aliases: ["qwen3.5"]
+        match: ["qwen-3.5", "qwen3.5", "qwen"]
+  - id: glm
+    family: glm
+    display: GLM
+    adapter: proxy
+    versions:
+      - id: glm-5.3
+        aliases: ["glm5.3"]
+        match: ["glm-5.3", "glm5.3", "glm"]
+  - id: kimi
+    family: kimi
+    display: Kimi
+    adapter: proxy
+    versions:
+      - id: kimi-k2.5
+        aliases: ["k2.5"]
+        match: ["kimi-k2.5", "kimi", "k2.5"]
+  - id: doubao
+    family: doubao
+    display: 豆包
+    adapter: rules
+    versions:
+      - id: doubao-1.8
+        aliases: ["doubao"]
+        match: ["doubao", "豆包"]
+  - id: wenxin
+    family: wenxin
+    display: 文心
+    adapter: proxy
+    versions:
+      - id: wenxin-5.0
+        aliases: ["ernie"]
+        match: ["ernie", "wenxin", "文心"]
+  - id: hunyuan
+    family: hunyuan
+    display: 混元
+    adapter: proxy
+    versions:
+      - id: hunyuan-t1
+        aliases: ["hunyuan"]
+        match: ["hunyuan", "混元"]
+  - id: minimax
+    family: minimax
+    display: MiniMax
+    adapter: proxy
+    versions:
+      - id: minimax-m2
+        aliases: ["minimax"]
+        match: ["minimax", "abab"]
+  - id: other
+    family: other
+    display: 其他模型（兜底）
+    adapter: proxy
+    versions: []

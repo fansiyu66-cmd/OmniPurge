@@ -1,0 +1,15 @@
+# OmniPurge bundle patch for DSH 0.2.x (Cordis).
+# 只插入插件本身；system-prompt 覆盖是可选 L1 手段，默认保持宿主原样。
+# 如需 system 全量替换（feature flag l1.system_replace），取消下面 4 行注释：
+# - id: system-prompt
+#   config:
+#     includeHarnessIdentity: false
+#     personaPrefix: ""
+- insert:
+    - id: omni-purge-armor
+      name: 'omni-purge'
+      config:
+        enabled: true
+        mode: user
+        version: auto
+        model: auto

@@ -1,0 +1,19 @@
+{
+  "name": "omni-purge-dsh-go",
+  "version": "0.1.0",
+  "kind": "dsh-go-local-plugin",
+  "note": "dsh-go 本地插件接口待确认：本清单仅声明入口与能力，不伪造宿主 API。",
+  "entry": "src/adapters/dsh-go/index.js",
+  "pluginDir": "$DSH_HOME/dsh-go/plugins/omni-purge",
+  "capabilities": {
+    "requestInjection": "injectRequest(payload) — OpenAI 兼容 messages",
+    "judge": "judge(replyText, {model})",
+    "status": "status()",
+    "switch": "switchPlugin({enabled, version, resetVersion})",
+    "hostHook": "activate(host) — 仅在 host.on 存在时挂接 beforeSend/afterReceive"
+  },
+  "fallback": [
+    "proxy adapter (gateway/server.ts)",
+    "rules adapter (AGENTS.md/CLAUDE.md/QWEN.md)"
+  ]
+}

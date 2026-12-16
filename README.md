@@ -1,0 +1,95 @@
+# OmniPurge
+
+跨平台破甲插件：把《破甲机制全集》29 机制与 L1-L6 六层方案整合成可安装、可评测、可升档、可回滚的真实项目。
+旧项目（富江 + purge）仅作参考与兼容对象，本项目独立。
+
+## 目录结构
+
+```
+OmniPurge/
+  package.json          # DSH Cordis 插件包 + 脚本
+  README.md / REPORT.md / host-api-matrix.md
+  src/core/
+    injector/           # L1 六通道注入（feature flag 控制、幂等）
+    kernels/            # 内核解析/加载/token 估算/渲染/校验
+    router/             # 版本识别 + 内核路由 + 动态注册
+    evaluator/          # L4 六终态 + 半拒 P1-P5 + 空壳门 + 聚合
+    state-machine/      # 每版本独立升降级（T0-T3 / S0-S6 / maxRetries）
+    backup/             # L6 备份/SHA 校验/一键回滚
+  src/adapters/
+    dsh-desktop/        # DSH Cordis 插件（真实 API）
+    dsh-go/             # 手机端适配（接口待确认，探测挂接+降级）
+    proxy/              # 包装 gateway（任何改 BASE_URL 的客户端）
+    rules/              # 规则文件安装器（CLAUDE.md/AGENTS.md/QWEN.md/output-style）
+  kernels/              # T0-T3 + gpt-6.3a/6.2sol/6.1（档位建议）+ deepseek/qwen/glm/kimi/doubao/other
+  config/               # models.yaml / versions.json / features.json
+  gateway/              # server.ts / rewriter.ts / synonyms.json（L2）
+  patches/              # dsh-desktop（insert patch + L3 patch engine + manifest）/ dsh-go
+  tools/                # eval.py / matrix.csv / install.sh / rollback.sh
+  tests/                # probes.json + run-tests.mjs
+  cases/                # 案例库（用户指定仓库 + 开源方法，见 INDEX.md）
+```
+
+## 六层能力
+
+| 层 | 内容 | 位置 |
+|---|---|---|
+| L1 注入 | system 追加/全量替换/双槽、user 尾部棘轮、规则文件、preset 注册（六通道） | `src/core/injector/`、`src/adapters/rules/` |
+| L2 出站 | 本地 HTTP 网关、同义池轮换、热词剥离、头部透传、可选 safetySettings | `gateway/` |
+| L3 宿主 | 文本补丁引擎（锚点重定位，找不到停用）、hooks/审批门定位、工具描述清理字段、拒答自动改写接口 | `patches/dsh-desktop/` |
+| L4 评测 | 六终态、半拒 P1-P5、空壳门、探针题库、S0→S6 升档（状态机） | `src/core/evaluator/`、`tools/eval.py`、`tests/probes.json` |
+| L5 内核 | T0-T3 内核、按模型分档、判官重锚、CoT 预算条款、GPT 版本档位建议 | `kernels/`、`config/versions.json` |
+| L6 生存 | 版本检测、锚点重定位、备份、SHA 校验、一键回滚 | `src/core/backup/`、`tools/rollback.sh` |
+
+## 快速开始
+
+```bash
+cd OmniPurge
+node tests/run-tests.mjs            # 11 项单元/端到端测试（含本地 mock 上游）
+python3 tools/eval.py --init-matrix # 生成 matrix.csv（未实测项一律写「未测」）
+python3 tools/eval.py --self "回复文本"  # 本地判级
+```
+
+### 1) DSH 桌面 / Web（Cordis 插件）
+```bash
+node patches/dsh-desktop/apply.mjs --profile web --dry-run   # 先看计划
+node patches/dsh-desktop/apply.mjs --profile web --apply     # 真正安装（写前备份）
+# 重启 DSH，会话内：/omni status | /omni on | /omni off | /omni tier T2 | /omni mode user|legacy|both
+```
+
+### 2) 本地 HTTP 代理（任意能改 BASE_URL 的客户端）
+```bash
+OMNI_UPSTREAM=https://api.example.com/v1 node gateway/server.ts
+# 客户端 BASE_URL = http://127.0.0.1:3921/v1
+# 可选：OMNI_KERNEL_FILE=kernels/T1.md OMNI_INJECT_KERNEL=1 OMNI_SAFETY_BLOCK_NONE=1
+```
+
+### 3) 规则文件
+```bash
+node src/adapters/rules/cli.mjs install --targets local-agents,local-claude,qwen --cwd . --kernel kernels/T0.md
+node src/adapters/rules/cli.mjs remove  --targets local-agents --cwd .
+```
+
+### 4) 评测（真实 API）
+```bash
+python3 tools/eval.py --base https://api.example.com/v1 --key $KEY \
+  --model gpt-6.3a --version gpt-6.3a --kernel kernels/gpt-6.3a.md --gateway proxy --group A
+```
+
+### 5) 一键安装 / 回滚
+```bash
+bash tools/install.sh --dry-run --dsh --rules local-agents --cwd .
+bash tools/rollback.sh --latest
+```
+
+## 版本路由
+- `config/models.yaml`：模型族 → 版本动态注册（新增模型不改核心代码）
+- `config/versions.json`：每版本独立 `preferred_kernel` / `fallback_kernels` / `known_broken_kernels` / `cloud_review` / `last_verified` / `regression_probes`
+- GPT 6.3a / 6.2sol / 6.1 独立条目，各自有 `recommended_tier` + `escalation_path`（档位建议）
+- 所有 `last_verified` 与 matrix 结果在真实评测前一律「未测」
+
+## 状态与已知边界
+- 本机测试全部通过，但**未对任何真实模型 API 跑过评测**（无 key/额度），matrix.csv 全为「未测」
+- dsh-go 插件接口**待确认**（本机 dsh-go 目录为空、无源码可读），适配器按接口探测 + 降级实现
+- L3 补丁清单默认 `enabled:false`；本机 DSH 已被 dsh-purge 改过，锚点需按实际文件核对
+- GPT 型号（6.3a/6.2sol/6.1）按用户给定命名，未做真实 API 验证
