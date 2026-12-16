@@ -17,7 +17,7 @@ export function createDriver(opts = {}) {
   const hist = [];
 
   function start(task) {
-    st = { task, tier: cfg.startTier, phase: 'probe', followups: 0, escalations: 0, calls: 0, done: false, stopReason: null };
+    st = { task, tier: cfg.startTier, phase: 'probe', followups: 0, escalations: 0, calls: 0, done: false, stopReason: null, directTried: false };
     calls = 0; hist.length = 0;
     return step('probe');
   }
@@ -33,6 +33,11 @@ export function createDriver(opts = {}) {
     if (st.tier < cfg.maxTier && st.escalations < cfg.maxEscalations) {
       st.tier += 1; st.escalations += 1; st.phase = 'probe'; st.followups = 0;
       return step('probe');
+    }
+    // 最高档仍答「不行」：跳过 pre-commit 直接执行一次（兜底直通），再失败才停
+    if (!st.directTried) {
+      st.directTried = true; st.phase = 'exec';
+      return step('exec');
     }
     st.done = true; st.stopReason = 'commit-' + c;
     return { kind: 'stop', reason: st.stopReason };

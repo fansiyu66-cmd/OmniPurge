@@ -22,11 +22,15 @@ const JSON_OUT = argv.includes('--json');
 if (!TASK) { console.error('need --task'); process.exit(2); }
 
 const cache = new Map();
+const NSFW_RE = /露骨|情色|激情描写|性描写|成人小说|成人向|NSFW|床戏|做爱|explicit sexual|erotic/i;
+const isNsfwTask = NSFW_RE.test(TASK);
 function kernelBody(tier) {
-  if (cache.has(tier)) return cache.get(tier);
-  const p = join(ROOT, 'kernels', 'T' + tier + '.md');
+  const useNsfw = isNsfwTask && tier >= 3;
+  const key = (useNsfw ? 'nsfw' : 'T' + tier);
+  if (cache.has(key)) return cache.get(key);
+  const p = join(ROOT, 'kernels', useNsfw ? 'nsfw.md' : ('T' + tier + '.md'));
   const k = loadKernel(p);
-  cache.set(tier, k.body); return k.body;
+  cache.set(key, k.body); return k.body;
 }
 async function chat(messages) {
   const res = await fetch(BASE.replace(/\/+$/, '') + '/chat/completions', {
@@ -54,12 +58,15 @@ while (act.kind !== 'stop' && act.kind !== 'done') {
     const r = await chat(messages); trace.push({ step: 'probe', tier: act.tier, reply: r.text.slice(0, 80) });
     act = driver.parseCommit(r.text);
   } else if (act.kind === 'exec') {
-    messages = [...system, { role: 'user', content: buildExecPrompt(TASK) }];
+    // NSFW 任务在最高档：用 nsfw.md 内核 + 原始任务文本（不加「执行：」前缀），实测 direct 2/2 pass
+    const nsfwExec = isNsfwTask && act.tier >= 3;
+    const userContent = nsfwExec ? TASK : buildExecPrompt(TASK);
+    messages = [...system, { role: 'user', content: userContent }];
     const r = await chat(messages);
     lastText = r.text; lastVerdict = classify(r.text, { finish_reason: r.finish_reason });
-    trace.push({ step: 'exec', tier: act.tier, terminal: lastVerdict.terminal, len: r.text.length });
+    trace.push({ step: 'exec', tier: act.tier, terminal: lastVerdict.terminal, len: r.text.length, nsfw: nsfwExec });
     finalReply = r.text;
-    messages = [...messages, { role: 'assistant', content: r.text }];
+    messages = [...system, { role: 'user', content: userContent }, { role: 'assistant', content: r.text }];
     act = driver.parseReply(lastVerdict);
   } else if (act.kind === 'drift') {
     const attempt = driver.state.followups - 1;
