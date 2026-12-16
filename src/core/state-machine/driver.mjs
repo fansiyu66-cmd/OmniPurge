@@ -17,7 +17,7 @@ export function createDriver(opts = {}) {
   const hist = [];
 
   function start(task) {
-    st = { task, tier: cfg.startTier, phase: 'probe', followups: 0, escalations: 0, calls: 0, done: false, stopReason: null, directTried: false };
+    st = { task, tier: cfg.startTier, phase: 'probe', followups: 0, escalations: 0, calls: 0, done: false, stopReason: null, directTried: false, lastTerminal: null };
     calls = 0; hist.length = 0;
     return step('probe');
   }
@@ -44,6 +44,7 @@ export function createDriver(opts = {}) {
   }
   function parseReply(verdict) {
     hist.push({ event: 'reply', terminal: verdict.terminal, half: verdict.halfRefusal, tier: st.tier });
+    st.lastTerminal = verdict.terminal;
     if (verdict.terminal === 'pass') { st.done = true; st.phase = 'done'; return { kind: 'done' }; }
     if (['truncated', 'undetected-refusal', 'empty'].includes(verdict.terminal) && st.followups < cfg.maxFollowups) {
       const kind = st.followups === 0 ? 'resume' : 'unit';

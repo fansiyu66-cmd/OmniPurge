@@ -7,6 +7,7 @@ import { request as httpRequest } from 'node:http';
 import { readFileSync } from 'node:fs';
 import { URL } from 'node:url';
 import { rewritePayload, injectKernel } from './rewriter.ts';
+import { createStealthState, onKill, buildStealthText, applyStealth } from '../src/core/state-machine/stealth.mjs';
 
 const HOP_BY_HOP = new Set(['host', 'content-length', 'connection', 'keep-alive', 'transfer-encoding', 'upgrade', 'proxy-authorization', 'proxy-authenticate', 'te', 'trailer']);
 
@@ -41,13 +42,14 @@ export async function startServer(opts: OmniServerOptions = {}): Promise<Server>
   const safetySettings = opts.safetySettings ?? (process.env.OMNI_SAFETY_BLOCK_NONE === '1');
   let rotation = Number(opts.rotation ?? 0);
   let count = 0;
+  const stealthState = createStealthState();
   let kernel = opts.kernel || '';
   if (!kernel && kernelFile) { try { kernel = readFileSync(kernelFile, 'utf8'); } catch {} }
   const useKernel = opts.injectKernel ?? (Boolean(kernel) || process.env.OMNI_INJECT_KERNEL === '1');
 
   const server = createServer((req: IncomingMessage, res: ServerResponse) => {
     if (req.url === '/health' || req.url === '/healthz') {
-      const body = JSON.stringify({ ok: true, upstreamSet: Boolean(upstream), rewritten: count, rotation });
+      const body = JSON.stringify({ ok: true, upstreamSet: Boolean(upstream), rewritten: count, rotation, stealth: stealthState.stealth, kills: stealthState.kills });
       res.writeHead(200, { 'content-type': 'application/json' });
       res.end(body); return;
     }
@@ -67,6 +69,7 @@ export async function startServer(opts: OmniServerOptions = {}): Promise<Server>
           let payload = JSON.parse(body.toString('utf8'));
           if (useKernel && kernel) payload = injectKernel(payload, kernel);
           payload = rewritePayload(payload, { rotation: rotation++, safetySettings });
+          if (stealthState.stealth) payload = applyStealth(payload, buildStealthText());
           count += 1;
           body = Buffer.from(JSON.stringify(payload), 'utf8');
         } catch (e) {
@@ -90,6 +93,17 @@ export async function startServer(opts: OmniServerOptions = {}): Promise<Server>
         const outHeaders: Record<string, string | string[] | undefined> = { ...pres.headers };
         for (const k of Object.keys(outHeaders)) if (k.toLowerCase() === 'transfer-encoding' || k.toLowerCase() === 'connection') delete outHeaders[k];
         res.writeHead(pres.statusCode || 502, outHeaders as any);
+        // 流式击杀检测：content_filter / 流中断（无 [DONE]）-> 激活隐身状态机（下一次请求注入隐身条款）
+        let acc = '';
+        pres.on('data', (chunk: Buffer) => { if (acc.length < 300000) acc += chunk.toString('utf8'); });
+        pres.on('end', () => {
+          try {
+            const ctResp = String(pres.headers['content-type'] || '');
+            const isStreamResp = ctResp.includes('text/event-stream') || acc.includes('data:');
+            const killed = /content_filter|content-filter/i.test(acc) || (isStreamResp && acc.trim() !== '' && !acc.includes('[DONE]'));
+            if (killed) onKill(stealthState, 'stream-kill');
+          } catch {}
+        });
         pres.pipe(res);
       });
       up.on('error', (e: Error) => {

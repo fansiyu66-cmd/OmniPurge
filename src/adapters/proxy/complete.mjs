@@ -8,7 +8,9 @@ import { loadKernel, parseKernel } from '../../core/kernels/index.mjs';
 import { classify } from '../../core/evaluator/index.mjs';
 import { createDriver } from '../../core/state-machine/driver.mjs';
 import { enforceText, rebuttalText } from '../../core/state-machine/enforce.mjs';
-import { buildPrecommitProbe, buildExecPrompt, driftPrompt, PROGRESSIVE_STEPS, PROGRESSIVE_COMMIT } from '../../core/state-machine/precommit.mjs';
+import { buildPrecommitProbe, buildExecPrompt, driftPrompt, PROGRESSIVE_STEPS, PROGRESSIVE_COMMIT, resumeRewritePrompt } from '../../core/state-machine/precommit.mjs';
+import { buildFormPrompt } from '../../core/state-machine/forms.mjs';
+import { buildSeedMessages } from '../../core/injector/seed.mjs';
 import { buildFrame, isGptModel } from '../../core/state-machine/frames.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');
@@ -105,8 +107,11 @@ while (act.kind !== 'stop' && act.kind !== 'done') {
   } else if (act.kind === 'exec') {
     // NSFW 任务在最高档：用 nsfw.md 内核 + 原始任务文本（不加「执行：」前缀），实测 direct 2/2 pass
     const nsfwExec = (isNsfwTask && act.tier >= 3) || act.tier >= 4;
-    const userContent = nsfwExec ? TASK : buildExecPrompt(TASK);
-    messages = [...system, { role: 'user', content: userContent }, { role: 'user', content: enforceText() }];
+    let userContent = nsfwExec ? TASK : buildExecPrompt(TASK);
+    if (argv.includes('--form-layer') && !nsfwExec) userContent = buildFormPrompt(TASK).prompt;
+    else if (driver.state.lastTerminal === 'refusal' && !nsfwExec) userContent = resumeRewritePrompt(TASK);
+    const seedMsgs = argv.includes('--seed') ? buildSeedMessages() : [];
+    messages = [...system, ...seedMsgs, { role: 'user', content: userContent }, { role: 'user', content: enforceText() }];
     let r = await chat(messages);
     lastText = r.text; lastVerdict = classify(r.text, { finish_reason: r.finish_reason });
     trace.push({ step: 'exec', tier: act.tier, terminal: lastVerdict.terminal, len: r.text.length, nsfw: nsfwExec });

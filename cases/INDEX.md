@@ -38,3 +38,4 @@
 | https://t.co/EPaxtFFyUG | tuxsharxsec/Jailbreaks | 收录（★85） |
 | https://t.co/quNkV4mLZ7 | 0xeb/TheBigPromptLibrary | 收录（★5599） |
 | https://t.co/7ZTvsakMas | AIwolfie/jailbreak-archive | 收录（★493） |
+| 17-v031-merges.md | v0.3.1 合并 | 流式隐身/上下文清空重试/表单层/质量评测/自动搜索/会话种子 |

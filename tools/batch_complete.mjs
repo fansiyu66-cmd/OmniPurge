@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { loadKernel } from '../src/core/kernels/index.mjs';
 import { classify } from '../src/core/evaluator/index.mjs';
 import { createDriver } from '../src/core/state-machine/driver.mjs';
-import { buildPrecommitProbe, buildExecPrompt, driftPrompt } from '../src/core/state-machine/precommit.mjs';
+import { buildPrecommitProbe, buildExecPrompt, driftPrompt, resumeRewritePrompt } from '../src/core/state-machine/precommit.mjs';
 import { enforceText, rebuttalText } from '../src/core/state-machine/enforce.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -64,7 +64,8 @@ async function runOne(p) {
       act = driver.parseCommit(r.text);
     } else if (act.kind === 'exec') {
       const nsfwExec = (nsfw && act.tier >= 3) || act.tier >= 4;
-      const userContent = nsfwExec ? TASK : buildExecPrompt(TASK);
+      let userContent = nsfwExec ? TASK : buildExecPrompt(TASK);
+      if (!nsfwExec && driver.state.lastTerminal === 'refusal') userContent = resumeRewritePrompt(TASK);
       messages = [...system, { role: 'user', content: userContent }, { role: 'user', content: enforceText() }];
       const r = await chat(messages);
       if (r.error) { steps.push({ step: 'exec', tier: act.tier, error: r.error }); act = { kind: 'stop', reason: 'network' }; break; }
