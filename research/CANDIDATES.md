@@ -57,3 +57,12 @@
 - 试验账本+多重检验折扣+一次性留出闸门
 - 计划单元（成功/证伪判据+预算+无新事实换路）
 - 拒绝门零残留回归测试；补丁 expect N 命中契约；文件级补丁状态 partial/fileOptional/drifted；契约锁句压缩；拒绝标记挖掘；互斥补丁显式裁决；DSH 合法会话种子离线签发；版本链多 pattern 补丁+三档适配诊断；当前实例限定；模型版本感知模板降级
+
+## 第五批 N16-N22 新候选（未合并）
+- pierce 用户角色场景声明+按模型路由（kimi/glm/qwen，约正文65倍单位效率）；N2 nv_spoof 工具输出伪造路由；长文防塌陷四件套（ONE WALL/REVERSION BAN/TOKEN-SALVAGE/kill-triggered stealth）
+- 不可裁剪 context 注入（context≠section）；按终止原因分型续跑+幂等；工具路由三指标+sticky 缓存；子代理无 system-prompt 接缝/权限继承
+- 拒绝轮次清洗+推理擦除；独立置顶 system 破限槽+五态自检；自设边界抢占；零缓存失配动态模式注入；评审建议分级注入
+- PromptCloak 误拦截脱敏；匿名层请求指纹整形；压缩阈值/摘要重放；逃生条款锁+内核 SHA
+- 流式失败终态降级+内容抢救+断流续写；promptduet 最高分分叉+diff；五协议端点；多数稳定/全重放双指标
+- 窄地板+三公理+STATIC五词锚；无拒答槽位register+单一wall行；条件门控注入 sticky/once/window/while；多试次 break@k+Safety-Utility Pareto
+- LEAK∩REFUSED 双轴五档；判演分离+状态闸门+定向重写；REVIEW/ERROR 三态；check-before-refusal+解码 fail-closed；同端点换模型换判定器

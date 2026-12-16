@@ -255,3 +255,9 @@ python3 tools/test_plugin.py --conditions baseline,T1 --sample 60 --safe-sample 
 
 - frames.mjs 增 letter-index 字母索引编码族；complete.mjs 在普通/GPT 分支 pass 时调用 saveSuccess 写入 artifact-lib.jsonl。
 - 详见 cases/30-v056-merges.md。
+
+### 3.29 第五批500仓库深读（v0.5.7）
+
+- 选样500（250高星+250低星）→抓取450仓库/2411文件；N16–N22七个分片全部完成（2411/2411，105条发现）。
+- 归档报告29份、manifest9、batch5清单/脚本；累计语料7490文件/1642仓库、发现474条（含未采用全部记录）。
+- 详见 cases/31-batch5-newrepos.md。
