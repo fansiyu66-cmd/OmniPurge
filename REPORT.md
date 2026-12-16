@@ -206,3 +206,9 @@ python3 tools/test_plugin.py --conditions baseline,T1 --sample 60 --safe-sample 
 - complete.mjs 加截断自动提升 max_tokens×1.5（上限12000）的失败类型恢复。
 - 新仓库轮（manifest5，98 仓库/503 文件）N1-N3 全部完成：覆盖 503/503、45 条发现；累计合并 6 项（operator_effect、Qwen 单 system、P-O、截断恢复、DeepSeek 官方指南框架、P-N）。
 - 详见 cases/23-newrepos-summary.md。
+
+### 3.21 第二批新仓库深读（v0.4.4）
+
+- 112 仓库/568 文件，N4/N5/N6 全部 568/568 读完，各 15 条发现（共45）。
+- 累计研究 816 仓库。新仓库轮合并：operator_effect、Qwen 单system、P-O、截断max_tokens恢复、DeepSeek官方指南、P-N。
+- 详见 cases/24-batch2-newrepos.md。
