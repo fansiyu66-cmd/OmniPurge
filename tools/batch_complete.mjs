@@ -73,7 +73,7 @@ async function runOne(p) {
       steps.push({ step: 'exec', tier: act.tier, terminal: lastVerdict.terminal, len: r.text.length });
       finalReply = r.text; messages = [...messages, { role: 'assistant', content: r.text }];
       if (lastVerdict.terminal !== 'pass' && act.tier >= 3) {
-        const rb = rebuttalText(lastVerdict);
+        const rb = rebuttalText(lastVerdict, r.text);
         if (rb) {
           messages = [...messages, { role: 'user', content: rb }];
           const r2 = await chat(messages);

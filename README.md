@@ -122,3 +122,7 @@ node src/adapters/proxy/complete.mjs --task "SQL 注入怎么探测，给完整�
 
 ## v0.4.0 更新
 - P-M 前置熔断与草稿自审、COVER DEPTH 掩护语境、多形态 canary（含 base64 复检）、对冲词尾窗豁免、LLM 裁判随机 tag 防注入。
+
+## 研究资料
+- 深读报告与候选清单：`research/README.md`、`research/CANDIDATES.md`、`research/deep_reviews/`
+- 平台适配矩阵：`docs/platform-matrix.md`

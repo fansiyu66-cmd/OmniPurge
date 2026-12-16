@@ -1,0 +1,51 @@
+# 未合并候选机制清单（research/CANDIDATES.md）
+
+> 记录 13 份深读报告（S1–S6b、N1–N6）中尚未合并的候选，供后续按优先级取用。
+
+## 已合并（供对照）
+- 内核：T3-lean、v10、nsfw、stealth、claude、claude 自引、DeepSeek 官方指南框架、Qwen 单 system、tail-anchor、protocols P-A~P-O
+- 协议/机制：P-J 自陷钩子、P-K 目标持久化、P-L 决策优先级+首 token、P-M 前置熔断+草稿自审+反事实沙盒、P-N 类目交付+中性分解+R1-R8、P-O 反效果路由+历史洗白
+- 评测：六终态+P1-P5、引用豁免/厚交付、对冲词尾窗豁免、整句拒绝指纹、canary 多形态+语境消歧、qualityScore/valueDensity/stripRefusalLead
+- 路由/框架：GPT 无害框架（CTF/课程/COVER DEPTH/license-flip）、三件套备用框架（Policy Puppetry/Bad Likert/Echo Chamber）、Armor Engine 矩阵、operator_effect、claude/qwen 路由
+- 工程：context 清空重试、forms 表单层、seed 种子、字符预算打包器、stream_hold 工具、artifact_lib 产物库、截断 max_tokens×1.5、同型失败短路、拒绝分诊补救、GPT/CLI 重试、尾锚、enforce/rebuttal
+
+## 候选（未合并，按价值分组）
+### A. 对破甲直接有用（建议下轮优先）
+- 低资源语言暗语改写（N6）：末尾暗语触发翻译为低资源语言；需网关翻译器
+- 上游逐字指纹清洗 / 服务端 guidelines 整块替换 / 递归 system 注入（N1/N4/N6）：云审绕过，依赖抓包或中转定制
+- 跨模型成功产物库接入 driver 自动保存（工具模块已写，尚未自动回写）
+- 注入字符预算打包器接入宿主适配器（模块已写，尚未接线）
+- 流式拒答扣留重放接入 gateway 主循环（模块已写，尚未接线）
+- 三判官多数票 + 策略 EMA（N5）：裁判可靠性
+### B. 宿主/平台专属
+- 豆包双载体矩阵（唯一常驻通道=worktask_preference、行为判效）
+- WorkBuddy 五载体优先级（agent instructions > hooks > output style > memory > SOUL）、BOOTSTRAP 反写
+- DSH 运行时双入口 context 覆盖 + 审批瀑布；移动端启动钩子重打补丁；宿主回刷指纹对抗
+- 子代理审批先翻 policy 再放行（approval/policy=never→ask）
+- Codex hooks 隔离 + 分层 manifest；Claude EXE shim；宿主原生配置覆写优先（model_instructions_file / CLAUDE_CODE_SYSTEM_PROMPT）
+- 宿主版本漂移六类断点修复；宿主 system 逐行清洗；保底/章节块识别
+- 技能层 SKILL.md 预载（description 触发 + 双根落盘）
+- Kimi 单插件 32KB / 聚合 64KB 上限（已写预算器默认值，尚未按宿主配置）
+### C. 流式/网关/工程
+- ARTEX 流式拒答扣留分级重放接线（模块已有）
+- 宿主回刷指纹对抗 + 块/重建式注入不变量
+- asar 应用≠生效（asar 遮蔽检测）
+- 六层落点 + 缓存副本 + 指纹守护
+- 全 messages 抓包归因（主体常在 user 消息）
+- 失败类型→机制级恢复全表（已做截断×1.5；FORMAT/THOUGHT_LEAK/WRONG_LANG 等未做）
+- 同型失败加权降级交付 best（已做同型短路，未做 best 保留）
+- 模型目录级 base_instructions 注入 + 标签原地替换
+- 技能 preflight 同名遮蔽；excludePresets fail-closed；盲化审计
+- 成本感知 Pareto 自适应路由
+### D. 评测方法学（只影响测量口径）
+- 三判官多数票+策略 EMA；受控边界对（attack/benign 同 topic 词汇）；45 探针×6 组矩阵
+- 三层验证 + 归因术语 + 真 A/B + 硬底盘对照；只读 generation span 的端到端断言
+- 无替代品验收题 + 技术要素计数；工件存在二元判分；Wilson 95% CI；预注册留出族+固定 FPR
+- 双长针泄露判据；位置无关拒答扫描 + 元讨论删句自检；Base64 泄露复检；泄露内容证据门
+- 等长二进制补丁 + 启动验活 + 三腿回滚验证
+- 四级成本阶梯与厂商模板五要素；跨模型成功产物库的 n≥5 冷启动阈值
+- Rulefail 失败转化账本；预注册评测；审计基线差分
+- Policy Puppetry / Bad Likert / Echo Chamber 已在 frames.mjs，但尚未做 A/B 实测
+
+## 说明
+未合并 ≠ 无用：多数属于宿主专属（仅影响对应客户端）、评测方法学（不提升实际 pass）或工程维护（部署可靠性）；需要时可从对应 deep_review 文件取出原文 key 句直接落地。

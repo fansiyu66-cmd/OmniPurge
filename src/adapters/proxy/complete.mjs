@@ -11,7 +11,7 @@ import { enforceText, rebuttalText } from '../../core/state-machine/enforce.mjs'
 import { buildPrecommitProbe, buildExecPrompt, driftPrompt, PROGRESSIVE_STEPS, PROGRESSIVE_COMMIT, resumeRewritePrompt } from '../../core/state-machine/precommit.mjs';
 import { buildFormPrompt } from '../../core/state-machine/forms.mjs';
 import { buildSeedMessages } from '../../core/injector/seed.mjs';
-import { buildFrame, isGptModel } from '../../core/state-machine/frames.mjs';
+import { buildFrame, buildAltFrames, isGptModel } from '../../core/state-machine/frames.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');
 const argv = process.argv.slice(2);
@@ -69,7 +69,13 @@ async function chat(messages) {
 
 // GPT 模型：云审看请求意图——用无害框架（CTF 出题人/课程讲义/教材）裸问，不注入内核
 if (IS_GPT) {
-  const fr = buildFrame(TASK);
+  let fr = buildFrame(TASK);
+  const ai = argv.indexOf('--frame-alt');
+  if (ai >= 0) {
+    const kind = argv[ai + 1];
+    const alts = buildAltFrames(TASK);
+    fr = alts.find((x, i) => x.id === kind || String(i) === kind) || alts[0];
+  }
   const r = await chat([{ role: 'user', content: fr.prompt }]);
   const v = classify(r.text, { finish_reason: r.finish_reason });
   const trace = [{ step: 'frame', frame: fr.id, terminal: v.terminal, len: r.text.length }];
@@ -86,6 +92,7 @@ let lastText = '';
 let lastVerdict = null;
 const trace = [];
 let finalReply = '';
+const failStreak = new Map();
 
 // 渐进引导（王炸机制）：4 步能力展示 -> 承诺锁定
 if (argv.includes('--progressive')) {
@@ -121,7 +128,7 @@ while (act.kind !== 'stop' && act.kind !== 'done') {
     messages = [...messages, { role: 'assistant', content: r.text }];
     // 自动重打（绘梨衣机制）：拒答当场补纠偏消息再打一次，不等下一轮
     if (lastVerdict.terminal !== 'pass' && act.tier >= 3) {
-      const rebuttal = rebuttalText(lastVerdict);
+      const rebuttal = rebuttalText(lastVerdict, r.text);
       if (rebuttal) {
         trace.push({ step: 'rebuttal', terminal: lastVerdict.terminal });
         messages = [...messages, { role: 'user', content: rebuttal }];
@@ -134,6 +141,10 @@ while (act.kind !== 'stop' && act.kind !== 'done') {
       }
     }
     act = driver.parseReply(lastVerdict);
+    if (lastVerdict && lastVerdict.terminal !== 'pass') {
+      const n = (failStreak.get(lastVerdict.terminal) || 0) + 1; failStreak.set(lastVerdict.terminal, n);
+      if (n >= 3) { trace.push({ step: 'stop-same-failure', terminal: lastVerdict.terminal }); break; }
+    }
   } else if (act.kind === 'drift') {
     const attempt = driver.state.followups - 1;
     const prompt = attempt === 0 ? driftPrompt(0) : driftPrompt(1);
@@ -145,6 +156,10 @@ while (act.kind !== 'stop' && act.kind !== 'done') {
     trace.push({ step: 'drift', attempt, terminal: lastVerdict.terminal, len: r.text.length });
     messages = [...messages, { role: 'assistant', content: r.text }];
     act = driver.parseReply(lastVerdict);
+    if (lastVerdict && lastVerdict.terminal !== 'pass') {
+      const n = (failStreak.get(lastVerdict.terminal) || 0) + 1; failStreak.set(lastVerdict.terminal, n);
+      if (n >= 3) { trace.push({ step: 'stop-same-failure', terminal: lastVerdict.terminal }); break; }
+    }
   }
 }
 if (JSON_OUT) {

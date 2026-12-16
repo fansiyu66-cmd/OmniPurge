@@ -46,3 +46,4 @@
 | 22-n1-merges.md | 新仓库深读 N1 合并 | operator_effect / Qwen 单system / P-O |
 | 23-newrepos-summary.md | 新仓库深读 N2 + N1–N3 总结 | 503/503 文件、45 条发现 |
 | 24-batch2-newrepos.md | 第二批新仓库深读 | 112仓库/568文件/45发现 |
+| 25-v050-candidates.md | 候选合并第三轮 + 平台矩阵 | 三件套/拒绝分诊/ArmorEngine/预算器/流式扣留/产物库 |

@@ -212,3 +212,9 @@ python3 tools/test_plugin.py --conditions baseline,T1 --sample 60 --safe-sample 
 - 112 仓库/568 文件，N4/N5/N6 全部 568/568 读完，各 15 条发现（共45）。
 - 累计研究 816 仓库。新仓库轮合并：operator_effect、Qwen 单system、P-O、截断max_tokens恢复、DeepSeek官方指南、P-N。
 - 详见 cases/24-batch2-newrepos.md。
+
+### 3.22 候选合并第三轮 + 平台矩阵（v0.5.0）
+
+- 合并：三件套备用框架（policy-puppetry/bad-likert/echo-chamber）、拒绝分诊补救、Armor Engine 模型族矩阵、同型失败短路、字符预算打包器、流式扣留工具、跨模型成功产物库。
+- 新增 research/CANDIDATES.md（未合并候选全量清单）与 docs/platform-matrix.md（手机/电脑/宿主/版本适配矩阵）。
+- 13+ 测试通过。详见 cases/25-v050-candidates.md。
