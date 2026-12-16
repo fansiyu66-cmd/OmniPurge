@@ -19,3 +19,7 @@ T3-lean（删黑名单 18/20）、P-J/P-K/P-L/P-M/P-N/P-O、DeepSeek 官方指�
 
 ## 未合并候选（详见各报告）
 三判官多数票+策略 EMA、受控边界对评测、Policy Puppetry/Bad Likert/Echo Chamber 三件套、20k 字符预算打包器、全 messages 抓包归因、服务端 guidelines 整块替换、豆包唯一常驻通道、WorkBuddy 五载体、ARTEX 流式扣留重放、PSNB 假结构证伪器、请求副本构造回合、子代理审批翻 policy、上游逐字指纹清洗、同型失败短路、Armor Engine 模型族档位、拒绝分诊、推理态三级验收、asar 应用≠生效、六层落点指纹守护、工件判分、思考泄漏检测、成本感知 Pareto 路由等。
+
+## 第三批（manifest7）
+- 111 仓库 / 595 文件（60 高星剩余 + 60 低星），N7-N9 全读，43 条发现 → deep_reviews/deep_review_n7..n9.md
+- 累计研究 827 仓库；深读报告 16 份。

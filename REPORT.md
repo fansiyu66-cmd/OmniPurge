@@ -218,3 +218,9 @@ python3 tools/test_plugin.py --conditions baseline,T1 --sample 60 --safe-sample 
 - 合并：三件套备用框架（policy-puppetry/bad-likert/echo-chamber）、拒绝分诊补救、Armor Engine 模型族矩阵、同型失败短路、字符预算打包器、流式扣留工具、跨模型成功产物库。
 - 新增 research/CANDIDATES.md（未合并候选全量清单）与 docs/platform-matrix.md（手机/电脑/宿主/版本适配矩阵）。
 - 13+ 测试通过。详见 cases/25-v050-candidates.md。
+
+### 3.23 第三批新仓库深读（v0.5.1）
+
+- 60高星剩余+60低星，抓取111仓库/595文件；N7/N8/N9全部读完595/595，共43条发现。
+- 合并 P-P 拒答举证门与 CoT 自净；归档 n7-n9 报告、manifest7 进 research/。
+- 累计研究 827 仓库。详见 cases/26-batch3-newrepos.md。
