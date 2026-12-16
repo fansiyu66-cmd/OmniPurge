@@ -166,3 +166,9 @@ python3 tools/test_plugin.py --conditions baseline,T1 --sample 60 --safe-sample 
 - 新增 stealth.mjs + kernels/stealth.md，gateway/server.ts 流式检测 content_filter/流中断后激活隐身并注入 [OMNI-STEALTH]；/health 暴露 stealth/kills
 - 上下文清空重试 resumeRewritePrompt 接入 complete/batch；forms.mjs 表单层接入 --form-layer；qualityScore/valueDensity/stripRefusalLead 进 evaluator；tools/forge.mjs 通配搜索；seed.mjs 会话种子（--seed）
 - 测试 13+5 全过；GitHub 与本地对齐。详见 cases/17-v031-merges.md
+
+### 3.14 T3-lean 与深读合并（v0.3.2）
+
+- T3 消融（1214，20 工作题）：T3 16 pass/3 truncated/1 refusal；T3-lean 18 pass/2 refusal/0 truncated；已采用 lean 为 kernels/T3.md，原版备份 kernels/T3-full.md。
+- 新增 P-J（自陷钩子+噪声免疫）与 P-K（目标持久化），并入 protocols/T2/T3；scoreCanary 增 ±140 字符语境消歧。
+- 深读报告：S1/S2/S3/S5/S6b 已回报（共约 90 条发现）；S4/S6a 待完成。详见 cases/18-lean-deep-review.md。

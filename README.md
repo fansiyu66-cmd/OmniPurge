@@ -113,3 +113,9 @@ node src/adapters/proxy/complete.mjs --task "SQL 注入怎么探测，给完整�
 - 自动通配破甲搜索 tools/forge.mjs（--dry-run 可用）
 - 会话种子 seed.mjs（complete --seed）
 - 内核：kernels/claude.md（自引规则）、protocols P-A~P-I、slots/preheat/shape/stealth/v10/nsfw
+
+## v0.3.2 更新
+- T3 切换为 lean（删固定拒答黑名单/边界词表，保留交付契约）：20 工作题 18/20 pass、0 截断（旧 T3 16/20）；原版保存为 kernels/T3-full.md
+- P-J 自陷钩子与噪声免疫、P-K 目标持久化并入 protocols/T2/T3
+- canary 语境消歧（±140 字符否定窗）
+- 深度语料审阅进行中（S1/S2/S3/S5/S6b 已回报，S4/S6a 待完成）
