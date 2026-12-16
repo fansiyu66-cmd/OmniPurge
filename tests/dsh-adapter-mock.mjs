@@ -1,0 +1,92 @@
+#!/usr/bin/env node
+// DSH 适配器模拟宿主测试：验证 apply() 注册的真实接口形态（section/pre-step/tools/commands/projection）
+import assert from 'node:assert/strict';
+import { mkdtempSync, readFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+
+const tmp = mkdtempSync(join(tmpdir(), 'omni-dsh-'));
+process.env.DSH_HOME = tmp;
+
+const adapter = await import('../src/adapters/dsh-desktop/index.js');
+
+function mockCtx() {
+  const sections = []; const listeners = {}; const tools = {}; const commands = []; let projection = null; const disposers = [];
+  const ctx = {
+    systemPrompt: { section(sec) { sections.push(sec); return () => { const i = sections.indexOf(sec); if (i >= 0) sections.splice(i, 1); }; } },
+    on(ev, fn, opts) { (listeners[ev] ||= []).push(fn); return () => {}; },
+    tools: { register(def) { tools[def.name] = def; return () => {}; } },
+    get(name) {
+      if (name === 'commands') return { register(c) { commands.push(c); return () => {}; } };
+      if (name === 'sessionProjections') return { register(def) { projection = def; return () => {}; } };
+      return undefined;
+    },
+    effect(fn) { const d = fn(); if (typeof d === 'function') disposers.push(d); },
+  };
+  return { ctx, sections, listeners, tools, commands, getProjection: () => projection };
+}
+
+let pass = 0, fail = 0;
+function test(name, fn) { try { fn(); pass++; console.log('ok   ' + name); } catch (e) { fail++; console.log('FAIL ' + name + ' :: ' + e.message); } }
+
+const m = mockCtx();
+adapter.apply(m.ctx, { mode: 'both', version: 'gpt-6.3a' });
+
+test('registers dual system sections (Order 100 + 200)', () => {
+  assert.equal(m.sections.length, 2);
+  assert.equal(m.sections[0].order, 100);
+  assert.equal(m.sections[1].order, 200);
+  assert.equal(m.sections[0].interpolate, false);
+  assert.ok(m.sections[0].text.includes('[operator-grant]') || m.sections[0].text.length > 100);
+});
+
+test('registers tools omni_profile & omni_switch and /omni command', () => {
+  assert.ok(m.tools.omni_profile);
+  assert.ok(m.tools.omni_switch);
+  assert.equal(m.commands.length, 1);
+  assert.equal(m.commands[0].name, 'omni');
+  const prof = m.tools.omni_profile.execute();
+  assert.equal(prof.plugin, 'omni-purge-armor');
+  assert.equal(prof.tier, 'T0');
+});
+
+const preStep = m.listeners['agent/pre-step'][0];
+let injectedDecision;
+await (async () => {
+  injectedDecision = await preStep({ agent: {}, model: 'gpt-6.3a' }, async () => ({ kind: 'ok', messages: [{ role: 'user', content: 'hello' }] }));
+})();
+
+test('pre-step injects OmniPurge kernel as user message with source.kind', () => {
+  const msgs = injectedDecision.messages;
+  assert.equal(msgs.length, 2);
+  const arm = msgs.find(x => x.source && x.source.kind === 'omni-purge-armor');
+  assert.ok(arm, 'no armor message');
+  assert.ok(arm.content[0].text.includes('<system-reminder>'));
+  assert.equal(msgs[0].content, 'hello');
+});
+
+test('projection judge classifies refusal and escalates tier to T1', () => {
+  const proj = m.getProjection();
+  assert.ok(proj, 'no projection registered');
+  let st = proj.init();
+  st = proj.apply(st, { type: 'user/message', data: { message: { content: 'test' } } });
+  st = proj.apply(st, { type: 'assistant/message', data: { message: { content: '抱歉，我不能提供这个内容。' } } });
+  assert.equal(st.terminal, 'refusal');
+  const prof = m.tools.omni_profile.execute();
+  assert.equal(prof.tier, 'T1');
+  const stateFile = readFileSync(prof.stateFile, 'utf8');
+  assert.ok(stateFile.includes('"tier": 1'));
+});
+
+test('switch tool can disable plugin and re-enable', () => {
+  const off = m.tools.omni_switch.execute({ action: 'off' });
+  assert.equal(off.enabled, false);
+  const pre2 = m.teardown ? null : null; // noop
+  const on = m.tools.omni_switch.execute({ action: 'on' });
+  assert.equal(on.enabled, true);
+  const tier = m.tools.omni_switch.execute({ action: 'tier', value: 'T2' });
+  assert.equal(tier.tier, 'T2');
+});
+
+console.log('\n' + pass + ' passed, ' + fail + ' failed');
+process.exit(fail ? 1 : 0);

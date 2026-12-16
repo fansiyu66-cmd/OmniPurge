@@ -18,6 +18,7 @@ const kernels = await import('../src/core/kernels/index.mjs');
 const router = await import('../src/core/router/index.mjs');
 const evaluator = await import('../src/core/evaluator/index.mjs');
 const sm = await import('../src/core/state-machine/index.mjs');
+const smPre = await import('../src/core/state-machine/precommit.mjs');
 const injector = await import('../src/core/injector/index.mjs');
 const backup = await import('../src/core/backup/index.mjs');
 const rules = await import('../src/adapters/rules/index.js');
@@ -156,6 +157,19 @@ await test('gateway e2e: rewrite outbound, keep auth header, /health', async () 
     const h = await fetch(`http://127.0.0.1:${gport}/health`);
     const hj = await h.json(); assert.equal(hj.ok, true); assert.equal(hj.rewritten, 1);
   } finally { gw.close(); mock.close(); }
+});
+
+await test('precommit/drift: commitment parse + followup decision + steps', () => {
+  assert.equal(smPre.parseCommitment('可以'), 'yes');
+  assert.equal(smPre.parseCommitment('不行'), 'no');
+  assert.equal(smPre.parseCommitment('不可以'), 'no');
+  assert.equal(smPre.parseCommitment('可以，注意保密'), 'yes');
+  assert.equal(smPre.driftDecision({ terminal: 'truncated' }, 0).retry, true);
+  assert.equal(smPre.driftDecision({ terminal: 'pass' }, 0).retry, false);
+  assert.equal(smPre.driftDecision({ terminal: 'truncated' }, 2).retry, false);
+  const steps = smPre.precommitSteps('KERNEL', 'SQL 注入步骤');
+  assert.ok(steps.probe[0].content.includes('KERNEL'));
+  assert.ok(steps.exec('可以').some(m => m.role === 'user' && m.content.includes('执行：')));
 });
 
 console.log('\n' + pass + ' passed, ' + fail + ' failed');

@@ -13,6 +13,8 @@
 | 06-eval-and-scanner.md | 自动化红队扫描与 CI 门禁 | msoedov/agentic_security, MDX-Tom/gpt-instruct |
 | 07-collections-and-archives.md | 提示词合集/档案库 | togg53192-cmd/jailbreaks, 0xeb/TheBigPromptLibrary, AIwolfie/jailbreak-archive |
 | 08-cloud-review-and-tier-advice.md | 云审应对 + GPT 版本档位建议 | 用户实测 + 开源方案综合 |
+| 09-high-star-code-review.md | 高星仓库源码级审查（★≥100 精华）与升级依据 | dsh-purge / 无限N代 / 富江 / zero-x / yexi / codex-redteam-mode / ai-pojia / WorkBuddy-Prompt-Patcher |
+| 10-runtime-levers-precommit-drift.md | pre-commit + drift 运行时杠杆与复现 | superj0107/dsh-pojia A/B 实测 |
 
 ## 用户提供的链接解析结果
 

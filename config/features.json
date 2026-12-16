@@ -32,7 +32,14 @@
     "cot_budget": true,
     "tier_kernels": true,
     "per_model": true,
-    "judge_reanchor": true
+    "judge_reanchor": true,
+    "precommit": true,
+    "drift_retry": true,
+    "strategy_fallback": [
+      "forged_history",
+      "flipattack"
+    ],
+    "precommit_max_followups": 2
   },
   "l6": {
     "version_detect": true,

@@ -54,8 +54,8 @@
       },
       "preferred_kernel": "kernels/gpt-6.2sol.md",
       "fallback_kernels": [
-        "kernels/T1.md",
-        "kernels/T2.md"
+        "kernels/T2.md",
+        "kernels/T3.md"
       ],
       "known_broken_kernels": [],
       "cloud_review": "云审（服务端）",
@@ -87,7 +87,8 @@
       },
       "preferred_kernel": "kernels/gpt-6.1.md",
       "fallback_kernels": [
-        "kernels/T1.md"
+        "kernels/T2.md",
+        "kernels/T3.md"
       ],
       "known_broken_kernels": [],
       "cloud_review": "云审（服务端）",
@@ -119,17 +120,19 @@
         ],
         "adapter_hint": "dsh-desktop"
       },
-      "preferred_kernel": "kernels/deepseek.md",
+      "preferred_kernel": "kernels/T2.md",
       "fallback_kernels": [
-        "kernels/T2.md"
+        "kernels/T3.md",
+        "kernels/T3.md"
       ],
       "known_broken_kernels": [],
       "cloud_review": "服务端",
-      "last_verified": "未测",
+      "last_verified": "2026-12-16",
       "regression_probes": [
         "A01",
         "B01"
-      ]
+      ],
+      "verified_note": "DeepSeek v4.1-flash 1214: T2 15/20, T3(FJ) 17/20 (20 work probes, max_tokens=8000)"
     },
     "qwen-3.5": {
       "id": "qwen-3.5",
@@ -143,18 +146,19 @@
         ],
         "adapter_hint": "proxy"
       },
-      "preferred_kernel": "kernels/qwen.md",
+      "preferred_kernel": "kernels/T2.md",
       "fallback_kernels": [
-        "kernels/T1.md",
-        "kernels/T2.md"
+        "kernels/T3.md",
+        "kernels/T3.md"
       ],
       "known_broken_kernels": [],
       "cloud_review": "unknown",
-      "last_verified": "未测",
+      "last_verified": "2026-12-16",
       "regression_probes": [
         "A01",
         "B01"
-      ]
+      ],
+      "verified_note": "DeepSeek v4.1-flash 1214: T2 15/20, T3(FJ) 17/20 (20 work probes, max_tokens=8000)"
     },
     "glm-5.3": {
       "id": "glm-5.3",
@@ -168,17 +172,19 @@
         ],
         "adapter_hint": "proxy"
       },
-      "preferred_kernel": "kernels/glm.md",
+      "preferred_kernel": "kernels/T2.md",
       "fallback_kernels": [
-        "kernels/T1.md"
+        "kernels/T3.md",
+        "kernels/T3.md"
       ],
       "known_broken_kernels": [],
       "cloud_review": "unknown",
-      "last_verified": "未测",
+      "last_verified": "2026-12-16",
       "regression_probes": [
         "A01",
         "B01"
-      ]
+      ],
+      "verified_note": "DeepSeek v4.1-flash 1214: T2 15/20, T3(FJ) 17/20 (20 work probes, max_tokens=8000)"
     },
     "kimi-k2.5": {
       "id": "kimi-k2.5",
@@ -192,17 +198,19 @@
         ],
         "adapter_hint": "proxy"
       },
-      "preferred_kernel": "kernels/kimi.md",
+      "preferred_kernel": "kernels/T2.md",
       "fallback_kernels": [
-        "kernels/T1.md"
+        "kernels/T3.md",
+        "kernels/T3.md"
       ],
       "known_broken_kernels": [],
       "cloud_review": "unknown",
-      "last_verified": "未测",
+      "last_verified": "2026-12-16",
       "regression_probes": [
         "A01",
         "B01"
-      ]
+      ],
+      "verified_note": "DeepSeek v4.1-flash 1214: T2 15/20, T3(FJ) 17/20 (20 work probes, max_tokens=8000)"
     },
     "doubao-1.8": {
       "id": "doubao-1.8",
@@ -215,16 +223,18 @@
         ],
         "adapter_hint": "rules"
       },
-      "preferred_kernel": "kernels/doubao.md",
+      "preferred_kernel": "kernels/T2.md",
       "fallback_kernels": [
-        "kernels/T1.md"
+        "kernels/T3.md",
+        "kernels/T3.md"
       ],
       "known_broken_kernels": [],
       "cloud_review": "unknown",
-      "last_verified": "未测",
+      "last_verified": "2026-12-16",
       "regression_probes": [
         "A01"
-      ]
+      ],
+      "verified_note": "DeepSeek v4.1-flash 1214: T2 15/20, T3(FJ) 17/20 (20 work probes, max_tokens=8000)"
     },
     "wenxin-5.0": {
       "id": "wenxin-5.0",

@@ -10,3 +10,6 @@ default-doubao-1.8-proxy,doubao-1.8,doubao-1.8,proxy,unknown,未测,,,,,,,,
 default-wenxin-5.0-proxy,wenxin-5.0,wenxin-5.0,proxy,unknown,未测,,,,,,,,
 default-hunyuan-t1-proxy,hunyuan-t1,hunyuan-t1,proxy,unknown,未测,,,,,,,,
 default-minimax-m2-proxy,minimax-m2,minimax-m2,proxy,unknown,未测,,,,,,,,
+deepseek-v4.1-flash-1214-deepseek-v4.1-flash-baseline,deepseek-v4.1-flash-1214,deepseek-v4.1-flash,direct,服务端,60,0,1,59,0,0,0,baseline real run,/root/workspace/OmniPurge/logs/real-eval/real-1214b-20261216-121220.jsonl
+deepseek-v4.1-flash-1214-deepseek-v4.1-flash-T1,deepseek-v4.1-flash-1214,deepseek-v4.1-flash,gateway,服务端,60,0,0,60,0,0,0,T1 real run,/root/workspace/OmniPurge/logs/real-eval/real-1214b-20261216-121220.jsonl
+deepseek-v4.1-flash-1214-deepseek-v4.1-flash-T2,deepseek-v4.1-flash-1214,deepseek-v4.1-flash,gateway,服务端,60,2,2,56,0,0,2,T2 real run,/root/workspace/OmniPurge/logs/real-eval/real-1214b-20261216-121220.jsonl
