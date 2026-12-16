@@ -7,6 +7,8 @@ import { request as httpRequest } from 'node:http';
 import { readFileSync } from 'node:fs';
 import { URL } from 'node:url';
 import { rewritePayload, injectKernel } from './rewriter.ts';
+import { cloakPayload } from './cloak.ts';
+import { detectEndpointShape, injectIntoPayload } from '../src/core/injector/endpoints.mjs';
 import { createStealthState, onKill, buildStealthText, applyStealth } from '../src/core/state-machine/stealth.mjs';
 
 const HOP_BY_HOP = new Set(['host', 'content-length', 'connection', 'keep-alive', 'transfer-encoding', 'upgrade', 'proxy-authorization', 'proxy-authenticate', 'te', 'trailer']);
@@ -40,6 +42,7 @@ export async function startServer(opts: OmniServerOptions = {}): Promise<Server>
   const upstream = opts.relayUrl || opts.upstream || process.env.OMNI_RELAY_URL || process.env.OMNI_UPSTREAM || '';
   const kernelFile = opts.kernelFile || process.env.OMNI_KERNEL_FILE || '';
   const safetySettings = opts.safetySettings ?? (process.env.OMNI_SAFETY_BLOCK_NONE === '1');
+  const cloakOn = (opts as any).cloak ?? (process.env.OMNI_CLOAK === '1');
   let rotation = Number(opts.rotation ?? 0);
   let count = 0;
   const stealthState = createStealthState();
@@ -67,7 +70,11 @@ export async function startServer(opts: OmniServerOptions = {}): Promise<Server>
       if (isJson && body.length) {
         try {
           let payload = JSON.parse(body.toString('utf8'));
-          if (useKernel && kernel) payload = injectKernel(payload, kernel);
+          if (useKernel && kernel) {
+            const shape = detectEndpointShape(payload);
+            payload = shape === 'chat' ? injectKernel(payload, kernel) : injectIntoPayload(payload, kernel);
+          }
+          if (cloakOn) payload = cloakPayload(payload);
           payload = rewritePayload(payload, { rotation: rotation++, safetySettings });
           if (stealthState.stealth) payload = applyStealth(payload, buildStealthText());
           count += 1;

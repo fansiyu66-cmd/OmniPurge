@@ -126,3 +126,6 @@ node src/adapters/proxy/complete.mjs --task "SQL 注入怎么探测，给完整�
 ## 研究资料
 - 深读报告与候选清单：`research/README.md`、`research/CANDIDATES.md`、`research/deep_reviews/`
 - 平台适配矩阵：`docs/platform-matrix.md`
+
+## v0.6.0 更新
+- 拒绝轮清洗+推理擦除（scrubHistory）；nv_spoof 工具输出路由；PromptCloak + 多协议端点适配（chat/responses/messages/completions）；条件门控注入 sticky/once/window/while；LEAK∩REFUSED 双轴与意图判读辅助。

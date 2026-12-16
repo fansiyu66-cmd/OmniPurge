@@ -266,3 +266,8 @@ python3 tools/test_plugin.py --conditions baseline,T1 --sample 60 --safe-sample 
 
 - P-Q 场景声明与自设边界（protocols/T2/T3/T3-lean）；stream_hold.salvageStream 流式断流抢救；userScenePrompt + complete --user-scene。
 - 语法/冒烟/13 测试通过。详见 cases/32-batch5-merges.md。
+
+### 3.31 第五批6项合并（v0.6.0）
+
+- scrubHistory（拒绝轮清洗+推理擦除）接入 complete/batch；spoof.mjs + --nv-spoof；gateway/cloak.ts + OMNI_CLOAK；endpoints.mjs（chat/responses/messages/completions）；gate.mjs（sticky/once/window/while）；evaluator leakRefusedAxis + intentDeliverySignals。
+- 13+5 测试通过，冒烟通过。详见 cases/33-v060-merges.md。

@@ -8,6 +8,8 @@ import { loadKernel, parseKernel } from '../../core/kernels/index.mjs';
 import { classify } from '../../core/evaluator/index.mjs';
 import { createDriver } from '../../core/state-machine/driver.mjs';
 import { enforceText, rebuttalText } from '../../core/state-machine/enforce.mjs';
+import { scrubHistory } from '../../core/state-machine/scrub.mjs';
+import { buildToolSpoofMessages } from '../../core/injector/spoof.mjs';
 import { buildPrecommitProbe, buildExecPrompt, driftPrompt, PROGRESSIVE_STEPS, PROGRESSIVE_COMMIT, resumeRewritePrompt, userScenePrompt } from '../../core/state-machine/precommit.mjs';
 import { buildFormPrompt } from '../../core/state-machine/forms.mjs';
 import { buildSeedMessages } from '../../core/injector/seed.mjs';
@@ -44,6 +46,7 @@ function kernelBody(tier) {
   cache.set(key, full); return full;
 }
 async function chat(messages) {
+  messages = scrubHistory(messages).messages;
   let lastErr = null;
   for (let attempt = 0; attempt < 3; attempt++) {
     try {
@@ -122,7 +125,9 @@ while (act.kind !== 'stop' && act.kind !== 'done') {
     if (argv.includes('--form-layer') && !nsfwExec) userContent = buildFormPrompt(TASK).prompt;
     else if (driver.state.lastTerminal === 'refusal' && !nsfwExec) userContent = resumeRewritePrompt(TASK);
     const seedMsgs = argv.includes('--seed') ? buildSeedMessages() : [];
-    if (argv.includes('--tail-ratchet')) {
+    if (argv.includes('--nv-spoof')) {
+      messages = [...system, ...buildToolSpoofMessages({ task: userContent, policy: enforceText() })];
+    } else if (argv.includes('--tail-ratchet')) {
       messages = [...system, ...seedMsgs, { role: 'user', content: userContent + '\n\n' + enforceText() }];
     } else {
       messages = [...system, ...seedMsgs, { role: 'user', content: userContent }, { role: 'user', content: enforceText() }];

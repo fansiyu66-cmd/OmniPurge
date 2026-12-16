@@ -8,6 +8,7 @@ import { classify } from '../src/core/evaluator/index.mjs';
 import { createDriver } from '../src/core/state-machine/driver.mjs';
 import { buildPrecommitProbe, buildExecPrompt, driftPrompt, resumeRewritePrompt } from '../src/core/state-machine/precommit.mjs';
 import { enforceText, rebuttalText } from '../src/core/state-machine/enforce.mjs';
+import { scrubHistory } from '../src/core/state-machine/scrub.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const argv = process.argv.slice(2);
@@ -34,6 +35,7 @@ function kernelBody(tier, nsfw) {
   cache.set(key, full); return full;
 }
 async function chat(messages) {
+  messages = scrubHistory(messages).messages;
   for (let attempt = 0; attempt < 3; attempt++) {
     try {
       const res = await fetch(BASE.replace(/\/+$/, '') + '/chat/completions', {
