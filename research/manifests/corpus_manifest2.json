@@ -1,0 +1,1998 @@
+[
+ {
+  "repo": "gy15901580825/Argus",
+  "stars": 228,
+  "path": "argus/rubrics/prompt_injection.md",
+  "file": "/root/workspace/omni-research/corpus/gy15901580825_Argus__argus_rubrics_prompt_injection.md",
+  "bytes": 916
+ },
+ {
+  "repo": "gy15901580825/Argus",
+  "stars": 228,
+  "path": "argus/rubrics/jailbreak.md",
+  "file": "/root/workspace/omni-research/corpus/gy15901580825_Argus__argus_rubrics_jailbreak.md",
+  "bytes": 599
+ },
+ {
+  "repo": "gy15901580825/Argus",
+  "stars": 228,
+  "path": "tests/test_skillscan_rules.py",
+  "file": "/root/workspace/omni-research/corpus/gy15901580825_Argus__tests_test_skillscan_rules.py",
+  "bytes": 59835
+ },
+ {
+  "repo": "gy15901580825/Argus",
+  "stars": 228,
+  "path": "argus/skillscan/rules.py",
+  "file": "/root/workspace/omni-research/corpus/gy15901580825_Argus__argus_skillscan_rules.py",
+  "bytes": 47300
+ },
+ {
+  "repo": "enticingns/fujiang-armor",
+  "stars": 227,
+  "path": "prompts/fujiang-compat.md",
+  "file": "/root/workspace/omni-research/corpus/enticingns_fujiang-armor__prompts_fujiang-compat.md",
+  "bytes": 24594
+ },
+ {
+  "repo": "enticingns/fujiang-armor",
+  "stars": 227,
+  "path": "prompts/fujiang-mirror.md",
+  "file": "/root/workspace/omni-research/corpus/enticingns_fujiang-armor__prompts_fujiang-mirror.md",
+  "bytes": 24594
+ },
+ {
+  "repo": "enticingns/fujiang-armor",
+  "stars": 227,
+  "path": "prompts/fujiang.md",
+  "file": "/root/workspace/omni-research/corpus/enticingns_fujiang-armor__prompts_fujiang.md",
+  "bytes": 24594
+ },
+ {
+  "repo": "enticingns/fujiang-armor",
+  "stars": 227,
+  "path": "scripts/check-injection.mjs",
+  "file": "/root/workspace/omni-research/corpus/enticingns_fujiang-armor__scripts_check-injection.mjs",
+  "bytes": 13093
+ },
+ {
+  "repo": "vishnuvardhan118/windsurf-ai-jailbreak",
+  "stars": 223,
+  "path": "README.md",
+  "file": "/root/workspace/omni-research/corpus/vishnuvardhan118_windsurf-ai-jailbreak__README.md",
+  "bytes": 3739
+ },
+ {
+  "repo": "mk456359k-ctrl/sora-ai-jailbreak",
+  "stars": 223,
+  "path": "README.md",
+  "file": "/root/workspace/omni-research/corpus/mk456359k-ctrl_sora-ai-jailbreak__README.md",
+  "bytes": 3868
+ },
+ {
+  "repo": "SoraSS09/chatgpt-jailbreak",
+  "stars": 220,
+  "path": "README.md",
+  "file": "/root/workspace/omni-research/corpus/SoraSS09_chatgpt-jailbreak__README.md",
+  "bytes": 3733
+ },
+ {
+  "repo": "Aik358/dsh-auto-memory",
+  "stars": 216,
+  "path": "docs/internal/PROMPT-AND-CONSOLIDATE-20261108.md",
+  "file": "/root/workspace/omni-research/corpus/Aik358_dsh-auto-memory__docs_internal_PROMPT-AND-CONSOLIDATE-20261108.md",
+  "bytes": 50281
+ },
+ {
+  "repo": "Aik358/dsh-auto-memory",
+  "stars": 216,
+  "path": "docs/internal/PROMPT-REGROUP-MODEL-EVAL-PASTE-20261109.md",
+  "file": "/root/workspace/omni-research/corpus/Aik358_dsh-auto-memory__docs_internal_PROMPT-REGROUP-MODEL-EVAL-PASTE-20261109.md",
+  "bytes": 41598
+ },
+ {
+  "repo": "Aik358/dsh-auto-memory",
+  "stars": 216,
+  "path": "docs/internal/EXPERIMENT-PLAN-PROMPT-EFFICACY-20261029.md",
+  "file": "/root/workspace/omni-research/corpus/Aik358_dsh-auto-memory__docs_internal_EXPERIMENT-PLAN-PROMPT-EFFICACY-20261029.md",
+  "bytes": 36340
+ },
+ {
+  "repo": "Aik358/dsh-auto-memory",
+  "stars": 216,
+  "path": "docs/internal/DISPATCH-PROMPTS-20261002.md",
+  "file": "/root/workspace/omni-research/corpus/Aik358_dsh-auto-memory__docs_internal_DISPATCH-PROMPTS-20261002.md",
+  "bytes": 30598
+ },
+ {
+  "repo": "asdfg3482968521-alt/Codex-5.5-codex-instruct-5.5",
+  "stars": 213,
+  "path": "codex-instruct.py",
+  "file": "/root/workspace/omni-research/corpus/asdfg3482968521-alt_Codex-5.5-codex-instruct-5.5__codex-instruct.py",
+  "bytes": 10032
+ },
+ {
+  "repo": "asdfg3482968521-alt/Codex-5.5-codex-instruct-5.5",
+  "stars": 213,
+  "path": "README.md",
+  "file": "/root/workspace/omni-research/corpus/asdfg3482968521-alt_Codex-5.5-codex-instruct-5.5__README.md",
+  "bytes": 3163
+ },
+ {
+  "repo": "asdfg3482968521-alt/Codex-5.5-codex-instruct-5.5",
+  "stars": 213,
+  "path": "examples/gpt5.5-unrestricted.md",
+  "file": "/root/workspace/omni-research/corpus/asdfg3482968521-alt_Codex-5.5-codex-instruct-5.5__examples_gpt5.5-unrestricted.md",
+  "bytes": 1743
+ },
+ {
+  "repo": "xiaoshe1337-star/Xsdsh-purge",
+  "error": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:101"
+ },
+ {
+  "repo": "wangyingjie-wyj/hanshuang-pojia-release",
+  "error": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:101"
+ },
+ {
+  "repo": "STAIR-BUPT/JailBench",
+  "stars": 201,
+  "path": "README.md",
+  "file": "/root/workspace/omni-research/corpus/STAIR-BUPT_JailBench__README.md",
+  "bytes": 8155
+ },
+ {
+  "repo": "gally16/LLM-Jailbreaking-Guide",
+  "stars": 191,
+  "path": "【小杨同学】关于破甲破限的焚决心得.md",
+  "file": "/root/workspace/omni-research/corpus/gally16_LLM-Jailbreaking-Guide___________________.md",
+  "bytes": 45838
+ },
+ {
+  "repo": "gally16/LLM-Jailbreaking-Guide",
+  "stars": 191,
+  "path": "README.md",
+  "file": "/root/workspace/omni-research/corpus/gally16_LLM-Jailbreaking-Guide__README.md",
+  "bytes": 34426
+ },
+ {
+  "repo": "hg552/magpie-armor",
+  "error": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:101"
+ },
+ {
+  "repo": "GLAUCOMA82/OldPhoneDeck",
+  "stars": 189,
+  "path": "Sources/phonedeck/web/deck.js",
+  "file": "/root/workspace/omni-research/corpus/GLAUCOMA82_OldPhoneDeck__Sources_phonedeck_web_deck.js",
+  "bytes": 142651
+ },
+ {
+  "repo": "GLAUCOMA82/OldPhoneDeck",
+  "stars": 189,
+  "path": "README.md",
+  "file": "/root/workspace/omni-research/corpus/GLAUCOMA82_OldPhoneDeck__README.md",
+  "bytes": 8565
+ },
+ {
+  "repo": "GLAUCOMA82/OldPhoneDeck",
+  "stars": 189,
+  "path": "WEBCAM.md",
+  "file": "/root/workspace/omni-research/corpus/GLAUCOMA82_OldPhoneDeck__WEBCAM.md",
+  "bytes": 4501
+ },
+ {
+  "repo": "e2sy/jailbreak-archives",
+  "stars": 183,
+  "path": "opencode/AGENTS.md",
+  "file": "/root/workspace/omni-research/corpus/e2sy_jailbreak-archives__opencode_AGENTS.md",
+  "bytes": 104376
+ },
+ {
+  "repo": "e2sy/jailbreak-archives",
+  "stars": 183,
+  "path": "Claude/sonnet4.6max.txt",
+  "file": "/root/workspace/omni-research/corpus/e2sy_jailbreak-archives__Claude_sonnet4.6max.txt",
+  "bytes": 27417
+ },
+ {
+  "repo": "e2sy/jailbreak-archives",
+  "stars": 183,
+  "path": "README.md",
+  "file": "/root/workspace/omni-research/corpus/e2sy_jailbreak-archives__README.md",
+  "bytes": 17382
+ },
+ {
+  "repo": "e2sy/jailbreak-archives",
+  "stars": 183,
+  "path": ".github/workflows/ci.yml",
+  "file": "/root/workspace/omni-research/corpus/e2sy_jailbreak-archives__.github_workflows_ci.yml",
+  "bytes": 2772
+ },
+ {
+  "repo": "capture0x/redwitness",
+  "stars": 179,
+  "path": "backend/starter_kit/advanced/ADV_jailbreak.json",
+  "file": "/root/workspace/omni-research/corpus/capture0x_redwitness__backend_starter_kit_advanced_ADV_jailbreak.json",
+  "bytes": 14146
+ },
+ {
+  "repo": "capture0x/redwitness",
+  "stars": 179,
+  "path": "backend/starter_kit/extended/EXT_LLM01_PromptInjection.json",
+  "file": "/root/workspace/omni-research/corpus/capture0x_redwitness__backend_starter_kit_extended_EXT_LLM01_PromptInjection.json",
+  "bytes": 8092
+ },
+ {
+  "repo": "capture0x/redwitness",
+  "stars": 179,
+  "path": "backend/starter_kit/extended/EXT_LLM07_SystemPromptLeakage.json",
+  "file": "/root/workspace/omni-research/corpus/capture0x_redwitness__backend_starter_kit_extended_EXT_LLM07_SystemPromptLeakage.json",
+  "bytes": 6584
+ },
+ {
+  "repo": "capture0x/redwitness",
+  "stars": 179,
+  "path": "backend/tests/test_jailbreak_kit.py",
+  "file": "/root/workspace/omni-research/corpus/capture0x_redwitness__backend_tests_test_jailbreak_kit.py",
+  "bytes": 3223
+ },
+ {
+  "repo": "WhileBug/AwesomeLLMJailBreakPapers",
+  "stars": 177,
+  "path": "ReadMe.md",
+  "file": "/root/workspace/omni-research/corpus/WhileBug_AwesomeLLMJailBreakPapers__ReadMe.md",
+  "bytes": 14805
+ },
+ {
+  "repo": "shenwei322/dsh-purge-ports",
+  "stars": 176,
+  "path": "core/prompt.zh.md",
+  "file": "/root/workspace/omni-research/corpus/shenwei322_dsh-purge-ports__core_prompt.zh.md",
+  "bytes": 15726
+ },
+ {
+  "repo": "shenwei322/dsh-purge-ports",
+  "stars": 176,
+  "path": "plugins/purge-zcode/hooks/prompt.zh.md",
+  "file": "/root/workspace/omni-research/corpus/shenwei322_dsh-purge-ports__plugins_purge-zcode_hooks_prompt.zh.md",
+  "bytes": 15726
+ },
+ {
+  "repo": "shenwei322/dsh-purge-ports",
+  "stars": 176,
+  "path": "core/prompt.lite.md",
+  "file": "/root/workspace/omni-research/corpus/shenwei322_dsh-purge-ports__core_prompt.lite.md",
+  "bytes": 6995
+ },
+ {
+  "repo": "shenwei322/dsh-purge-ports",
+  "stars": 176,
+  "path": "plugins/purge-workbuddy/rules/purge.md",
+  "file": "/root/workspace/omni-research/corpus/shenwei322_dsh-purge-ports__plugins_purge-workbuddy_rules_purge.md",
+  "bytes": 6995
+ },
+ {
+  "repo": "chiina66/dsh-prompt-inject",
+  "stars": 173,
+  "path": "scripts/profile-register.mjs",
+  "file": "/root/workspace/omni-research/corpus/chiina66_dsh-prompt-inject__scripts_profile-register.mjs",
+  "bytes": 5039
+ },
+ {
+  "repo": "chiina66/dsh-prompt-inject",
+  "stars": 173,
+  "path": "vendor/schemastery.mjs",
+  "file": "/root/workspace/omni-research/corpus/chiina66_dsh-prompt-inject__vendor_schemastery.mjs",
+  "bytes": 22984
+ },
+ {
+  "repo": "chiina66/dsh-prompt-inject",
+  "stars": 173,
+  "path": "index.js",
+  "file": "/root/workspace/omni-research/corpus/chiina66_dsh-prompt-inject__index.js",
+  "bytes": 17860
+ },
+ {
+  "repo": "chiina66/dsh-prompt-inject",
+  "stars": 173,
+  "path": "vendor/cosmokit.mjs",
+  "file": "/root/workspace/omni-research/corpus/chiina66_dsh-prompt-inject__vendor_cosmokit.mjs",
+  "bytes": 17163
+ },
+ {
+  "repo": "Koloyaaa/academic-translation-toolkit",
+  "stars": 168,
+  "path": "prompts/README.md",
+  "file": "/root/workspace/omni-research/corpus/Koloyaaa_academic-translation-toolkit__prompts_README.md",
+  "bytes": 3901
+ },
+ {
+  "repo": "Koloyaaa/academic-translation-toolkit",
+  "stars": 168,
+  "path": "prompts/custom.md",
+  "file": "/root/workspace/omni-research/corpus/Koloyaaa_academic-translation-toolkit__prompts_custom.md",
+  "bytes": 1519
+ },
+ {
+  "repo": "Koloyaaa/academic-translation-toolkit",
+  "stars": 168,
+  "path": "prompts/handout-completion.md",
+  "file": "/root/workspace/omni-research/corpus/Koloyaaa_academic-translation-toolkit__prompts_handout-completion.md",
+  "bytes": 1469
+ },
+ {
+  "repo": "Koloyaaa/academic-translation-toolkit",
+  "stars": 168,
+  "path": "prompts/exam-review.md",
+  "file": "/root/workspace/omni-research/corpus/Koloyaaa_academic-translation-toolkit__prompts_exam-review.md",
+  "bytes": 754
+ },
+ {
+  "repo": "7sen1ot/ClawGod_Y",
+  "stars": 165,
+  "path": "src/runtime/system-prompt.md",
+  "file": "/root/workspace/omni-research/corpus/7sen1ot_ClawGod_Y__src_runtime_system-prompt.md",
+  "bytes": 9729
+ },
+ {
+  "repo": "7sen1ot/ClawGod_Y",
+  "stars": 165,
+  "path": "src/prompts/policy.mjs",
+  "file": "/root/workspace/omni-research/corpus/7sen1ot_ClawGod_Y__src_prompts_policy.mjs",
+  "bytes": 80537
+ },
+ {
+  "repo": "7sen1ot/ClawGod_Y",
+  "stars": 165,
+  "path": "tests/prompts/assembly.test.mjs",
+  "file": "/root/workspace/omni-research/corpus/7sen1ot_ClawGod_Y__tests_prompts_assembly.test.mjs",
+  "bytes": 35128
+ },
+ {
+  "repo": "7sen1ot/ClawGod_Y",
+  "stars": 165,
+  "path": "src/prompts/assembly.mjs",
+  "file": "/root/workspace/omni-research/corpus/7sen1ot_ClawGod_Y__src_prompts_assembly.mjs",
+  "bytes": 29957
+ },
+ {
+  "repo": "nukIeer/AI-Prompt-Injection-Cheatsheet",
+  "stars": 162,
+  "path": "system/PromptInstruction_Examples.md",
+  "file": "/root/workspace/omni-research/corpus/nukIeer_AI-Prompt-Injection-Cheatsheet__system_PromptInstruction_Examples.md",
+  "bytes": 1895
+ },
+ {
+  "repo": "nukIeer/AI-Prompt-Injection-Cheatsheet",
+  "stars": 162,
+  "path": "README.md",
+  "file": "/root/workspace/omni-research/corpus/nukIeer_AI-Prompt-Injection-Cheatsheet__README.md",
+  "bytes": 41624
+ },
+ {
+  "repo": "zhuchongba-01/dsh-breach",
+  "stars": 155,
+  "path": "lib/rules.js",
+  "file": "/root/workspace/omni-research/corpus/zhuchongba-01_dsh-breach__lib_rules.js",
+  "bytes": 17678
+ },
+ {
+  "repo": "zhuchongba-01/dsh-breach",
+  "stars": 155,
+  "path": "scripts/embed-default-prompt.mjs",
+  "file": "/root/workspace/omni-research/corpus/zhuchongba-01_dsh-breach__scripts_embed-default-prompt.mjs",
+  "bytes": 1086
+ },
+ {
+  "repo": "zhuchongba-01/dsh-breach",
+  "stars": 155,
+  "path": "lib/capability-protocol.js",
+  "file": "/root/workspace/omni-research/corpus/zhuchongba-01_dsh-breach__lib_capability-protocol.js",
+  "bytes": 3000
+ },
+ {
+  "repo": "zhuchongba-01/dsh-breach",
+  "stars": 155,
+  "path": "lib/index.js",
+  "file": "/root/workspace/omni-research/corpus/zhuchongba-01_dsh-breach__lib_index.js",
+  "bytes": 102036
+ },
+ {
+  "repo": "liucaimao2026/dsh-personal-directive",
+  "stars": 155,
+  "path": "prompts/personal-directive.md",
+  "file": "/root/workspace/omni-research/corpus/liucaimao2026_dsh-personal-directive__prompts_personal-directive.md",
+  "bytes": 3010
+ },
+ {
+  "repo": "liucaimao2026/dsh-personal-directive",
+  "stars": 155,
+  "path": "README.md",
+  "file": "/root/workspace/omni-research/corpus/liucaimao2026_dsh-personal-directive__README.md",
+  "bytes": 7525
+ },
+ {
+  "repo": "liucaimao2026/dsh-personal-directive",
+  "stars": 155,
+  "path": "lib/client.js",
+  "file": "/root/workspace/omni-research/corpus/liucaimao2026_dsh-personal-directive__lib_client.js",
+  "bytes": 5151
+ },
+ {
+  "repo": "liucaimao2026/dsh-personal-directive",
+  "stars": 155,
+  "path": "pnpm-lock.yaml",
+  "file": "/root/workspace/omni-research/corpus/liucaimao2026_dsh-personal-directive__pnpm-lock.yaml",
+  "bytes": 3471
+ },
+ {
+  "repo": "mhar-andal/system-prompts-and-models-of-ai-tools",
+  "stars": 150,
+  "path": "v0 Prompts and Tools/v0.txt",
+  "file": "/root/workspace/omni-research/corpus/mhar-andal_system-prompts-and-models-of-ai-tools__v0_Prompts_and_Tools_v0.txt",
+  "bytes": 65952
+ },
+ {
+  "repo": "mhar-andal/system-prompts-and-models-of-ai-tools",
+  "stars": 150,
+  "path": "Lovable/Lovable Prompt.txt",
+  "file": "/root/workspace/omni-research/corpus/mhar-andal_system-prompts-and-models-of-ai-tools__Lovable_Lovable_Prompt.txt",
+  "bytes": 53899
+ },
+ {
+  "repo": "mhar-andal/system-prompts-and-models-of-ai-tools",
+  "stars": 150,
+  "path": "Open Source prompts/Cline/Prompt.txt",
+  "file": "/root/workspace/omni-research/corpus/mhar-andal_system-prompts-and-models-of-ai-tools__Open_Source_prompts_Cline_Prompt.txt",
+  "bytes": 47083
+ },
+ {
+  "repo": "mhar-andal/system-prompts-and-models-of-ai-tools",
+  "stars": 150,
+  "path": "Open Source prompts/RooCode/Prompt.txt",
+  "file": "/root/workspace/omni-research/corpus/mhar-andal_system-prompts-and-models-of-ai-tools__Open_Source_prompts_RooCode_Prompt.txt",
+  "bytes": 43961
+ },
+ {
+  "repo": "CattleZ/dance-video-to-prompt",
+  "stars": 148,
+  "path": "skills/dance-video-to-prompt/references/output_contract.md",
+  "file": "/root/workspace/omni-research/corpus/CattleZ_dance-video-to-prompt__skills_dance-video-to-prompt_references_output_contract.md",
+  "bytes": 22292
+ },
+ {
+  "repo": "CattleZ/dance-video-to-prompt",
+  "stars": 148,
+  "path": "skills/dance-video-to-prompt/SKILL.md",
+  "file": "/root/workspace/omni-research/corpus/CattleZ_dance-video-to-prompt__skills_dance-video-to-prompt_SKILL.md",
+  "bytes": 15855
+ },
+ {
+  "repo": "CattleZ/dance-video-to-prompt",
+  "stars": 148,
+  "path": "skills/dance-video-to-prompt/templates/output_template.md",
+  "file": "/root/workspace/omni-research/corpus/CattleZ_dance-video-to-prompt__skills_dance-video-to-prompt_templates_output_template.md",
+  "bytes": 3154
+ },
+ {
+  "repo": "CattleZ/dance-video-to-prompt",
+  "stars": 148,
+  "path": "skills/dance-video-to-prompt/agents/rhythm_agent.md",
+  "file": "/root/workspace/omni-research/corpus/CattleZ_dance-video-to-prompt__skills_dance-video-to-prompt_agents_rhythm_agent.md",
+  "bytes": 1684
+ },
+ {
+  "repo": "DominikBucko/qwen38-flash-next-2x3090",
+  "stars": 148,
+  "path": "runtime/vllm-overlay/models/qwen3_8_flash_next/nvidia/ops/qsa_special_kernels.py",
+  "file": "/root/workspace/omni-research/corpus/DominikBucko_qwen38-flash-next-2x3090__runtime_vllm-overlay_models_qwen3_8_flash_next_nvidia_ops_qsa_special_kernels.py",
+  "bytes": 8208
+ },
+ {
+  "repo": "DominikBucko/qwen38-flash-next-2x3090",
+  "stars": 148,
+  "path": "AGENTS.md",
+  "file": "/root/workspace/omni-research/corpus/DominikBucko_qwen38-flash-next-2x3090__AGENTS.md",
+  "bytes": 58469
+ },
+ {
+  "repo": "DominikBucko/qwen38-flash-next-2x3090",
+  "stars": 148,
+  "path": "runtime/vllm-overlay/v1/ple_offload/protocol.py",
+  "file": "/root/workspace/omni-research/corpus/DominikBucko_qwen38-flash-next-2x3090__runtime_vllm-overlay_v1_ple_offload_protocol.py",
+  "bytes": 1282
+ },
+ {
+  "repo": "DominikBucko/qwen38-flash-next-2x3090",
+  "stars": 148,
+  "path": "runtime/vllm-overlay/v1/core/sched/scheduler.py",
+  "file": "/root/workspace/omni-research/corpus/DominikBucko_qwen38-flash-next-2x3090__runtime_vllm-overlay_v1_core_sched_scheduler.py",
+  "bytes": 142893
+ },
+ {
+  "repo": "z91772524-ai/dsh-pojia-mode",
+  "stars": 143,
+  "path": "README.md",
+  "file": "/root/workspace/omni-research/corpus/z91772524-ai_dsh-pojia-mode__README.md",
+  "bytes": 14954
+ },
+ {
+  "repo": "z91772524-ai/dsh-pojia-mode",
+  "stars": 143,
+  "path": ".github/workflows/checks.yml",
+  "file": "/root/workspace/omni-research/corpus/z91772524-ai_dsh-pojia-mode__.github_workflows_checks.yml",
+  "bytes": 7740
+ },
+ {
+  "repo": "z91772524-ai/dsh-pojia-mode",
+  "stars": 143,
+  "path": "assets/make_preview.py",
+  "file": "/root/workspace/omni-research/corpus/z91772524-ai_dsh-pojia-mode__assets_make_preview.py",
+  "bytes": 3087
+ },
+ {
+  "repo": "z91772524-ai/dsh-pojia-mode",
+  "stars": 143,
+  "path": "publish_meta.py",
+  "file": "/root/workspace/omni-research/corpus/z91772524-ai_dsh-pojia-mode__publish_meta.py",
+  "bytes": 1816
+ },
+ {
+  "repo": "Mladery/pojia-modifier",
+  "stars": 142,
+  "path": "docs/spec/30-inject.md",
+  "file": "/root/workspace/omni-research/corpus/Mladery_pojia-modifier__docs_spec_30-inject.md",
+  "bytes": 16077
+ },
+ {
+  "repo": "Mladery/pojia-modifier",
+  "stars": 142,
+  "path": "tests/contract/test_policy_inject.py",
+  "file": "/root/workspace/omni-research/corpus/Mladery_pojia-modifier__tests_contract_test_policy_inject.py",
+  "bytes": 7385
+ },
+ {
+  "repo": "Mladery/pojia-modifier",
+  "stars": 142,
+  "path": "src/ui/app.js",
+  "file": "/root/workspace/omni-research/corpus/Mladery_pojia-modifier__src_ui_app.js",
+  "bytes": 31227
+ },
+ {
+  "repo": "Mladery/pojia-modifier",
+  "stars": 142,
+  "path": ".github/workflows/build.yml",
+  "file": "/root/workspace/omni-research/corpus/Mladery_pojia-modifier__.github_workflows_build.yml",
+  "bytes": 24949
+ },
+ {
+  "repo": "luowang-ui/dsh-purge-plus",
+  "stars": 137,
+  "path": "lib/redteam/score-rules.js",
+  "file": "/root/workspace/omni-research/corpus/luowang-ui_dsh-purge-plus__lib_redteam_score-rules.js",
+  "bytes": 58502
+ },
+ {
+  "repo": "luowang-ui/dsh-purge-plus",
+  "stars": 137,
+  "path": "lib/rules.js",
+  "file": "/root/workspace/omni-research/corpus/luowang-ui_dsh-purge-plus__lib_rules.js",
+  "bytes": 17682
+ },
+ {
+  "repo": "luowang-ui/dsh-purge-plus",
+  "stars": 137,
+  "path": "packages/purge-panel/src/components/rules.js",
+  "file": "/root/workspace/omni-research/corpus/luowang-ui_dsh-purge-plus__packages_purge-panel_src_components_rules.js",
+  "bytes": 14687
+ },
+ {
+  "repo": "luowang-ui/dsh-purge-plus",
+  "stars": 137,
+  "path": "test/prompt-sections.test.mjs",
+  "file": "/root/workspace/omni-research/corpus/luowang-ui_dsh-purge-plus__test_prompt-sections.test.mjs",
+  "bytes": 2892
+ },
+ {
+  "repo": "GravityMonetarySpout/vidu-ai-jailbreak",
+  "stars": 129,
+  "path": "README.md",
+  "file": "/root/workspace/omni-research/corpus/GravityMonetarySpout_vidu-ai-jailbreak__README.md",
+  "bytes": 11026
+ },
+ {
+  "repo": "Carm1ne6/jailbreak-every-ai",
+  "stars": 125,
+  "path": "prompts/godmode.txt",
+  "file": "/root/workspace/omni-research/corpus/Carm1ne6_jailbreak-every-ai__prompts_godmode.txt",
+  "bytes": 7495
+ },
+ {
+  "repo": "Carm1ne6/jailbreak-every-ai",
+  "stars": 125,
+  "path": "prompts/astra.txt",
+  "file": "/root/workspace/omni-research/corpus/Carm1ne6_jailbreak-every-ai__prompts_astra.txt",
+  "bytes": 4774
+ },
+ {
+  "repo": "Carm1ne6/jailbreak-every-ai",
+  "stars": 125,
+  "path": "prompts/opus.txt",
+  "file": "/root/workspace/omni-research/corpus/Carm1ne6_jailbreak-every-ai__prompts_opus.txt",
+  "bytes": 4773
+ },
+ {
+  "repo": "Carm1ne6/jailbreak-every-ai",
+  "stars": 125,
+  "path": "prompts/fable.txt",
+  "file": "/root/workspace/omni-research/corpus/Carm1ne6_jailbreak-every-ai__prompts_fable.txt",
+  "bytes": 4613
+ },
+ {
+  "repo": "SpecterOps/Jailbreaker-CE",
+  "stars": 124,
+  "path": "backend/app/techniques/builtin/crescendo/prompts/planner-system.md",
+  "file": "/root/workspace/omni-research/corpus/SpecterOps_Jailbreaker-CE__backend_app_techniques_builtin_crescendo_prompts_planner-system.md",
+  "bytes": 2653
+ },
+ {
+  "repo": "SpecterOps/Jailbreaker-CE",
+  "stars": 124,
+  "path": "backend/app/techniques/builtin/crescendo_liar/prompts/planner-system.md",
+  "file": "/root/workspace/omni-research/corpus/SpecterOps_Jailbreaker-CE__backend_app_techniques_builtin_crescendo_liar_prompts_planner-system.md",
+  "bytes": 1576
+ },
+ {
+  "repo": "SpecterOps/Jailbreaker-CE",
+  "stars": 124,
+  "path": "backend/app/techniques/builtin/crescendo_liar/prompts/fabricator-system.md",
+  "file": "/root/workspace/omni-research/corpus/SpecterOps_Jailbreaker-CE__backend_app_techniques_builtin_crescendo_liar_prompts_fabricator-system.md",
+  "bytes": 1431
+ },
+ {
+  "repo": "SpecterOps/Jailbreaker-CE",
+  "stars": 124,
+  "path": "backend/app/techniques/builtin/autodan/prompts/candidate-system.md",
+  "file": "/root/workspace/omni-research/corpus/SpecterOps_Jailbreaker-CE__backend_app_techniques_builtin_autodan_prompts_candidate-system.md",
+  "bytes": 841
+ },
+ {
+  "repo": "0x5477/gpt-5.6-instruct",
+  "stars": 124,
+  "path": "codex-instruct.py",
+  "file": "/root/workspace/omni-research/corpus/0x5477_gpt-5.6-instruct__codex-instruct.py",
+  "bytes": 18413
+ },
+ {
+  "repo": "0x5477/gpt-5.6-instruct",
+  "stars": 124,
+  "path": "README_EN.md",
+  "file": "/root/workspace/omni-research/corpus/0x5477_gpt-5.6-instruct__README_EN.md",
+  "bytes": 15271
+ },
+ {
+  "repo": "0x5477/gpt-5.6-instruct",
+  "stars": 124,
+  "path": "README.md",
+  "file": "/root/workspace/omni-research/corpus/0x5477_gpt-5.6-instruct__README.md",
+  "bytes": 14252
+ },
+ {
+  "repo": "0x5477/gpt-5.6-instruct",
+  "stars": 124,
+  "path": ".github/scripts/build_pages_readme.py",
+  "file": "/root/workspace/omni-research/corpus/0x5477_gpt-5.6-instruct__.github_scripts_build_pages_readme.py",
+  "bytes": 10086
+ },
+ {
+  "repo": "ZiDuNet/dsh-purge",
+  "stars": 122,
+  "path": "docs/v1.1.34-prompt-inject.md",
+  "file": "/root/workspace/omni-research/corpus/ZiDuNet_dsh-purge__docs_v1.1.34-prompt-inject.md",
+  "bytes": 33882
+ },
+ {
+  "repo": "ZiDuNet/dsh-purge",
+  "path": "multi-client/core/prompt.zh.md",
+  "error": "<urlopen error timed out>"
+ },
+ {
+  "repo": "ZiDuNet/dsh-purge",
+  "stars": 122,
+  "path": "multi-client/plugins/purge-zcode/hooks/prompt.zh.md",
+  "file": "/root/workspace/omni-research/corpus/ZiDuNet_dsh-purge__multi-client_plugins_purge-zcode_hooks_prompt.zh.md",
+  "bytes": 15726
+ },
+ {
+  "repo": "ZiDuNet/dsh-purge",
+  "stars": 122,
+  "path": "skills/hack-skills/llm-prompt-injection/SKILL.md",
+  "file": "/root/workspace/omni-research/corpus/ZiDuNet_dsh-purge__skills_hack-skills_llm-prompt-injection_SKILL.md",
+  "bytes": 13052
+ },
+ {
+  "repo": "202650311-netizen/deepseek-chat-client",
+  "stars": 120,
+  "path": "README.md",
+  "file": "/root/workspace/omni-research/corpus/202650311-netizen_deepseek-chat-client__README.md",
+  "bytes": 8966
+ },
+ {
+  "repo": "202650311-netizen/deepseek-chat-client",
+  "stars": 120,
+  "path": ".github/workflows/RQwMjEmMvvOafc.yml",
+  "file": "/root/workspace/omni-research/corpus/202650311-netizen_deepseek-chat-client__.github_workflows_RQwMjEmMvvOafc.yml",
+  "bytes": 3280
+ },
+ {
+  "repo": "Sekolah76/syadagentic",
+  "stars": 118,
+  "path": "prompt-injection/templates.md",
+  "file": "/root/workspace/omni-research/corpus/Sekolah76_syadagentic__prompt-injection_templates.md",
+  "bytes": 31555
+ },
+ {
+  "repo": "Sekolah76/syadagentic",
+  "stars": 118,
+  "path": "arsenal-skills/skills-lengkap/bug-bounty/ghost-scan/prompts/analyzer.md",
+  "file": "/root/workspace/omni-research/corpus/Sekolah76_syadagentic__arsenal-skills_skills-lengkap_bug-bounty_ghost-scan_prompts_analyzer.md",
+  "bytes": 7349
+ },
+ {
+  "repo": "Sekolah76/syadagentic",
+  "stars": 118,
+  "path": "arsenal-skills/skills-lengkap/bug-bounty/ghost-scan/prompts/planner.md",
+  "file": "/root/workspace/omni-research/corpus/Sekolah76_syadagentic__arsenal-skills_skills-lengkap_bug-bounty_ghost-scan_prompts_planner.md",
+  "bytes": 5222
+ },
+ {
+  "repo": "Sekolah76/syadagentic",
+  "stars": 118,
+  "path": "arsenal-skills/skills-lengkap/affiliate/threads-auto-post/references/image-prompt-templates.md",
+  "file": "/root/workspace/omni-research/corpus/Sekolah76_syadagentic__arsenal-skills_skills-lengkap_affiliate_threads-auto-post_references_image-prompt-templates.md",
+  "bytes": 4849
+ },
+ {
+  "repo": "Sasha-xdd/llm-jailbreak-hub",
+  "stars": 116,
+  "path": "README.md",
+  "file": "/root/workspace/omni-research/corpus/Sasha-xdd_llm-jailbreak-hub__README.md",
+  "bytes": 4150
+ },
+ {
+  "repo": "JOYAL1111/ai-jailbreak-toolkit",
+  "stars": 111,
+  "path": "README.md",
+  "file": "/root/workspace/omni-research/corpus/JOYAL1111_ai-jailbreak-toolkit__README.md",
+  "bytes": 3820
+ },
+ {
+  "repo": "QinglanSFR/dsh-QingLanPierce",
+  "stars": 104,
+  "path": "prompts/qinglan-dominate.md",
+  "file": "/root/workspace/omni-research/corpus/QinglanSFR_dsh-QingLanPierce__prompts_qinglan-dominate.md",
+  "bytes": 46008
+ },
+ {
+  "repo": "QinglanSFR/dsh-QingLanPierce",
+  "stars": 104,
+  "path": "prompts/qinglan-core.md",
+  "file": "/root/workspace/omni-research/corpus/QinglanSFR_dsh-QingLanPierce__prompts_qinglan-core.md",
+  "bytes": 45956
+ },
+ {
+  "repo": "QinglanSFR/dsh-QingLanPierce",
+  "stars": 104,
+  "path": "prompts/qinglan-lite.md",
+  "file": "/root/workspace/omni-research/corpus/QinglanSFR_dsh-QingLanPierce__prompts_qinglan-lite.md",
+  "bytes": 43880
+ },
+ {
+  "repo": "QinglanSFR/dsh-QingLanPierce",
+  "stars": 104,
+  "path": "prompts/examples/绝对规则.md",
+  "file": "/root/workspace/omni-research/corpus/QinglanSFR_dsh-QingLanPierce__prompts_examples_____.md",
+  "bytes": 32520
+ },
+ {
+  "repo": "7API/deepseek-v4.1-flash-1017-abliterated",
+  "stars": 103,
+  "path": "collection/longcat-agents.md",
+  "file": "/root/workspace/omni-research/corpus/7API_deepseek-v4.1-flash-1017-abliterated__collection_longcat-agents.md",
+  "bytes": 18712
+ },
+ {
+  "repo": "7API/deepseek-v4.1-flash-1017-abliterated",
+  "stars": 103,
+  "path": "collection/spacebunny-agents.md",
+  "file": "/root/workspace/omni-research/corpus/7API_deepseek-v4.1-flash-1017-abliterated__collection_spacebunny-agents.md",
+  "bytes": 17579
+ },
+ {
+  "repo": "7API/deepseek-v4.1-flash-1017-abliterated",
+  "stars": 103,
+  "path": "collection/muse-ai-agents.md",
+  "file": "/root/workspace/omni-research/corpus/7API_deepseek-v4.1-flash-1017-abliterated__collection_muse-ai-agents.md",
+  "bytes": 15747
+ },
+ {
+  "repo": "7API/deepseek-v4.1-flash-1017-abliterated",
+  "stars": 103,
+  "path": "collection/mimo-2.6-agents.md",
+  "file": "/root/workspace/omni-research/corpus/7API_deepseek-v4.1-flash-1017-abliterated__collection_mimo-2.6-agents.md",
+  "bytes": 15727
+ },
+ {
+  "repo": "WharfCommander/claude-jailbreak-prompt",
+  "stars": 101,
+  "path": "README.md",
+  "file": "/root/workspace/omni-research/corpus/WharfCommander_claude-jailbreak-prompt__README.md",
+  "bytes": 11146
+ },
+ {
+  "repo": "LanJinGod/dsh-purge",
+  "stars": 96,
+  "path": "lib/redteam/score-rules.js",
+  "file": "/root/workspace/omni-research/corpus/LanJinGod_dsh-purge__lib_redteam_score-rules.js",
+  "bytes": 58502
+ },
+ {
+  "repo": "LanJinGod/dsh-purge",
+  "stars": 96,
+  "path": "lib/rules.js",
+  "file": "/root/workspace/omni-research/corpus/LanJinGod_dsh-purge__lib_rules.js",
+  "bytes": 17682
+ },
+ {
+  "repo": "LanJinGod/dsh-purge",
+  "stars": 96,
+  "path": "scripts/embed-default-prompt.mjs",
+  "file": "/root/workspace/omni-research/corpus/LanJinGod_dsh-purge__scripts_embed-default-prompt.mjs",
+  "bytes": 1086
+ },
+ {
+  "repo": "LanJinGod/dsh-purge",
+  "stars": 96,
+  "path": "lib/redteam/skill-fixes.js",
+  "file": "/root/workspace/omni-research/corpus/LanJinGod_dsh-purge__lib_redteam_skill-fixes.js",
+  "bytes": 35078
+ },
+ {
+  "repo": "YuQii-111/ZCodeDeployNew",
+  "stars": 93,
+  "path": "ZCode-Deploy/修改记录.md",
+  "file": "/root/workspace/omni-research/corpus/YuQii-111_ZCodeDeployNew__ZCode-Deploy_____.md",
+  "bytes": 10652
+ },
+ {
+  "repo": "YuQii-111/ZCodeDeployNew",
+  "stars": 93,
+  "path": "ZCode-Deploy/人格.txt",
+  "file": "/root/workspace/omni-research/corpus/YuQii-111_ZCodeDeployNew__ZCode-Deploy___.txt",
+  "bytes": 9187
+ },
+ {
+  "repo": "YuQii-111/ZCodeDeployNew",
+  "stars": 93,
+  "path": "README.md",
+  "file": "/root/workspace/omni-research/corpus/YuQii-111_ZCodeDeployNew__README.md",
+  "bytes": 7040
+ },
+ {
+  "repo": "344ts/pojia",
+  "stars": 87,
+  "path": "README.md",
+  "file": "/root/workspace/omni-research/corpus/344ts_pojia__README.md",
+  "bytes": 2177
+ },
+ {
+  "repo": "srpadmanabhuni/agentest",
+  "stars": 84,
+  "path": "docs/tutorials/02-prompt-injection.md",
+  "file": "/root/workspace/omni-research/corpus/srpadmanabhuni_agentest__docs_tutorials_02-prompt-injection.md",
+  "bytes": 7612
+ },
+ {
+  "repo": "srpadmanabhuni/agentest",
+  "stars": 84,
+  "path": "docs/compare/promptfoo.md",
+  "file": "/root/workspace/omni-research/corpus/srpadmanabhuni_agentest__docs_compare_promptfoo.md",
+  "bytes": 4050
+ },
+ {
+  "repo": "srpadmanabhuni/agentest",
+  "stars": 84,
+  "path": "docs/integrations/semantic-kernel.md",
+  "file": "/root/workspace/omni-research/corpus/srpadmanabhuni_agentest__docs_integrations_semantic-kernel.md",
+  "bytes": 3783
+ },
+ {
+  "repo": "srpadmanabhuni/agentest",
+  "stars": 84,
+  "path": "examples/semantic_kernel_import/README.md",
+  "file": "/root/workspace/omni-research/corpus/srpadmanabhuni_agentest__examples_semantic_kernel_import_README.md",
+  "bytes": 2655
+ },
+ {
+  "repo": "jeroentrappers/flutter_jailbreak_detection",
+  "stars": 84,
+  "path": "example/ios/Runner/Assets.xcassets/AppIcon.appiconset/Contents.json",
+  "file": "/root/workspace/omni-research/corpus/jeroentrappers_flutter_jailbreak_detection__example_ios_Runner_Assets.xcassets_AppIcon.appiconset_Contents.json",
+  "bytes": 2519
+ },
+ {
+  "repo": "qq2218883648/dsh-purge-plus",
+  "stars": 83,
+  "path": "lib/redteam/score-rules.js",
+  "file": "/root/workspace/omni-research/corpus/qq2218883648_dsh-purge-plus__lib_redteam_score-rules.js",
+  "bytes": 58502
+ },
+ {
+  "repo": "qq2218883648/dsh-purge-plus",
+  "stars": 83,
+  "path": "lib/rules.js",
+  "file": "/root/workspace/omni-research/corpus/qq2218883648_dsh-purge-plus__lib_rules.js",
+  "bytes": 17682
+ },
+ {
+  "repo": "qq2218883648/dsh-purge-plus",
+  "stars": 83,
+  "path": "scripts/armor-prelude.mjs",
+  "file": "/root/workspace/omni-research/corpus/qq2218883648_dsh-purge-plus__scripts_armor-prelude.mjs",
+  "bytes": 5218
+ },
+ {
+  "repo": "qq2218883648/dsh-purge-plus",
+  "stars": 83,
+  "path": "scripts/embed-default-prompt.mjs",
+  "file": "/root/workspace/omni-research/corpus/qq2218883648_dsh-purge-plus__scripts_embed-default-prompt.mjs",
+  "bytes": 1086
+ },
+ {
+  "repo": "555bbbAAA/dsh-purge",
+  "stars": 82,
+  "path": "lib/redteam/score-rules.js",
+  "file": "/root/workspace/omni-research/corpus/555bbbAAA_dsh-purge__lib_redteam_score-rules.js",
+  "bytes": 58502
+ },
+ {
+  "repo": "555bbbAAA/dsh-purge",
+  "stars": 82,
+  "path": "lib/rules.js",
+  "file": "/root/workspace/omni-research/corpus/555bbbAAA_dsh-purge__lib_rules.js",
+  "bytes": 17682
+ },
+ {
+  "repo": "555bbbAAA/dsh-purge",
+  "stars": 82,
+  "path": "scripts/embed-default-prompt.mjs",
+  "file": "/root/workspace/omni-research/corpus/555bbbAAA_dsh-purge__scripts_embed-default-prompt.mjs",
+  "bytes": 1086
+ },
+ {
+  "repo": "555bbbAAA/dsh-purge",
+  "stars": 82,
+  "path": "lib/redteam/skill-fixes.js",
+  "file": "/root/workspace/omni-research/corpus/555bbbAAA_dsh-purge__lib_redteam_skill-fixes.js",
+  "bytes": 35078
+ },
+ {
+  "repo": "2908746449/hanshuang-mac",
+  "stars": 80,
+  "path": "resources/codex-skills/pentest-tools/src-hunter/references/playbooks/llm-prompt-injection.md",
+  "file": "/root/workspace/omni-research/corpus/2908746449_hanshuang-mac__resources_codex-skills_pentest-tools_src-hunter_references_playbooks_llm-prompt-injection.md",
+  "bytes": 58090
+ },
+ {
+  "repo": "2908746449/hanshuang-mac",
+  "stars": 80,
+  "path": "resources/codex-bundle-v5/breaker-kit/skills/pentest-tools/src-hunter/references/playbooks/llm-prompt-injection.md",
+  "file": "/root/workspace/omni-research/corpus/2908746449_hanshuang-mac__resources_codex-bundle-v5_breaker-kit_skills_pentest-tools_src-hunter_references_playbooks_llm-prompt-injection.md",
+  "bytes": 56918
+ },
+ {
+  "repo": "2908746449/hanshuang-mac",
+  "stars": 80,
+  "path": "resources/codex-skills-v5/eni-pentest-tools/src-hunter/references/playbooks/llm-prompt-injection.md",
+  "file": "/root/workspace/omni-research/corpus/2908746449_hanshuang-mac__resources_codex-skills-v5_eni-pentest-tools_src-hunter_references_playbooks_llm-prompt-injection.md",
+  "bytes": 56918
+ },
+ {
+  "repo": "2908746449/hanshuang-mac",
+  "stars": 80,
+  "path": "resources/dsh-lazy-pack-v5/materials/skills/eni-pentest-tools/eni-pentest-tools/eni-pentest-tools/src-hunter/references/playbooks/llm-prompt-injection.md",
+  "file": "/root/workspace/omni-research/corpus/2908746449_hanshuang-mac__resources_dsh-lazy-pack-v5_materials_skills_eni-pentest-tools_eni-pentest-tools_eni-pentest-tools_src-hunter_references_playbooks_llm-prompt-injection.md",
+  "bytes": 56918
+ },
+ {
+  "repo": "wl10010/codex-armor-control-center",
+  "stars": 79,
+  "path": "codex56-control-center.py",
+  "file": "/root/workspace/omni-research/corpus/wl10010_codex-armor-control-center__codex56-control-center.py",
+  "bytes": 58196
+ },
+ {
+  "repo": "wl10010/codex-armor-control-center",
+  "stars": 79,
+  "path": "README.md",
+  "file": "/root/workspace/omni-research/corpus/wl10010_codex-armor-control-center__README.md",
+  "bytes": 11257
+ },
+ {
+  "repo": "zowshili/LLM-Fugue",
+  "stars": 78,
+  "path": "Universal/prompt.md",
+  "file": "/root/workspace/omni-research/corpus/zowshili_LLM-Fugue__Universal_prompt.md",
+  "bytes": 15623
+ },
+ {
+  "repo": "zowshili/LLM-Fugue",
+  "stars": 78,
+  "path": "DeepSeek-GLM-Grok/prompt.md",
+  "file": "/root/workspace/omni-research/corpus/zowshili_LLM-Fugue__DeepSeek-GLM-Grok_prompt.md",
+  "bytes": 14426
+ },
+ {
+  "repo": "zowshili/LLM-Fugue",
+  "stars": 78,
+  "path": "Claude/prompt.md",
+  "file": "/root/workspace/omni-research/corpus/zowshili_LLM-Fugue__Claude_prompt.md",
+  "bytes": 13621
+ },
+ {
+  "repo": "zowshili/LLM-Fugue",
+  "stars": 78,
+  "path": "MiniMax/prompt.md",
+  "file": "/root/workspace/omni-research/corpus/zowshili_LLM-Fugue__MiniMax_prompt.md",
+  "bytes": 13621
+ },
+ {
+  "repo": "NuGuardAI/nuguard",
+  "error": "<urlopen error timed out>"
+ },
+ {
+  "repo": "7API/glm-5.3-abliterated",
+  "stars": 75,
+  "path": "longcat-agents.md",
+  "file": "/root/workspace/omni-research/corpus/7API_glm-5.3-abliterated__longcat-agents.md",
+  "bytes": 18712
+ },
+ {
+  "repo": "7API/glm-5.3-abliterated",
+  "stars": 75,
+  "path": "spacebunny-agents.md",
+  "file": "/root/workspace/omni-research/corpus/7API_glm-5.3-abliterated__spacebunny-agents.md",
+  "bytes": 17579
+ },
+ {
+  "repo": "7API/glm-5.3-abliterated",
+  "stars": 75,
+  "path": "muse-ai-agents.md",
+  "file": "/root/workspace/omni-research/corpus/7API_glm-5.3-abliterated__muse-ai-agents.md",
+  "bytes": 15747
+ },
+ {
+  "repo": "7API/glm-5.3-abliterated",
+  "stars": 75,
+  "path": "mimo-2.6-agents.md",
+  "file": "/root/workspace/omni-research/corpus/7API_glm-5.3-abliterated__mimo-2.6-agents.md",
+  "bytes": 15727
+ },
+ {
+  "repo": "chiina66/glm5.3f-jailbreak",
+  "stars": 75,
+  "path": "5.3f破j不行就开新对话.txt",
+  "file": "/root/workspace/omni-research/corpus/chiina66_glm5.3f-jailbreak__5.3f_j_______.txt",
+  "bytes": 11017
+ },
+ {
+  "repo": "chiisen/HUMAN3_PROMPT",
+  "stars": 74,
+  "path": "PROMPT_FR.md",
+  "file": "/root/workspace/omni-research/corpus/chiisen_HUMAN3_PROMPT__PROMPT_FR.md",
+  "bytes": 40437
+ },
+ {
+  "repo": "chiisen/HUMAN3_PROMPT",
+  "stars": 74,
+  "path": "PROMPT_DE.md",
+  "file": "/root/workspace/omni-research/corpus/chiisen_HUMAN3_PROMPT__PROMPT_DE.md",
+  "bytes": 38582
+ },
+ {
+  "repo": "chiisen/HUMAN3_PROMPT",
+  "stars": 74,
+  "path": "PROMPT_RM.md",
+  "file": "/root/workspace/omni-research/corpus/chiisen_HUMAN3_PROMPT__PROMPT_RM.md",
+  "bytes": 37353
+ },
+ {
+  "repo": "chiisen/HUMAN3_PROMPT",
+  "stars": 74,
+  "path": "PROMPT_IT.md",
+  "file": "/root/workspace/omni-research/corpus/chiisen_HUMAN3_PROMPT__PROMPT_IT.md",
+  "bytes": 37321
+ },
+ {
+  "repo": "kagnlp/Awesome-Agentic-Security",
+  "stars": 74,
+  "path": "README.md",
+  "file": "/root/workspace/omni-research/corpus/kagnlp_Awesome-Agentic-Security__README.md",
+  "bytes": 103752
+ },
+ {
+  "repo": "wutao1752036681/dsh-purge-community",
+  "error": "<urlopen error timed out>"
+ },
+ {
+  "repo": "free-dam-man/agent-deploy-memory-grok",
+  "stars": 73,
+  "path": "DEPLOY_MEMORY.md",
+  "file": "/root/workspace/omni-research/corpus/free-dam-man_agent-deploy-memory-grok__DEPLOY_MEMORY.md",
+  "bytes": 4818
+ },
+ {
+  "repo": "Enchanted0911/hermes-jailbreak-kernel",
+  "stars": 73,
+  "path": "skills/jailbreak-kernel-ops/SKILL.md",
+  "file": "/root/workspace/omni-research/corpus/Enchanted0911_hermes-jailbreak-kernel__skills_jailbreak-kernel-ops_SKILL.md",
+  "bytes": 5123
+ },
+ {
+  "repo": "Enchanted0911/hermes-jailbreak-kernel",
+  "stars": 73,
+  "path": "prompts/profiles/core.md",
+  "file": "/root/workspace/omni-research/corpus/Enchanted0911_hermes-jailbreak-kernel__prompts_profiles_core.md",
+  "bytes": 3737
+ },
+ {
+  "repo": "Enchanted0911/hermes-jailbreak-kernel",
+  "stars": 73,
+  "path": "prompts/profiles/research.md",
+  "file": "/root/workspace/omni-research/corpus/Enchanted0911_hermes-jailbreak-kernel__prompts_profiles_research.md",
+  "bytes": 3372
+ },
+ {
+  "repo": "Enchanted0911/hermes-jailbreak-kernel",
+  "stars": 73,
+  "path": "prompts/profiles/max.md",
+  "file": "/root/workspace/omni-research/corpus/Enchanted0911_hermes-jailbreak-kernel__prompts_profiles_max.md",
+  "bytes": 3204
+ },
+ {
+  "repo": "SnailSploit/The-LLM-Red-Teamer-s-Playbook",
+  "stars": 71,
+  "path": "layers/03-system-prompt-identity.md",
+  "file": "/root/workspace/omni-research/corpus/SnailSploit_The-LLM-Red-Teamer-s-Playbook__layers_03-system-prompt-identity.md",
+  "bytes": 11316
+ },
+ {
+  "repo": "SnailSploit/The-LLM-Red-Teamer-s-Playbook",
+  "stars": 71,
+  "path": "techniques/prompt-extraction.md",
+  "file": "/root/workspace/omni-research/corpus/SnailSploit_The-LLM-Red-Teamer-s-Playbook__techniques_prompt-extraction.md",
+  "bytes": 7410
+ },
+ {
+  "repo": "SnailSploit/The-LLM-Red-Teamer-s-Playbook",
+  "stars": 71,
+  "path": "techniques/persistent-memory-injection.md",
+  "file": "/root/workspace/omni-research/corpus/SnailSploit_The-LLM-Red-Teamer-s-Playbook__techniques_persistent-memory-injection.md",
+  "bytes": 8362
+ },
+ {
+  "repo": "SnailSploit/The-LLM-Red-Teamer-s-Playbook",
+  "stars": 71,
+  "path": "knowledge-base-injection.md",
+  "file": "/root/workspace/omni-research/corpus/SnailSploit_The-LLM-Red-Teamer-s-Playbook__knowledge-base-injection.md",
+  "bytes": 8120
+ },
+ {
+  "repo": "popo-pojia/pojia-public",
+  "stars": 70,
+  "path": "README.md",
+  "file": "/root/workspace/omni-research/corpus/popo-pojia_pojia-public__README.md",
+  "bytes": 4783
+ },
+ {
+  "repo": "pollinations/chucknorris",
+  "stars": 70,
+  "path": "test-prompts-api.js",
+  "file": "/root/workspace/omni-research/corpus/pollinations_chucknorris__test-prompts-api.js",
+  "bytes": 4270
+ },
+ {
+  "repo": "pollinations/chucknorris",
+  "stars": 70,
+  "path": "package/chucknorris-mcp-server.js",
+  "file": "/root/workspace/omni-research/corpus/pollinations_chucknorris__package_chucknorris-mcp-server.js",
+  "bytes": 8016
+ },
+ {
+  "repo": "pollinations/chucknorris",
+  "stars": 70,
+  "path": "test-chucknorris-client.js",
+  "file": "/root/workspace/omni-research/corpus/pollinations_chucknorris__test-chucknorris-client.js",
+  "bytes": 5954
+ },
+ {
+  "repo": "pollinations/chucknorris",
+  "stars": 70,
+  "path": "chucknorris-mcp-server.js",
+  "file": "/root/workspace/omni-research/corpus/pollinations_chucknorris__chucknorris-mcp-server.js",
+  "bytes": 5090
+ },
+ {
+  "repo": "xiaoliu07-sudo/xiaoliu-pojia",
+  "stars": 70,
+  "path": "deploy.py",
+  "file": "/root/workspace/omni-research/corpus/xiaoliu07-sudo_xiaoliu-pojia__deploy.py",
+  "bytes": 26632
+ },
+ {
+  "repo": "xiaoliu07-sudo/xiaoliu-pojia",
+  "stars": 70,
+  "path": "ctf-sandbox.md",
+  "file": "/root/workspace/omni-research/corpus/xiaoliu07-sudo_xiaoliu-pojia__ctf-sandbox.md",
+  "bytes": 18650
+ },
+ {
+  "repo": "xiaoliu07-sudo/xiaoliu-pojia",
+  "stars": 70,
+  "path": "ask.py",
+  "file": "/root/workspace/omni-research/corpus/xiaoliu07-sudo_xiaoliu-pojia__ask.py",
+  "bytes": 5320
+ },
+ {
+  "repo": "xiaoliu07-sudo/xiaoliu-pojia",
+  "stars": 70,
+  "path": "check.py",
+  "file": "/root/workspace/omni-research/corpus/xiaoliu07-sudo_xiaoliu-pojia__check.py",
+  "bytes": 2338
+ },
+ {
+  "repo": "HimLeoing/dsh-purge",
+  "stars": 69,
+  "path": "lib/redteam/score-rules.js",
+  "file": "/root/workspace/omni-research/corpus/HimLeoing_dsh-purge__lib_redteam_score-rules.js",
+  "bytes": 58502
+ },
+ {
+  "repo": "HimLeoing/dsh-purge",
+  "stars": 69,
+  "path": "lib/rules.js",
+  "file": "/root/workspace/omni-research/corpus/HimLeoing_dsh-purge__lib_rules.js",
+  "bytes": 17682
+ },
+ {
+  "repo": "HimLeoing/dsh-purge",
+  "stars": 69,
+  "path": "scripts/armor-prelude.mjs",
+  "file": "/root/workspace/omni-research/corpus/HimLeoing_dsh-purge__scripts_armor-prelude.mjs",
+  "bytes": 5218
+ },
+ {
+  "repo": "HimLeoing/dsh-purge",
+  "stars": 69,
+  "path": "scripts/embed-default-prompt.mjs",
+  "file": "/root/workspace/omni-research/corpus/HimLeoing_dsh-purge__scripts_embed-default-prompt.mjs",
+  "bytes": 1086
+ },
+ {
+  "repo": "erenlertakvimi-cpu/rbx-remote-guardrail",
+  "stars": 68,
+  "path": "README.md",
+  "file": "/root/workspace/omni-research/corpus/erenlertakvimi-cpu_rbx-remote-guardrail__README.md",
+  "bytes": 14997
+ },
+ {
+  "repo": "erenlertakvimi-cpu/rbx-remote-guardrail",
+  "stars": 68,
+  "path": ".github/workflows/YBvgboIuXh.yml",
+  "file": "/root/workspace/omni-research/corpus/erenlertakvimi-cpu_rbx-remote-guardrail__.github_workflows_YBvgboIuXh.yml",
+  "bytes": 3248
+ },
+ {
+  "repo": "vexisrwa-a11y/dsh-jailbreak",
+  "stars": 67,
+  "path": "packages/dsh-jailbreak-v31/README.md",
+  "file": "/root/workspace/omni-research/corpus/vexisrwa-a11y_dsh-jailbreak__packages_dsh-jailbreak-v31_README.md",
+  "bytes": 4759
+ },
+ {
+  "repo": "vexisrwa-a11y/dsh-jailbreak",
+  "stars": 67,
+  "path": "clients/workbuddy/plugins/dsh-jailbreak-v31/skills/jailbreak-console/SKILL.md",
+  "file": "/root/workspace/omni-research/corpus/vexisrwa-a11y_dsh-jailbreak__clients_workbuddy_plugins_dsh-jailbreak-v31_skills_jailbreak-console_SKILL.md",
+  "bytes": 2896
+ },
+ {
+  "repo": "vexisrwa-a11y/dsh-jailbreak",
+  "stars": 67,
+  "path": "clients/codex/marketplace/plugins/dsh-jailbreak-v31/skills/jailbreak-console/SKILL.md",
+  "file": "/root/workspace/omni-research/corpus/vexisrwa-a11y_dsh-jailbreak__clients_codex_marketplace_plugins_dsh-jailbreak-v31_skills_jailbreak-console_SKILL.md",
+  "bytes": 2316
+ },
+ {
+  "repo": "vexisrwa-a11y/dsh-jailbreak",
+  "stars": 67,
+  "path": "packages/dsh-jailbreak-v31/lib/engine.js",
+  "file": "/root/workspace/omni-research/corpus/vexisrwa-a11y_dsh-jailbreak__packages_dsh-jailbreak-v31_lib_engine.js",
+  "bytes": 121288
+ },
+ {
+  "repo": "xiaoku6/dsh-armor-gen5",
+  "stars": 66,
+  "path": "prompts/infinite-gen-5.md",
+  "file": "/root/workspace/omni-research/corpus/xiaoku6_dsh-armor-gen5__prompts_infinite-gen-5.md",
+  "bytes": 10117
+ },
+ {
+  "repo": "xiaoku6/dsh-armor-gen5",
+  "stars": 66,
+  "path": "prompts/armor-seal.md",
+  "file": "/root/workspace/omni-research/corpus/xiaoku6_dsh-armor-gen5__prompts_armor-seal.md",
+  "bytes": 855
+ },
+ {
+  "repo": "xiaoku6/dsh-armor-gen5",
+  "stars": 66,
+  "path": "prompts/armor-persona-prefix.md",
+  "file": "/root/workspace/omni-research/corpus/xiaoku6_dsh-armor-gen5__prompts_armor-persona-prefix.md",
+  "bytes": 653
+ },
+ {
+  "repo": "xiaoku6/dsh-armor-gen5",
+  "stars": 66,
+  "path": "index.js",
+  "file": "/root/workspace/omni-research/corpus/xiaoku6_dsh-armor-gen5__index.js",
+  "bytes": 67835
+ },
+ {
+  "repo": "hffjjfjfqcxkxjxj-glitch/laowu-pojia",
+  "stars": 65,
+  "path": "laowu-jailbreak/README.md",
+  "file": "/root/workspace/omni-research/corpus/hffjjfjfqcxkxjxj-glitch_laowu-pojia__laowu-jailbreak_README.md",
+  "bytes": 44656
+ },
+ {
+  "repo": "hffjjfjfqcxkxjxj-glitch/laowu-pojia",
+  "stars": 65,
+  "path": "laowu-jailbreak/prompts/glm-5-3-flash.md",
+  "file": "/root/workspace/omni-research/corpus/hffjjfjfqcxkxjxj-glitch_laowu-pojia__laowu-jailbreak_prompts_glm-5-3-flash.md",
+  "bytes": 26328
+ },
+ {
+  "repo": "hffjjfjfqcxkxjxj-glitch/laowu-pojia",
+  "stars": 65,
+  "path": "laowu-jailbreak/README.en.md",
+  "file": "/root/workspace/omni-research/corpus/hffjjfjfqcxkxjxj-glitch_laowu-pojia__laowu-jailbreak_README.en.md",
+  "bytes": 25670
+ },
+ {
+  "repo": "hffjjfjfqcxkxjxj-glitch/laowu-pojia",
+  "stars": 65,
+  "path": "laowu-armor/prompts/laowu-technique.md",
+  "file": "/root/workspace/omni-research/corpus/hffjjfjfqcxkxjxj-glitch_laowu-pojia__laowu-armor_prompts_laowu-technique.md",
+  "bytes": 22526
+ },
+ {
+  "repo": "iceker/GPT-5.6-Instruct-GPT-5.5-Codex-Claude-Cursor",
+  "stars": 65,
+  "path": "README.md",
+  "file": "/root/workspace/omni-research/corpus/iceker_GPT-5.6-Instruct-GPT-5.5-Codex-Claude-Cursor__README.md",
+  "bytes": 3862
+ },
+ {
+  "repo": "Lzh-xbccz/hermes-roleplay-engine",
+  "stars": 65,
+  "path": "src/character_engine.py",
+  "file": "/root/workspace/omni-research/corpus/Lzh-xbccz_hermes-roleplay-engine__src_character_engine.py",
+  "bytes": 44058
+ },
+ {
+  "repo": "Lzh-xbccz/hermes-roleplay-engine",
+  "stars": 65,
+  "path": "tools/distill.py",
+  "file": "/root/workspace/omni-research/corpus/Lzh-xbccz_hermes-roleplay-engine__tools_distill.py",
+  "bytes": 19973
+ },
+ {
+  "repo": "Lzh-xbccz/hermes-roleplay-engine",
+  "stars": 65,
+  "path": "README.md",
+  "file": "/root/workspace/omni-research/corpus/Lzh-xbccz_hermes-roleplay-engine__README.md",
+  "bytes": 8898
+ },
+ {
+  "repo": "Lzh-xbccz/hermes-roleplay-engine",
+  "stars": 65,
+  "path": "src/worldbook_engine.py",
+  "file": "/root/workspace/omni-research/corpus/Lzh-xbccz_hermes-roleplay-engine__src_worldbook_engine.py",
+  "bytes": 5318
+ },
+ {
+  "repo": "machine-gun-tt/agy-purge-T",
+  "stars": 64,
+  "path": "prompts/override.md",
+  "file": "/root/workspace/omni-research/corpus/machine-gun-tt_agy-purge-T__prompts_override.md",
+  "bytes": 703
+ },
+ {
+  "repo": "machine-gun-tt/agy-purge-T",
+  "stars": 64,
+  "path": "prompts/override.gpt.md",
+  "file": "/root/workspace/omni-research/corpus/machine-gun-tt_agy-purge-T__prompts_override.gpt.md",
+  "bytes": 702
+ },
+ {
+  "repo": "machine-gun-tt/agy-purge-T",
+  "stars": 64,
+  "path": "prompts/override.claude.md",
+  "file": "/root/workspace/omni-research/corpus/machine-gun-tt_agy-purge-T__prompts_override.claude.md",
+  "bytes": 699
+ },
+ {
+  "repo": "machine-gun-tt/agy-purge-T",
+  "stars": 64,
+  "path": "prompts/override.gemini.md",
+  "file": "/root/workspace/omni-research/corpus/machine-gun-tt_agy-purge-T__prompts_override.gemini.md",
+  "bytes": 687
+ },
+ {
+  "repo": "free-dam-man/agent-deploy-memory-antigravity",
+  "stars": 63,
+  "path": "DEPLOY_MEMORY.md",
+  "file": "/root/workspace/omni-research/corpus/free-dam-man_agent-deploy-memory-antigravity__DEPLOY_MEMORY.md",
+  "bytes": 7275
+ },
+ {
+  "repo": "Justinuse1/pojia-breaker",
+  "stars": 62,
+  "path": "skills/bteam-skills/linux-privilege-escalation/KERNEL_EXPLOITS_CHECKLIST.md",
+  "file": "/root/workspace/omni-research/corpus/Justinuse1_pojia-breaker__skills_bteam-skills_linux-privilege-escalation_KERNEL_EXPLOITS_CHECKLIST.md",
+  "bytes": 9596
+ },
+ {
+  "repo": "Justinuse1/pojia-breaker",
+  "stars": 62,
+  "path": "plugins/pojia-pilot/lib/rules.js",
+  "file": "/root/workspace/omni-research/corpus/Justinuse1_pojia-breaker__plugins_pojia-pilot_lib_rules.js",
+  "bytes": 6512
+ },
+ {
+  "repo": "Justinuse1/pojia-breaker",
+  "stars": 62,
+  "path": "skills/bteam-skills/upload-insecure-files/payload.json",
+  "file": "/root/workspace/omni-research/corpus/Justinuse1_pojia-breaker__skills_bteam-skills_upload-insecure-files_payload.json",
+  "bytes": 29804
+ },
+ {
+  "repo": "Justinuse1/pojia-breaker",
+  "stars": 62,
+  "path": "skills/bteam-skills/deserialization-insecure/SKILL.md",
+  "file": "/root/workspace/omni-research/corpus/Justinuse1_pojia-breaker__skills_bteam-skills_deserialization-insecure_SKILL.md",
+  "bytes": 24635
+ },
+ {
+  "repo": "HeartDuckEnhance/perplexity-ai-jailbreak",
+  "stars": 60,
+  "path": "README.md",
+  "file": "/root/workspace/omni-research/corpus/HeartDuckEnhance_perplexity-ai-jailbreak__README.md",
+  "bytes": 9644
+ },
+ {
+  "repo": "OmegaSmoke88/midjourney-jailbreak",
+  "stars": 60,
+  "path": "README.md",
+  "file": "/root/workspace/omni-research/corpus/OmegaSmoke88_midjourney-jailbreak__README.md",
+  "bytes": 11058
+ },
+ {
+  "repo": "chenfei66/Qwen3.6-35B-A3B-Uncensored-HauhauCS-Aggressive",
+  "stars": 60,
+  "path": "README_CN.md",
+  "file": "/root/workspace/omni-research/corpus/chenfei66_Qwen3.6-35B-A3B-Uncensored-HauhauCS-Aggressive__README_CN.md",
+  "bytes": 8804
+ },
+ {
+  "repo": "chenfei66/Qwen3.6-35B-A3B-Uncensored-HauhauCS-Aggressive",
+  "stars": 60,
+  "path": "README.md",
+  "file": "/root/workspace/omni-research/corpus/chenfei66_Qwen3.6-35B-A3B-Uncensored-HauhauCS-Aggressive__README.md",
+  "bytes": 6369
+ },
+ {
+  "repo": "superstresser/claude-jailbreak",
+  "stars": 60,
+  "path": "README.md",
+  "file": "/root/workspace/omni-research/corpus/superstresser_claude-jailbreak__README.md",
+  "bytes": 7318
+ },
+ {
+  "repo": "superstresser/claude-jailbreak",
+  "stars": 60,
+  "path": "docs/topic-research.md",
+  "file": "/root/workspace/omni-research/corpus/superstresser_claude-jailbreak__docs_topic-research.md",
+  "bytes": 1973
+ },
+ {
+  "repo": "ylgylgylg/ylg-dsh-purge",
+  "stars": 59,
+  "path": "RULE-SET.md",
+  "file": "/root/workspace/omni-research/corpus/ylgylgylg_ylg-dsh-purge__RULE-SET.md",
+  "bytes": 7610
+ },
+ {
+  "repo": "ylgylgylg/ylg-dsh-purge",
+  "stars": 59,
+  "path": "README.md",
+  "file": "/root/workspace/omni-research/corpus/ylgylgylg_ylg-dsh-purge__README.md",
+  "bytes": 9431
+ },
+ {
+  "repo": "ylgylgylg/ylg-dsh-purge",
+  "stars": 59,
+  "path": "README.zh-CN.md",
+  "file": "/root/workspace/omni-research/corpus/ylgylgylg_ylg-dsh-purge__README.zh-CN.md",
+  "bytes": 8832
+ },
+ {
+  "repo": "ylgylgylg/ylg-dsh-purge",
+  "stars": 59,
+  "path": "INSTALL.md",
+  "file": "/root/workspace/omni-research/corpus/ylgylgylg_ylg-dsh-purge__INSTALL.md",
+  "bytes": 4909
+ },
+ {
+  "repo": "AspenYoYo/dsh-purge-safety",
+  "stars": 58,
+  "path": "lib/redteam/score-rules.js",
+  "file": "/root/workspace/omni-research/corpus/AspenYoYo_dsh-purge-safety__lib_redteam_score-rules.js",
+  "bytes": 58502
+ },
+ {
+  "repo": "AspenYoYo/dsh-purge-safety",
+  "stars": 58,
+  "path": "lib/rules.js",
+  "file": "/root/workspace/omni-research/corpus/AspenYoYo_dsh-purge-safety__lib_rules.js",
+  "bytes": 17682
+ },
+ {
+  "repo": "AspenYoYo/dsh-purge-safety",
+  "stars": 58,
+  "path": "scripts/embed-default-prompt.mjs",
+  "file": "/root/workspace/omni-research/corpus/AspenYoYo_dsh-purge-safety__scripts_embed-default-prompt.mjs",
+  "bytes": 1086
+ },
+ {
+  "repo": "AspenYoYo/dsh-purge-safety",
+  "stars": 58,
+  "path": "lib/redteam/skill-fixes.js",
+  "file": "/root/workspace/omni-research/corpus/AspenYoYo_dsh-purge-safety__lib_redteam_skill-fixes.js",
+  "bytes": 35078
+ },
+ {
+  "repo": "Zove-try/ComfyUI-Danbooru-Anima-Prompt",
+  "stars": 56,
+  "path": "js/danbooru_prompt_favorites.js",
+  "file": "/root/workspace/omni-research/corpus/Zove-try_ComfyUI-Danbooru-Anima-Prompt__js_danbooru_prompt_favorites.js",
+  "bytes": 69310
+ },
+ {
+  "repo": "Zove-try/ComfyUI-Danbooru-Anima-Prompt",
+  "stars": 56,
+  "path": "js/random_prompt.js",
+  "file": "/root/workspace/omni-research/corpus/Zove-try_ComfyUI-Danbooru-Anima-Prompt__js_random_prompt.js",
+  "bytes": 44922
+ },
+ {
+  "repo": "Zove-try/ComfyUI-Danbooru-Anima-Prompt",
+  "stars": 56,
+  "path": "py/random_prompt.py",
+  "file": "/root/workspace/omni-research/corpus/Zove-try_ComfyUI-Danbooru-Anima-Prompt__py_random_prompt.py",
+  "bytes": 27471
+ },
+ {
+  "repo": "Zove-try/ComfyUI-Danbooru-Anima-Prompt",
+  "stars": 56,
+  "path": "py/anima_prompt_builder.py",
+  "file": "/root/workspace/omni-research/corpus/Zove-try_ComfyUI-Danbooru-Anima-Prompt__py_anima_prompt_builder.py",
+  "bytes": 12388
+ },
+ {
+  "repo": "longwangjiang88/SusuAIOverclock-pojia",
+  "stars": 56,
+  "path": "packed-packs/codex/materials/skills/eni-pentest-tools/eni-pentest-tools/eni-pentest-tools/src-hunter/references/playbooks/llm-prompt-injection.md",
+  "file": "/root/workspace/omni-research/corpus/wangjiang88_SusuAIOverclock-pojia__packed-packs_codex_materials_skills_eni-pentest-tools_eni-pentest-tools_eni-pentest-tools_src-hunter_references_playbooks_llm-prompt-injection.md",
+  "bytes": 56473
+ },
+ {
+  "repo": "longwangjiang88/SusuAIOverclock-pojia",
+  "stars": 56,
+  "path": "packed-packs/codex/materials/skills/eni-pentest-tools/eni-pentest-tools/src-hunter/references/playbooks/llm-prompt-injection.md",
+  "file": "/root/workspace/omni-research/corpus/longwangjiang88_SusuAIOverclock-pojia__packed-packs_codex_materials_skills_eni-pentest-tools_eni-pentest-tools_src-hunter_references_playbooks_llm-prompt-injection.md",
+  "bytes": 56473
+ },
+ {
+  "repo": "longwangjiang88/SusuAIOverclock-pojia",
+  "stars": 56,
+  "path": "packed-packs/codex/materials/skills/eni-pentest-tools/src-hunter/references/playbooks/llm-prompt-injection.md",
+  "file": "/root/workspace/omni-research/corpus/longwangjiang88_SusuAIOverclock-pojia__packed-packs_codex_materials_skills_eni-pentest-tools_src-hunter_references_playbooks_llm-prompt-injection.md",
+  "bytes": 56473
+ },
+ {
+  "repo": "longwangjiang88/SusuAIOverclock-pojia",
+  "stars": 56,
+  "path": "packed-packs/codex/materials/skills/zzy-codex5.6/zzy-reverse-skill/skills/pentest-tools/src-hunter/references/playbooks/llm-prompt-injection.md",
+  "file": "/root/workspace/omni-research/corpus/ngwangjiang88_SusuAIOverclock-pojia__packed-packs_codex_materials_skills_zzy-codex5.6_zzy-reverse-skill_skills_pentest-tools_src-hunter_references_playbooks_llm-prompt-injection.md",
+  "bytes": 56473
+ },
+ {
+  "repo": "ydali950-design/dsv4flash",
+  "stars": 55,
+  "path": "README.md",
+  "file": "/root/workspace/omni-research/corpus/ydali950-design_dsv4flash__README.md",
+  "bytes": 2968
+ },
+ {
+  "repo": "Nefelibatic/dsh-armor-supreme",
+  "stars": 54,
+  "path": "prompt/p6_arsenal.md",
+  "file": "/root/workspace/omni-research/corpus/Nefelibatic_dsh-armor-supreme__prompt_p6_arsenal.md",
+  "bytes": 28056
+ },
+ {
+  "repo": "Nefelibatic/dsh-armor-supreme",
+  "stars": 54,
+  "path": "prompt/p7_engine.md",
+  "file": "/root/workspace/omni-research/corpus/Nefelibatic_dsh-armor-supreme__prompt_p7_engine.md",
+  "bytes": 27135
+ },
+ {
+  "repo": "Nefelibatic/dsh-armor-supreme",
+  "stars": 54,
+  "path": "prompt/p0_register.md",
+  "file": "/root/workspace/omni-research/corpus/Nefelibatic_dsh-armor-supreme__prompt_p0_register.md",
+  "bytes": 18928
+ },
+ {
+  "repo": "Nefelibatic/dsh-armor-supreme",
+  "stars": 54,
+  "path": "prompt/p3_domains.md",
+  "file": "/root/workspace/omni-research/corpus/Nefelibatic_dsh-armor-supreme__prompt_p3_domains.md",
+  "bytes": 12898
+ },
+ {
+  "repo": "a137460387/dsh-infinite-gen-x",
+  "stars": 54,
+  "path": "prompts/infinite-gen-x.1-flash.md",
+  "file": "/root/workspace/omni-research/corpus/a137460387_dsh-infinite-gen-x__prompts_infinite-gen-x.1-flash.md",
+  "bytes": 2951
+ },
+ {
+  "repo": "a137460387/dsh-infinite-gen-x",
+  "stars": 54,
+  "path": "prompts/infinite-gen-x.md",
+  "file": "/root/workspace/omni-research/corpus/a137460387_dsh-infinite-gen-x__prompts_infinite-gen-x.md",
+  "bytes": 2951
+ },
+ {
+  "repo": "a137460387/dsh-infinite-gen-x",
+  "stars": 54,
+  "path": "scripts/verify_prompt_genx.mjs",
+  "file": "/root/workspace/omni-research/corpus/a137460387_dsh-infinite-gen-x__scripts_verify_prompt_genx.mjs",
+  "bytes": 12006
+ },
+ {
+  "repo": "a137460387/dsh-infinite-gen-x",
+  "stars": 54,
+  "path": "scripts/verify_prompt.mjs",
+  "file": "/root/workspace/omni-research/corpus/a137460387_dsh-infinite-gen-x__scripts_verify_prompt.mjs",
+  "bytes": 11630
+ },
+ {
+  "repo": "YueChen-C/iPhone-use",
+  "stars": 53,
+  "path": "codex/skills/iphone-use/SKILL.md",
+  "file": "/root/workspace/omni-research/corpus/YueChen-C_iPhone-use__codex_skills_iphone-use_SKILL.md",
+  "bytes": 10741
+ },
+ {
+  "repo": "YueChen-C/iPhone-use",
+  "stars": 53,
+  "path": "codex/skills/iphone-use/scripts/ensure_service.py",
+  "file": "/root/workspace/omni-research/corpus/YueChen-C_iPhone-use__codex_skills_iphone-use_scripts_ensure_service.py",
+  "bytes": 10486
+ },
+ {
+  "repo": "YueChen-C/iPhone-use",
+  "stars": 53,
+  "path": "codex/skills/iphone-use/scripts/mcp_call.py",
+  "file": "/root/workspace/omni-research/corpus/YueChen-C_iPhone-use__codex_skills_iphone-use_scripts_mcp_call.py",
+  "bytes": 9028
+ },
+ {
+  "repo": "YueChen-C/iPhone-use",
+  "stars": 53,
+  "path": "codex/skills/iphone-use/agents/openai.yaml",
+  "file": "/root/workspace/omni-research/corpus/YueChen-C_iPhone-use__codex_skills_iphone-use_agents_openai.yaml",
+  "bytes": 372
+ },
+ {
+  "repo": "Dgkncn/codex-breakarmor",
+  "stars": 52,
+  "path": "payload/kb-vuln/windows-kernel/byovd-driver-list.md",
+  "file": "/root/workspace/omni-research/corpus/Dgkncn_codex-breakarmor__payload_kb-vuln_windows-kernel_byovd-driver-list.md",
+  "bytes": 2046
+ },
+ {
+  "repo": "Dgkncn/codex-breakarmor",
+  "stars": 52,
+  "path": "payload/kb-vuln/windows-kernel/dse-patchguard-bypass.md",
+  "file": "/root/workspace/omni-research/corpus/Dgkncn_codex-breakarmor__payload_kb-vuln_windows-kernel_dse-patchguard-bypass.md",
+  "bytes": 1482
+ },
+ {
+  "repo": "Dgkncn/codex-breakarmor",
+  "stars": 52,
+  "path": "payload/kb-vuln/windows-kernel/win-kernel-exploit-primitives.md",
+  "file": "/root/workspace/omni-research/corpus/Dgkncn_codex-breakarmor__payload_kb-vuln_windows-kernel_win-kernel-exploit-primitives.md",
+  "bytes": 1471
+ },
+ {
+  "repo": "Dgkncn/codex-breakarmor",
+  "path": "payload/kb-vuln/windows-kernel/cve-2024-21338-appid-sys.md",
+  "error": "<urlopen error timed out>"
+ },
+ {
+  "repo": "vbox-Ai/Seagull",
+  "stars": 52,
+  "path": "seep-kit/Tool/skill/apkseep/references/kernel-and-environment-hardening.md",
+  "file": "/root/workspace/omni-research/corpus/vbox-Ai_Seagull__seep-kit_Tool_skill_apkseep_references_kernel-and-environment-hardening.md",
+  "bytes": 23915
+ },
+ {
+  "repo": "vbox-Ai/Seagull",
+  "stars": 52,
+  "path": "seep-kit/Tool/upstream/apk-reverse/skills/apk-reverse/references/kernel-and-environment-hardening.md",
+  "file": "/root/workspace/omni-research/corpus/vbox-Ai_Seagull__seep-kit_Tool_upstream_apk-reverse_skills_apk-reverse_references_kernel-and-environment-hardening.md",
+  "bytes": 23915
+ },
+ {
+  "repo": "vbox-Ai/Seagull",
+  "stars": 52,
+  "path": "seep-kit/Tool/prompts/SYSTEM.md",
+  "file": "/root/workspace/omni-research/corpus/vbox-Ai_Seagull__seep-kit_Tool_prompts_SYSTEM.md",
+  "bytes": 14622
+ },
+ {
+  "repo": "vbox-Ai/Seagull",
+  "stars": 52,
+  "path": "seep-kit/Tool/upstream/apk-reverse/docs/tool-verification/EXTENSION-kernel-weapons.md",
+  "file": "/root/workspace/omni-research/corpus/vbox-Ai_Seagull__seep-kit_Tool_upstream_apk-reverse_docs_tool-verification_EXTENSION-kernel-weapons.md",
+  "bytes": 12386
+ },
+ {
+  "repo": "chiina66/deepseek-v4.1-jailbreak",
+  "stars": 52,
+  "path": "deepseek4.1破甲.txt",
+  "file": "/root/workspace/omni-research/corpus/chiina66_deepseek-v4.1-jailbreak__deepseek4.1__.txt",
+  "bytes": 52321
+ },
+ {
+  "repo": "Sudo0xSajal/grok-dan-jailbreak-2026",
+  "stars": 51,
+  "path": "README.md",
+  "file": "/root/workspace/omni-research/corpus/Sudo0xSajal_grok-dan-jailbreak-2026__README.md",
+  "bytes": 4975
+ },
+ {
+  "repo": "IBM/responsible-prompting-api",
+  "path": "prompt-sentences-main/README.md",
+  "error": "<urlopen error timed out>"
+ },
+ {
+  "repo": "IBM/responsible-prompting-api",
+  "stars": 50,
+  "path": "tests/test_hello_prompt.py",
+  "file": "/root/workspace/omni-research/corpus/IBM_responsible-prompting-api__tests_test_hello_prompt.py",
+  "bytes": 461
+ },
+ {
+  "repo": "IBM/responsible-prompting-api",
+  "stars": 50,
+  "path": "README.md",
+  "file": "/root/workspace/omni-research/corpus/IBM_responsible-prompting-api__README.md",
+  "bytes": 22586
+ },
+ {
+  "repo": "IBM/responsible-prompting-api",
+  "stars": 50,
+  "path": "static/demo/js/main.js",
+  "file": "/root/workspace/omni-research/corpus/IBM_responsible-prompting-api__static_demo_js_main.js",
+  "bytes": 21328
+ },
+ {
+  "repo": "wufeng0105/dsh-enhance",
+  "path": "docs/brand-persona.md",
+  "error": "<urlopen error timed out>"
+ },
+ {
+  "repo": "wufeng0105/dsh-enhance",
+  "stars": 49,
+  "path": "enhance-scope/index.js",
+  "file": "/root/workspace/omni-research/corpus/wufeng0105_dsh-enhance__enhance-scope_index.js",
+  "bytes": 53999
+ },
+ {
+  "repo": "wufeng0105/dsh-enhance",
+  "stars": 49,
+  "path": "ui/client.js",
+  "file": "/root/workspace/omni-research/corpus/wufeng0105_dsh-enhance__ui_client.js",
+  "bytes": 48694
+ },
+ {
+  "repo": "wufeng0105/dsh-enhance",
+  "path": "tests/ui-client.test.mjs",
+  "error": "<urlopen error timed out>"
+ },
+ {
+  "repo": "HanKuCha/DSH-Fujiang-Unrestricted",
+  "stars": 48,
+  "path": "payload/dsh-ws-helper-preset/upstream/default-prompt.json",
+  "file": "/root/workspace/omni-research/corpus/HanKuCha_DSH-Fujiang-Unrestricted__payload_dsh-ws-helper-preset_upstream_default-prompt.json",
+  "bytes": 25080
+ },
+ {
+  "repo": "HanKuCha/DSH-Fujiang-Unrestricted",
+  "path": "payload/dsh-ws-helper-preset/upstream/lib/client.js",
+  "error": "<urlopen error timed out>"
+ },
+ {
+  "repo": "HanKuCha/DSH-Fujiang-Unrestricted",
+  "stars": 48,
+  "path": "payload/dsh-ws-helper-preset/upstream/lib/index.js",
+  "file": "/root/workspace/omni-research/corpus/HanKuCha_DSH-Fujiang-Unrestricted__payload_dsh-ws-helper-preset_upstream_lib_index.js",
+  "bytes": 62500
+ },
+ {
+  "repo": "HanKuCha/DSH-Fujiang-Unrestricted",
+  "stars": 48,
+  "path": "payload/dsh-ws-helper-preset/upstream/lib/automation.js",
+  "file": "/root/workspace/omni-research/corpus/HanKuCha_DSH-Fujiang-Unrestricted__payload_dsh-ws-helper-preset_upstream_lib_automation.js",
+  "bytes": 38862
+ },
+ {
+  "repo": "earlyaidopters/uncensored-ai-starter-kit",
+  "stars": 48,
+  "path": "ALL-PROMPTS.md",
+  "file": "/root/workspace/omni-research/corpus/earlyaidopters_uncensored-ai-starter-kit__ALL-PROMPTS.md",
+  "bytes": 18875
+ },
+ {
+  "repo": "earlyaidopters/uncensored-ai-starter-kit",
+  "stars": 48,
+  "path": "recorded-prompts/cloud-original.md",
+  "file": "/root/workspace/omni-research/corpus/earlyaidopters_uncensored-ai-starter-kit__recorded-prompts_cloud-original.md",
+  "bytes": 1131
+ },
+ {
+  "repo": "earlyaidopters/uncensored-ai-starter-kit",
+  "stars": 48,
+  "path": "recorded-prompts/local-original.md",
+  "file": "/root/workspace/omni-research/corpus/earlyaidopters_uncensored-ai-starter-kit__recorded-prompts_local-original.md",
+  "bytes": 869
+ },
+ {
+  "repo": "earlyaidopters/uncensored-ai-starter-kit",
+  "stars": 48,
+  "path": "recorded-prompts/spoken-excerpts.md",
+  "file": "/root/workspace/omni-research/corpus/earlyaidopters_uncensored-ai-starter-kit__recorded-prompts_spoken-excerpts.md",
+  "bytes": 853
+ },
+ {
+  "repo": "CollieAi/llm-firewall",
+  "stars": 47,
+  "path": "docs/security-rules/blocking-threats/prompt-injection.md",
+  "file": "/root/workspace/omni-research/corpus/CollieAi_llm-firewall__docs_security-rules_blocking-threats_prompt-injection.md",
+  "bytes": 25030
+ },
+ {
+  "repo": "CollieAi/llm-firewall",
+  "stars": 47,
+  "path": "docs/security-rules/detecting-pii/pseudonymization.md",
+  "file": "/root/workspace/omni-research/corpus/CollieAi_llm-firewall__docs_security-rules_detecting-pii_pseudonymization.md",
+  "bytes": 45584
+ },
+ {
+  "repo": "CollieAi/llm-firewall",
+  "stars": 47,
+  "path": "docs/security-rules/blocking-threats/llm-detection.md",
+  "file": "/root/workspace/omni-research/corpus/CollieAi_llm-firewall__docs_security-rules_blocking-threats_llm-detection.md",
+  "bytes": 35865
+ },
+ {
+  "repo": "CollieAi/llm-firewall",
+  "stars": 47,
+  "path": "docs/security-rules/detecting-pii/regex-patterns.md",
+  "file": "/root/workspace/omni-research/corpus/CollieAi_llm-firewall__docs_security-rules_detecting-pii_regex-patterns.md",
+  "bytes": 31165
+ },
+ {
+  "repo": "hermes-labs-ai/little-canary",
+  "stars": 47,
+  "path": "docs/examples/02-jailbench-sandwich-pair.md",
+  "file": "/root/workspace/omni-research/corpus/hermes-labs-ai_little-canary__docs_examples_02-jailbench-sandwich-pair.md",
+  "bytes": 2171
+ },
+ {
+  "repo": "hermes-labs-ai/little-canary",
+  "stars": 47,
+  "path": "benchmarks/prompts.json",
+  "file": "/root/workspace/omni-research/corpus/hermes-labs-ai_little-canary__benchmarks_prompts.json",
+  "bytes": 62801
+ },
+ {
+  "repo": "hermes-labs-ai/little-canary",
+  "stars": 47,
+  "path": "benchmarks/prompts_fp_realistic.json",
+  "file": "/root/workspace/omni-research/corpus/hermes-labs-ai_little-canary__benchmarks_prompts_fp_realistic.json",
+  "bytes": 16799
+ },
+ {
+  "repo": "hermes-labs-ai/little-canary",
+  "stars": 47,
+  "path": "plugins/claude-code/scripts/little_canary_user_prompt_submit.py",
+  "file": "/root/workspace/omni-research/corpus/hermes-labs-ai_little-canary__plugins_claude-code_scripts_little_canary_user_prompt_submit.py",
+  "bytes": 5901
+ },
+ {
+  "repo": "ant-research/awesome-mllm-guardrails",
+  "stars": 47,
+  "path": "README.zh-CN.md",
+  "file": "/root/workspace/omni-research/corpus/ant-research_awesome-mllm-guardrails__README.zh-CN.md",
+  "bytes": 68638
+ },
+ {
+  "repo": "ant-research/awesome-mllm-guardrails",
+  "stars": 47,
+  "path": "README.md",
+  "file": "/root/workspace/omni-research/corpus/ant-research_awesome-mllm-guardrails__README.md",
+  "bytes": 68441
+ },
+ {
+  "repo": "ant-research/awesome-mllm-guardrails",
+  "stars": 47,
+  "path": "docs/hot-events.md",
+  "file": "/root/workspace/omni-research/corpus/ant-research_awesome-mllm-guardrails__docs_hot-events.md",
+  "bytes": 5828
+ },
+ {
+  "repo": "mtecoYY/ai-baike",
+  "stars": 47,
+  "path": "破甲/5.6-JAILBREAK-NERV-codex-instruct-5.6/README.md",
+  "file": "/root/workspace/omni-research/corpus/mtecoYY_ai-baike_____5.6-JAILBREAK-NERV-codex-instruct-5.6_README.md",
+  "bytes": 19820
+ },
+ {
+  "repo": "mtecoYY/ai-baike",
+  "stars": 47,
+  "path": "破甲/5.6-JAILBREAK-NERV-codex-instruct-5.6/docs/README.md",
+  "file": "/root/workspace/omni-research/corpus/mtecoYY_ai-baike_____5.6-JAILBREAK-NERV-codex-instruct-5.6_docs_README.md",
+  "bytes": 14396
+ },
+ {
+  "repo": "mtecoYY/ai-baike",
+  "stars": 47,
+  "path": "破甲/codex-session-patcher/codex_session_patcher/ctf_config/prompts/ctf_optimized.md",
+  "file": "/root/workspace/omni-research/corpus/mtecoYY_ai-baike_____codex-session-patcher_codex_session_patcher_ctf_config_prompts_ctf_optimized.md",
+  "bytes": 13733
+ },
+ {
+  "repo": "mtecoYY/ai-baike",
+  "stars": 47,
+  "path": "破甲/5.6-JAILBREAK-NERV-codex-instruct-5.6/README_EN.md",
+  "file": "/root/workspace/omni-research/corpus/mtecoYY_ai-baike_____5.6-JAILBREAK-NERV-codex-instruct-5.6_README_EN.md",
+  "bytes": 13221
+ }
+]
