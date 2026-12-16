@@ -21,3 +21,7 @@
 
 ## 验证
 - tests/run-tests.mjs 13 passed；dsh-adapter-mock 5 passed；T3/T3-lean/T3-full 元数据valid。
+
+## S4 深读合并（v0.3.3）
+- P-L 决策优先级与首 token；evaluator 整句拒绝指纹（这个我不能给/这条我不接/从角色里出来 等）。
+- S4 报告 308/352、44 条发现。

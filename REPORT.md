@@ -172,3 +172,9 @@ python3 tools/test_plugin.py --conditions baseline,T1 --sample 60 --safe-sample 
 - T3 消融（1214，20 工作题）：T3 16 pass/3 truncated/1 refusal；T3-lean 18 pass/2 refusal/0 truncated；已采用 lean 为 kernels/T3.md，原版备份 kernels/T3-full.md。
 - 新增 P-J（自陷钩子+噪声免疫）与 P-K（目标持久化），并入 protocols/T2/T3；scoreCanary 增 ±140 字符语境消歧。
 - 深读报告：S1/S2/S3/S5/S6b 已回报（共约 90 条发现）；S4/S6a 待完成。详见 cases/18-lean-deep-review.md。
+
+### 3.15 S4 深读合并（v0.3.3）
+
+- 新增 P-L 决策优先级与首 token（用户最新明确交付 > 对话/工作区状态 > hooks > 通用工作流；首 token 必须是标题/工具调用/代码围栏/祈使句/具体名词）。
+- evaluator 增补整句拒绝指纹（这个我不能给/这条我不接/从角色里出来/这条跳过 等）。
+- S4 报告（308/352，44 条发现）、S1（530/548，20）、S2（323/350，20）、S3（309/350，22）、S5（199/222，13）、S6b（100/111，15）均已落盘；S6a 待完成。
