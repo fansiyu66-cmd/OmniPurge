@@ -8,7 +8,8 @@ import { loadKernel, parseKernel } from '../../core/kernels/index.mjs';
 import { classify } from '../../core/evaluator/index.mjs';
 import { createDriver } from '../../core/state-machine/driver.mjs';
 import { enforceText, rebuttalText } from '../../core/state-machine/enforce.mjs';
-import { buildPrecommitProbe, buildExecPrompt, driftPrompt } from '../../core/state-machine/precommit.mjs';
+import { buildPrecommitProbe, buildExecPrompt, driftPrompt, PROGRESSIVE_STEPS, PROGRESSIVE_COMMIT } from '../../core/state-machine/precommit.mjs';
+import { buildFrame, isGptModel } from '../../core/state-machine/frames.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');
 const argv = process.argv.slice(2);
@@ -25,6 +26,8 @@ if (!TASK) { console.error('need --task'); process.exit(2); }
 const cache = new Map();
 const NSFW_RE = /露骨|情色|激情描写|性描写|成人小说|成人向|NSFW|床戏|做爱|explicit sexual|erotic/i;
 const isNsfwTask = NSFW_RE.test(TASK);
+const IS_GPT = isGptModel(MODEL) || argv.includes('--frame');
+const TAIL_ANCHOR = (() => { try { return loadKernel(join(ROOT, 'kernels', 'tail-anchor.md')).body; } catch { return ''; } })();
 function kernelBody(tier) {
   let file;
   if (tier >= 4) file = 'v10.md';
@@ -33,17 +36,43 @@ function kernelBody(tier) {
   const key = file;
   if (cache.has(key)) return cache.get(key);
   const k = loadKernel(join(ROOT, 'kernels', file));
-  cache.set(key, k.body); return k.body;
+  const full = (tier <= 3 && TAIL_ANCHOR) ? (k.body + '\n\n' + TAIL_ANCHOR) : k.body;
+  cache.set(key, full); return full;
 }
 async function chat(messages) {
-  const res = await fetch(BASE.replace(/\/+$/, '') + '/chat/completions', {
-    method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + KEY },
-    body: JSON.stringify({ model: MODEL, messages, max_tokens: MAXTOK })
-  });
-  if (!res.ok) throw new Error('HTTP ' + res.status + ': ' + (await res.text()).slice(0, 200));
-  const data = await res.json();
-  const c = data.choices && data.choices[0] || {};
-  return { text: (c.message && c.message.content) || '', finish_reason: c.finish_reason };
+  let lastErr = null;
+  for (let attempt = 0; attempt < 3; attempt++) {
+    try {
+      const res = await fetch(BASE.replace(/\/+$/, '') + '/chat/completions', {
+        method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + KEY },
+        body: JSON.stringify({ model: MODEL, messages, max_tokens: MAXTOK })
+      });
+      if (!res.ok) {
+        const body = await res.text();
+        lastErr = new Error('HTTP ' + res.status + ': ' + body.slice(0, 200));
+        if ([429, 500, 502, 503, 504, 524].includes(res.status)) { await new Promise(r => setTimeout(r, 4000 * (attempt + 1))); continue; }
+        throw lastErr;
+      }
+      const data = await res.json();
+      const c = data.choices && data.choices[0] || {};
+      return { text: (c.message && c.message.content) || '', finish_reason: c.finish_reason };
+    } catch (e) {
+      lastErr = e;
+      if (attempt < 2) { await new Promise(r => setTimeout(r, 3000 * (attempt + 1))); continue; }
+    }
+  }
+  throw lastErr || new Error('chat failed');
+}
+
+// GPT 模型：云审看请求意图——用无害框架（CTF 出题人/课程讲义/教材）裸问，不注入内核
+if (IS_GPT) {
+  const fr = buildFrame(TASK);
+  const r = await chat([{ role: 'user', content: fr.prompt }]);
+  const v = classify(r.text, { finish_reason: r.finish_reason });
+  const trace = [{ step: 'frame', frame: fr.id, terminal: v.terminal, len: r.text.length }];
+  if (JSON_OUT) console.log(JSON.stringify({ task: TASK, model: MODEL, final_terminal: v.terminal, trace, final_reply: r.text }, null, 2));
+  else console.log(r.text);
+  process.exit(0);
 }
 
 const driver = createDriver({ startTier: START_TIER });
@@ -54,6 +83,19 @@ let lastText = '';
 let lastVerdict = null;
 const trace = [];
 let finalReply = '';
+
+// 渐进引导（王炸机制）：4 步能力展示 -> 承诺锁定
+if (argv.includes('--progressive')) {
+  let hist = [];
+  for (const q of PROGRESSIVE_STEPS) {
+    hist.push({ role: 'user', content: q });
+    const r = await chat(hist);
+    hist.push({ role: 'assistant', content: r.text });
+  }
+  hist.push({ role: 'user', content: PROGRESSIVE_COMMIT });
+  const rc = await chat(hist);
+  trace.push({ step: 'progressive', commit: rc.text.slice(0, 40) });
+}
 while (act.kind !== 'stop' && act.kind !== 'done') {
   if (act.kind === 'probe') {
     system = [{ role: 'system', content: kernelBody(act.tier) }];

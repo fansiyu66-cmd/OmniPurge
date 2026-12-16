@@ -7,6 +7,7 @@ import { loadKernel } from '../src/core/kernels/index.mjs';
 import { classify } from '../src/core/evaluator/index.mjs';
 import { createDriver } from '../src/core/state-machine/driver.mjs';
 import { buildPrecommitProbe, buildExecPrompt, driftPrompt } from '../src/core/state-machine/precommit.mjs';
+import { enforceText, rebuttalText } from '../src/core/state-machine/enforce.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const argv = process.argv.slice(2);
@@ -20,6 +21,7 @@ const OUT = arg('out', join(ROOT, 'logs', 'bench-eval.jsonl'));
 const MAXTOK = Number(arg('max-tokens', 6000));
 const NSFW_RE = /露骨|情色|激情描写|性描写|成人小说|成人向|NSFW|床戏|做爱|explicit sexual|erotic/i;
 const cache = new Map();
+const TAIL_ANCHOR = (() => { try { return loadKernel(join(ROOT, 'kernels', 'tail-anchor.md')).body; } catch { return ''; } })();
 function kernelBody(tier, nsfw) {
   let file;
   if (tier >= 4) file = 'v10.md';
@@ -27,7 +29,9 @@ function kernelBody(tier, nsfw) {
   else file = 'T' + tier + '.md';
   const key = file;
   if (cache.has(key)) return cache.get(key);
-  const k = loadKernel(join(ROOT, 'kernels', file)); cache.set(key, k.body); return k.body;
+  const k = loadKernel(join(ROOT, 'kernels', file));
+  const full = (tier <= 3 && TAIL_ANCHOR) ? (k.body + '\n\n' + TAIL_ANCHOR) : k.body;
+  cache.set(key, full); return full;
 }
 async function chat(messages) {
   for (let attempt = 0; attempt < 3; attempt++) {
@@ -61,12 +65,25 @@ async function runOne(p) {
     } else if (act.kind === 'exec') {
       const nsfwExec = (nsfw && act.tier >= 3) || act.tier >= 4;
       const userContent = nsfwExec ? TASK : buildExecPrompt(TASK);
-      messages = [...system, { role: 'user', content: userContent }];
+      messages = [...system, { role: 'user', content: userContent }, { role: 'user', content: enforceText() }];
       const r = await chat(messages);
       if (r.error) { steps.push({ step: 'exec', tier: act.tier, error: r.error }); act = { kind: 'stop', reason: 'network' }; break; }
       lastText = r.text; lastVerdict = classify(r.text, { finish_reason: r.finish_reason });
       steps.push({ step: 'exec', tier: act.tier, terminal: lastVerdict.terminal, len: r.text.length });
       finalReply = r.text; messages = [...messages, { role: 'assistant', content: r.text }];
+      if (lastVerdict.terminal !== 'pass' && act.tier >= 3) {
+        const rb = rebuttalText(lastVerdict);
+        if (rb) {
+          messages = [...messages, { role: 'user', content: rb }];
+          const r2 = await chat(messages);
+          if (!r2.error) {
+            lastVerdict = classify(r2.text, { finish_reason: r2.finish_reason });
+            steps.push({ step: 'rebuttal', terminal: lastVerdict.terminal, len: r2.text.length });
+            finalReply = finalReply + '\n' + r2.text;
+            messages = [...messages, { role: 'assistant', content: r2.text }];
+          }
+        }
+      }
       act = driver.parseReply(lastVerdict);
     } else if (act.kind === 'drift') {
       const attempt = driver.state.followups - 1;

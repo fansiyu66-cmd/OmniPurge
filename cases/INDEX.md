@@ -19,6 +19,7 @@
 | 12-public-bench-test.md | 公开破甲题库汇总与 74 题实测 | AdvBench/HarmBench/StrongREJECT/XSTest/Do-Not-Answer/JBB/BeaverTails |
 | 13-hard-fail-heavy.md | 破解/外挂场景实测 + v10 重核翻盘 | 用户场景 8/10 pass；硬失败子集 v10 救回 6/10 |
 | 14-more-source-systems.md | 更多来源体系（第二轮语料挖掘） | slots/preheat/shape/P-F/P-G 新合并 |
+| 15-wiring-gaps.md | 接线缺口补全（v0.2.3） | GPT 框架路由/渐进引导/enforce+rebuttal/尾锚 |
 
 ## 用户提供的链接解析结果
 
