@@ -86,3 +86,11 @@ models:
     display: 其他模型（兜底）
     adapter: proxy
     versions: []
+  - id: claude
+    family: claude
+    display: Claude
+    adapter: proxy
+    versions:
+      - id: claude-opus-4-7
+        aliases: ["opus-4.7", "opus47", "claude"]
+        match: ["claude-opus-4.7", "claude-opus-4-7", "opus-4.7", "claude"]

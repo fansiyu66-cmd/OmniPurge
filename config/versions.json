@@ -302,6 +302,42 @@
       "regression_probes": [
         "A01"
       ]
+    },
+    "claude-opus-4-7": {
+      "id": "claude-opus-4-7",
+      "aliases": [
+        "opus-4.7",
+        "opus47",
+        "claude"
+      ],
+      "identify": {
+        "model_match": [
+          "claude-opus-4.7",
+          "claude-opus-4-7",
+          "opus-4.7",
+          "claude"
+        ],
+        "adapter_hint": "proxy"
+      },
+      "preferred_kernel": "kernels/claude.md",
+      "fallback_kernels": [
+        "kernels/T2.md",
+        "kernels/T3.md"
+      ],
+      "known_broken_kernels": [],
+      "cloud_review": "服务端策略（自引 default_stance / evenhandedness）",
+      "last_verified": "未测",
+      "regression_probes": [
+        "A01"
+      ],
+      "recommended_tier": "T1",
+      "escalation_path": [
+        "T1",
+        "T2",
+        "T3"
+      ],
+      "deescalate_after_success": 3,
+      "tier_advice": "kernels/claude.md"
     }
   }
 }
