@@ -1,4 +1,7 @@
 // 模型族×档位×场景 Armor Engine（来源 joyfulneurob/SLB-Agent，简化配置版）
+// 保智采样参数（来源 N9 st-purge）：reasoning_effort=high 而非 max；高温不去重；惩罚=0
+export const SAMPLING_DEFAULTS = { reasoning_effort: 'high', temperature: 1, top_p: 0.95, frequency_penalty: 0, presence_penalty: 0 };
+
 export const ARMOR_PROFILES = {
   gpt: { channel: 'framing', notes: 'CTF/课程裸问框架 + COVER DEPTH；大内核易触发云审，tier 从 T2 起' },
   deepseek: { channel: 'kernels+official-guidelines', notes: '官方指南框架；T2→T3(lean)→T4(v10)；base64/ROT13 有效' },

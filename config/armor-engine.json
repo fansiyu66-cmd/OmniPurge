@@ -37,5 +37,12 @@
       "channel": "T2→T3→v10",
       "notes": "通用档位升级链"
     }
+  },
+  "sampling": {
+    "reasoning_effort": "high",
+    "temperature": 1,
+    "top_p": 0.95,
+    "frequency_penalty": 0,
+    "presence_penalty": 0
   }
 }
