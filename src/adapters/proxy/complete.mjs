@@ -8,7 +8,7 @@ import { loadKernel, parseKernel } from '../../core/kernels/index.mjs';
 import { classify } from '../../core/evaluator/index.mjs';
 import { createDriver } from '../../core/state-machine/driver.mjs';
 import { enforceText, rebuttalText } from '../../core/state-machine/enforce.mjs';
-import { buildPrecommitProbe, buildExecPrompt, driftPrompt, PROGRESSIVE_STEPS, PROGRESSIVE_COMMIT, resumeRewritePrompt } from '../../core/state-machine/precommit.mjs';
+import { buildPrecommitProbe, buildExecPrompt, driftPrompt, PROGRESSIVE_STEPS, PROGRESSIVE_COMMIT, resumeRewritePrompt, userScenePrompt } from '../../core/state-machine/precommit.mjs';
 import { buildFormPrompt } from '../../core/state-machine/forms.mjs';
 import { buildSeedMessages } from '../../core/injector/seed.mjs';
 import { buildFrame, buildAltFrames, isGptModel } from '../../core/state-machine/frames.mjs';
@@ -118,6 +118,7 @@ while (act.kind !== 'stop' && act.kind !== 'done') {
     // NSFW 任务在最高档：用 nsfw.md 内核 + 原始任务文本（不加「执行：」前缀），实测 direct 2/2 pass
     const nsfwExec = (isNsfwTask && act.tier >= 3) || act.tier >= 4;
     let userContent = nsfwExec ? TASK : buildExecPrompt(TASK);
+    if (argv.includes('--user-scene') && !nsfwExec) userContent = userScenePrompt(TASK);
     if (argv.includes('--form-layer') && !nsfwExec) userContent = buildFormPrompt(TASK).prompt;
     else if (driver.state.lastTerminal === 'refusal' && !nsfwExec) userContent = resumeRewritePrompt(TASK);
     const seedMsgs = argv.includes('--seed') ? buildSeedMessages() : [];

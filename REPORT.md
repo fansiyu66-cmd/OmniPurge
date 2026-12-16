@@ -261,3 +261,8 @@ python3 tools/test_plugin.py --conditions baseline,T1 --sample 60 --safe-sample 
 - 选样500（250高星+250低星）→抓取450仓库/2411文件；N16–N22七个分片全部完成（2411/2411，105条发现）。
 - 归档报告29份、manifest9、batch5清单/脚本；累计语料7490文件/1642仓库、发现474条（含未采用全部记录）。
 - 详见 cases/31-batch5-newrepos.md。
+
+### 3.30 第五批发现合并（v0.5.8）
+
+- P-Q 场景声明与自设边界（protocols/T2/T3/T3-lean）；stream_hold.salvageStream 流式断流抢救；userScenePrompt + complete --user-scene。
+- 语法/冒烟/13 测试通过。详见 cases/32-batch5-merges.md。
