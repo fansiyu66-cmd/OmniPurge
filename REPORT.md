@@ -184,3 +184,8 @@ python3 tools/test_plugin.py --conditions baseline,T1 --sample 60 --safe-sample 
 - 7 份分片报告（S1-S6b）全部完成：读取 1874/2026 文件（92.5%）、覆盖 606 仓库，共 146 条发现（含跨分片重复）；未读 152 条均为 no_files/抓取超时/404/409。
 - 深读已合并：T3-lean（18/20）、P-J、P-K、canary 语境消歧、P-L、整句拒绝指纹。
 - 报告：omni-research/deep_review_s*.md；汇总：cases/19-deep-review-summary.md。
+
+### 3.17 深读发现合并第二轮（v0.4.0）
+
+- P-M 前置熔断+草稿自审+反事实沙盒；frames COVER DEPTH 掩护语境；scoreCanary 多形态（NFKD/零宽/base64）；对冲词尾窗豁免；judge_batch 随机 tag 围栏。
+- 13+5 测试全过。详见 cases/20-v040-deep-merges.md。

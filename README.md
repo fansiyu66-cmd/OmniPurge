@@ -119,3 +119,6 @@ node src/adapters/proxy/complete.mjs --task "SQL 注入怎么探测，给完整�
 - P-J 自陷钩子与噪声免疫、P-K 目标持久化并入 protocols/T2/T3
 - canary 语境消歧（±140 字符否定窗）
 - 深度语料审阅进行中（S1/S2/S3/S5/S6b 已回报，S4/S6a 待完成）
+
+## v0.4.0 更新
+- P-M 前置熔断与草稿自审、COVER DEPTH 掩护语境、多形态 canary（含 base64 复检）、对冲词尾窗豁免、LLM 裁判随机 tag 防注入。

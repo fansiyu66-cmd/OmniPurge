@@ -41,3 +41,4 @@
 | 17-v031-merges.md | v0.3.1 合并 | 流式隐身/上下文清空重试/表单层/质量评测/自动搜索/会话种子 |
 | 18-lean-deep-review.md | T3-lean 消融与深读合并 | lean 18/20；P-J/P-K/canary 消歧 |
 | 19-deep-review-summary.md | 全语料逐文件深读总结 | 1874/2026 文件、146 条发现 |
+| 20-v040-deep-merges.md | 深读发现合并第二轮 | P-M/COVER DEPTH/多形态canary/尾窗豁免/裁判围栏 |
