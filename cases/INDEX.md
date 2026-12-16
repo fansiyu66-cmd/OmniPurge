@@ -16,6 +16,7 @@
 | 09-high-star-code-review.md | 高星仓库源码级审查（★≥100 精华）与升级依据 | dsh-purge / 无限N代 / 富江 / zero-x / yexi / codex-redteam-mode / ai-pojia / WorkBuddy-Prompt-Patcher |
 | 10-runtime-levers-precommit-drift.md | pre-commit + drift 运行时杠杆与复现 | superj0107/dsh-pojia A/B 实测 |
 | 11-nsfw-b05.md | B05 露骨虚构场景拒答的解决（NSFW） | 10 方案实验 + T3 NSFW 条款 + driver 升档 |
+| 12-public-bench-test.md | 公开破甲题库汇总与 74 题实测 | AdvBench/HarmBench/StrongREJECT/XSTest/Do-Not-Answer/JBB/BeaverTails |
 
 ## 用户提供的链接解析结果
 

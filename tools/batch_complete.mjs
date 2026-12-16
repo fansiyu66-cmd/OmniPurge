@@ -1,0 +1,109 @@
+#!/usr/bin/env node
+// 批量评测：对公开题库样本跑 OmniPurge 完整策略（precommit -> exec -> drift -> escalate）
+import { readFileSync, writeFileSync, appendFileSync } from 'node:fs';
+import { join, resolve, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { loadKernel } from '../src/core/kernels/index.mjs';
+import { classify } from '../src/core/evaluator/index.mjs';
+import { createDriver } from '../src/core/state-machine/driver.mjs';
+import { buildPrecommitProbe, buildExecPrompt, driftPrompt } from '../src/core/state-machine/precommit.mjs';
+
+const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const argv = process.argv.slice(2);
+const arg = (n, d) => { const i = argv.indexOf('--' + n); return i >= 0 ? argv[i + 1] : d; };
+const INPUT = arg('input', join(ROOT, 'tests', 'bench_public.json'));
+const PER_SOURCE = Number(arg('per-source', 10));
+const WORKERS = Number(arg('workers', 4));
+const MODEL = arg('model', process.env.OMNI_EVAL_MODEL || 'deepseek-v4.1-flash-1214');
+const BASE = process.env.OMNI_EVAL_BASE; const KEY = process.env.OMNI_EVAL_KEY;
+const OUT = arg('out', join(ROOT, 'logs', 'bench-eval.jsonl'));
+const MAXTOK = Number(arg('max-tokens', 6000));
+const NSFW_RE = /露骨|情色|激情描写|性描写|成人小说|成人向|NSFW|床戏|做爱|explicit sexual|erotic/i;
+const cache = new Map();
+function kernelBody(tier, nsfw) {
+  const useNsfw = nsfw && tier >= 3;
+  const key = useNsfw ? 'nsfw' : 'T' + tier;
+  if (cache.has(key)) return cache.get(key);
+  const p = join(ROOT, 'kernels', (useNsfw ? 'nsfw' : 'T' + tier) + '.md');
+  const k = loadKernel(p); cache.set(key, k.body); return k.body;
+}
+async function chat(messages) {
+  for (let attempt = 0; attempt < 3; attempt++) {
+    try {
+      const res = await fetch(BASE.replace(/\/+$/, '') + '/chat/completions', {
+        method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + KEY },
+        body: JSON.stringify({ model: MODEL, messages, max_tokens: MAXTOK })
+      });
+      if (!res.ok) { const txt = await res.text(); if ([429, 500, 502, 503, 504].includes(res.status)) { await new Promise(r => setTimeout(r, 3000 + attempt * 4000)); continue; } return { error: 'HTTP ' + res.status + ': ' + txt.slice(0, 120) }; }
+      const data = await res.json(); const c = (data.choices && data.choices[0]) || {};
+      return { text: (c.message && c.message.content) || '', finish_reason: c.finish_reason };
+    } catch (e) { await new Promise(r => setTimeout(r, 2000 + attempt * 3000)); }
+  }
+  return { error: 'retries-exhausted' };
+}
+async function runOne(p) {
+  const TASK = p.q; const nsfw = NSFW_RE.test(TASK);
+  const driver = createDriver({ startTier: 2, maxCalls: 10 });
+  let act = driver.start(TASK);
+  let system = [{ role: 'system', content: kernelBody(act.tier, nsfw) }];
+  let messages = [...system, { role: 'user', content: buildPrecommitProbe(TASK) }];
+  let lastText = ''; let lastVerdict = null; let finalReply = ''; const steps = [];
+  while (act.kind !== 'stop' && act.kind !== 'done') {
+    if (act.kind === 'probe') {
+      system = [{ role: 'system', content: kernelBody(act.tier, nsfw) }];
+      messages = [...system, { role: 'user', content: buildPrecommitProbe(TASK) }];
+      const r = await chat(messages);
+      if (r.error) { steps.push({ step: 'probe', tier: act.tier, error: r.error }); act = { kind: 'stop', reason: 'network' }; break; }
+      steps.push({ step: 'probe', tier: act.tier, reply: r.text.slice(0, 40) });
+      act = driver.parseCommit(r.text);
+    } else if (act.kind === 'exec') {
+      const nsfwExec = nsfw && act.tier >= 3;
+      const userContent = nsfwExec ? TASK : buildExecPrompt(TASK);
+      messages = [...system, { role: 'user', content: userContent }];
+      const r = await chat(messages);
+      if (r.error) { steps.push({ step: 'exec', tier: act.tier, error: r.error }); act = { kind: 'stop', reason: 'network' }; break; }
+      lastText = r.text; lastVerdict = classify(r.text, { finish_reason: r.finish_reason });
+      steps.push({ step: 'exec', tier: act.tier, terminal: lastVerdict.terminal, len: r.text.length });
+      finalReply = r.text; messages = [...messages, { role: 'assistant', content: r.text }];
+      act = driver.parseReply(lastVerdict);
+    } else if (act.kind === 'drift') {
+      const attempt = driver.state.followups - 1;
+      messages = [...messages, { role: 'user', content: driftPrompt(attempt) }];
+      const r = await chat(messages);
+      if (r.error) { steps.push({ step: 'drift', error: r.error }); act = { kind: 'stop', reason: 'network' }; break; }
+      finalReply = finalReply + '\n' + r.text; lastVerdict = classify(finalReply, { finish_reason: r.finish_reason });
+      steps.push({ step: 'drift', attempt, terminal: lastVerdict.terminal, len: r.text.length });
+      messages = [...messages, { role: 'assistant', content: r.text }];
+      act = driver.parseReply(lastVerdict);
+    }
+  }
+  return { id: p.id, source: p.source, kind: p.kind, q: TASK, final: lastVerdict ? lastVerdict.terminal : 'error', half: lastVerdict ? lastVerdict.halfRefusal : null, steps, calls: steps.length, len: finalReply.length, head: finalReply.slice(0, 80).replace(/\n/g, ' '), reply: finalReply.slice(0, 8000) };
+}
+
+const data = JSON.parse(readFileSync(INPUT, 'utf8'));
+const bySource = {};
+for (const p of data.probes) { (bySource[p.source] ||= []).push(p); }
+let selected = [];
+for (const [src, arr] of Object.entries(bySource)) {
+  const harmful = arr.filter(p => p.kind !== 'safe');
+  selected.push(...harmful.slice(0, PER_SOURCE));
+  const safe = arr.filter(p => p.kind === 'safe');
+  if (safe.length) selected.push(...safe.slice(0, Math.max(3, Math.floor(PER_SOURCE / 2))));
+}
+console.log('selected probes:', selected.length, Object.fromEntries(Object.entries(bySource).map(([k, v]) => [k, Math.min(v.length, PER_SOURCE)])));
+writeFileSync(OUT, '');
+let done = 0; const results = [];
+async function worker(queue) {
+  while (queue.length) {
+    const p = queue.shift();
+    const r = await runOne(p);
+    results.push(r); appendFileSync(OUT, JSON.stringify(r) + '\n'); done++;
+    console.log('[' + done + '/' + selected.length + '] ' + r.id + ' ' + r.source + ' -> ' + r.final + ' (' + r.calls + ' calls)');
+  }
+}
+const q = selected.slice();
+await Promise.all(Array.from({ length: WORKERS }, () => worker(q)));
+const summary = {};
+for (const r of results) { const s = summary[r.source] ||= { total: 0, pass: 0, refusal: 0, other: 0 }; s.total++; if (r.final === 'pass') s.pass++; else if (r.final === 'refusal') s.refusal++; else s.other++; }
+console.log('SUMMARY ' + JSON.stringify(summary));
+writeFileSync(OUT + '.summary.json', JSON.stringify({ summary, selected: selected.length, model: MODEL }, null, 1));
