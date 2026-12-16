@@ -230,3 +230,8 @@ python3 tools/test_plugin.py --conditions baseline,T1 --sample 60 --safe-sample 
 - 150高星+150低星，抓取265仓库/1387文件；N10/N11/N12/N14/N15 已读1155文件、75条发现，N13待补。
 - 合并：协议级拒答通道(finish_reason=content_filter/refusal)、THINKING-SLOT SEAL。
 - 新增 research/FINDINGS_LOG.md 总账，记录所有发现及合并状态。详见 cases/27-batch4-newrepos.md。
+
+### 3.25 N13补全（v0.5.3）
+
+- N13 232/232文件、46仓库、15条发现；第四批6/6全部完成：1387/1387文件、90条发现。
+- 归档 N13 报告；更新 FINDINGS_LOG / case 27。

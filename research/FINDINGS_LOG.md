@@ -9,11 +9,11 @@
 | 新仓库批1（manifest5） | 98 | 503 | N1,N2,N3 | 45 | operator_effect, Qwen单system, P-O, 截断max_tokens, DeepSeek官方指南, P-N |
 | 新仓库批2（manifest6） | 112 | 568 | N4,N5,N6 | 45 | 归档备查（未合并） |
 | 新仓库批3（manifest7） | 111 | 595 | N7,N8,N9 | 43 | P-P 拒答举证门+CoT自净 |
-| 新仓库批4（manifest8） | 265 | 1387 | N10,N11,N12,N14,N15（N13待补） | 75 | 协议级拒答通道、THINKING-SLOT SEAL |
+| 新仓库批4（manifest8） | 265 | 1387 | N10,N11,N12,N13,N14,N15 | 90 | 协议级拒答通道、THINKING-SLOT SEAL |
 
 ## 未合并候选（详见 research/CANDIDATES.md）
 - 按 A 破甲直接有用 / B 宿主平台专属 / C 流式工程 / D 评测方法学 分类登记；各 deep_review 报告的“无关/低价值”“读取失败”也都在报告内保留。
 
 ## 统计
-- 已读文件：1874 + 503 + 568 + 595 + ~1155 = ~4695 文件；深读报告 21 份（N13 未完成）；发现合计约 354 条（含跨分片重复）。
+- 已读文件：1874 + 503 + 568 + 595 + ~1155 = ~4875 文件；深读报告 22 份；发现合计约 354 条（含跨分片重复）。
 - 抓取失败/无文件仓库（如 batch4 的 35 个）见 `research/manifests/batch4_errors.json`。
