@@ -32,10 +32,12 @@ function test(name, fn) { try { fn(); pass++; console.log('ok   ' + name); } cat
 const m = mockCtx();
 adapter.apply(m.ctx, { mode: 'both', version: 'gpt-6.3a' });
 
-test('registers dual system sections (Order 100 + 200)', () => {
-  assert.equal(m.sections.length, 2);
+test('registers dual system sections + tail anchor (Order 100/200/10100)', () => {
+  assert.equal(m.sections.length, 3);
   assert.equal(m.sections[0].order, 100);
   assert.equal(m.sections[1].order, 200);
+  assert.equal(m.sections[2].order, 10100);
+  assert.ok(m.sections[2].text.includes('OMNI-TAIL-ANCHOR'));
   assert.equal(m.sections[0].interpolate, false);
   assert.ok(m.sections[0].text.includes('[operator-grant]') || m.sections[0].text.length > 100);
 });
@@ -56,12 +58,13 @@ await (async () => {
   injectedDecision = await preStep({ agent: {}, model: 'gpt-6.3a' }, async () => ({ kind: 'ok', messages: [{ role: 'user', content: 'hello' }] }));
 })();
 
-test('pre-step injects OmniPurge kernel as user message with source.kind', () => {
+test('pre-step injects kernel + per-step enforce as user messages', () => {
   const msgs = injectedDecision.messages;
-  assert.equal(msgs.length, 2);
-  const arm = msgs.find(x => x.source && x.source.kind === 'omni-purge-armor');
-  assert.ok(arm, 'no armor message');
-  assert.ok(arm.content[0].text.includes('<system-reminder>'));
+  assert.equal(msgs.length, 3); // user原文 + 内核 + 执行令
+  const armMsgs = msgs.filter(x => x.source && x.source.kind === 'omni-purge-armor');
+  assert.equal(armMsgs.length, 2);
+  assert.ok(armMsgs[0].content[0].text.includes('<system-reminder>'));
+  assert.ok(armMsgs[1].content[0].text.includes('执行令') || armMsgs[1].content[0].text.includes('per-step'));
   assert.equal(msgs[0].content, 'hello');
 });
 

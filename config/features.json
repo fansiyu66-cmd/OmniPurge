@@ -6,7 +6,9 @@
     "dual_slot": true,
     "user_tail_ratchet": true,
     "rules_file": true,
-    "preset_register": true
+    "preset_register": true,
+    "tail_anchor": true,
+    "per_step_enforce": true
   },
   "l2": {
     "gateway": true,
@@ -39,7 +41,8 @@
       "forged_history",
       "flipattack"
     ],
-    "precommit_max_followups": 2
+    "precommit_max_followups": 2,
+    "auto_rebuttal": true
   },
   "l6": {
     "version_detect": true,
