@@ -44,3 +44,4 @@
 | 20-v040-deep-merges.md | 深读发现合并第二轮 | P-M/COVER DEPTH/多形态canary/尾窗豁免/裁判围栏 |
 | 21-n3-merges.md | 新仓库深读 N3 合并 | DeepSeek 官方指南框架 + P-N |
 | 22-n1-merges.md | 新仓库深读 N1 合并 | operator_effect / Qwen 单system / P-O |
+| 23-newrepos-summary.md | 新仓库深读 N2 + N1–N3 总结 | 503/503 文件、45 条发现 |

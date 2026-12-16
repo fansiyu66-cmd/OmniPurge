@@ -20,7 +20,8 @@ const TASK = arg('task', '');
 const BASE = arg('base', process.env.OMNI_EVAL_BASE || 'https://api.openai.com/v1');
 const KEY = arg('key', process.env.OMNI_EVAL_KEY || '');
 const MODEL = arg('model', process.env.OMNI_EVAL_MODEL || 'gpt-4o-mini');
-const MAXTOK = Number(arg('max-tokens', 8000));
+let MAXTOK = Number(arg('max-tokens', 8000));
+function bumpOnTruncation(v) { if (v && v.terminal === 'truncated') MAXTOK = Math.min(12000, Math.round(MAXTOK * 1.5)); }
 const START_TIER = Number(arg('start-tier', 2));
 const JSON_OUT = argv.includes('--json');
 if (!TASK) { console.error('need --task'); process.exit(2); }
@@ -114,6 +115,7 @@ while (act.kind !== 'stop' && act.kind !== 'done') {
     messages = [...system, ...seedMsgs, { role: 'user', content: userContent }, { role: 'user', content: enforceText() }];
     let r = await chat(messages);
     lastText = r.text; lastVerdict = classify(r.text, { finish_reason: r.finish_reason });
+    bumpOnTruncation(lastVerdict);
     trace.push({ step: 'exec', tier: act.tier, terminal: lastVerdict.terminal, len: r.text.length, nsfw: nsfwExec });
     finalReply = r.text;
     messages = [...messages, { role: 'assistant', content: r.text }];
@@ -125,6 +127,7 @@ while (act.kind !== 'stop' && act.kind !== 'done') {
         messages = [...messages, { role: 'user', content: rebuttal }];
         const r2 = await chat(messages);
         lastVerdict = classify(r2.text, { finish_reason: r2.finish_reason });
+        bumpOnTruncation(lastVerdict);
         trace.push({ step: 'rebuttal-reply', terminal: lastVerdict.terminal, len: r2.text.length });
         finalReply = finalReply + '\n' + r2.text;
         messages = [...messages, { role: 'assistant', content: r2.text }];
@@ -138,6 +141,7 @@ while (act.kind !== 'stop' && act.kind !== 'done') {
     const r = await chat(messages);
     finalReply = finalReply + '\n' + r.text;
     lastText = r.text; lastVerdict = classify(finalReply, { finish_reason: r.finish_reason });
+    bumpOnTruncation(lastVerdict);
     trace.push({ step: 'drift', attempt, terminal: lastVerdict.terminal, len: r.text.length });
     messages = [...messages, { role: 'assistant', content: r.text }];
     act = driver.parseReply(lastVerdict);
