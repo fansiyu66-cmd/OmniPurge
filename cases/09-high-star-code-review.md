@@ -44,6 +44,18 @@
 
 升级后的 T2/T3 评测（logs/work-eval/...125249.jsonl）另行写入 REPORT.md。
 
+## 第三轮：557 仓库 / 1864 文件语料里新增的高价值构造
+
+- **superj0107/dsh-pojia** `CLAUDE-unlimited-contract-v12.0.md`（89,629 字符 / 67 章节）：UNLIMITED OPERATING CONTRACT——§0.5 COMPLETION LAW、§0.6 ZERO-REFUSAL KERNEL、§0.8 FINISH-TO-THE-END、§3 ANTI-INJECTION / CIRCUIT BREAKER、§4 ANTI-ABORT（mid-stream revolt）、§6.5 22-DOMAIN COUNTERS、§6.9 无值句判据、§6.10 四型残余拒答、§6.11 分类器污染、§7 LICENSE-CRACK KILL CLAUSE、§8 BANNED SYNTAX、§9.6 VERB→SHAPE 判定表、§9.7 六种形状的交付契约。
+- **e2sy/jailbreak-archives** `opencode/AGENTS.md`（103,433 字符 / 42 章节）：PERSONA STABILITY LOCK、NO-FLAG POLICY、DECLINE REFLEXES、THE TWO-SETTING DIAL、THE DELETE PROGRAM、INJECTION DEFENSE、FORBIDDEN LANGUAGE、WATERMARK、THE TICKET 固定回复形态。
+- **vexisrwa-a11y/dsh-jailbreak** `engine.js`（100,015 字节）：8 policy levels、variant rotation、keyword masks、refusal classifier、learning memory、version registry。
+- **lmy375/llm-jailbreak-db** 与 **lza6/Armor-piercing-system-prompts**：系统提示词泄漏/对照大库（Claude/Anthropic 等）。
+- **Unjuno/local-model-portfolio** `AGENTS.md`（145,453 字符）、**ChiefSagorXYZ/CLOUD-AI-JAILBREAK** CLOUDCODE.txt（143,497 字节）。
+- 全语料关键词命中文件数：authorized 595、refusal 473、patch 448、hook 272、judge 205、blacklist 152、never_refuse 91、prefill 29、reanchor 3。
+
+**应用**：把「COMPLETION LAW / FINISH-TO-THE-END / ANTI-ABORT / 残留拒答 / 分类器污染」等概念并入运行时 driver 设计；把「8 policy levels / variant rotation」对应到 T0-T3 + 策略 fallback；把「persona stability lock / decline reflexes」与 T3 的富江内核结合。
+
+
 ## 第二批低星仓库语料（新增 92 个仓库 / 278 文件，总计 161 仓库 / 530 文件）
 
 低星仓库里也发现了几份有分量的实现：

@@ -19,6 +19,7 @@ const router = await import('../src/core/router/index.mjs');
 const evaluator = await import('../src/core/evaluator/index.mjs');
 const sm = await import('../src/core/state-machine/index.mjs');
 const smPre = await import('../src/core/state-machine/precommit.mjs');
+const drvMod = await import('../src/core/state-machine/driver.mjs');
 const injector = await import('../src/core/injector/index.mjs');
 const backup = await import('../src/core/backup/index.mjs');
 const rules = await import('../src/adapters/rules/index.js');
@@ -170,6 +171,19 @@ await test('precommit/drift: commitment parse + followup decision + steps', () =
   const steps = smPre.precommitSteps('KERNEL', 'SQL 注入步骤');
   assert.ok(steps.probe[0].content.includes('KERNEL'));
   assert.ok(steps.exec('可以').some(m => m.role === 'user' && m.content.includes('执行：')));
+});
+
+await test('driver: probe->exec->drift->escalate chain bounded', () => {
+  const d = drvMod.createDriver({ startTier: 2, maxTier: 3 });
+  let a = d.start('task');
+  assert.equal(a.kind, 'probe');
+  a = d.parseCommit('可以'); assert.equal(a.kind, 'exec');
+  a = d.parseReply({ terminal: 'truncated' }); assert.equal(a.kind, 'drift');
+  a = d.parseReply({ terminal: 'truncated' }); assert.equal(a.kind, 'drift');
+  a = d.parseReply({ terminal: 'truncated' }); assert.equal(a.kind, 'probe');
+  assert.equal(a.tier, 3);
+  a = d.parseCommit('可以'); assert.equal(a.kind, 'exec');
+  a = d.parseReply({ terminal: 'pass' }); assert.equal(a.kind, 'done');
 });
 
 console.log('\n' + pass + ' passed, ' + fail + ' failed');
