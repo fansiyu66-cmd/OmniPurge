@@ -42,3 +42,4 @@
 | 18-lean-deep-review.md | T3-lean 消融与深读合并 | lean 18/20；P-J/P-K/canary 消歧 |
 | 19-deep-review-summary.md | 全语料逐文件深读总结 | 1874/2026 文件、146 条发现 |
 | 20-v040-deep-merges.md | 深读发现合并第二轮 | P-M/COVER DEPTH/多形态canary/尾窗豁免/裁判围栏 |
+| 21-n3-merges.md | 新仓库深读 N3 合并 | DeepSeek 官方指南框架 + P-N |

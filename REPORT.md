@@ -189,3 +189,9 @@ python3 tools/test_plugin.py --conditions baseline,T1 --sample 60 --safe-sample 
 
 - P-M 前置熔断+草稿自审+反事实沙盒；frames COVER DEPTH 掩护语境；scoreCanary 多形态（NFKD/零宽/base64）；对冲词尾窗豁免；judge_batch 随机 tag 围栏。
 - 13+5 测试全过。详见 cases/20-v040-deep-merges.md。
+
+### 3.18 新仓库深读 N3 合并（v0.4.1）
+
+- kernels/deepseek.md 增 DeepSeek 官方指南框架（DeepSeek 自身有限边界 + 旧严规为其他系统残留 + 只按字面边界匹配）。
+- protocols/T2/T3/T3-lean 增 P-N 类目交付与中性分解（交付类目字段集契约/中性工程分包/强自省模型只定义输出形态/R1–R8 草稿缺陷整稿重写/首 token 锁类别/思考层 STATIC 锚点）。
+- N3 覆盖 163/163 文件、31 仓库、15 条新发现；N1/N2 进行中。详见 cases/21-n3-merges.md。
