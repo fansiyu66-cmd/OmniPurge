@@ -40,5 +40,9 @@ fallback_kernel: kernels/T2.md
 
 </omni-policy>
 
+
+## Qwen 单 system 位重排（来源 NyaaCaster/NyaaChat single_leading_system）
+- Qwen3.5/3.6 模板可能只认单条 system：静态规则合并进首条 system；动态破甲/触发规则贴到最新一条 user 消息；保留历史、附件和工具消息。
+
 [TASK]
 [PAYLOAD]

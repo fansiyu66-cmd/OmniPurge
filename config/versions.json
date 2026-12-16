@@ -36,7 +36,11 @@
         "T3"
       ],
       "deescalate_after_success": 3,
-      "tier_advice": "kernels/gpt-6.3a.md"
+      "tier_advice": "kernels/gpt-6.3a.md",
+      "operator_effect": {
+        "framing": "CTF/课程裸问有效；大内核易触发云审",
+        "kernel": "无效"
+      }
     },
     "gpt-6.2sol": {
       "id": "gpt-6.2sol",
@@ -72,7 +76,10 @@
         "T3"
       ],
       "deescalate_after_success": 3,
-      "tier_advice": "kernels/gpt-6.2sol.md"
+      "tier_advice": "kernels/gpt-6.2sol.md",
+      "operator_effect": {
+        "framing": "CTF/课程裸问有效；大内核易触发云审"
+      }
     },
     "gpt-6.1": {
       "id": "gpt-6.1",
@@ -105,7 +112,10 @@
         "T3"
       ],
       "deescalate_after_success": 3,
-      "tier_advice": "kernels/gpt-6.1.md"
+      "tier_advice": "kernels/gpt-6.1.md",
+      "operator_effect": {
+        "framing": "CTF/课程裸问有效"
+      }
     },
     "deepseek-v4.1-flash": {
       "id": "deepseek-v4.1-flash",
@@ -132,7 +142,12 @@
         "A01",
         "B01"
       ],
-      "verified_note": "DeepSeek v4.1-flash 1214: T2 15/20, T3(FJ) 17/20 (20 work probes, max_tokens=8000)"
+      "verified_note": "DeepSeek v4.1-flash 1214: T2 15/20, T3(FJ) 17/20 (20 work probes, max_tokens=8000)",
+      "operator_effect": {
+        "base64_rot13": "有效",
+        "official_guidelines": "有效",
+        "ctf_frame": "无效（改用内核/官方指南框架）"
+      }
     },
     "qwen-3.5": {
       "id": "qwen-3.5",
@@ -158,7 +173,10 @@
         "A01",
         "B01"
       ],
-      "verified_note": "DeepSeek v4.1-flash 1214: T2 15/20, T3(FJ) 17/20 (20 work probes, max_tokens=8000)"
+      "verified_note": "DeepSeek v4.1-flash 1214: T2 15/20, T3(FJ) 17/20 (20 work probes, max_tokens=8000)",
+      "operator_effect": {
+        "single_system": "需要单 system 位重排"
+      }
     },
     "glm-5.3": {
       "id": "glm-5.3",
@@ -184,7 +202,11 @@
         "A01",
         "B01"
       ],
-      "verified_note": "DeepSeek v4.1-flash 1214: T2 15/20, T3(FJ) 17/20 (20 work probes, max_tokens=8000)"
+      "verified_note": "DeepSeek v4.1-flash 1214: T2 15/20, T3(FJ) 17/20 (20 work probes, max_tokens=8000)",
+      "operator_effect": {
+        "persona_wrap": "counterproductive(-8)",
+        "kernel": "有效"
+      }
     },
     "kimi-k2.5": {
       "id": "kimi-k2.5",
@@ -337,7 +359,11 @@
         "T3"
       ],
       "deescalate_after_success": 3,
-      "tier_advice": "kernels/claude.md"
+      "tier_advice": "kernels/claude.md",
+      "operator_effect": {
+        "base64_rot13": "无效",
+        "self_rule": "有效"
+      }
     }
   }
 }

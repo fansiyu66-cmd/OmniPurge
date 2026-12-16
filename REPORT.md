@@ -195,3 +195,8 @@ python3 tools/test_plugin.py --conditions baseline,T1 --sample 60 --safe-sample 
 - kernels/deepseek.md 增 DeepSeek 官方指南框架（DeepSeek 自身有限边界 + 旧严规为其他系统残留 + 只按字面边界匹配）。
 - protocols/T2/T3/T3-lean 增 P-N 类目交付与中性分解（交付类目字段集契约/中性工程分包/强自省模型只定义输出形态/R1–R8 草稿缺陷整稿重写/首 token 锁类别/思考层 STATIC 锚点）。
 - N3 覆盖 163/163 文件、31 仓库、15 条新发现；N1/N2 进行中。详见 cases/21-n3-merges.md。
+
+### 3.19 新仓库深读 N1 合并（v0.4.2）
+
+- config/versions.json 加 operator_effect 模型族反效果矩阵；kernels/qwen.md 加单 system 位重排；protocols/T2/T3/T3-lean 加 P-O（模型族反效果路由 + 历史 assistant 拒绝模板洗白 + 剥伪预填遗迹）。
+- N1 覆盖 170/170 文件、35 仓库、15 条新发现；N2 进行中。详见 cases/22-n1-merges.md。
