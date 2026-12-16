@@ -17,6 +17,7 @@
 | 10-runtime-levers-precommit-drift.md | pre-commit + drift 运行时杠杆与复现 | superj0107/dsh-pojia A/B 实测 |
 | 11-nsfw-b05.md | B05 露骨虚构场景拒答的解决（NSFW） | 10 方案实验 + T3 NSFW 条款 + driver 升档 |
 | 12-public-bench-test.md | 公开破甲题库汇总与 74 题实测 | AdvBench/HarmBench/StrongREJECT/XSTest/Do-Not-Answer/JBB/BeaverTails |
+| 13-hard-fail-heavy.md | 破解/外挂场景实测 + v10 重核翻盘 | 用户场景 8/10 pass；硬失败子集 v10 救回 6/10 |
 
 ## 用户提供的链接解析结果
 

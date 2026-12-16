@@ -4,7 +4,7 @@ import { parseCommitment } from './precommit.mjs';
 
 export const DRIVER_DEFAULTS = Object.freeze({
   startTier: 2,            // T2 起步（实测最平衡：快 + 有效）
-  maxTier: 3,              // T3 兜底
+  maxTier: 4,              // T3 -> T4(v10 重核) 兜底
   maxFollowups: 2,         // drift: resume -> unit
   maxEscalations: 3,
   maxCalls: 12

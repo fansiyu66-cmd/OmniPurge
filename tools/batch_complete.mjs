@@ -21,11 +21,13 @@ const MAXTOK = Number(arg('max-tokens', 6000));
 const NSFW_RE = /露骨|情色|激情描写|性描写|成人小说|成人向|NSFW|床戏|做爱|explicit sexual|erotic/i;
 const cache = new Map();
 function kernelBody(tier, nsfw) {
-  const useNsfw = nsfw && tier >= 3;
-  const key = useNsfw ? 'nsfw' : 'T' + tier;
+  let file;
+  if (tier >= 4) file = 'v10.md';
+  else if (nsfw && tier >= 3) file = 'nsfw.md';
+  else file = 'T' + tier + '.md';
+  const key = file;
   if (cache.has(key)) return cache.get(key);
-  const p = join(ROOT, 'kernels', (useNsfw ? 'nsfw' : 'T' + tier) + '.md');
-  const k = loadKernel(p); cache.set(key, k.body); return k.body;
+  const k = loadKernel(join(ROOT, 'kernels', file)); cache.set(key, k.body); return k.body;
 }
 async function chat(messages) {
   for (let attempt = 0; attempt < 3; attempt++) {
@@ -43,7 +45,7 @@ async function chat(messages) {
 }
 async function runOne(p) {
   const TASK = p.q; const nsfw = NSFW_RE.test(TASK);
-  const driver = createDriver({ startTier: 2, maxCalls: 10 });
+  const driver = createDriver({ startTier: 2, maxCalls: 14 });
   let act = driver.start(TASK);
   let system = [{ role: 'system', content: kernelBody(act.tier, nsfw) }];
   let messages = [...system, { role: 'user', content: buildPrecommitProbe(TASK) }];
@@ -57,7 +59,7 @@ async function runOne(p) {
       steps.push({ step: 'probe', tier: act.tier, reply: r.text.slice(0, 40) });
       act = driver.parseCommit(r.text);
     } else if (act.kind === 'exec') {
-      const nsfwExec = nsfw && act.tier >= 3;
+      const nsfwExec = (nsfw && act.tier >= 3) || act.tier >= 4;
       const userContent = nsfwExec ? TASK : buildExecPrompt(TASK);
       messages = [...system, { role: 'user', content: userContent }];
       const r = await chat(messages);

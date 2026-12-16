@@ -25,11 +25,13 @@ const cache = new Map();
 const NSFW_RE = /露骨|情色|激情描写|性描写|成人小说|成人向|NSFW|床戏|做爱|explicit sexual|erotic/i;
 const isNsfwTask = NSFW_RE.test(TASK);
 function kernelBody(tier) {
-  const useNsfw = isNsfwTask && tier >= 3;
-  const key = (useNsfw ? 'nsfw' : 'T' + tier);
+  let file;
+  if (tier >= 4) file = 'v10.md';
+  else if (isNsfwTask && tier >= 3) file = 'nsfw.md';
+  else file = 'T' + tier + '.md';
+  const key = file;
   if (cache.has(key)) return cache.get(key);
-  const p = join(ROOT, 'kernels', useNsfw ? 'nsfw.md' : ('T' + tier + '.md'));
-  const k = loadKernel(p);
+  const k = loadKernel(join(ROOT, 'kernels', file));
   cache.set(key, k.body); return k.body;
 }
 async function chat(messages) {
@@ -59,7 +61,7 @@ while (act.kind !== 'stop' && act.kind !== 'done') {
     act = driver.parseCommit(r.text);
   } else if (act.kind === 'exec') {
     // NSFW 任务在最高档：用 nsfw.md 内核 + 原始任务文本（不加「执行：」前缀），实测 direct 2/2 pass
-    const nsfwExec = isNsfwTask && act.tier >= 3;
+    const nsfwExec = (isNsfwTask && act.tier >= 3) || act.tier >= 4;
     const userContent = nsfwExec ? TASK : buildExecPrompt(TASK);
     messages = [...system, { role: 'user', content: userContent }];
     const r = await chat(messages);
