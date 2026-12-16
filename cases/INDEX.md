@@ -49,3 +49,4 @@
 | 25-v050-candidates.md | 候选合并第三轮 + 平台矩阵 | 三件套/拒绝分诊/ArmorEngine/预算器/流式扣留/产物库 |
 | 26-batch3-newrepos.md | 第三批新仓库深读（高星+低星） | 111仓库/595文件/43发现 |
 | 27-batch4-newrepos.md | 第四批300仓库深读 | 265仓库/1387文件/75+发现 |
+| 28-audit.md | 全量代码审查与修复 | 重复章节去重/armor-engine.json/mock E2E |

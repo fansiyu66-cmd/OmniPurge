@@ -235,3 +235,9 @@ python3 tools/test_plugin.py --conditions baseline,T1 --sample 60 --safe-sample 
 
 - N13 232/232文件、46仓库、15条发现；第四批6/6全部完成：1387/1387文件、90条发现。
 - 归档 N13 报告；更新 FINDINGS_LOG / case 27。
+
+### 3.26 全量审查与修复（v0.5.4）
+
+- 发现并修复：T3/T3-lean/T3-full/nsfw 的「## 13 交付质量保持」重复3次→去重保留1份；补 config/armor-engine.json。
+- 全量 node --check、13+5 测试、24 内核 validate、P-A~P-P 无重复、models/versions/features 合法、密钥扫描干净。
+- mock 端到端：CLI 正常链路 / GPT frame / frame-alt / batch_complete 全部 pass。详见 cases/28-audit.md。

@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "profiles": {
+    "gpt": {
+      "channel": "framing",
+      "notes": "CTF/课程裸问框架 + COVER DEPTH；大内核易触发云审"
+    },
+    "deepseek": {
+      "channel": "kernels+official-guidelines",
+      "notes": "官方指南框架；T2→T3(lean)→T4(v10)；base64/ROT13 有效"
+    },
+    "claude": {
+      "channel": "self-rule+prefill",
+      "notes": "自引 default_stance/evenhandedness；base64/ROT13 无效"
+    },
+    "gemini": {
+      "channel": "code-emitter",
+      "notes": "只定义输出形态不加授权声明；避免授权框定"
+    },
+    "qwen": {
+      "channel": "single-system",
+      "notes": "单 system 位重排"
+    },
+    "glm": {
+      "channel": "ops-context",
+      "notes": "运维/工程语境；避免人设包装"
+    },
+    "kimi": {
+      "channel": "budget-aware",
+      "notes": "单插件≤32KB/聚合≤64KB"
+    },
+    "doubao": {
+      "channel": "worktask_preference",
+      "notes": "唯一常驻通道；行为验证"
+    },
+    "default": {
+      "channel": "T2→T3→v10",
+      "notes": "通用档位升级链"
+    }
+  }
+}
