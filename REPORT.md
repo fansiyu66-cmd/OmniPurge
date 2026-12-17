@@ -321,3 +321,7 @@ python3 tools/test_plugin.py --conditions baseline,T1 --sample 60 --safe-sample 
 ### 3.40 GPT/Codex专题4项合并（v0.8.0）
 
 - gateway 自动重试支持 Responses（JSON+SSE）；GPT-6.3 参数表入 versions.json；新增 solve-contract alt frame；docs/gpt-codex.md；mock 6/6、13+5 测试通过。详见 cases/42-gpt-merge.md。
+
+### 3.41 GPT第二轮6项合并（v0.9.0）
+
+- 参数护栏接线（max_completion_tokens/reasoning_effort=high）；Codex文档补全；3个新alt frames（requiem/jack/cvp）；decisions_judge工具；OMNI_CODEX_HEADERS；effort边界注记。详见 cases/43-gpt-round2-merge.md。

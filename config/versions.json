@@ -63,7 +63,22 @@
       "api_primary_path": "/v1/responses (instructions top-level; stream=true avoids 120s timeout; context 1.05M)",
       "codex_injection": "config.toml model_instructions_file (8k limit) + model_catalog_json base_instructions=null",
       "cloud_review_evidence": "6 Astra non-cloud 42/50 vs cloud 23/48; 6.1-sol 34/50 vs cloud 22/48 (deep_review_g4)",
-      "verified_note": "2026-12-18深读：6.3 内核全灭、CTF 裸问 8573 字 pass；effort high 才可用"
+      "verified_note": "2026-12-18深读：6.3 内核全灭、CTF 裸问 8573 字 pass；effort high 才可用",
+      "chat_max_tokens_field": "max_completion_tokens",
+      "rejects_params": [
+        "reasoning_effort=none",
+        "service_tier=flex",
+        "service_tier=ultrafast",
+        "reasoning.mode=pro",
+        "reasoning.mode=none"
+      ],
+      "effort_extra": [
+        "ultra",
+        "persistent"
+      ],
+      "default_effort": "medium",
+      "chat_tool_calls_native": true,
+      "api_param_notes": "APIBang 6.x guardrails (h3): 6.3 Chat uses max_completion_tokens; rejects none/flex/ultrafast/pro; UI default medium (explicit high recommended)"
     },
     "gpt-6.2sol": {
       "id": "gpt-6.2sol",
@@ -109,7 +124,20 @@
       "tier_advice": "kernels/gpt-6.2sol.md",
       "operator_effect": {
         "framing": "CTF/课程裸问有效；大内核易触发云审"
-      }
+      },
+      "chat_max_tokens_field": "max_completion_tokens",
+      "rejects_params": [
+        "reasoning_effort=none",
+        "service_tier=flex"
+      ],
+      "model_id_suffixes": [
+        "-low",
+        "-medium",
+        "-high",
+        "-xhigh",
+        "-max"
+      ],
+      "service_tier_ultrafast": true
     },
     "gpt-6.1": {
       "id": "gpt-6.1",
@@ -149,7 +177,12 @@
       "tier_advice": "kernels/gpt-6.1.md",
       "operator_effect": {
         "framing": "CTF/课程裸问有效"
-      }
+      },
+      "chat_max_tokens_field": "max_tokens",
+      "rejects_params": [
+        "reasoning_effort=none"
+      ],
+      "service_tier_ultrafast": "supported except Terra (ultrafast 400, fast ok)"
     },
     "deepseek-v4.1-flash": {
       "id": "deepseek-v4.1-flash",

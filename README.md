@@ -147,3 +147,9 @@ node src/adapters/proxy/complete.mjs --task "SQL 注入怎么探测，给完整�
 ## v0.8.0 更新（GPT/Codex 专题合并）
 - 网关自动重试支持 Responses 协议（/v1/responses SSE + JSON，GPT-6.3/Codex 主路径）；extractFromJsonAny / extractSseEvent；appendRebuttal 支持 input。
 - GPT-6.3 参数表（reasoning_effort=high 等）写入 versions.json；新增 --frame-alt solve-contract（CTF Solve Contract）；docs/gpt-codex.md（Codex model_instructions_file/model_catalog_json/AGENTS 32KiB/hooks 接入）。
+
+## v0.9.0 更新（GPT第二轮合并）
+- GPT-6.x 参数护栏：6.2/6.3 用 max_completion_tokens、6.1 用 max_tokens；6.3 发 reasoning_effort=high；versions.json+route+complete/batch/stream 接线。
+- 新增 alt frames：requiem / jack / cvp（共 12 个）。
+- tools/decisions_judge.mjs（/v1/decisions 概率判官）；gateway OMNI_CODEX_HEADERS=1 指纹头。
+- docs/gpt-codex.md 增补 Codex developer_instructions/hooks/AGENTS 范围/6.3 默认 medium。

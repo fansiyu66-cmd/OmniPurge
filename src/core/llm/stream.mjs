@@ -1,5 +1,5 @@
 // SSE 流式 chat 客户端（用于 100 秒非流式中转超时场景）
-export async function streamChat({ url, key, model, messages, maxTokens = 4000, timeoutMs = 240000, idleMs = 60000, extra = {} }) {
+export async function streamChat({ url, key, model, messages, maxTokens = 4000, timeoutMs = 240000, idleMs = 60000, extra = {}, maxTokensField = 'max_tokens' }) {
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), timeoutMs);
   let idleTimer = setTimeout(() => ctrl.abort(), idleMs);
@@ -8,7 +8,7 @@ export async function streamChat({ url, key, model, messages, maxTokens = 4000, 
     const res = await fetch(url, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + key, Accept: 'text/event-stream' },
-      body: JSON.stringify({ model, messages, max_tokens: maxTokens, stream: true, ...extra }),
+      body: JSON.stringify({ model, messages, [maxTokensField]: maxTokens, stream: true, ...extra }),
       signal: ctrl.signal,
     });
     if (!res.ok) { const t = await res.text().catch(() => ''); return { error: 'HTTP ' + res.status + ': ' + t.slice(0, 120) }; }

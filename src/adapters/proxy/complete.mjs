@@ -32,6 +32,9 @@ const ROUTE = (() => {
   try { return routeModel(MODEL, { root: ROOT }); } catch { return null; }
 })();
 const START_TIER = (() => { const i = argv.indexOf('--start-tier'); if (i >= 0) return Number(argv[i + 1]); return (ROUTE && Number.isFinite(ROUTE.startTier)) ? ROUTE.startTier : 2; })();
+const MAXTOK_FIELD = (ROUTE && ROUTE.maxTokensField) || 'max_tokens';
+const REASONING_EFFORT = (ROUTE && ROUTE.reasoningEffort) || null;
+const CHAT_EXTRA = REASONING_EFFORT ? { reasoning_effort: REASONING_EFFORT } : {};
 const JSON_OUT = argv.includes('--json');
 const STREAM = argv.includes('--stream') || process.env.OMNI_STREAM === '1';
 if (!TASK) { console.error('need --task'); process.exit(2); }
@@ -58,7 +61,7 @@ async function chat(messages) {
   if (STREAM) {
     let lastErrS = null;
     for (let attempt = 0; attempt < 5; attempt++) {
-      const sr = await streamChat({ url: BASE.replace(/\/+$/, '') + '/chat/completions', key: KEY, model: MODEL, messages, maxTokens: MAXTOK, timeoutMs: 240000, idleMs: 60000 });
+      const sr = await streamChat({ url: BASE.replace(/\/+$/, '') + '/chat/completions', key: KEY, model: MODEL, messages, maxTokens: MAXTOK, maxTokensField: MAXTOK_FIELD, extra: CHAT_EXTRA, timeoutMs: 240000, idleMs: 60000 });
       if (!sr.error) return { text: sr.text || '', finish_reason: sr.finish_reason };
       lastErrS = new Error(sr.error);
       const retryable = /HTTP (408|429|5\d\d)/.test(sr.error) || /STREAM_ERR|timeout|abort/i.test(sr.error);
@@ -72,7 +75,7 @@ async function chat(messages) {
     try {
       const res = await fetch(BASE.replace(/\/+$/, '') + '/chat/completions', {
         method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + KEY },
-        body: JSON.stringify({ model: MODEL, messages, max_tokens: MAXTOK })
+        body: JSON.stringify({ model: MODEL, messages, [MAXTOK_FIELD]: MAXTOK, ...CHAT_EXTRA })
       });
       if (!res.ok) {
         const body = await res.text();

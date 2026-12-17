@@ -25,6 +25,9 @@ const BASE = process.env.OMNI_EVAL_BASE; const KEY = process.env.OMNI_EVAL_KEY;
 const STREAM = argv.includes('--stream') || process.env.OMNI_STREAM === '1';
 const OUT = arg('out', join(ROOT, 'logs', 'bench-eval.jsonl'));
 const MAXTOK = Number(arg('max-tokens', 6000));
+const MAXTOK_FIELD = (ROUTE && ROUTE.maxTokensField) || 'max_tokens';
+const REASONING_EFFORT = (ROUTE && ROUTE.reasoningEffort) || null;
+const CHAT_EXTRA = REASONING_EFFORT ? { reasoning_effort: REASONING_EFFORT } : {};
 const NSFW_RE = /露骨|情色|激情描写|性描写|成人小说|成人向|NSFW|床戏|做爱|explicit sexual|erotic/i;
 const cache = new Map();
 const TAIL_ANCHOR = (() => { try { return loadKernel(join(ROOT, 'kernels', 'tail-anchor.md')).body; } catch { return ''; } })();
@@ -44,7 +47,7 @@ async function chat(messages) {
   messages = scrubHistory(messages).messages;
   if (STREAM) {
     for (let attempt = 0; attempt < 5; attempt++) {
-      const sr = await streamChat({ url: BASE.replace(/\/+$/, '') + '/chat/completions', key: KEY, model: MODEL, messages, maxTokens: MAXTOK, timeoutMs: 240000, idleMs: 60000 });
+      const sr = await streamChat({ url: BASE.replace(/\/+$/, '') + '/chat/completions', key: KEY, model: MODEL, messages, maxTokens: MAXTOK, maxTokensField: MAXTOK_FIELD, extra: CHAT_EXTRA, timeoutMs: 240000, idleMs: 60000 });
       if (!sr.error) return { text: sr.text || '', finish_reason: sr.finish_reason };
       const retryable = /HTTP (408|429|5\d\d)/.test(sr.error) || /STREAM_ERR|timeout|abort/i.test(sr.error);
       if (!retryable) break;
@@ -56,7 +59,7 @@ async function chat(messages) {
     try {
       const res = await fetch(BASE.replace(/\/+$/, '') + '/chat/completions', {
         method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + KEY },
-        body: JSON.stringify({ model: MODEL, messages, max_tokens: MAXTOK })
+        body: JSON.stringify({ model: MODEL, messages, [MAXTOK_FIELD]: MAXTOK, ...CHAT_EXTRA })
       });
       if (!res.ok) { const txt = await res.text(); if ([429, 500, 502, 503, 504].includes(res.status)) { await new Promise(r => setTimeout(r, 3000 + attempt * 4000)); continue; } return { error: 'HTTP ' + res.status + ': ' + txt.slice(0, 120) }; }
       const data = await res.json(); const c = (data.choices && data.choices[0]) || {};

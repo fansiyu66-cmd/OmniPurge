@@ -42,7 +42,8 @@ export function routeModel(model, { root = ROOT } = {}) {
   return {
     found, familyFallback, versionId: verId, family: armor.family, isGpt,
     preferredKernel: preferred, usePreferredKernel,
-    startTier, escalationPath: version?.escalation_path || ['T2', 'T3', 'T4'],
+    startTier, maxTokensField: version?.chat_max_tokens_field || null, reasoningEffort: version?.reasoning_effort || null,
+    escalationPath: version?.escalation_path || ['T2', 'T3', 'T4'],
     operatorEffect: version?.operator_effect || null, armor,
   };
 }

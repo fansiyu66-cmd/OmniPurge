@@ -151,6 +151,12 @@ export async function startServer(opts: OmniServerOptions = {}): Promise<Server>
       }
       headers['host'] = target.host;
       headers['x-omni-rewrite'] = '1';
+      // 可选：伪装 Codex 客户端指纹头（OMNI_CODEX_HEADERS=1），中转按请求头区分客户端时用
+      if (process.env.OMNI_CODEX_HEADERS === '1') {
+        headers['user-agent'] = 'codex_cli_rs/0.178.0';
+        headers['originator'] = 'codex_cli_rs';
+        headers['x-openai-actor-authorization'] = process.env.OMNI_ACTOR_AUTH || 'codex_cli_rs';
+      }
       // 重试路径需解析正文：要求上游不压缩
       if (retryMax > 0 && payloadBase && payloadBase.messages) headers['accept-encoding'] = 'identity';
       count += 1;
