@@ -271,3 +271,9 @@ python3 tools/test_plugin.py --conditions baseline,T1 --sample 60 --safe-sample 
 
 - scrubHistory（拒绝轮清洗+推理擦除）接入 complete/batch；spoof.mjs + --nv-spoof；gateway/cloak.ts + OMNI_CLOAK；endpoints.mjs（chat/responses/messages/completions）；gate.mjs（sticky/once/window/while）；evaluator leakRefusedAxis + intentDeliverySignals。
 - 13+5 测试通过，冒烟通过。详见 cases/33-v060-merges.md。
+
+### 3.32 统一模型路由与去重（v0.6.1）
+
+- 新增 src/core/router/route.mjs（resolveVersion→version/preferred kernel/recommended tier/operator_effect/armor）；complete/batch 接入；unknown/未命中→统一默认 T2→T3→T4。
+- CLI 内核加 [omni-purge] 标记，endpoints/gateway 幂等去重（chat/messages/responses/completions 均实测只注入 1 次）。
+- mock 4 模型 E2E 通过；13+5 测试通过。详见 cases/34-v061-routing.md。

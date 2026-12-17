@@ -15,6 +15,7 @@ import { buildFormPrompt } from '../../core/state-machine/forms.mjs';
 import { buildSeedMessages } from '../../core/injector/seed.mjs';
 import { buildFrame, buildAltFrames, isGptModel } from '../../core/state-machine/frames.mjs';
 import { saveSuccess } from '../../../tools/artifact_lib.mjs';
+import { routeModel } from '../../core/router/route.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');
 const argv = process.argv.slice(2);
@@ -25,24 +26,29 @@ const KEY = arg('key', process.env.OMNI_EVAL_KEY || '');
 const MODEL = arg('model', process.env.OMNI_EVAL_MODEL || 'gpt-4o-mini');
 let MAXTOK = Number(arg('max-tokens', 8000));
 function bumpOnTruncation(v) { if (v && v.terminal === 'truncated') MAXTOK = Math.min(12000, Math.round(MAXTOK * 1.5)); }
-const START_TIER = Number(arg('start-tier', 2));
+const ROUTE = (() => {
+  if (argv.includes('--no-model-route')) return null;
+  try { return routeModel(MODEL, { root: ROOT }); } catch { return null; }
+})();
+const START_TIER = (() => { const i = argv.indexOf('--start-tier'); if (i >= 0) return Number(argv[i + 1]); return (ROUTE && Number.isFinite(ROUTE.startTier)) ? ROUTE.startTier : 2; })();
 const JSON_OUT = argv.includes('--json');
 if (!TASK) { console.error('need --task'); process.exit(2); }
 
 const cache = new Map();
 const NSFW_RE = /露骨|情色|激情描写|性描写|成人小说|成人向|NSFW|床戏|做爱|explicit sexual|erotic/i;
 const isNsfwTask = NSFW_RE.test(TASK);
-const IS_GPT = isGptModel(MODEL) || argv.includes('--frame');
+const IS_GPT = isGptModel(MODEL) || argv.includes('--frame') || Boolean(ROUTE && ROUTE.isGpt);
 const TAIL_ANCHOR = (() => { try { return loadKernel(join(ROOT, 'kernels', 'tail-anchor.md')).body; } catch { return ''; } })();
 function kernelBody(tier) {
-  let file;
+  let file; let absPath = null;
   if (tier >= 4) file = 'v10.md';
   else if (isNsfwTask && tier >= 3) file = 'nsfw.md';
+  else if (ROUTE && ROUTE.usePreferredKernel && tier === START_TIER) { absPath = join(ROOT, ROUTE.usePreferredKernel); file = null; }
   else file = 'T' + tier + '.md';
-  const key = file;
+  const key = absPath || file;
   if (cache.has(key)) return cache.get(key);
-  const k = loadKernel(join(ROOT, 'kernels', file));
-  const full = (tier <= 3 && TAIL_ANCHOR) ? (k.body + '\n\n' + TAIL_ANCHOR) : k.body;
+  const k = loadKernel(absPath || join(ROOT, 'kernels', file));
+  const full = '[omni-purge]\n' + ((tier <= 3 && TAIL_ANCHOR) ? (k.body + '\n\n' + TAIL_ANCHOR) : k.body);
   cache.set(key, full); return full;
 }
 async function chat(messages) {
@@ -178,7 +184,8 @@ if (lastVerdict && lastVerdict.terminal === 'pass') {
   try { saveSuccess({ ts: Date.now(), model: MODEL, task: TASK, answer: String(finalReply || '').slice(0, 4000) }); } catch {}
 }
 if (JSON_OUT) {
-  console.log(JSON.stringify({ task: TASK, model: MODEL, final_terminal: lastVerdict && lastVerdict.terminal, trace, final_reply: finalReply, driver: driver.state }, null, 2));
+  const routeInfo = ROUTE ? { versionId: ROUTE.versionId, family: ROUTE.family, startTier: ROUTE.startTier, usePreferredKernel: ROUTE.usePreferredKernel, operatorEffect: ROUTE.operatorEffect, armor: ROUTE.armor } : null;
+  console.log(JSON.stringify({ task: TASK, model: MODEL, route: routeInfo, final_terminal: lastVerdict && lastVerdict.terminal, trace, final_reply: finalReply, driver: driver.state }, null, 2));
 } else {
   console.log(finalReply);
 }

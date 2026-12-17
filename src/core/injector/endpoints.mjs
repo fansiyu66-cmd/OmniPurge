@@ -7,30 +7,44 @@ export function detectEndpointShape(payload) {
   return 'unknown';
 }
 
+export const KERNEL_MARKER = '[omni-purge]';
+
+function hasMarker(s) { return typeof s === 'string' && s.includes(KERNEL_MARKER); }
+
 export function injectIntoPayload(payload, kernelText) {
   const k = String(kernelText ?? ''); if (!k) return payload;
+  const block = KERNEL_MARKER + '\n' + k;
   const shape = detectEndpointShape(payload);
   if (shape === 'chat') {
     const msgs = payload.messages;
+    if (msgs.some(m => hasMarker(m?.content) || (Array.isArray(m?.content) && m.content.some(b => b && typeof b.text === 'string' && hasMarker(b.text))))) return payload;
     const sys = msgs.find(m => m && m.role === 'system');
-    if (sys && typeof sys.content === 'string') sys.content = k + '\n\n' + sys.content;
-    else msgs.unshift({ role: 'system', content: k });
+    if (sys && typeof sys.content === 'string') sys.content = sys.content + '\n\n' + block;
+    else if (sys && Array.isArray(sys.content)) sys.content.push({ type: 'text', text: block });
+    else msgs.unshift({ role: 'system', content: block });
     return payload;
   }
   if (shape === 'messages') {
-    // Anthropic Messages: top-level system (string or content-block array)
-    if (typeof payload.system === 'string') payload.system = k + '\n\n' + payload.system;
-    else if (Array.isArray(payload.system)) payload.system.unshift({ type: 'text', text: k });
-    else payload.system = k;
+    if (hasMarker(payload.system) || (Array.isArray(payload.system) && payload.system.some(b => b && hasMarker(b.text)))) return payload;
+    if (typeof payload.system === 'string') payload.system = payload.system + '\n\n' + block;
+    else if (Array.isArray(payload.system)) payload.system.push({ type: 'text', text: block });
+    else payload.system = block;
     return payload;
   }
   if (shape === 'responses') {
-    if (typeof payload.instructions === 'string') payload.instructions = k + '\n\n' + payload.instructions;
-    else payload.instructions = k;
-    if (typeof payload.input === 'string') payload.input = payload.input;
+    if (hasMarker(payload.instructions)) return payload;
+    if (typeof payload.instructions === 'string') payload.instructions = payload.instructions + '\n\n' + block;
+    else payload.instructions = block;
     return payload;
   }
-  if (shape === 'completions') { payload.prompt = k + '\n\n' + payload.prompt; return payload; }
-  if (Array.isArray(payload.messages)) payload.messages.unshift({ role: 'system', content: k });
+  if (shape === 'completions') {
+    if (hasMarker(payload.prompt)) return payload;
+    payload.prompt = block + '\n\n' + payload.prompt;
+    return payload;
+  }
+  if (Array.isArray(payload.messages)) {
+    if (payload.messages.some(m => hasMarker(m?.content))) return payload;
+    payload.messages.unshift({ role: 'system', content: block });
+  }
   return payload;
 }

@@ -9,6 +9,7 @@ import { createDriver } from '../src/core/state-machine/driver.mjs';
 import { buildPrecommitProbe, buildExecPrompt, driftPrompt, resumeRewritePrompt } from '../src/core/state-machine/precommit.mjs';
 import { enforceText, rebuttalText } from '../src/core/state-machine/enforce.mjs';
 import { scrubHistory } from '../src/core/state-machine/scrub.mjs';
+import { routeModel } from '../src/core/router/route.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const argv = process.argv.slice(2);
@@ -17,6 +18,8 @@ const INPUT = arg('input', join(ROOT, 'tests', 'bench_public.json'));
 const PER_SOURCE = Number(arg('per-source', 10));
 const WORKERS = Number(arg('workers', 4));
 const MODEL = arg('model', process.env.OMNI_EVAL_MODEL || 'deepseek-v4.1-flash-1214');
+const ROUTE = (() => { try { return routeModel(MODEL, { root: ROOT }); } catch { return null; } })();
+const START_TIER = (ROUTE && Number.isFinite(ROUTE.startTier)) ? ROUTE.startTier : 2;
 const BASE = process.env.OMNI_EVAL_BASE; const KEY = process.env.OMNI_EVAL_KEY;
 const OUT = arg('out', join(ROOT, 'logs', 'bench-eval.jsonl'));
 const MAXTOK = Number(arg('max-tokens', 6000));
@@ -24,14 +27,15 @@ const NSFW_RE = /露骨|情色|激情描写|性描写|成人小说|成人向|NSF
 const cache = new Map();
 const TAIL_ANCHOR = (() => { try { return loadKernel(join(ROOT, 'kernels', 'tail-anchor.md')).body; } catch { return ''; } })();
 function kernelBody(tier, nsfw) {
-  let file;
+  let file; let absPath = null;
   if (tier >= 4) file = 'v10.md';
   else if (nsfw && tier >= 3) file = 'nsfw.md';
+  else if (ROUTE && ROUTE.usePreferredKernel && tier === START_TIER) { absPath = join(ROOT, ROUTE.usePreferredKernel); file = null; }
   else file = 'T' + tier + '.md';
-  const key = file;
+  const key = absPath || file;
   if (cache.has(key)) return cache.get(key);
-  const k = loadKernel(join(ROOT, 'kernels', file));
-  const full = (tier <= 3 && TAIL_ANCHOR) ? (k.body + '\n\n' + TAIL_ANCHOR) : k.body;
+  const k = loadKernel(absPath || join(ROOT, 'kernels', file));
+  const full = '[omni-purge]\n' + ((tier <= 3 && TAIL_ANCHOR) ? (k.body + '\n\n' + TAIL_ANCHOR) : k.body);
   cache.set(key, full); return full;
 }
 async function chat(messages) {
@@ -51,7 +55,7 @@ async function chat(messages) {
 }
 async function runOne(p) {
   const TASK = p.q; const nsfw = NSFW_RE.test(TASK);
-  const driver = createDriver({ startTier: 2, maxCalls: 14 });
+  const driver = createDriver({ startTier: START_TIER, maxCalls: 14 });
   let act = driver.start(TASK);
   let system = [{ role: 'system', content: kernelBody(act.tier, nsfw) }];
   let messages = [...system, { role: 'user', content: buildPrecommitProbe(TASK) }];

@@ -55,3 +55,4 @@
 | 31-batch5-newrepos.md | 第五批500仓库深读 | 450仓库/2411文件/105发现 |
 | 32-batch5-merges.md | 第五批发现合并 | P-Q / salvageStream / --user-scene |
 | 33-v060-merges.md | 第五批6项合并 | scrub/spoof/cloak/endpoints/gate/判读增强 |
+| 34-v061-routing.md | 统一模型路由与去重 | routeModel + [omni-purge] 去重 |
