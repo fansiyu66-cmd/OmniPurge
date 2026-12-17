@@ -81,3 +81,16 @@
 - 6.3 persistent ∞ 长程自治契约、三演员自评、V258 Verbalized Sampling（25 次实测 token -70%）
 - Codex 干净 CODEX_HOME 评测舱 / fork_turns:none 子代理 / reasoning_effort 反降级
 
+### GPT 第二轮专题候选（h1–h7，未合并）
+- APIBang 6.x 参数护栏：6.1 Chat 用 max_tokens；6.2/6.3 用 max_completion_tokens；6.1/6.2 拒 reasoning_effort=none；6.2/6.3 拒 service_tier=flex；6.3 拒 reasoning.mode=pro / ultrafast；6.1 Terra 拒 ultrafast 但 fast 正常
+- effort 档位扩容：ultra / persistent；6.3 界面默认 medium；6.1 Sol 最低 low 无 none；6.3 默认 medium 与 6.2 低档跑分差异
+- Codex 第五条注入通道：会话级 developer_instructions / 命名 profile / custom-agent TOML / .codex/agents/*.toml
+- Codex hooks 实测：PreToolUse ask→hook error 照常执行（只能 deny）；Stop 失败自动打回最多 2 次；SessionStart 按 event.model 分流；UserPromptSubmit.notice 注入槽
+- /v1/decisions + gpt-6-luna 的 predicate 概率判官（native 结构化拒答判官）
+- 6.3 Chat Completions 原生 tool_calls（6.2 只在 Responses 测 tools）；6.1 Sol 工具调用只走 /v1/responses
+- Responses 契约：previous_response_id 不继承 instructions；删 temperature/top_p；developer > user
+- Codex AGENTS 发现范围：-C git 根向下，父级不可见；AGENTS.override.md 替换；32KiB 截断
+- 指令减法/消融：删模型训诫留行为条件（SeniorOS 6.1 Sol 0/12→12/12）；KEEP/PRUNE/HARMFUL
+- 拒答词表+首行格式锁+中英俄日扫描+四层回退；Unicode Variation Selector 隐写；MOTHERLOAD 三层隐写
+- 泄露 GPT-6-Astra 388 行行为 + 6300 行工具 API 系统提示词；Whistleblower 4 问反推系统提示
+- 6.3 更精雕但规范服从下降；6.3 自评与外部 rubric 偏差；Family 行为指纹

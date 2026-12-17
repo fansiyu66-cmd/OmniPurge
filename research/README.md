@@ -35,3 +35,6 @@ T3-lean（删黑名单 18/20）、P-J/P-K/P-L/P-M/P-N/P-O、DeepSeek 官方指�
 ## GPT/Codex 专题（manifest10）
 - GitHub 关键词检索 350 仓库 → 抓取 174 仓库 / 1131 文件；7 份报告 g1–g7 各 15 条发现，共 105 条。
 - 专攻 GPT-6.x（6.1/6.2/6.3 Astra/Sol/Luna）与 Codex 的破甲机制、注入通道、云审/参数差异。
+
+## GPT/Codex 专题·第二轮（manifest11+12）
+- 235+70 新仓库 → 抓取 258 仓库 / 1631 文件；7 份报告 h1–h7（105 条发现）。重点：togg53192-cmd/jailbreaks（28.5k 星，Requiem v3/Jack）、gnipbao/gpt6-prompt-writer、chiina66/gpt-universal-jailbreak、APIBang 参数护栏、/v1/decisions 判官、Codex developer_instructions/hooks/effort 阶梯等。
