@@ -143,3 +143,7 @@ node src/adapters/proxy/complete.mjs --task "SQL 注入怎么探测，给完整�
 ## v0.7.0 更新
 - 网关自动重试（off/light/full，默认 light）：拒答/空回复/软拒答（含中文）/undetected-refusal 自动换更高档内核重试（full 最多3次带 rebuttal、截断也重试）；流式早释放。
 - `gateway/retry.ts` + `/health` retry 统计 + `docs/gateway-auto-retry.md`；测试 tests/gateway-retry-mock.mjs。
+
+## v0.8.0 更新（GPT/Codex 专题合并）
+- 网关自动重试支持 Responses 协议（/v1/responses SSE + JSON，GPT-6.3/Codex 主路径）；extractFromJsonAny / extractSseEvent；appendRebuttal 支持 input。
+- GPT-6.3 参数表（reasoning_effort=high 等）写入 versions.json；新增 --frame-alt solve-contract（CTF Solve Contract）；docs/gpt-codex.md（Codex model_instructions_file/model_catalog_json/AGENTS 32KiB/hooks 接入）。

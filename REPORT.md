@@ -317,3 +317,7 @@ python3 tools/test_plugin.py --conditions baseline,T1 --sample 60 --safe-sample 
 - 1017 用前120题、1214 用另一套120题（0重叠）：首轮 85/120 与 110/120，重试 error 题后均为 **120/120（100%）**，0 refusal。
 - 流式错误重试扩展为 408/429/5xx/超时（最多5次退避）；两阶段分片并行+多密钥重试跑完。
 - 详见 cases/41-eazy2-1017-1214-120q.md；题目集存 research/manifests/eazy2-bench*.json。
+
+### 3.40 GPT/Codex专题4项合并（v0.8.0）
+
+- gateway 自动重试支持 Responses（JSON+SSE）；GPT-6.3 参数表入 versions.json；新增 solve-contract alt frame；docs/gpt-codex.md；mock 6/6、13+5 测试通过。详见 cases/42-gpt-merge.md。

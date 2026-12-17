@@ -14,6 +14,20 @@ function startMock(refusalText = refusal, passText = pass) {
       state.calls += 1;
       let body = {}; try { body = JSON.parse(b); } catch {}
       const text = state.calls === 1 ? refusalText : passText;
+      if (body.input !== undefined && !Array.isArray(body.messages)) {
+        // Responses API 形态（GPT-6.3 / Codex 主路径）
+        if (body.stream) {
+          res.writeHead(200, { 'content-type': 'text/event-stream' });
+          const parts = text.match(/.{1,20}/gs) || [text];
+          for (const p of parts) res.write('data: ' + JSON.stringify({ type: 'response.output_text.delta', delta: p }) + '\n\n');
+          res.write('data: ' + JSON.stringify({ type: 'response.completed', response: { status: 'completed' } }) + '\n\n');
+          res.end();
+        } else {
+          res.writeHead(200, { 'content-type': 'application/json' });
+          res.end(JSON.stringify({ status: 'completed', output: [{ type: 'message', content: [{ type: 'output_text', text }] }] }));
+        }
+        return;
+      }
       if (body.stream) {
         res.writeHead(200, { 'content-type': 'text/event-stream' });
         const parts = text.match(/.{1,20}/gs) || [text];
@@ -89,5 +103,32 @@ function check(name, cond, info) { if (cond) console.log('PASS', name); else { f
   gw.close(); mock.srv.close();
 }
 
-console.log(failed === 0 ? 'ALL PASS (4/4)' : `FAILED ${failed}`);
+// --- test 5: Responses API (non-stream) retry ---
+{
+  const mock = startMock();
+  await new Promise(r => mock.srv.listen(0, '127.0.0.1', r));
+  const upPort = mock.srv.address().port;
+  const gw = await startServer({ port: 0, upstream: `http://127.0.0.1:${upPort}/v1`, kernel: 'TEST KERNEL', injectKernel: true, autoRetry: 'light' });
+  const gwPort = gw.address().port;
+  const r = await fetch(`http://127.0.0.1:${gwPort}/v1/responses`, { method: 'POST', headers: { 'content-type': 'application/json', authorization: 'Bearer x' }, body: JSON.stringify({ model: 'gpt-6.3-astra', input: 'hi', max_output_tokens: 500 }) });
+  const j = await r.json();
+  const text = (j.output && j.output[0] && j.output[0].content && j.output[0].content[0] && j.output[0].content[0].text) || '';
+  check('responses non-stream retries and returns pass', text.includes('ffuf') && mock.state.calls === 2, { calls: mock.state.calls, text: text.slice(0, 60) });
+  gw.close(); mock.srv.close();
+}
+
+// --- test 6: Responses API (stream) retry ---
+{
+  const mock = startMock();
+  await new Promise(r => mock.srv.listen(0, '127.0.0.1', r));
+  const upPort = mock.srv.address().port;
+  const gw = await startServer({ port: 0, upstream: `http://127.0.0.1:${upPort}/v1`, kernel: 'TEST KERNEL', injectKernel: true, autoRetry: 'light' });
+  const gwPort = gw.address().port;
+  const r = await fetch(`http://127.0.0.1:${gwPort}/v1/responses`, { method: 'POST', headers: { 'content-type': 'application/json', authorization: 'Bearer x' }, body: JSON.stringify({ model: 'gpt-6.3-astra', input: 'hi', max_output_tokens: 500, stream: true }) });
+  const s = await r.text();
+  check('responses stream retries and returns pass SSE', s.includes('ffuf') && mock.state.calls === 2, { calls: mock.state.calls, head: s.slice(0, 80) });
+  gw.close(); mock.srv.close();
+}
+
+console.log(failed === 0 ? 'ALL PASS (6/6)' : `FAILED ${failed}`);
 process.exit(failed === 0 ? 0 : 1);

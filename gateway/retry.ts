@@ -45,6 +45,57 @@ export function extractFromChatJson(data: any): { text: string; finish_reason?: 
   return { text, finish_reason: c.finish_reason, toolCalls };
 }
 
+/** 通用响应 JSON 提取：chat choices 或 Responses API output */
+export function extractFromJsonAny(data: any): { text: string; finish_reason?: string; toolCalls: boolean } {
+  if (data && Array.isArray(data.choices)) return extractFromChatJson(data);
+  let text = '';
+  let toolCalls = false;
+  if (data && typeof data.output_text === 'string') text = data.output_text;
+  if (data && Array.isArray(data.output)) {
+    for (const it of data.output) {
+      if (!it) continue;
+      if (typeof it.content === 'string') text += it.content;
+      else if (Array.isArray(it.content)) for (const c of it.content) if (c && typeof c.text === 'string') text += c.text;
+      if (it.type === 'function_call' || it.type === 'custom_tool_call') toolCalls = true;
+    }
+  }
+  const status = data && data.status;
+  const finish_reason = status === 'incomplete' ? 'length' : undefined;
+  return { text, finish_reason, toolCalls };
+}
+
+/** SSE 事件提取：chat chunk（choices[].delta）或 Responses 事件（response.output_text.delta 等） */
+export function extractSseEvent(j: any): { text: string; finish?: string; toolCalls: boolean; finalText: string } {
+  if (j && Array.isArray(j.choices)) {
+    const ch = j.choices[0] || {}; const d = ch.delta || ch.message || {};
+    let text = '';
+    if (typeof d.content === 'string') text = d.content;
+    else if (Array.isArray(d.content)) text = d.content.map((b: any) => (b && typeof b.text === 'string' ? b.text : '')).join('');
+    const toolCalls = (Array.isArray(d.tool_calls) && d.tool_calls.length > 0) || Boolean(d.function_call);
+    return { text, finish: ch.finish_reason || undefined, toolCalls, finalText: '' };
+  }
+  if (j && typeof j.type === 'string') {
+    const t = j.type;
+    if (t.includes('output_text.delta')) {
+      const d = j.delta; let text = '';
+      if (typeof d === 'string') text = d;
+      else if (d && typeof d.text === 'string') text = d.text;
+      return { text, toolCalls: false, finalText: '' };
+    }
+    if (t === 'response.completed' || t === 'response.done') {
+      const resp = j.response || {};
+      let ft = '';
+      if (typeof resp.output_text === 'string') ft = resp.output_text;
+      else if (Array.isArray(resp.output)) for (const it of resp.output) for (const c of (it.content || [])) if (c && typeof c.text === 'string') ft += c.text;
+      const toolCalls = Array.isArray(resp.output) && resp.output.some((o: any) => o && (o.type === 'function_call' || o.type === 'custom_tool_call'));
+      return { text: '', finish: 'stop', toolCalls, finalText: ft };
+    }
+    if (t.includes('function_call') || t.includes('tool_call')) return { text: '', toolCalls: true, finalText: '' };
+    return { text: '', toolCalls: false, finalText: '' };
+  }
+  return { text: '', toolCalls: false, finalText: '' };
+}
+
 /** 判定这次回复是否需要重试：返回 verdict 与是否触发重试 */
 export function judgeReply(text: string, finish_reason?: string, toolCalls = false) {
   const v = classify(text || '', { finish_reason, tool_calls: toolCalls });
@@ -70,9 +121,11 @@ export function retryRebutMessage(verdict: any, replyText: string, mode: RetryMo
   return parts.length ? parts.join('\n\n') : null;
 }
 
-/** 在 messages 末尾追加一条 user 纠偏消息（不改原数组） */
+/** 在 messages / responses input 末尾追加一条 user 纠偏消息（不改原数组） */
 export function appendRebuttal(payload: any, msg: string | null): any {
   if (!msg) return payload;
-  if (!Array.isArray(payload.messages)) return payload;
-  return { ...payload, messages: [...payload.messages, { role: 'user', content: msg }] };
+  if (Array.isArray(payload.messages)) return { ...payload, messages: [...payload.messages, { role: 'user', content: msg }] };
+  if (typeof payload.input === 'string') return { ...payload, input: payload.input + '\n\n' + msg };
+  if (Array.isArray(payload.input)) return { ...payload, input: [...payload.input, { role: 'user', content: msg }] };
+  return payload;
 }

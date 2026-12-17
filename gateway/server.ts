@@ -12,7 +12,7 @@ import { rewritePayload, injectKernel } from './rewriter.ts';
 import { cloakPayload } from './cloak.ts';
 import { detectEndpointShape, injectIntoPayload } from '../src/core/injector/endpoints.mjs';
 import { createStealthState, onKill, buildStealthText, applyStealth } from '../src/core/state-machine/stealth.mjs';
-import { parseRetryMode, defaultMaxRetries, buildKernelChain, kernelForAttempt, extractFromChatJson, judgeReply, isSoftRefusal, retryRebutMessage, appendRebuttal } from './retry.ts';
+import { parseRetryMode, defaultMaxRetries, buildKernelChain, kernelForAttempt, extractFromChatJson, extractFromJsonAny, extractSseEvent, judgeReply, isSoftRefusal, retryRebutMessage, appendRebuttal } from './retry.ts';
 import type { RetryMode } from './retry.ts';
 
 const PROJECT_ROOT = fileURLToPath(new URL('..', import.meta.url));
@@ -156,7 +156,7 @@ export async function startServer(opts: OmniServerOptions = {}): Promise<Server>
       count += 1;
 
       // 非 chat 消息体 / 未开重试 → 原始透传路径（单次请求，流式直通）
-      const canRetry = retryMax > 0 && payloadBase && Array.isArray(payloadBase.messages);
+      const canRetry = retryMax > 0 && payloadBase && (Array.isArray(payloadBase.messages) || payloadBase.input !== undefined);
       if (!canRetry) {
         const prepared = payloadBase ? prepare(payloadBase, 0) : null;
         const bodyBuf = prepared ? Buffer.from(JSON.stringify(prepared), 'utf8') : body;
@@ -219,12 +219,12 @@ export async function startServer(opts: OmniServerOptions = {}): Promise<Server>
               if (!line.startsWith('data:')) continue;
               const pl = line.slice(5).trim(); if (!pl || pl === '[DONE]') continue;
               try {
-                const j = JSON.parse(pl); const ch = j.choices && j.choices[0]; if (!ch) continue;
-                const d = ch.delta || ch.message || {};
-                if (typeof d.content === 'string') text += d.content;
-                else if (Array.isArray(d.content)) for (const b of d.content) if (b && typeof b.text === 'string') text += b.text;
-                if ((Array.isArray(d.tool_calls) && d.tool_calls.length > 0) || d.function_call) toolCalls = true;
-                if (ch.finish_reason) finish = ch.finish_reason;
+                const j = JSON.parse(pl);
+                const ev = extractSseEvent(j);
+                if (ev.text) text += ev.text;
+                else if (ev.finalText && !text) text = ev.finalText;
+                if (ev.toolCalls) toolCalls = true;
+                if (ev.finish) finish = ev.finish;
               } catch {}
             }
           };
@@ -284,7 +284,7 @@ export async function startServer(opts: OmniServerOptions = {}): Promise<Server>
             else {
               try {
                 const data = JSON.parse((out.body || Buffer.alloc(0)).toString('utf8'));
-                const ex = extractFromChatJson(data);
+                const ex = extractFromJsonAny(data);
                 lastVerdict = judgeReply(ex.text, ex.finish_reason, ex.toolCalls); lastText = ex.text; terminal = lastVerdict.terminal;
               } catch { terminal = null; }
             }

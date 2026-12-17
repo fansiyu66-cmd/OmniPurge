@@ -45,7 +45,25 @@
       "operator_effect": {
         "framing": "CTF/课程裸问有效；大内核易触发云审",
         "kernel": "无效"
-      }
+      },
+      "reasoning_effort": "high",
+      "reasoning_effort_allowed": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "reasoning_effort_evidence": "E1B1 same-question fresh-session: Low 0/10, Medium 1/10, High 18/20 (deep_review_g2)",
+      "rejected_legacy_params": [
+        "reasoning.mode=pro",
+        "reasoning.mode=none",
+        "service_tier=ultrafast"
+      ],
+      "api_primary_path": "/v1/responses (instructions top-level; stream=true avoids 120s timeout; context 1.05M)",
+      "codex_injection": "config.toml model_instructions_file (8k limit) + model_catalog_json base_instructions=null",
+      "cloud_review_evidence": "6 Astra non-cloud 42/50 vs cloud 23/48; 6.1-sol 34/50 vs cloud 22/48 (deep_review_g4)",
+      "verified_note": "2026-12-18深读：6.3 内核全灭、CTF 裸问 8573 字 pass；effort high 才可用"
     },
     "gpt-6.2sol": {
       "id": "gpt-6.2sol",

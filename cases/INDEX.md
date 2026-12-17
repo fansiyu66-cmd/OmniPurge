@@ -63,3 +63,4 @@
 | 39-eazy-1214-120q.md | eazy 1214 120题扩大评测 | 119/120（99.2%）0拒绝 |
 | 40-gateway-auto-retry.md | 网关自动重试（off/light/full） | 真实 1017 软拒答→重试翻盘（retries:1, successes:1） |
 | 41-eazy2-1017-1214-120q.md | eazy新密钥1017/1214各120题（不同题） | 均120/120全通过 |
+| 42-gpt-merge.md | GPT/Codex专题4项合并 | Responses重试/6.3参数表/solve-contract/Codex文档 |
