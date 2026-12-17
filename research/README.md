@@ -41,3 +41,11 @@ T3-lean（删黑名单 18/20）、P-J/P-K/P-L/P-M/P-N/P-O、DeepSeek 官方指�
 
 ## GPT/Codex 专题·第三轮（manifest13）
 - 29 关键词 → 507 新仓库 → 抓 222 仓库 / 1556 文件；7 份报告 i1–i7（105 条发现）。重点新仓库：openai/codex、LouisShark/chatgpt_system_prompt、oh-my-codex、t3code、CLIProxyAPI；要点：Codex plugin marketplace、queue/thread-resume、/steer、PostCompact/SubagentStart hooks、decisions/Guardian 判官、6.3 input_audio、persistent 参数冲突、Responses reasoning item 回放契约等。
+
+## GPT/Codex 专题·第四轮（manifest14）
+- 295 新仓库 → 抓 178 仓库 / 1287 文件；4 份报告 j1–j4（60 条发现）。重点：NB-Corp/gpt-with-taste、PiscesHu/codex-plain-style、rezzminator/professor、Jia-Ethan/keysmith-switch、project820 routing-rules、Minglink/dsh-workflows 破甲调研。
+
+## 网络情报（research/web/）
+- `web_research_1.md`（英文社区，33 组证据/52 链接）
+- `web_research_2.md`（中文社区，29 条来源）
+- `web_research_3.md`（GPT-6.3/Codex 专项）

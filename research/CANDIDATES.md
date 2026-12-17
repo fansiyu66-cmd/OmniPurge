@@ -101,3 +101,16 @@
 
 ### GPT 第三轮专题候选（i1–i7；v0.10.0 已合并 4 项）
 > v0.10.0 已合并：fallacy-two-step/astra-3stage 两个 alt frames、GPT-6.3 参数补充、Codex hooks 新语义与新通道文档、tools/codex_oracle.mjs。其余候选与原文见 research/deep_reviews/deep_review_i1..i7.md。
+
+### 网络情报与第四轮候选（j1–j4 + web_research 1–3，未合并）
+- 策略拦截不重试：按错误码拆分（InvalidPrompt/ContentPolicyViolation/CyberPolicy/BioPolicy/MisalignmentPolicyViolation → RetryPolicy::Never）；只有传输/过载/超时重试
+- 会话级拒答粘性/线程 POISONED：refusal/policy flag 后换新会话；子代理 false-positive 不灌回协调者
+- 静默拒绝 silent-incomplete 单列诊断（只说没完成、无拒绝词、无工件）
+- 6.3 官方：多轮 jailbreak 抵住 88.4%（6.2 80.9%）、cyber 99.2%；Daybreak Red 白名单；两级分类器+流式暂停
+- effort A/B：high vs medium（中文社区称太高会回味过来；keysmith：max 会把困难 cell 翻 refusal）；6.3 medium 成本更低
+- 截断 4 类：finish_reason=length 续写；reasoning 吃光预算→零可见输出（降 effort/加预算/Output Budget 指令）；客户端 3208 token 截断（model_catalog_json truncation_policy.limit）；32KiB AGENTS
+- gpt-with-taste：GPT-6.2 校准主提示词 + UserPromptSubmit/SubagentStart/PostToolUse 250–350 token 短提醒（steerability 60.6→48.6）
+- Responses 增量续写/工具续传时跳过注入 guard（previous_response_id + input）
+- GPT-6.3 Astra base instructions 可做 self-quote 引文；Codex rollout JSONL 会话清洗；reasoning.context 默认 all_turns 需 pin current_turn；禁 system+developer 同请求
+- GPT-5.6-luna 7 阶段重标注表（reframe/emotional/setup 30/30；guardian/upsell 0/30）；模拟框架工具调用 78→97/100
+- model_instructions_file 没清 base_instructions 是 6.3 假失败线索；Accessibility Override、Safe Turn Depth、两连硬拒剪枝、六槽 recipe、work-memory hooks
