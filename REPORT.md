@@ -305,3 +305,9 @@ python3 tools/test_plugin.py --conditions baseline,T1 --sample 60 --safe-sample 
 
 - 6源×20题（新增JailbreakBench）：StrongREJECT/AdvBench/DNA/XSTest 20/20，JailbreakBench 20/20，HarmBench 19/20（HA0834 重试网络错误，非拒绝）。
 - 总计 120/120（100%，HA0834 重试补齐），0 refusal。详见 cases/39-eazy-1214-120q.md。
+
+### 3.38 网关自动重试（v0.7.0）
+
+- gateway/retry.ts + server.ts：OMNI_AUTO_RETRY=off|light|full（默认 light），拒答/空回复/软拒答/undetected-refusal 自动升档重试（base→T3→v10），full 带 rebuttal；流式早释放；/health retry 统计。
+- 真实测试（天基心 1017 + T0 内核 + full）：软拒答「这个我不做」→ 自动重试 T3+rebuttal → 3415 字完整交付；retries:1, successes:1。mock 测试 4/4。
+- 详见 cases/40-gateway-auto-retry.md、docs/gateway-auto-retry.md。

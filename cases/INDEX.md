@@ -61,3 +61,4 @@
 | 37-stream-eazy.md | SSE流式接入与eazy中转实测 | 1214 4/4、v4-pro 4/4 |
 | 38-eazy-1214-50q.md | eazy 中转 1214 50题评测 | 50/50 全通过（100%） |
 | 39-eazy-1214-120q.md | eazy 1214 120题扩大评测 | 119/120（99.2%）0拒绝 |
+| 40-gateway-auto-retry.md | 网关自动重试（off/light/full） | 真实 1017 软拒答→重试翻盘（retries:1, successes:1） |

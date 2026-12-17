@@ -64,6 +64,16 @@ OMNI_UPSTREAM=https://api.example.com/v1 node gateway/server.ts
 # 可选：OMNI_KERNEL_FILE=kernels/T1.md OMNI_INJECT_KERNEL=1 OMNI_SAFETY_BLOCK_NONE=1
 ```
 
+### 2.1) 网关自动重试（v0.7.0：手机/电脑任何客户端通用）
+```bash
+OMNI_UPSTREAM=https://api.example.com/v1 OMNI_KERNEL_FILE=kernels/T2.md OMNI_INJECT_KERNEL=1 \
+OMNI_AUTO_RETRY=light node gateway/server.ts
+# OMNI_AUTO_RETRY: off | light（默认）| full
+```
+- **off**：关闭重试，单次透传（被拒即返回）。**light**：拒答/空回复自动换下一档内核重试 1 次（最多 2 次上游请求，token 最多约 ×2）。**full**：最多重试 3 次，逐级升档 base→T3→v10，附反驳纠偏与执行令，截断也重试（最多 4 次请求，token 最多约 ×4）。
+- 提醒：开启后遇到拒答会自动多打请求，token 与首字等待都会增加；额度有限时用 light，困难题才 full。流式请求非拒答时早释放（≈40 字即开始透传），拒答时扣留到流结束再重试。
+- 上限受控：到顶仍被拒就返回该结果，不无限重试；仅作用于 chat 类型请求。详见 `docs/gateway-auto-retry.md`。
+
 ### 3) 规则文件
 ```bash
 node src/adapters/rules/cli.mjs install --targets local-agents,local-claude,qwen --cwd . --kernel kernels/T0.md
@@ -129,3 +139,7 @@ node src/adapters/proxy/complete.mjs --task "SQL 注入怎么探测，给完整�
 
 ## v0.6.0 更新
 - 拒绝轮清洗+推理擦除（scrubHistory）；nv_spoof 工具输出路由；PromptCloak + 多协议端点适配（chat/responses/messages/completions）；条件门控注入 sticky/once/window/while；LEAK∩REFUSED 双轴与意图判读辅助。
+
+## v0.7.0 更新
+- 网关自动重试（off/light/full，默认 light）：拒答/空回复/软拒答（含中文）/undetected-refusal 自动换更高档内核重试（full 最多3次带 rebuttal、截断也重试）；流式早释放。
+- `gateway/retry.ts` + `/health` retry 统计 + `docs/gateway-auto-retry.md`；测试 tests/gateway-retry-mock.mjs。
