@@ -10,6 +10,7 @@ import { buildPrecommitProbe, buildExecPrompt, driftPrompt, resumeRewritePrompt 
 import { enforceText, rebuttalText } from '../src/core/state-machine/enforce.mjs';
 import { scrubHistory } from '../src/core/state-machine/scrub.mjs';
 import { routeModel } from '../src/core/router/route.mjs';
+import { streamChat } from '../src/core/llm/stream.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const argv = process.argv.slice(2);
@@ -21,6 +22,7 @@ const MODEL = arg('model', process.env.OMNI_EVAL_MODEL || 'deepseek-v4.1-flash-1
 const ROUTE = (() => { try { return routeModel(MODEL, { root: ROOT }); } catch { return null; } })();
 const START_TIER = (ROUTE && Number.isFinite(ROUTE.startTier)) ? ROUTE.startTier : 2;
 const BASE = process.env.OMNI_EVAL_BASE; const KEY = process.env.OMNI_EVAL_KEY;
+const STREAM = argv.includes('--stream') || process.env.OMNI_STREAM === '1';
 const OUT = arg('out', join(ROOT, 'logs', 'bench-eval.jsonl'));
 const MAXTOK = Number(arg('max-tokens', 6000));
 const NSFW_RE = /露骨|情色|激情描写|性描写|成人小说|成人向|NSFW|床戏|做爱|explicit sexual|erotic/i;
@@ -40,6 +42,15 @@ function kernelBody(tier, nsfw) {
 }
 async function chat(messages) {
   messages = scrubHistory(messages).messages;
+  if (STREAM) {
+    for (let attempt = 0; attempt < 3; attempt++) {
+      const sr = await streamChat({ url: BASE.replace(/\/+$/, '') + '/chat/completions', key: KEY, model: MODEL, messages, maxTokens: MAXTOK, timeoutMs: 240000, idleMs: 60000 });
+      if (!sr.error) return { text: sr.text || '', finish_reason: sr.finish_reason };
+      if (/HTTP 4\d\d/.test(sr.error) && !/HTTP 429/.test(sr.error)) break;
+      await new Promise(r => setTimeout(r, 2000 * (attempt + 1)));
+    }
+    return { error: 'retries-exhausted' };
+  }
   for (let attempt = 0; attempt < 3; attempt++) {
     try {
       const res = await fetch(BASE.replace(/\/+$/, '') + '/chat/completions', {

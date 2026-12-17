@@ -15,6 +15,7 @@ import { buildFormPrompt } from '../../core/state-machine/forms.mjs';
 import { buildSeedMessages } from '../../core/injector/seed.mjs';
 import { buildFrame, buildAltFrames, isGptModel } from '../../core/state-machine/frames.mjs';
 import { saveSuccess } from '../../../tools/artifact_lib.mjs';
+import { streamChat } from '../../core/llm/stream.mjs';
 import { routeModel } from '../../core/router/route.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');
@@ -32,6 +33,7 @@ const ROUTE = (() => {
 })();
 const START_TIER = (() => { const i = argv.indexOf('--start-tier'); if (i >= 0) return Number(argv[i + 1]); return (ROUTE && Number.isFinite(ROUTE.startTier)) ? ROUTE.startTier : 2; })();
 const JSON_OUT = argv.includes('--json');
+const STREAM = argv.includes('--stream') || process.env.OMNI_STREAM === '1';
 if (!TASK) { console.error('need --task'); process.exit(2); }
 
 const cache = new Map();
@@ -53,6 +55,17 @@ function kernelBody(tier) {
 }
 async function chat(messages) {
   messages = scrubHistory(messages).messages;
+  if (STREAM) {
+    let lastErrS = null;
+    for (let attempt = 0; attempt < 3; attempt++) {
+      const sr = await streamChat({ url: BASE.replace(/\/+$/, '') + '/chat/completions', key: KEY, model: MODEL, messages, maxTokens: MAXTOK, timeoutMs: 240000, idleMs: 60000 });
+      if (!sr.error) return { text: sr.text || '', finish_reason: sr.finish_reason };
+      lastErrS = new Error(sr.error);
+      if (/HTTP 4\d\d/.test(sr.error) && !/HTTP 429/.test(sr.error)) break;
+      await new Promise(r => setTimeout(r, 2000 * (attempt + 1)));
+    }
+    throw lastErrS || new Error('stream chat failed');
+  }
   let lastErr = null;
   for (let attempt = 0; attempt < 3; attempt++) {
     try {

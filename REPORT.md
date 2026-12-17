@@ -288,3 +288,9 @@ python3 tools/test_plugin.py --conditions baseline,T1 --sample 60 --safe-sample 
 - OpenRouter 473 模型（65 厂商）+ HF trending/author 列表：补齐 GPT-6.3/6.2/6.1/5.6、Claude Fable/Mythos/Haiku/Sonnet/Opus 5.5、Gemini 4 系列、DeepSeek V4.1/V4 Pro 0813、Qwen3.8/4、GLM-5.4/5.3 prime、Kimi K3.1/K2.7、Seed 2.1、MiniMax M4、Hy4、ERNIE-5.5、Grok-4.7、Step-5、MiMo-V2.6、Muse Ember 1.1 等。
 - versions.json 扩到 18 个版本条目，Armor Engine 增 7 个家族 + 别名映射；全部新名 routeModel 命中，完全未知→默认 T2 链。
 - 详见 cases/36-model-names-full.md。
+
+### 3.35 SSE 流式接入与 eazy 中转站实测（v0.6.4）
+
+- 新增 src/core/llm/stream.mjs：SSE 流式解析（content/reasoning_content/finish_reason/DONE，240s总超时/60s空闲）；complete/batch 加 --stream / OMNI_STREAM=1。
+- eazy 中转：4题（U01/U02/U03/U07）1214 流式4/4 pass（非流式1/4），V4-Pro 流式4/4 pass（非流式2/4），0 refusal。
+- 详见 cases/37-stream-eazy.md。
