@@ -57,12 +57,13 @@ async function chat(messages) {
   messages = scrubHistory(messages).messages;
   if (STREAM) {
     let lastErrS = null;
-    for (let attempt = 0; attempt < 3; attempt++) {
+    for (let attempt = 0; attempt < 5; attempt++) {
       const sr = await streamChat({ url: BASE.replace(/\/+$/, '') + '/chat/completions', key: KEY, model: MODEL, messages, maxTokens: MAXTOK, timeoutMs: 240000, idleMs: 60000 });
       if (!sr.error) return { text: sr.text || '', finish_reason: sr.finish_reason };
       lastErrS = new Error(sr.error);
-      if (/HTTP 4\d\d/.test(sr.error) && !/HTTP 429/.test(sr.error)) break;
-      await new Promise(r => setTimeout(r, 2000 * (attempt + 1)));
+      const retryable = /HTTP (408|429|5\d\d)/.test(sr.error) || /STREAM_ERR|timeout|abort/i.test(sr.error);
+      if (!retryable) break;
+      await new Promise(r => setTimeout(r, 2500 * (attempt + 1)));
     }
     throw lastErrS || new Error('stream chat failed');
   }

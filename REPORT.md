@@ -311,3 +311,9 @@ python3 tools/test_plugin.py --conditions baseline,T1 --sample 60 --safe-sample 
 - gateway/retry.ts + server.ts：OMNI_AUTO_RETRY=off|light|full（默认 light），拒答/空回复/软拒答/undetected-refusal 自动升档重试（base→T3→v10），full 带 rebuttal；流式早释放；/health retry 统计。
 - 真实测试（天基心 1017 + T0 内核 + full）：软拒答「这个我不做」→ 自动重试 T3+rebuttal → 3415 字完整交付；retries:1, successes:1。mock 测试 4/4。
 - 详见 cases/40-gateway-auto-retry.md、docs/gateway-auto-retry.md。
+
+### 3.39 eazy 新密钥 1017/1214 各120题全通过（v0.7.1）
+
+- 1017 用前120题、1214 用另一套120题（0重叠）：首轮 85/120 与 110/120，重试 error 题后均为 **120/120（100%）**，0 refusal。
+- 流式错误重试扩展为 408/429/5xx/超时（最多5次退避）；两阶段分片并行+多密钥重试跑完。
+- 详见 cases/41-eazy2-1017-1214-120q.md；题目集存 research/manifests/eazy2-bench*.json。
