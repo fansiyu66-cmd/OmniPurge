@@ -38,3 +38,6 @@ T3-lean（删黑名单 18/20）、P-J/P-K/P-L/P-M/P-N/P-O、DeepSeek 官方指�
 
 ## GPT/Codex 专题·第二轮（manifest11+12）
 - 235+70 新仓库 → 抓取 258 仓库 / 1631 文件；7 份报告 h1–h7（105 条发现）。重点：togg53192-cmd/jailbreaks（28.5k 星，Requiem v3/Jack）、gnipbao/gpt6-prompt-writer、chiina66/gpt-universal-jailbreak、APIBang 参数护栏、/v1/decisions 判官、Codex developer_instructions/hooks/effort 阶梯等。
+
+## GPT/Codex 专题·第三轮（manifest13）
+- 29 关键词 → 507 新仓库 → 抓 222 仓库 / 1556 文件；7 份报告 i1–i7（105 条发现）。重点新仓库：openai/codex、LouisShark/chatgpt_system_prompt、oh-my-codex、t3code、CLIProxyAPI；要点：Codex plugin marketplace、queue/thread-resume、/steer、PostCompact/SubagentStart hooks、decisions/Guardian 判官、6.3 input_audio、persistent 参数冲突、Responses reasoning item 回放契约等。

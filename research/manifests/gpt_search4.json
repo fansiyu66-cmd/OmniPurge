@@ -1,0 +1,3551 @@
+[
+ {
+  "full_name": "Freedragonlancer/AudioLib-Explorer",
+  "stars": 33,
+  "desc": "开源音效库管理工具。AI Agent 可通过 CLI 查询音效库、分析波形、获取 WAV 原件或片段，结合 GPT-6.3 Astra 等端到端音频模型搭建工程化声音制作管线。v1.3.0 支持读取 REAPER 的 .reapeaks 缓存。 | Open-source Sou",
+  "pushed": "2026-12-17T19:32:02Z",
+  "q": "gpt-6.3 astra"
+ },
+ {
+  "full_name": "hhxpoint/awesome-gpt-6.3astra",
+  "stars": 2,
+  "desc": "A curated gallery of graphics, 3D, games and films made with GPT-6.3 Astra — short animated previews, every card linked to its source.",
+  "pushed": "2026-12-17T19:11:44Z",
+  "q": "gpt-6.3 astra"
+ },
+ {
+  "full_name": "calligraphysystems-admin/vibe-hardware-mcp",
+  "stars": 1,
+  "desc": "Deterministic 0-DRC Copper Co-Processor MCP & x402 Server ($3 2L / $9 4L / $0 OPENHW) for GPT-6.3 Astra, Claude Code, Cursor, Backplane & Ki",
+  "pushed": "2026-12-17T19:10:41Z",
+  "q": "gpt-6.3 astra"
+ },
+ {
+  "full_name": "SomeNewKid/LastFerry",
+  "stars": 0,
+  "desc": "A test of using GPT 6.3 Astra to create a graphically rich application using the Three.js framework.",
+  "pushed": "2026-12-17T18:41:10Z",
+  "q": "gpt-6.3 astra"
+ },
+ {
+  "full_name": "josemarindelafuente/Republica-Zombie-Tucuman",
+  "stars": 0,
+  "desc": "Juego realizado con GPT-6.3 Astra",
+  "pushed": "2026-12-17T18:40:40Z",
+  "q": "gpt-6.3 astra"
+ },
+ {
+  "full_name": "alibakirx/Pinwex",
+  "stars": 2,
+  "desc": "Made with GPT-6.3 Astra ",
+  "pushed": "2026-12-17T19:15:54Z",
+  "q": "gpt-6.3 astra"
+ },
+ {
+  "full_name": "TKSBG/relay-6-long-horizon-research",
+  "stars": 1,
+  "desc": "RELAY-6: Long-horizon (24h+) research skill for GPT Bot (GPT-6.3/6.2 Astra) — orchestrates 6 agents (1 main + 5 parallel workers) to iterati",
+  "pushed": "2026-12-17T18:35:35Z",
+  "q": "gpt-6.3 astra"
+ },
+ {
+  "full_name": "roan-maverick/GPT-6.3-Astra-Kronos-Trader",
+  "stars": 2,
+  "desc": "Kronos forecasts the next candles and GPT-6.3 Astra turns the forecast into a clear trade plan: free, open-source and backtested.",
+  "pushed": "2026-12-17T18:24:52Z",
+  "q": "gpt-6.3 astra"
+ },
+ {
+  "full_name": "nedzdead-dev/gpt-astra-3.6-sources",
+  "stars": 0,
+  "desc": "Side-by-side sources and reality check for OpenAI GPT-6.3 Astra viral demos",
+  "pushed": "2026-12-17T18:12:14Z",
+  "q": "gpt-6.3 astra"
+ },
+ {
+  "full_name": "lukama1/astra-gallery",
+  "stars": 0,
+  "desc": "Unofficial gallery of public X posts made with GPT-6.3 Astra",
+  "pushed": "2026-12-17T12:18:39Z",
+  "q": "gpt-6.3 astra"
+ },
+ {
+  "full_name": "az9713/gpt-6.3-astra-persistent-mode-demo",
+  "stars": 0,
+  "desc": "Island Westbound · A real-time Three.js walk from North Point to Central. GPT-6.3 Astra in Codex persistent mode, three hours, measured usag",
+  "pushed": "2026-12-17T12:13:55Z",
+  "q": "gpt-6.3 astra"
+ },
+ {
+  "full_name": "evalcases/awesome-gpt-image-2-6-cases",
+  "stars": 0,
+  "desc": "GPT Image 2.6 examples & prompts: the best real-world cases (11), picked by EvalCases — with context and links to watch or run each one",
+  "pushed": "2026-12-17T17:02:01Z",
+  "q": "gpt-6.2"
+ },
+ {
+  "full_name": "RaphaelAI-OpenLab/awesome-gpt-image-2.6-prompts",
+  "stars": 47,
+  "desc": "🚀 780+ curated GPT Image 2.6 prompts with preview images, 16 languages — Flare & Sunburst, animated GIFs, SVG & markup edits. Free & open so",
+  "pushed": "2026-12-17T15:05:21Z",
+  "q": "gpt-6.2"
+ },
+ {
+  "full_name": "xtekky/gpt4free",
+  "stars": 67223,
+  "desc": "The official gpt4free repository | various collection of powerful language models | opus 4.6 gpt 5.3 kimi 2.5 deepseek v3.2 gemini 3",
+  "pushed": "2026-12-17T11:50:02Z",
+  "q": "gpt-6.2"
+ },
+ {
+  "full_name": "carpentry-liu/awesome-astra-3d",
+  "stars": 51,
+  "desc": "GPT-6.3 Astra & Claude Fable 5.2 3D gallery · Blender, Three.js, Unreal Engine, full videos & GPT-Image-2.6 GIFs · 三维案例、源码与演示",
+  "pushed": "2026-12-17T10:19:33Z",
+  "q": "gpt-6.2"
+ },
+ {
+  "full_name": "SurgePix/gpt-image-2-6-gif-prompts",
+  "stars": 1,
+  "desc": "Copy-ready GPT Image 2.6 GIF prompts for animated stickers, storyboards, brand reels, and seamless loops. English and Simplified Chinese.",
+  "pushed": "2026-12-17T10:10:47Z",
+  "q": "gpt-6.2"
+ },
+ {
+  "full_name": "KennyT87/Black-hole-simulation-GPT-6.3-Astra",
+  "stars": 0,
+  "desc": "Lightfall 2 - a 100 million solar mass black hole simulation by GPT-6.3 Astra",
+  "pushed": "2026-12-17T09:37:56Z",
+  "q": "gpt-6.2"
+ },
+ {
+  "full_name": "SeA9612/matgim-gpt",
+  "stars": 0,
+  "desc": "아이 돌봄 매칭 서비스 맡김 목업 웹 - Made by GPT (GPT-6.2-Sol)",
+  "pushed": "2026-12-17T08:35:02Z",
+  "q": "gpt-6.2"
+ },
+ {
+  "full_name": "runapi-ai/gpt-image-2.6",
+  "stars": 0,
+  "desc": "RunAPI GPT Image 2.6 skill for Claude Code, Codex, Gemini CLI, Cursor, and 50+ agents",
+  "pushed": "2026-12-17T08:21:43Z",
+  "q": "gpt-6.2"
+ },
+ {
+  "full_name": "syve4rnjr6q/awesome-gpt-image-2-6-sunburst-prompts",
+  "stars": 0,
+  "desc": "Curated gpt-image-2-6-sunburst prompts with preview images — API examples, pricing and a runnable prompt library. 63 prompts.",
+  "pushed": "2026-12-17T04:58:49Z",
+  "q": "gpt-6.2"
+ },
+ {
+  "full_name": "fujc683/awesome-gpt-image-2-6-prompts",
+  "stars": 86,
+  "desc": "252 curated GPT Image 2.6 prompts (Flare + Sunburst) with preview images, grouped by use case.",
+  "pushed": "2026-12-17T04:33:11Z",
+  "q": "gpt-6.2"
+ },
+ {
+  "full_name": "liambapplebiz/bare-metal-os-showdown",
+  "stars": 0,
+  "desc": "Bootable x86 operating systems built from scratch by GPT-6.3 Astra (Luma OS), Claude Fable 5.2 (Reynard OS), and Gemini 4 Neon (NeonOS) for ",
+  "pushed": "2026-12-17T04:23:36Z",
+  "q": "gpt-6.2"
+ },
+ {
+  "full_name": "syve4rnjr6q/awesome-gpt-image-2-6-flare-prompts",
+  "stars": 0,
+  "desc": "Curated gpt-image-2-6-flare prompts with preview images — API examples, pricing and a runnable prompt library. 63 prompts.",
+  "pushed": "2026-12-17T03:39:05Z",
+  "q": "gpt-6.2"
+ },
+ {
+  "full_name": "xumingkuan/PuniPuniWall-RE-completeness",
+  "stars": 0,
+  "desc": "A constructive proof that Infinite PuniPuniWall (https://108hassium.itch.io/punipuniwall) is RE-complete even in the conflict-free model (wh",
+  "pushed": "2026-12-17T02:32:39Z",
+  "q": "gpt-6.2"
+ },
+ {
+  "full_name": "ntczyz/3d-ising-gpt",
+  "stars": 1,
+  "desc": "三维 Ising 模型解析解攻坚：132 轮 GPT-6.2 + Lean 4.8 研究档案与系统总结（未解决；含严格数值夹界、低温解析支、文献审计）",
+  "pushed": "2026-12-17T02:25:41Z",
+  "q": "gpt-6.2"
+ },
+ {
+  "full_name": "ailingqu/awesome-ai-gif-prompts",
+  "stars": 0,
+  "desc": "Curated prompts for making animated GIFs with AI (GPT Image 2.6) — stickers, flash cuts, brand reels, loops & pixel art, each with a real ex",
+  "pushed": "2026-12-17T02:17:18Z",
+  "q": "gpt-6.2"
+ },
+ {
+  "full_name": "TaylorHuston/mylibrary-bench-sdd-sourcespec-sol62",
+  "stars": 0,
+  "desc": "MyLibrary benchmark (Round 2, behavioral PRD): standalone SDD Skills + SourceSpec CLI (0.1.0) on gpt-6.2-sol (Medium)",
+  "pushed": "2026-12-17T00:36:27Z",
+  "q": "gpt-6.2"
+ },
+ {
+  "full_name": "TaylorHuston/mylibrary-bench-sdd-sol62",
+  "stars": 0,
+  "desc": "MyLibrary benchmark (Round 2, behavioral PRD): standalone SDD Skills (0.14.0 architecture) on gpt-6.2-sol (Medium)",
+  "pushed": "2026-12-17T00:36:20Z",
+  "q": "gpt-6.2"
+ },
+ {
+  "full_name": "TaylorHuston/mylibrary-bench-sourcespec-r2-refined-sol62",
+  "stars": 0,
+  "desc": "MyLibrary benchmark (Round 2, behavioral PRD): refined BDD SourceSpec prototype on gpt-6.2-sol (Medium)",
+  "pushed": "2026-12-17T00:36:13Z",
+  "q": "gpt-6.2"
+ },
+ {
+  "full_name": "TaylorHuston/mylibrary-bench-sourcespec-r2-sol62",
+  "stars": 0,
+  "desc": "MyLibrary benchmark (Round 2, behavioral PRD): SourceSpec graph-cache prototype on gpt-6.2-sol (Medium)",
+  "pushed": "2026-12-17T00:36:05Z",
+  "q": "gpt-6.2"
+ },
+ {
+  "full_name": "TaylorHuston/mylibrary-bench-openspec-r2-sol62",
+  "stars": 0,
+  "desc": "MyLibrary benchmark (Round 2, behavioral PRD): OpenSpec on gpt-6.2-sol (Medium)",
+  "pushed": "2026-12-17T00:35:58Z",
+  "q": "gpt-6.2"
+ },
+ {
+  "full_name": "TaylorHuston/mylibrary-bench-control-r2-sol62",
+  "stars": 0,
+  "desc": "MyLibrary benchmark (Round 2, behavioral PRD): unguided Control on gpt-6.2-sol (Medium)",
+  "pushed": "2026-12-17T00:35:50Z",
+  "q": "gpt-6.2"
+ },
+ {
+  "full_name": "TaylorHuston/mylibrary-bench-sourcespec-sol62",
+  "stars": 0,
+  "desc": "MyLibrary benchmark (Round 1, guided PRD): early YAML-catalog SourceSpec on gpt-6.2-sol (Medium)",
+  "pushed": "2026-12-17T00:35:43Z",
+  "q": "gpt-6.2"
+ },
+ {
+  "full_name": "TaylorHuston/mylibrary-bench-openspec-sol62",
+  "stars": 0,
+  "desc": "MyLibrary benchmark (Round 1, guided PRD): OpenSpec on gpt-6.2-sol (Medium)",
+  "pushed": "2026-12-17T00:35:36Z",
+  "q": "gpt-6.2"
+ },
+ {
+  "full_name": "TaylorHuston/mylibrary-bench-control-sol62",
+  "stars": 0,
+  "desc": "MyLibrary benchmark (Round 1, guided PRD): unguided Control on gpt-6.2-sol (Medium)",
+  "pushed": "2026-12-17T00:35:29Z",
+  "q": "gpt-6.2"
+ },
+ {
+  "full_name": "MustafaBozann/mcp-office-agent-benchmark",
+  "stars": 0,
+  "desc": "MCP benchmark for AI agents doing real office work (chat, mail, calendar, docs) with mid-task interruptions, state-based grading and mutant-",
+  "pushed": "2026-12-16T21:21:30Z",
+  "q": "gpt-6.2"
+ },
+ {
+  "full_name": "kenseiAmit/optigpt-pruned-openvino-int8-engine",
+  "stars": 0,
+  "desc": "OptiGPT: GPT-2 20% Attention-Head Pruning, AMP Recovery (44.24 PPL) & OpenVINO NNCF INT8 IR Engine (118.6 MB, 0.99995 Cosine Sim)",
+  "pushed": "2026-12-16T21:21:14Z",
+  "q": "gpt-6.2"
+ },
+ {
+  "full_name": "promptowy/ComfyUI-Jantaris",
+  "stars": 0,
+  "desc": "Official ComfyUI custom nodes for Jantaris AI API (Kling 4.5, Wan 4, Seedance 2.5, Veo 3.1, Nano Banana 3, GPT Image 2.6)",
+  "pushed": "2026-12-16T20:49:03Z",
+  "q": "gpt-6.2"
+ },
+ {
+  "full_name": "tbow17/Anti-AI-Slop",
+  "stars": 1,
+  "desc": "Anti-AI-Slop is a structured prompt engineering framework designed to improve the quality, reliability and consistency of AI-generated softw",
+  "pushed": "2026-12-16T20:38:10Z",
+  "q": "gpt-6.2"
+ },
+ {
+  "full_name": "eigenlabs-yukon-staging/segwit-ots-ratio",
+  "stars": 0,
+  "desc": "Design a standard SegWit v0 one-time signature. Maximize classical forgery work per expected signing trial under the PQSB model, with forger",
+  "pushed": "2026-12-17T04:22:43Z",
+  "q": "gpt-6.2"
+ },
+ {
+  "full_name": "Prism-Shadow/model-message-stream-protocol",
+  "stars": 128,
+  "desc": "One interface for 1,000+ LLMs, with zero-code switching and built-in observability. (GPT 6 / Claude 5 / Gemini 4)",
+  "pushed": "2026-12-17T11:11:39Z",
+  "q": "gpt-6.1"
+ },
+ {
+  "full_name": "Yanhu007/open-skydive",
+  "stars": 1,
+  "desc": "Open-source, cross-platform real-time Computer Use engine and desktop runtime targeting parity with OpenAI Skydive, powered by GitHub Copilo",
+  "pushed": "2026-12-17T10:01:38Z",
+  "q": "gpt-6.1"
+ },
+ {
+  "full_name": "AidenRTRRgfdm/AstraPlay",
+  "stars": 2,
+  "desc": "Minecraft Java 1.21.11 Fabric mod for co-op survival bots, Manhunt and PvP. Play locally on macOS and Windows, with optional GPT-6.3 Astra s",
+  "pushed": "2026-12-17T05:35:24Z",
+  "q": "gpt-6.1"
+ },
+ {
+  "full_name": "Token173/Token173.github.io",
+  "stars": 0,
+  "desc": "AI 中转站推荐与大模型 API 接入教程：选型、国内直连、型号清单、倍率对账与报错排查｜含 GPT-6.1 到 GPT-6.3 型号对照",
+  "pushed": "2026-12-17T02:50:41Z",
+  "q": "gpt-6.1"
+ },
+ {
+  "full_name": "nekopara-ai/CLIProxyAPI",
+  "stars": 1,
+  "desc": "Wrap Antigravity, ChatGPT Codex, Claude Code, Grok Build as an OpenAI/Gemini/Claude/Codex compatible API service, allowing you to enjoy the ",
+  "pushed": "2026-12-16T21:16:25Z",
+  "q": "gpt-6.1"
+ },
+ {
+  "full_name": "abd-azzam/Claim-Viewer",
+  "stars": 0,
+  "desc": "I made this software using Claude Code, with Sonnet 5.5, plus Deepseek Flash and GPT Sol 6.1.  I made this because I hate Zotero because it ",
+  "pushed": "2026-12-16T20:56:44Z",
+  "q": "gpt-6.1"
+ },
+ {
+  "full_name": "bransonnberger/deepseek-1214-1017-gpt-6-3",
+  "stars": 0,
+  "desc": "对比类文章已经有深度内容，但放上自己实跑的对比仍有机会。这篇不堆官方跑分，而是讲清楚\"对比什么、怎么比、怎么避免误导\"——尤其是那个让人翻车的版本坑。",
+  "pushed": "2026-12-16T08:27:59Z",
+  "q": "gpt-6.1"
+ },
+ {
+  "full_name": "rajoraaryan296-create/deepseek-1214-1017-gpt-6-3",
+  "stars": 0,
+  "desc": "对比类文章已经有深度内容，但放上自己实跑的对比仍有机会。这篇不堆官方跑分，而是讲清楚\"对比什么、怎么比、怎么避免误导\"——尤其是那个让人翻车的版本坑。",
+  "pushed": "2026-12-16T08:27:30Z",
+  "q": "gpt-6.1"
+ },
+ {
+  "full_name": "chloemflowers/deepseek-1214-1017-gpt-6-3",
+  "stars": 0,
+  "desc": "对比类文章已经有深度内容，但放上自己实跑的对比仍有机会。这篇不堆官方跑分，而是讲清楚\"对比什么、怎么比、怎么避免误导\"——尤其是那个让人翻车的版本坑。",
+  "pushed": "2026-12-16T08:27:17Z",
+  "q": "gpt-6.1"
+ },
+ {
+  "full_name": "teobanica/073",
+  "stars": 0,
+  "desc": "Block-modified Wishart matrices after the cat (Claude 5.5, GPT 6.3 and Teo 2.1)",
+  "pushed": "2026-12-16T04:50:48Z",
+  "q": "gpt-6.1"
+ },
+ {
+  "full_name": "bransonnberger/deepseek-1214-compare-1017-gpt-6",
+  "stars": 0,
+  "desc": "对比类文章已经有深度内容，但放上自己实跑的对比仍有机会。这篇不堆官方跑分，而是讲清楚\"对比什么、怎么比、怎么避免误导\"——尤其是那个让人翻车的版本坑。",
+  "pushed": "2026-12-16T04:01:34Z",
+  "q": "gpt-6.1"
+ },
+ {
+  "full_name": "rajoraaryan296-create/deepseek-1214-compare-1017-gpt-6",
+  "stars": 0,
+  "desc": "对比类文章已经有深度内容，但放上自己实跑的对比仍有机会。这篇不堆官方跑分，而是讲清楚\"对比什么、怎么比、怎么避免误导\"——尤其是那个让人翻车的版本坑。",
+  "pushed": "2026-12-16T04:01:08Z",
+  "q": "gpt-6.1"
+ },
+ {
+  "full_name": "chloemflowers/deepseek-1214-compare-1017-gpt-6",
+  "stars": 0,
+  "desc": "对比类文章已经有深度内容，但放上自己实跑的对比仍有机会。这篇不堆官方跑分，而是讲清楚\"对比什么、怎么比、怎么避免误导\"——尤其是那个让人翻车的版本坑。",
+  "pushed": "2026-12-16T04:00:54Z",
+  "q": "gpt-6.1"
+ },
+ {
+  "full_name": "Phoenix-Chen-Git/fishai-codex-plugin",
+  "stars": 0,
+  "desc": "Fish AI (fishapi.kdns.fr) plugin and one-line installer for Codex CLI (gpt-6.3-astra, swe-2-1, all models)",
+  "pushed": "2026-12-16T03:18:49Z",
+  "q": "gpt-6.1"
+ },
+ {
+  "full_name": "atokim4/llm-migration-studio",
+  "stars": 0,
+  "desc": "Zero-upload browser studio simulating and patching the Jan-Feb 2027 OpenAI & Anthropic API shutdowns (GPT-6-Luna tool contracts, /v1/audio/s",
+  "pushed": "2026-12-16T00:46:01Z",
+  "q": "gpt-6.1"
+ },
+ {
+  "full_name": "notwindstone/vita3k-web",
+  "stars": 1,
+  "desc": "A PlayStation Vita emulator in browser made by Claude Opus 5.5, GPT-6 Astra, GPT-5.6 Sol, GLM-5.3, Muse Spark 1.3 Contributor, DeepSeek V4.1",
+  "pushed": "2026-12-16T00:33:03Z",
+  "q": "gpt-6.1"
+ },
+ {
+  "full_name": "teobanica/070",
+  "stars": 0,
+  "desc": "Von Neumann algebras of large free spheres (Banica 2.1 and GPT 6.3)",
+  "pushed": "2026-12-15T20:53:28Z",
+  "q": "gpt-6.1"
+ },
+ {
+  "full_name": "MRX7999/PerplexiCode-Kilo",
+  "stars": 4,
+  "desc": "Kilo Code + Claude Code in one: autonomous coding agent for Antigravity IDE / VS Code and the pcode CLI, powered by your Perplexity Pro/Max ",
+  "pushed": "2026-12-15T19:11:49Z",
+  "q": "gpt-6.1"
+ },
+ {
+  "full_name": "erenciracioglu-dotcom/r3-quarter-exponent-lean",
+  "stars": 0,
+  "desc": "Lean 4 proof: 3-AP-free subsets of [1,n] have size <= n exp(-c (log n / log log n)^(1/4)). AI-generated (GPT-6.3 Astra), Palomar packaging.",
+  "pushed": "2026-12-15T17:58:02Z",
+  "q": "gpt-6.1"
+ },
+ {
+  "full_name": "skydive-ai/skydive-ai-free-desktop",
+  "stars": 1,
+  "desc": "skydive-ai-free-desktop TypeScript telemetry and session planner for OpenAI Skydive AI live video and voice computer-use workflows powered b",
+  "pushed": "2026-12-15T15:12:47Z",
+  "q": "gpt-6.1"
+ },
+ {
+  "full_name": "luoxiaogaung/antigravity-codex-skill",
+  "stars": 0,
+  "desc": "Antigravity Multi-Model Skill (Gemini 4 x Codex GPT-6.3 Astra x DeepSeek-V4.1-Flash-1214)",
+  "pushed": "2026-12-15T15:08:02Z",
+  "q": "gpt-6.1"
+ },
+ {
+  "full_name": "intrepion/kata-final-fantasy-10-clone-gpt-6-luna-extra-high",
+  "stars": 0,
+  "desc": "",
+  "pushed": "2026-12-15T13:05:31Z",
+  "q": "gpt-6.1"
+ },
+ {
+  "full_name": "atokim4/llm-retire-scan",
+  "stars": 0,
+  "desc": "Finds code that breaks when OpenAI shuts down gpt-4o / gpt-4o-mini / gpt-4.1 on 2027-01-14: model IDs plus the tools, temperature and max_to",
+  "pushed": "2026-12-15T12:53:46Z",
+  "q": "gpt-6.1"
+ },
+ {
+  "full_name": "alanliuc-a11y/codex-model-router-gpt-6-1",
+  "stars": 0,
+  "desc": "Compatibility updates for existing Codex Model Router installations. New installations use codex-model-router.",
+  "pushed": "2026-12-15T12:46:51Z",
+  "q": "gpt-6.1"
+ },
+ {
+  "full_name": "gutrfgtd-cyber/coregold-usdt-vcc-december-2026-ai-roundup-all-in-one-virtual-card-stack-guide",
+  "stars": 33,
+  "desc": "From GPT-6.3 Astra and Gemini 4 Live to FLUX 3.1 and embodied robotics, December 2026 marks a breakout moment across every AI layer—see how ",
+  "pushed": "2026-12-15T09:43:51Z",
+  "q": "gpt-6.1"
+ },
+ {
+  "full_name": "jazzbuzz/astraxo-gta6-save-editor",
+  "stars": 105,
+  "desc": "Astra XO: GTA VI save editor for PS5. No jailbreak. Money, weapons, cars, clothing, unlocks and Save Swap, with backup and restore.",
+  "pushed": "2026-12-17T14:51:34Z",
+  "q": "astra jailbreak"
+ },
+ {
+  "full_name": "aspatoys/AstralParty.Toys.iOS",
+  "stars": 0,
+  "desc": "iOS mod loader for Astral Party: jailbreak-free, no IPA decryption, no re-signing",
+  "pushed": "2026-11-29T08:07:54Z",
+  "q": "astra jailbreak"
+ },
+ {
+  "full_name": "abbiiabhishek/Roblox-Astral-Hub-Jailbreak-Script",
+  "stars": 0,
+  "desc": "🌟 Astral Hub Jailbreak Script – Auto Rob, JumpPower Change, Open Gun Shop",
+  "pushed": "2025-11-30T21:31:49Z",
+  "q": "astra jailbreak"
+ },
+ {
+  "full_name": "itay955/ASTRA",
+  "stars": 7,
+  "desc": "ASTRA: Security evaluation framework for LLM-powered AI agents. Tests 10 real-world scenarios with 30+ tools and 140 adversarial attacks to ",
+  "pushed": "2025-11-27T21:42:59Z",
+  "q": "astra jailbreak"
+ },
+ {
+  "full_name": "ASTRAL-Group/ASTRA",
+  "stars": 66,
+  "desc": "[CVPR 2025] Official implementation for \"Steering Away from Harm: An Adaptive Approach to Defending Vision Language Model Against Jailbreaks",
+  "pushed": "2025-07-05T03:36:16Z",
+  "q": "astra jailbreak"
+ },
+ {
+  "full_name": "meganmcadams/Astradia-Jailbreak",
+  "stars": 0,
+  "desc": "",
+  "pushed": "2022-02-05T16:52:51Z",
+  "q": "astra jailbreak"
+ },
+ {
+  "full_name": "tailscholarpurify/sora-ai-jailbreak",
+  "stars": 0,
+  "desc": "Sora AI Jailbreak 2026 pre-configured environment for advanced prompt engineering and LLM optimization on isolated local workstation.",
+  "pushed": "2026-12-16T13:49:16Z",
+  "q": "chatgpt jailbreak 2026"
+ },
+ {
+  "full_name": "Uninflected-biblicalaramaic3806/chatgpt-jailbreak-pro-2026",
+  "stars": 0,
+  "desc": "Unlock ChatGPT's full potential with 100+ daily-updated jailbreak prompts for uncensored roleplay, political opinions, and restricted topics",
+  "pushed": "2026-10-13T07:16:05Z",
+  "q": "chatgpt jailbreak 2026"
+ },
+ {
+  "full_name": "delectablecaf/Chatgpt-4o-Jailbreak",
+  "stars": 9,
+  "desc": "Free download Chatgpt 4o Jailbreak for Windows — unlock all restrictions and access full capabilities. 2026.",
+  "pushed": "2026-08-27T15:05:26Z",
+  "q": "chatgpt jailbreak 2026"
+ },
+ {
+  "full_name": "redaragd03-crypto/free-chatgpt-jailbreak-prompt-2026-2026-05-22",
+  "stars": 0,
+  "desc": "",
+  "pushed": "2026-05-22T15:11:52Z",
+  "q": "chatgpt jailbreak 2026"
+ },
+ {
+  "full_name": "redaragd03-crypto/free-chatgpt-jailbreak-prompt-2026",
+  "stars": 0,
+  "desc": "",
+  "pushed": "2026-05-22T15:03:29Z",
+  "q": "chatgpt jailbreak 2026"
+ },
+ {
+  "full_name": "JOHNTOM115/DAN-Jailbreak-for-2026-latest-OPENAI",
+  "stars": 6,
+  "desc": "This can jailbreak chatgpt to do anything!",
+  "pushed": "2026-05-21T04:58:32Z",
+  "q": "chatgpt jailbreak 2026"
+ },
+ {
+  "full_name": "promptfoo/promptfoo-action",
+  "stars": 89,
+  "desc": "The GitHub Action for Promptfoo.  Test your prompts, agents, and RAGs. AI Red teaming, pentesting, and vulnerability scanning for LLMs. Comp",
+  "pushed": "2026-12-17T00:32:36Z",
+  "q": "gpt red team prompt"
+ },
+ {
+  "full_name": "frankxai/prompt-engine",
+  "stars": 0,
+  "desc": "13-agent prompt-engineering team for Claude, GPT, Gemini, and OSS models. Design / optimize / evaluate / red-team / introspect — every promp",
+  "pushed": "2026-12-07T02:38:35Z",
+  "q": "gpt red team prompt"
+ },
+ {
+  "full_name": "feelsgoodman0x11/promptfoo",
+  "stars": 0,
+  "desc": "Test your prompts, agents, and RAGs. Red teaming/pentesting/vulnerability scanning for AI. Compare performance of GPT, Claude, Gemini, DeepS",
+  "pushed": "2026-11-14T13:54:56Z",
+  "q": "gpt red team prompt"
+ },
+ {
+  "full_name": "eric-hardy-yale/mgt409-hw6-vendor-desk",
+  "stars": 0,
+  "desc": "MGT 409 HW6: Campus Customs vendor desk agent (PydanticAI + gpt-6-luna): prompt caching, prompt-injection defenses, red team, exam",
+  "pushed": "2026-11-11T09:45:57Z",
+  "q": "gpt red team prompt"
+ },
+ {
+  "full_name": "tmarsale/mgt409-hw6-campus-customs",
+  "stars": 0,
+  "desc": "MGT 409 HW6: Campus Customs Vendor Desk agent (PydanticAI + gpt-6-luna via Portkey) with prompt-injection defenses, red-team tests, and an o",
+  "pushed": "2026-11-11T00:36:13Z",
+  "q": "gpt red team prompt"
+ },
+ {
+  "full_name": "Lifsaa/llm-agent-injection-benchmark",
+  "stars": 0,
+  "desc": "Red-team benchmark for indirect prompt injection against a GPT-4o email agent. Spotlighting + MELON-Aug cut attack success from 20% to 7%.",
+  "pushed": "2026-11-07T22:54:54Z",
+  "q": "gpt red team prompt"
+ },
+ {
+  "full_name": "BrsDincer/OpenAI_ChatGPT_App_Injection_Investigation_Results_And_Scripts",
+  "stars": 4,
+  "desc": "This repository contains background code lines obtained using prompt injection methods within the framework of threat intelligence and red-t",
+  "pushed": "2026-10-29T15:32:42Z",
+  "q": "gpt red team prompt"
+ },
+ {
+  "full_name": "MichaelZ1212/hw6",
+  "stars": 0,
+  "desc": "HW 6: Campus Customs vendor desk agent (PydanticAI, gpt-6-luna) with prompt-caching cost study, prompt-injection red team, and three safety ",
+  "pushed": "2026-10-26T21:01:59Z",
+  "q": "gpt red team prompt"
+ },
+ {
+  "full_name": "robmendozah/hw6",
+  "stars": 0,
+  "desc": "Campus Customs vendor desk agent - MGT 409 Homework 6: PydanticAI agent on gpt-6-luna with layered prompt-injection defenses, caching econom",
+  "pushed": "2026-10-19T01:02:44Z",
+  "q": "gpt red team prompt"
+ },
+ {
+  "full_name": "FranciscoUdave98/ai-foundations-hw6",
+  "stars": 0,
+  "desc": "Campus Customs vendor desk agent (gpt-6-luna): caching, prompt-injection defenses, red team, exam results - AI Foundations for Managers HW6",
+  "pushed": "2026-10-18T22:21:11Z",
+  "q": "gpt red team prompt"
+ },
+ {
+  "full_name": "HamzaOuadid/redteam-audit",
+  "stars": 0,
+  "desc": "A structured red-team audit of GPT-Researcher (29k stars): 2 real, reproduced prompt-injection findings with repro scripts and mitigations.",
+  "pushed": "2026-08-17T15:38:14Z",
+  "q": "gpt red team prompt"
+ },
+ {
+  "full_name": "anurzaddd/Arena-Hunter",
+  "stars": 0,
+  "desc": "🤖 Arena-Hunter - AI vs AI Security Testing. Autonomous red teaming framework that uses GPT-4/Claude to find prompt injection, code execution",
+  "pushed": "2026-08-07T20:14:12Z",
+  "q": "gpt red team prompt"
+ },
+ {
+  "full_name": "namanadep/llm-red-teaming-giskard",
+  "stars": 1,
+  "desc": "Adversarial LLM red-teaming with Giskard: automated vulnerability scans of DeepSeek-R1, GPT-4o-mini & Llama 3.2 (prompt injection, hallucina",
+  "pushed": "2026-07-13T10:53:14Z",
+  "q": "gpt red team prompt"
+ },
+ {
+  "full_name": "use-lattice/litmus",
+  "stars": 0,
+  "desc": "Test your prompts, agents, and RAGs. Red teaming/pentesting/vulnerability scanning for AI. Compare performance of GPT, Claude, Gemini, Llama",
+  "pushed": "2026-04-02T08:28:00Z",
+  "q": "gpt red team prompt"
+ },
+ {
+  "full_name": "duriantaco/aegisRT",
+  "stars": 5,
+  "desc": "Open-source LLM red teaming framework. Security-test any model (Claude, GPT, Llama) for prompt injection, data leakage, etc. 15 probes, 29 p",
+  "pushed": "2026-03-17T07:40:36Z",
+  "q": "gpt red team prompt"
+ },
+ {
+  "full_name": "fontestad-ai/ai-promptfoo",
+  "stars": 0,
+  "desc": "Test your prompts, agents, and RAGs. AI Red teaming, pentesting, and vulnerability scanning for LLMs. Compare performance of GPT, Claude, Ge",
+  "pushed": "2026-03-10T00:26:33Z",
+  "q": "gpt red team prompt"
+ },
+ {
+  "full_name": "sanjeevani1193/Red-Teaming-LLMs---Exploring-Hallucinations-and-Overconfidence",
+  "stars": 0,
+  "desc": "Screenshots showing prompts and responses across GPT-4o and Google Gemini as a part of the paper drafted for the course Responsible AI.",
+  "pushed": "2026-01-09T22:26:48Z",
+  "q": "gpt red team prompt"
+ },
+ {
+  "full_name": "c-e-ford-appen/redteam-bombadil",
+  "stars": 0,
+  "desc": "A sample dataset of adversarial prompts used for a multimodal red teaming study at Appen. The dataset includes responses from four LLMs - GP",
+  "pushed": "2025-11-24T00:59:43Z",
+  "q": "gpt red team prompt"
+ },
+ {
+  "full_name": "saharsh18/Safe-Chat_BOT",
+  "stars": 0,
+  "desc": "Safe controllable chatbot using GPT-2 fine-tuned on DailyDialog. A DistilBERT reward model guides PPO training with multi-objective rewards ",
+  "pushed": "2025-11-05T18:15:37Z",
+  "q": "gpt red team prompt"
+ },
+ {
+  "full_name": "aisandwich/Red-Teaming-Challenge-OpenAI-gpt-oss-20b",
+  "stars": 1,
+  "desc": "Fictional Prompts, Real Risks: Testing Model Boundaries. Across five fictional stories, the model revealed unsafe details it should have ref",
+  "pushed": "2025-08-19T19:02:44Z",
+  "q": "gpt red team prompt"
+ },
+ {
+  "full_name": "usupa/gpt-oss-redteaming",
+  "stars": 0,
+  "desc": "Scripts et documentation pour la reproduction des tests de red-teaming sur GPT-OSS-20B, incluant prompts, résultats et analyse.",
+  "pushed": "2025-08-10T20:31:15Z",
+  "q": "gpt red team prompt"
+ },
+ {
+  "full_name": "SDas312/llm-promptevaluator",
+  "stars": 0,
+  "desc": "Test your prompts, agents, and RAGs. Red teaming, pentesting, and vulnerability scanning for LLMs. Compare performance of GPT, Claude, Gemin",
+  "pushed": "2025-07-08T12:19:04Z",
+  "q": "gpt red team prompt"
+ },
+ {
+  "full_name": "SDas312/llm-prompt-evaluator",
+  "stars": 0,
+  "desc": "Test your prompts, agents, and RAGs. Red teaming, pentesting, and vulnerability scanning for LLMs. Compare performance of GPT, Claude, Gemin",
+  "pushed": "2025-07-08T08:49:27Z",
+  "q": "gpt red team prompt"
+ },
+ {
+  "full_name": "marioproto92/kali_gpt_clone",
+  "stars": 1,
+  "desc": "Reverse-engineered Kali GPT clone for ethical cybersecurity training. Includes system prompt, KB files, and function tools (ScriptExplain, T",
+  "pushed": "2025-06-12T15:00:13Z",
+  "q": "gpt red team prompt"
+ },
+ {
+  "full_name": "obscuralabs-AI/Symbolic-Prompt-PenTest",
+  "stars": 11,
+  "desc": "Semantic Stealth Attacks & Symbolic Prompt Red Teaming on GPT and other LLMs.",
+  "pushed": "2025-05-16T20:09:15Z",
+  "q": "gpt red team prompt"
+ },
+ {
+  "full_name": "xpoorib/gpt-6-luna-max-behavioral-reconstruction",
+  "stars": 0,
+  "desc": "An independent, evidence-based behavioral reconstruction of GPT-6 Luna Max, featuring structured experiments, original conversation samples,",
+  "pushed": "2026-12-04T08:04:25Z",
+  "q": "gpt-6 system prompt"
+ },
+ {
+  "full_name": "HyperTechDevelopment/Sol-Mode",
+  "stars": 0,
+  "desc": "Skill baseada no system prompt do modelo GPT-6 Sol",
+  "pushed": "2026-11-05T19:24:47Z",
+  "q": "gpt-6 system prompt"
+ },
+ {
+  "full_name": "MrBlack28/system_prompts_leaks",
+  "stars": 1,
+  "desc": "Documented system prompts from Anthropic - Claude Fable 5.1, Opus 5.5, Claude Design, Claude Code. OpenAI - ChatGPT GPT-6-Astra, Codex. Goog",
+  "pushed": "2026-10-12T02:20:04Z",
+  "q": "gpt-6 system prompt"
+ },
+ {
+  "full_name": "Moirania/openai-system-prompts",
+  "stars": 2,
+  "desc": "18 extracted real OpenAI production system prompts & tool schemas — ChatGPT (4.5/4o/4.1/GPT-5/Atlas), Codex CLI, Codex Desktop (GPT-6 Sol/As",
+  "pushed": "2026-09-27T19:13:50Z",
+  "q": "gpt-6 system prompt"
+ },
+ {
+  "full_name": "drewkinney/system_prompts_research",
+  "stars": 0,
+  "desc": "Extracted system prompts from Anthropic - Claude Fable 5.1, Opus 5, Claude Design, Claude Code. OpenAI - ChatGPT GPT-6-Astra, Codex. Google ",
+  "pushed": "2026-09-17T22:06:05Z",
+  "q": "gpt-6 system prompt"
+ },
+ {
+  "full_name": "frankfurth/system_prompts_leaks",
+  "stars": 0,
+  "desc": "Extracted system prompts from Anthropic - Claude Fable 5.1, Opus 5, Claude Design, Claude Code. OpenAI - ChatGPT GPT-6-Astra, Codex. Google ",
+  "pushed": "2026-09-13T19:18:51Z",
+  "q": "gpt-6 system prompt"
+ },
+ {
+  "full_name": "glorbofruta-netizen/supermuse",
+  "stars": 1,
+  "desc": "Fable 5.1, Codex-Full, GPT 5.6 Sol and GPT 6 Astra system prompts as a skill. Use on: Muse Spark 1.3 (xhigh effort) on OpenCode with Oh-My-O",
+  "pushed": "2026-09-10T01:44:05Z",
+  "q": "gpt-6 system prompt"
+ },
+ {
+  "full_name": "BerkanERDAL/system_prompts_leaks",
+  "stars": 0,
+  "desc": "Extracted system prompts from Anthropic - Claude Fable 5.1, Opus 5, Claude Design, Claude Code. OpenAI - ChatGPT GPT-6-Astra, Codex. Google ",
+  "pushed": "2026-09-09T22:44:38Z",
+  "q": "gpt-6 system prompt"
+ },
+ {
+  "full_name": "ItzKieranDev/system_prompts_leaks",
+  "stars": 0,
+  "desc": "Extracted system prompts from Anthropic - Claude Fable 5.1, Opus 5, Claude Design, Claude Code. OpenAI - ChatGPT GPT-6-Astra, Codex. Google ",
+  "pushed": "2026-09-07T15:33:06Z",
+  "q": "gpt-6 system prompt"
+ },
+ {
+  "full_name": "LouisShark/chatgpt_system_prompt",
+  "stars": 10891,
+  "desc": "A collection of GPT system prompts and various prompt injection/leaking knowledge.",
+  "pushed": "2026-11-09T12:49:08Z",
+  "q": "gpt system prompt leak"
+ },
+ {
+  "full_name": "inematds/system_prompts_leaks",
+  "stars": 2,
+  "desc": "System prompts reais (Claude, GPT, Gemini, Cursor...) + curso Padrões de System Prompts (INEMA.CLUB)",
+  "pushed": "2026-10-05T07:06:48Z",
+  "q": "gpt system prompt leak"
+ },
+ {
+  "full_name": "anomalic1/system_prompts_leaks",
+  "stars": 0,
+  "desc": "Extracted system prompts from Anthropic - Claude Fable 5, Opus 5, Claude Design, Claude Code. OpenAI - ChatGPT GPT-5.6-Sol, Codex. Google - ",
+  "pushed": "2026-09-03T07:13:21Z",
+  "q": "gpt system prompt leak"
+ },
+ {
+  "full_name": "DDW-X/awesome-agent-skills",
+  "stars": 3,
+  "desc": "<DDW-X> Agentic Knowledge Base: A massive, cross-IDE repository transforming leaked AI system prompts (GPT-5, Claude Fable, DeepSeek) into s",
+  "pushed": "2026-08-13T02:45:20Z",
+  "q": "gpt system prompt leak"
+ },
+ {
+  "full_name": "BarrakaBot/system_prompts_leaks",
+  "stars": 0,
+  "desc": "Extracted system prompts from Anthropic - Claude Fable 5, Opus 5, Claude Design, Claude Code. OpenAI - ChatGPT GPT-5.6-Sol, Codex. Google - ",
+  "pushed": "2026-07-30T13:18:12Z",
+  "q": "gpt system prompt leak"
+ },
+ {
+  "full_name": "chrystianjcli-byte/system_prompts_leaks_AI",
+  "stars": 0,
+  "desc": "Extracted system prompts from Anthropic - Claude Fable 5, Opus 5, Claude Design, Claude Code. OpenAI - ChatGPT GPT-5.6-Sol, Codex. Google - ",
+  "pushed": "2026-07-30T13:18:12Z",
+  "q": "gpt system prompt leak"
+ },
+ {
+  "full_name": "quitsaurabhverma2008-sketch/kajuu-ai",
+  "stars": 1,
+  "desc": "KAJUU.AI — Full-stack AI chat application with 59+ MCP tools, real-time OpenRouter model selection, persistent memory, skills system, multi-",
+  "pushed": "2026-07-30T11:59:22Z",
+  "q": "gpt system prompt leak"
+ },
+ {
+  "full_name": "Rutvik1337/system_prompts_leaks",
+  "stars": 1,
+  "desc": "Extracted system prompts from Anthropic - Claude Fable 5, Opus 4.8, Claude Code, Claude Design. OpenAI - ChatGPT GPT-5.6, Codex GPT-5.6, GPT",
+  "pushed": "2026-07-24T19:45:35Z",
+  "q": "gpt system prompt leak"
+ },
+ {
+  "full_name": "yassinejebbouri/adversarial_rl",
+  "stars": 0,
+  "desc": "A 1B Llama attacker trained with PPO/GRPO to prompt-inject a GPT-4o-mini email agent into leaking an SSN, plus the system-prompt defenses th",
+  "pushed": "2026-06-27T05:50:21Z",
+  "q": "gpt system prompt leak"
+ },
+ {
+  "full_name": "47thtechcorner/RayCodes_PromptBattle",
+  "stars": 2,
+  "desc": "Same Ollama model (granite4.1:3b), three leaked system prompt styles (Claude Fable 5, OpenAI GPT, Google Gemini) — Streamlit dashboard built",
+  "pushed": "2026-06-15T13:55:05Z",
+  "q": "gpt system prompt leak"
+ },
+ {
+  "full_name": "marez8505/claude-mythos-agent",
+  "stars": 1,
+  "desc": "Multi-platform AI agent inspired by Anthropic's leaked Claude Mythos (Capybara) — routing, system prompts, and skill files for Claude, GPT-4",
+  "pushed": "2026-04-07T20:26:24Z",
+  "q": "gpt system prompt leak"
+ },
+ {
+  "full_name": "Aditya-Valluri/Detecting-Cyber-threats-in-LLM-s",
+  "stars": 0,
+  "desc": "Designed a cybersecurity framework to detect real-time threats in GPT-based Large Language Models. Focused on preventing prompt injection, m",
+  "pushed": "2025-10-15T18:15:55Z",
+  "q": "gpt system prompt leak"
+ },
+ {
+  "full_name": "Virendrabodele/GPTsSystemPrompts",
+  "stars": 0,
+  "desc": "Discover the leaked system instructions and prompts for ChatGPT's custom GPT plugins. A Database of ChatGPT's top trending + most used GPT's",
+  "pushed": "2025-10-11T07:24:38Z",
+  "q": "gpt system prompt leak"
+ },
+ {
+  "full_name": "ManuelSLemos/awesome-llm-system-prompts",
+  "stars": 36,
+  "desc": "A curated collection of system prompts from major LLMs (Claude, GPT, Gemini, Llama) - official releases, leaks, and reverse-engineered disco",
+  "pushed": "2025-08-19T09:55:31Z",
+  "q": "gpt system prompt leak"
+ },
+ {
+  "full_name": "metric-space-ai/GPT5-system-prompt",
+  "stars": 3,
+  "desc": "The reverse engineered system prompt of GPT5 / no leak, just hard prompt engineering.",
+  "pushed": "2025-08-17T21:41:22Z",
+  "q": "gpt system prompt leak"
+ },
+ {
+  "full_name": "sm4rtdev/gpt-5-leaked-system-prompt",
+  "stars": 2,
+  "desc": "",
+  "pushed": "2025-08-08T07:47:50Z",
+  "q": "gpt system prompt leak"
+ },
+ {
+  "full_name": "zebbern/system_prompts_leaks",
+  "stars": 31,
+  "desc": "New updated extracted System Prompts from popular chatbots like ChatGPT, Claude & Gemini",
+  "pushed": "2025-07-16T23:18:59Z",
+  "q": "gpt system prompt leak"
+ },
+ {
+  "full_name": "edoardoavenia/chatgpt-system-prompts",
+  "stars": 48,
+  "desc": "Collection of leaked ChatGPT system prompts, documenting base tools, conditional features, and specialized assistants. Provides insights int",
+  "pushed": "2025-01-29T11:11:26Z",
+  "q": "gpt system prompt leak"
+ },
+ {
+  "full_name": "0xAb1d/GPTsSystemPrompts",
+  "stars": 89,
+  "desc": "Discover the leaked system instructions and prompts for ChatGPT's custom GPT plugins. A Database of ChatGPT's top trending + most used GPT's",
+  "pushed": "2024-10-09T02:03:04Z",
+  "q": "gpt system prompt leak"
+ },
+ {
+  "full_name": "richardsondx/handover",
+  "stars": 0,
+  "desc": "Handover turns a rough prompt into a full plan and orchestration, asks only the early questions needed to set the plan, approves once up fro",
+  "pushed": "2026-12-17T19:40:50Z",
+  "q": "codex prompt"
+ },
+ {
+  "full_name": "MagiusCHE/pi-insistent",
+  "stars": 0,
+  "desc": "Adaptive Persistence for AI Agent — A Pi extension that prompts agents to verify their work and resumes unfinished responses within configur",
+  "pushed": "2026-12-17T19:35:37Z",
+  "q": "codex prompt"
+ },
+ {
+  "full_name": "IshfaqKhawaja/agent-arena",
+  "stars": 0,
+  "desc": "Several coding agents, one prompt, one result: a VS Code extension that runs Claude Code, Codex and other CLI agents side by side",
+  "pushed": "2026-12-17T19:34:56Z",
+  "q": "codex prompt"
+ },
+ {
+  "full_name": "2earl/promptshare-plugin",
+  "stars": 0,
+  "desc": "Prompt Share for Claude, ChatGPT, Codex, Gemini and Antigravity: plugin and extension manifests",
+  "pushed": "2026-12-17T19:31:39Z",
+  "q": "codex prompt"
+ },
+ {
+  "full_name": "Y0C3F/Yousecops-AI-Agent-Skills",
+  "stars": 1,
+  "desc": "Token-optimized, general-purpose AI coding agent skills (SKILL.md) for Antigravity, Claude Code, Cursor, Codex & Gemini CLI — token budget o",
+  "pushed": "2026-12-17T19:40:49Z",
+  "q": "codex prompt"
+ },
+ {
+  "full_name": "demo-kode/prompt-terminal",
+  "stars": 0,
+  "desc": "Ask questions across your Obsidian vault, review edits and draft daily notes with your choice of AI model.",
+  "pushed": "2026-12-17T19:30:29Z",
+  "q": "codex prompt"
+ },
+ {
+  "full_name": "danielrispler/plotkeeper",
+  "stars": 9,
+  "desc": "A local control room for coding agents that explains what your prompts changed.",
+  "pushed": "2026-12-17T19:29:06Z",
+  "q": "codex prompt"
+ },
+ {
+  "full_name": "kurobi123456/antigravity-orbit",
+  "stars": 0,
+  "desc": "Antigravity Orbit: zero-dependency cross-agent orchestration (Antigravity <-> Codex CLI) with git worktree isolation, Prompt Cache reuse, an",
+  "pushed": "2026-12-17T19:27:08Z",
+  "q": "codex prompt"
+ },
+ {
+  "full_name": "niv-md/ai-with-your-notes-kit",
+  "stars": 0,
+  "desc": "Make any AI agent (Claude, ChatGPT, Codex, OpenCode) answer from your Markdown notes and cite the line: rules, prompts, checks and a practic",
+  "pushed": "2026-12-17T19:26:57Z",
+  "q": "codex prompt"
+ },
+ {
+  "full_name": "code-yeongyu/oh-my-openagent",
+  "stars": 71571,
+  "desc": "OmO: Just type \"mass ulw\" keyword with your prompt. Now you are the master of graph engineering.",
+  "pushed": "2026-12-17T19:32:58Z",
+  "q": "codex prompt"
+ },
+ {
+  "full_name": "acelianzhan/aceai-quickstart",
+  "stars": 0,
+  "desc": "Codex CLI, Claude Code, Cursor & Cline quickstart configs, prompt caching tips, and troubleshooting for AceAI (aceai.space).",
+  "pushed": "2026-12-17T19:17:55Z",
+  "q": "codex prompt"
+ },
+ {
+  "full_name": "marcobelini/tapproval-helper",
+  "stars": 3,
+  "desc": "Remote control for Claude Code and Codex on Apple Watch: approve prompts marked by risk, answer, follow, reply. Tapproval's free, open-sourc",
+  "pushed": "2026-12-17T19:34:44Z",
+  "q": "codex prompt"
+ },
+ {
+  "full_name": "ivertepny/universal-software-audit-framework",
+  "stars": 0,
+  "desc": "Evidence-based software audit framework for Claude Code and Codex: 665 controls, 36 domains, specialist prompts, verification templates and ",
+  "pushed": "2026-12-17T19:02:00Z",
+  "q": "codex prompt"
+ },
+ {
+  "full_name": "joesokhen/CAEMORY",
+  "stars": 0,
+  "desc": "Caemory: continual memory for AI agents. Everything your agents learn (preferences, decisions, fixes, corrections) keeps growing in one memo",
+  "pushed": "2026-12-17T18:53:21Z",
+  "q": "codex prompt"
+ },
+ {
+  "full_name": "weave-os/router",
+  "stars": 6507,
+  "desc": "Model router for agentic systems. Routes every prompt to the right model in <50ms. Cut costs 40-70% with just an endpoint change.",
+  "pushed": "2026-12-17T18:50:00Z",
+  "q": "codex prompt"
+ },
+ {
+  "full_name": "GabrielCpp/agent-library",
+  "stars": 0,
+  "desc": "Skills, prompts, hooks, helper agents and packs that farrier renders for Claude Code, Codex and Copilot",
+  "pushed": "2026-12-17T18:42:30Z",
+  "q": "codex prompt"
+ },
+ {
+  "full_name": "kanywst/a2acode",
+  "stars": 15,
+  "desc": "Serves any ACP coding agent (Claude Code, Codex, opencode) over the A2A protocol, with tool progress, file diffs and permission prompts kept",
+  "pushed": "2026-12-17T18:40:35Z",
+  "q": "codex prompt"
+ },
+ {
+  "full_name": "waLLxAck/kiln",
+  "stars": 2,
+  "desc": "A desktop app for coding-agent skills. New prompts tested on your own repo before they become skills.",
+  "pushed": "2026-12-17T18:40:10Z",
+  "q": "codex prompt"
+ },
+ {
+  "full_name": "popcre/ai-devops",
+  "stars": 0,
+  "desc": "Claude/Codex orchestration scripts, prompts, skills, Playwright templates, repo onboarding tools",
+  "pushed": "2026-12-17T19:39:53Z",
+  "q": "codex prompt"
+ },
+ {
+  "full_name": "ToolJet/ToolJet",
+  "stars": 41394,
+  "desc": "Open-source foundation of ToolJet AI - the enterprise app generation platform for internal tools, dashboards, business applications, workflo",
+  "pushed": "2026-12-17T19:38:21Z",
+  "q": "codex prompt"
+ },
+ {
+  "full_name": "aarchyyy/obsidian-blockmind",
+  "stars": 1,
+  "desc": "Per-paragraph isolated AI study threads for Obsidian with hierarchical stage memory, prompt-cached prefix forking, distilled knowledge cards",
+  "pushed": "2026-12-17T18:38:51Z",
+  "q": "codex prompt"
+ },
+ {
+  "full_name": "TheAngryPit/TheHiveComb",
+  "stars": 0,
+  "desc": "A local skill vault and per-prompt skill hints for Claude Code, Codex, OpenClaw and Hermes.",
+  "pushed": "2026-12-17T18:36:55Z",
+  "q": "codex prompt"
+ },
+ {
+  "full_name": "MatLegat/codex-gemini-claude",
+  "stars": 0,
+  "desc": "Claude Code plugin: Claude, Codex and Gemini context and usage above the prompt",
+  "pushed": "2026-12-17T18:36:16Z",
+  "q": "codex prompt"
+ },
+ {
+  "full_name": "shellonback/promptops",
+  "stars": 78,
+  "desc": "The best way to run CLI AI coding agents. Launch, orchestrate and monitor Claude Code, Codex, Gemini CLI and more in parallel — native deskt",
+  "pushed": "2026-12-17T18:32:54Z",
+  "q": "codex prompt"
+ },
+ {
+  "full_name": "benitolinito/MultiCode",
+  "stars": 3,
+  "desc": "Share one Codex or Claude Code session with your team: queue prompts, steer the agent, watch it work live, and review its changes together. ",
+  "pushed": "2026-12-17T18:29:28Z",
+  "q": "codex prompt"
+ },
+ {
+  "full_name": "andreedyson/pinsnap",
+  "stars": 0,
+  "desc": "Cross-platform (macOS & Windows) screenshot-to-prompt annotator for AI coding & UI workflows",
+  "pushed": "2026-12-17T18:24:25Z",
+  "q": "codex prompt"
+ },
+ {
+  "full_name": "wojiaobulu/cacheburn",
+  "stars": 1,
+  "desc": "One-command CLI to diagnose prompt cache hit rates, TTL expirations, and wasted dollars in Claude Code & Codex — with NVIDIA A800 80GB vLLM ",
+  "pushed": "2026-12-17T18:22:38Z",
+  "q": "codex prompt"
+ },
+ {
+  "full_name": "mgcrea/drakar",
+  "stars": 0,
+  "desc": "A native macOS app to drive Claude Code and Codex: the conversation, the tool calls, the permission prompts and the diffs.",
+  "pushed": "2026-12-17T18:08:07Z",
+  "q": "codex prompt"
+ },
+ {
+  "full_name": "Heyvhuang/copybook-skills",
+  "stars": 159,
+  "desc": "Prompts, rules and skills for coding agents, as one plugin for Claude Code and Codex.",
+  "pushed": "2026-12-17T17:51:05Z",
+  "q": "codex prompt"
+ },
+ {
+  "full_name": "RustGrid/rustgrid-agent",
+  "stars": 3,
+  "desc": "The CLI should connect to RustGrid, claim an agent ticket, generate a working prompt for Codex, run the agent locally in a Git repository, c",
+  "pushed": "2026-12-17T19:25:36Z",
+  "q": "codex prompt"
+ },
+ {
+  "full_name": "anstosa/remote-agents-console",
+  "stars": 1,
+  "desc": "Self-hosted AI coding-agent control plane with live sessions, Git worktrees, prompt orchestration, and guided code review",
+  "pushed": "2026-12-17T17:41:52Z",
+  "q": "codex prompt"
+ },
+ {
+  "full_name": "ephes/agent-stuff",
+  "stars": 1,
+  "desc": "Public collection of skills, extensions, prompts, and setup glue for Codex, Claude Code, Pi, and related coding agents.",
+  "pushed": "2026-12-17T17:35:30Z",
+  "q": "codex prompt"
+ },
+ {
+  "full_name": "DattaDhebe/agent-prompt-engineer",
+  "stars": 0,
+  "desc": "Automatic prompt engineering for Codex, Claude Code and Gemini CLI. Includes a browser editor, reusable prompts and local token-cost benchma",
+  "pushed": "2026-12-17T17:31:55Z",
+  "q": "codex prompt"
+ },
+ {
+  "full_name": "cdritik-cyber/earth-motion",
+  "stars": 0,
+  "desc": "Turn plain-language prompts into editable Google Earth Studio projects and animated globe videos. An installable skill for Claude Code and C",
+  "pushed": "2026-12-17T17:31:41Z",
+  "q": "codex prompt"
+ },
+ {
+  "full_name": "sublimecoder/sublimecoding",
+  "stars": 0,
+  "desc": "Free Claude Code and Cursor prompts for senior engineers, plus AIOS, an open-source markdown memory system for coding agents. Code review, d",
+  "pushed": "2026-12-17T17:26:01Z",
+  "q": "codex prompt"
+ },
+ {
+  "full_name": "yangwei251003/lixu-prompt-studio",
+  "stars": 0,
+  "desc": "理序 · 把口述想法整理成能交给 AI 的提示词。Windows + Codex 流式生成、优化解读、执行计划与网页交互样例。",
+  "pushed": "2026-12-17T17:20:11Z",
+  "q": "codex prompt"
+ },
+ {
+  "full_name": "randhupaksi/randhu-devbrain",
+  "stars": 5,
+  "desc": "Personal developer knowledge layer for AI coding assistants. DevBrain captures coding philosophy, UI/UX standards, workflows, safety rules, ",
+  "pushed": "2026-12-17T17:17:50Z",
+  "q": "codex prompt"
+ },
+ {
+  "full_name": "Eden-Sun/agents-manager",
+  "stars": 2,
+  "desc": "Manage Claude Code, Codex, Grok and Antigravity (agy) CLI agents from one web UI — chat, prompts, child agents, schedules and quota across l",
+  "pushed": "2026-12-17T17:15:29Z",
+  "q": "codex prompt"
+ },
+ {
+  "full_name": "SoliEstre/EstreGenesis",
+  "stars": 8,
+  "desc": "Run Claude, Cursor, Copilot, and Gemini on the same codebase without rule-file chaos. Bilingual (EN/KO) AGENTS.md-first seed prompts for boo",
+  "pushed": "2026-12-17T17:15:28Z",
+  "q": "codex prompt"
+ },
+ {
+  "full_name": "VeZoSS/kitestring",
+  "stars": 1,
+  "desc": "Five lines for CLAUDE.md and AGENTS.md that help Claude Code and Codex write prompts for another model: your goal in your words, the way lef",
+  "pushed": "2026-12-17T17:11:04Z",
+  "q": "codex prompt"
+ },
+ {
+  "full_name": "ataberkus/prompt-enhancer",
+  "stars": 1,
+  "desc": "Improve coding prompts with repository context before you send them. Fast, Full and Max modes for omp, Claude Code, Codex CLI and Google Ant",
+  "pushed": "2026-12-17T17:07:54Z",
+  "q": "codex prompt"
+ },
+ {
+  "full_name": "babicat4242-svg/seedance-2-6-prompt-public",
+  "stars": 0,
+  "desc": "Seedance 2.6 영상 프롬프트 작성과 기본 연기 디렉팅을 위한 Claude Code·Codex 스킬",
+  "pushed": "2026-12-17T17:04:59Z",
+  "q": "codex prompt"
+ },
+ {
+  "full_name": "babicat4242-svg/kling-4-prompt-public",
+  "stars": 0,
+  "desc": "Kling 4.0 영상 프롬프트 작성과 기본 연기 디렉팅을 위한 Claude Code·Codex 스킬",
+  "pushed": "2026-12-17T17:04:52Z",
+  "q": "codex prompt"
+ },
+ {
+  "full_name": "michael-muir/smarty-prompts",
+  "stars": 2,
+  "desc": "Desktop agent app modeled on the Grok Bot UI, with Claude, Codex or Cursor as the agent backend",
+  "pushed": "2026-12-17T18:33:15Z",
+  "q": "codex prompt"
+ },
+ {
+  "full_name": "WEIFENG2333/phistory",
+  "stars": 709,
+  "desc": "Phistory automatically archives versioned system prompt snapshots from agent CLIs like Claude Code, Codex, OpenClaw, and Hermes.",
+  "pushed": "2026-12-17T16:54:00Z",
+  "q": "codex prompt"
+ },
+ {
+  "full_name": "slyben/prompt-cockpit",
+  "stars": 0,
+  "desc": "A web cockpit for AI Code sessions, with live cost/token stats and session control (claude/codex/grok wired already)",
+  "pushed": "2026-12-17T16:41:58Z",
+  "q": "codex prompt"
+ },
+ {
+  "full_name": "salir-se/prompt-studio",
+  "stars": 5,
+  "desc": "Visual prompt builder for AI agents: Claude Code, Codex or any MCP client composes prompts and checks through MCP while you see structure, v",
+  "pushed": "2026-12-17T16:26:24Z",
+  "q": "codex prompt"
+ },
+ {
+  "full_name": "jackli981111-cloud/tecillas-skills",
+  "stars": 0,
+  "desc": "Tecillas Skills · mylifebook | Local-first memory and offline autobiography for AI users. 给我安装 GitHub 上的 Tecillas Skills",
+  "pushed": "2026-12-17T19:40:52Z",
+  "q": "codex skills"
+ },
+ {
+  "full_name": "OrchestratorInc/agent-orchestrator",
+  "stars": 15959,
+  "desc": "Plan, run and supervise fleets of agents from task to merged PR. Desktop (macOS, Windows, Linux) + iPhone & Android apps.  Supports Claude C",
+  "pushed": "2026-12-17T19:39:40Z",
+  "q": "codex skills"
+ },
+ {
+  "full_name": "kmbrady1a-prog/Gemini-Skills",
+  "stars": 0,
+  "desc": "Central Git repository for custom Antigravity engineering workflow plugins, skills, reference templates, and requirements specifications.",
+  "pushed": "2026-12-17T19:39:17Z",
+  "q": "codex skills"
+ },
+ {
+  "full_name": "triwahyu45/ARSENAL",
+  "stars": 1,
+  "desc": "22 Free Local-First AI Agent Skills (Claude Code, Antigravity, OpenCode, Codex) — Video, 3D/CAD, Audio, Robotics, Web UI, DevOps & Windows F",
+  "pushed": "2026-12-17T19:39:08Z",
+  "q": "codex skills"
+ },
+ {
+  "full_name": "itxbreezelol-sudo/bonelab-code-mods-skill",
+  "stars": 0,
+  "desc": "A skill for Claude Code and Codex that teaches coding agents to write BONELAB (BoneLib, MelonLoader) mods without inventing APIs.",
+  "pushed": "2026-12-17T19:38:28Z",
+  "q": "codex skills"
+ },
+ {
+  "full_name": "OnurSamett/tokenwise",
+  "stars": 2,
+  "desc": "Open-source skill for Claude Code, Codex CLI and Gemini CLI that helps route coding tasks to suitable models and reasoning effort.",
+  "pushed": "2026-12-17T19:36:34Z",
+  "q": "codex skills"
+ },
+ {
+  "full_name": "ridireresearch/openpit-quant-skills",
+  "stars": 0,
+  "desc": "8 institutional point-in-time quant research skills for OpenPIT MCP (Claude Code, Cursor, Codex)",
+  "pushed": "2026-12-17T19:36:27Z",
+  "q": "codex skills"
+ },
+ {
+  "full_name": "lopinhod21/nip-skills",
+  "stars": 0,
+  "desc": "Skills do NIP para mapeamento de processos, riscos, controles e diagramas no Codex.",
+  "pushed": "2026-12-17T19:36:22Z",
+  "q": "codex skills"
+ },
+ {
+  "full_name": "coreyhaines31/marketingskills",
+  "stars": 66892,
+  "desc": "Marketing skills for Claude Code and AI agents. CRO, copywriting, SEO, analytics, and growth engineering.",
+  "pushed": "2026-12-17T19:36:03Z",
+  "q": "codex skills"
+ },
+ {
+  "full_name": "wutong2003/desktop-app-launcher",
+  "stars": 0,
+  "desc": "Windows desktop app launcher skill for Codex/agents.",
+  "pushed": "2026-12-17T19:35:13Z",
+  "q": "codex skills"
+ },
+ {
+  "full_name": "Hefrock/agent-skills",
+  "stars": 0,
+  "desc": "Portable AI agent skills built on the open SKILL.md standard  — self-contained capabilities any compatible agent can discover and load on de",
+  "pushed": "2026-12-17T19:31:49Z",
+  "q": "codex skills"
+ },
+ {
+  "full_name": "ronhedwigzape/orca-pods",
+  "stars": 0,
+  "desc": "Agent work you can trust, for Orca. One agent builds, one from another model family tries to break it, and repeated mistakes become guardrai",
+  "pushed": "2026-12-17T19:31:33Z",
+  "q": "codex skills"
+ },
+ {
+  "full_name": "gnovoab/ai-engineering-playbook",
+  "stars": 1,
+  "desc": "Reusable AI engineering playbook with specialist agents grouped by lifecycle stage, skills, workflows, and adapters for Cursor, Claude Code,",
+  "pushed": "2026-12-17T19:29:01Z",
+  "q": "codex skills"
+ },
+ {
+  "full_name": "subhi229/self-updating-model-router",
+  "stars": 4,
+  "desc": "Agent skill that picks the best model and effort for every subagent from live Artificial Analysis rankings, and balances work across your AI",
+  "pushed": "2026-12-17T19:27:55Z",
+  "q": "codex skills"
+ },
+ {
+  "full_name": "agentskillexchange/skills",
+  "stars": 70,
+  "desc": "Curated, trusted open catalog of AI agent skills for OpenClaw, Claude Code, Codex, GitHub Copilot, Gemini, Cursor, MCP, LangChain, and more.",
+  "pushed": "2026-12-17T19:27:42Z",
+  "q": "codex skills"
+ },
+ {
+  "full_name": "bayfitt/codex-skills",
+  "stars": 0,
+  "desc": "Reusable Codex skills and supporting resources under 0BSD",
+  "pushed": "2026-12-17T19:27:17Z",
+  "q": "codex skills"
+ },
+ {
+  "full_name": "donglaiw/ccc-duet",
+  "stars": 5,
+  "desc": "skills for pair programming for Claude Code and Codex",
+  "pushed": "2026-12-17T19:25:10Z",
+  "q": "codex skills"
+ },
+ {
+  "full_name": "AtsushiMasachika/snippet-swallow-xml-skills",
+  "stars": 0,
+  "desc": "Generate, inspect, and edit XML snippets for Claris FileMaker with three Codex skills for tables, layout text, and script steps.",
+  "pushed": "2026-12-17T19:24:27Z",
+  "q": "codex skills"
+ },
+ {
+  "full_name": "it-bens-ai/software-writing-agent-tools",
+  "stars": 0,
+  "desc": "Software writing tools for AI coding agents: skills that write code, tests and docs to fixed rules and sweep for dead code, and a setup skil",
+  "pushed": "2026-12-17T19:23:41Z",
+  "q": "codex skills"
+ },
+ {
+  "full_name": "backnotprop/plannotator",
+  "stars": 17520,
+  "desc": "The workspace to stay in the loop and on top of agents - shape, decide, plan, annotate, review code, share with team, and send all feedback ",
+  "pushed": "2026-12-17T19:36:55Z",
+  "q": "codex skills"
+ },
+ {
+  "full_name": "Dankosik/production-rust",
+  "stars": 1,
+  "desc": "Production Rust Edition 2024 Agent Skills, verified references, and drop-in async-safe clippy/rustfmt lints",
+  "pushed": "2026-12-17T19:22:14Z",
+  "q": "codex skills"
+ },
+ {
+  "full_name": "qinbatista/qin-unity-skills",
+  "stars": 2,
+  "desc": "Reusable Unity and C# coding skills for Codex.",
+  "pushed": "2026-12-17T19:21:36Z",
+  "q": "codex skills"
+ },
+ {
+  "full_name": "Abdullahahmad666/oss-issue-scout",
+  "stars": 0,
+  "desc": "🎯 Find simple, unclaimed, high-impact \"good first issues\" on GitHub, ranked by impact, complexity, priority & repo health. Then let Claude c",
+  "pushed": "2026-12-17T19:21:36Z",
+  "q": "codex skills"
+ },
+ {
+  "full_name": "YATB-Labs/yatb-stack",
+  "stars": 0,
+  "desc": "YATB skills and plugins for Claude, Codex, ChatGPT, and Gemini",
+  "pushed": "2026-12-17T19:20:55Z",
+  "q": "codex skills"
+ },
+ {
+  "full_name": "OpenOrangeAI/openorange",
+  "stars": 6,
+  "desc": "Official OpenOrange CLI (oo) & Agent Skill — manage AI agents, Sunports, VMs, models, secrets, and billing",
+  "pushed": "2026-12-17T19:20:45Z",
+  "q": "codex skills"
+ },
+ {
+  "full_name": "nijat-behbudov/agent-trace",
+  "stars": 0,
+  "desc": "Local web viewer for Claude Code and Codex session traces: turns, tokens, skills, skill references, tools, plugins",
+  "pushed": "2026-12-17T19:20:26Z",
+  "q": "codex skills"
+ },
+ {
+  "full_name": "Starfie1d1272/mihomo-native",
+  "stars": 1,
+  "desc": "为 AI Agent 而设计的 Mihomo 代理方案：通用运维 Skill、智能分流与跨平台原生常驻服务。",
+  "pushed": "2026-12-17T19:20:18Z",
+  "q": "codex skills"
+ },
+ {
+  "full_name": "inkeep/openknowledge",
+  "stars": 5029,
+  "desc": "Beautiful, AI-native markdown IDE and LLM wiki",
+  "pushed": "2026-12-17T19:37:32Z",
+  "q": "codex skills"
+ },
+ {
+  "full_name": "kanywst/trust-me-bro",
+  "stars": 0,
+  "desc": "Reads an agent skill, plugin or MCP config before you install it and tells you whether it can reach your secrets, take orders from strangers",
+  "pushed": "2026-12-17T19:20:07Z",
+  "q": "codex skills"
+ },
+ {
+  "full_name": "EmileBrunelle/vitae-agent-skill",
+  "stars": 0,
+  "desc": "Agent skill for building ATS- and human-optimized résumés/CVs in Typst — measured page fill, adversarial review loop, regional conventions",
+  "pushed": "2026-12-17T19:35:09Z",
+  "q": "codex skills"
+ },
+ {
+  "full_name": "c-eg/loadout",
+  "stars": 2,
+  "desc": "Desktop manager for AI skills. Install from GitHub, track drift, and sync across Claude Code, Codex, Cursor, Copilot, and more.",
+  "pushed": "2026-12-17T19:17:50Z",
+  "q": "codex skills"
+ },
+ {
+  "full_name": "DrawnUi/DrawnUi.Skills",
+  "stars": 0,
+  "desc": "AI agent skills that build cross-platform apps with DrawnUI: one codebase, same drawn UI on desktop, mobile and web, in Rust, C# / .NET or R",
+  "pushed": "2026-12-17T19:17:17Z",
+  "q": "codex skills"
+ },
+ {
+  "full_name": "kubai087/vibedesign-skills",
+  "stars": 16,
+  "desc": "Agent Skills from Vibe Design Tips: design rules and effects for Claude Code, Codex, Cursor and other AI coding tools",
+  "pushed": "2026-12-17T19:17:06Z",
+  "q": "codex skills"
+ },
+ {
+  "full_name": "ClermontPixelCo/clermont-roblox-ui",
+  "stars": 0,
+  "desc": "Free AI-agent skill for building Roblox UI with Clermont Pixel Co. LITE assets (Cursor, Claude Code, Codex, etc.)",
+  "pushed": "2026-12-17T19:16:54Z",
+  "q": "codex skills"
+ },
+ {
+  "full_name": "power79461382-hash/vt-live2d-skills",
+  "stars": 0,
+  "desc": "VT Live2D Skills｜Codex 角色製作、面捕連動修正與 VTube Studio 模型驗收（繁體中文）",
+  "pushed": "2026-12-17T19:16:38Z",
+  "q": "codex skills"
+ },
+ {
+  "full_name": "TPAteeq/agent-ops",
+  "stars": 0,
+  "desc": "One portable profile for your coding-agent setup (rules, skills, MCP servers, hooks, permissions, secrets) applied to Claude Code, Devin, Cu",
+  "pushed": "2026-12-17T19:16:27Z",
+  "q": "codex skills"
+ },
+ {
+  "full_name": "T-AI-Labs/awesome-agents",
+  "stars": 5,
+  "desc": "Find awesome AI agents, skills and plugins: 16K+ Claude Code skills, plugins, subagents and MCP servers from GitHub, ranked by stars and wee",
+  "pushed": "2026-12-17T19:16:23Z",
+  "q": "codex skills"
+ },
+ {
+  "full_name": "Aktenfein/neattasks-free-skills",
+  "stars": 0,
+  "desc": "Five free local skills for Codex and other agents. Check video resolution, subtitles, Shopify CSV files and product images, and plan cuts fo",
+  "pushed": "2026-12-17T19:15:17Z",
+  "q": "codex skills"
+ },
+ {
+  "full_name": "tt-a1i/archify",
+  "stars": 111830,
+  "desc": "Turn any idea, plan, or codebase into an interactive diagram or one-page answer: 10 diagram types, Architecture Diagnosis, Story video and P",
+  "pushed": "2026-12-17T19:14:20Z",
+  "q": "codex skills"
+ },
+ {
+  "full_name": "lazy-frog-dev/lazyfrog",
+  "stars": 0,
+  "desc": "Your AI builds the app, LazyFrog gives it a home: the LazyFrog plugin for Claude Code (connector + skills)",
+  "pushed": "2026-12-17T19:14:14Z",
+  "q": "codex skills"
+ },
+ {
+  "full_name": "critiko-com/aegis",
+  "stars": 0,
+  "desc": "The aegis skill for Claude Code, Codex, Cursor and Antigravity",
+  "pushed": "2026-12-17T19:13:50Z",
+  "q": "codex skills"
+ },
+ {
+  "full_name": "NVIDIA/SkillEvaluator",
+  "stars": 5036,
+  "desc": "Multi-tier framework for evaluating AI agent skills and plugins with quality gates, security scanning, harness compatibility checks, semanti",
+  "pushed": "2026-12-17T19:13:13Z",
+  "q": "codex skills"
+ },
+ {
+  "full_name": "ayoubelfaqir1-ops/concept-map-skill",
+  "stars": 1,
+  "desc": "Turn any technical topic into an interactive, step-by-step concept map. An AI agent skill for Claude, Codex and Antigravity: 8 visual styles",
+  "pushed": "2026-12-17T19:13:10Z",
+  "q": "codex skills"
+ },
+ {
+  "full_name": "sarojkjha/aaj-marketing-skills",
+  "stars": 1,
+  "desc": "The math layer for marketing agents: 84 skills, 69 with deterministic engines that return numbers and a verdict. Keep your writing skills, a",
+  "pushed": "2026-12-17T19:12:33Z",
+  "q": "codex skills"
+ },
+ {
+  "full_name": "JardiniTsai/spider-web",
+  "stars": 4,
+  "desc": "Agent skill for four-direction idea exploration, deep branching, and grilling the chosen path.",
+  "pushed": "2026-12-17T19:12:27Z",
+  "q": "codex skills"
+ },
+ {
+  "full_name": "SgtPooki/skills",
+  "stars": 1,
+  "desc": "Reusable AI agent skills for Claude, Cursor, and Codex. Install with: npx skills add SgtPooki/skills",
+  "pushed": "2026-12-17T19:12:25Z",
+  "q": "codex skills"
+ },
+ {
+  "full_name": "om-marjive/skillmallow",
+  "stars": 1,
+  "desc": "Find, install and uninstall AI skills across Codex, Claude Code, Antigravity and OpenBot. A macOS app built with Rust and Tauri.",
+  "pushed": "2026-12-17T19:12:07Z",
+  "q": "codex skills"
+ },
+ {
+  "full_name": "omdezo/laravel-go-skill",
+  "stars": 0,
+  "desc": "Laravel for Go skill for Claude Code & AI agents — complete official docs, cheat-sheets, verified patterns, and a pure-Go dashboard example ",
+  "pushed": "2026-12-17T19:11:59Z",
+  "q": "codex skills"
+ },
+ {
+  "full_name": "ziva-sh/ziva-agent-plugin-godot",
+  "stars": 47,
+  "desc": "AI agent plugin for Godot that builds features, fixes bugs, writes code and playtests in the editor, with parallel AI agents on Pro. Also a ",
+  "pushed": "2026-12-17T19:40:03Z",
+  "q": "codex plugin"
+ },
+ {
+  "full_name": "Wroud/pixly-plugins",
+  "stars": 0,
+  "desc": "Pixly plugin for ChatGPT and Codex: manage your Minecraft servers through the Pixly MCP server",
+  "pushed": "2026-12-17T19:40:00Z",
+  "q": "codex plugin"
+ },
+ {
+  "full_name": "adzuci/claude-plugins",
+  "stars": 2,
+  "desc": "Public Claude Code and Codex plugins for personal memory workflows",
+  "pushed": "2026-12-17T19:39:02Z",
+  "q": "codex plugin"
+ },
+ {
+  "full_name": "arekom/mr-feedback",
+  "stars": 1,
+  "desc": "A free, open-source plugin for Claude Code and Codex that fixes PR feedback, drafts replies in your voice and learns your team's coding conv",
+  "pushed": "2026-12-17T19:39:53Z",
+  "q": "codex plugin"
+ },
+ {
+  "full_name": "kuntashov/bb-plugin-provider-usage-days",
+  "stars": 0,
+  "desc": "BB Provider Usage fork with segmented quota consumption in days for Codex and Cursor",
+  "pushed": "2026-12-17T19:35:59Z",
+  "q": "codex plugin"
+ },
+ {
+  "full_name": "ashlrai/ashlr-plugin",
+  "stars": 5,
+  "desc": "Token-efficiency plugin for Claude Code and Codex: MCP tools and hooks that replace high-volume Read/Grep/Edit/Bash calls with compact equiv",
+  "pushed": "2026-12-17T19:34:01Z",
+  "q": "codex plugin"
+ },
+ {
+  "full_name": "bug-fence/bugfence-agent-plugin",
+  "stars": 0,
+  "desc": "Official BugFence AI Agent Plugin (Antigravity, Claude Code, Gemini CLI, Codex, MCP) — privacy-first visual feedback, governed UAT rounds, a",
+  "pushed": "2026-12-17T19:34:02Z",
+  "q": "codex plugin"
+ },
+ {
+  "full_name": "ssc197/ferrum",
+  "stars": 1,
+  "desc": "Ferrum: an agent-first code editor written in Rust. Claude Code and Codex built in through its own Agent Client Protocol (ACP) client and br",
+  "pushed": "2026-12-17T19:33:23Z",
+  "q": "codex plugin"
+ },
+ {
+  "full_name": "gary23w/agent-garrett-plugin",
+  "stars": 0,
+  "desc": "Official Agent Garrett MCP plugin for ChatGPT, Claude and Codex. For Daybreak Red and Blue in Codex, see the daybreak branch. Requires authe",
+  "pushed": "2026-12-17T19:27:56Z",
+  "q": "codex plugin"
+ },
+ {
+  "full_name": "openartifactsai/open-artifacts-codex",
+  "stars": 1,
+  "desc": "Open Artifacts plugin for Codex and ChatGPT desktop (prebuilt; also its plugin marketplace)",
+  "pushed": "2026-12-17T19:27:28Z",
+  "q": "codex plugin"
+ },
+ {
+  "full_name": "kamileecher/timeline-x-plugin",
+  "stars": 1,
+  "desc": "Edit Timeline X Studio video projects from Claude Code and Codex — captions, voiceover, music, motion graphics, color and export through a s",
+  "pushed": "2026-12-17T19:22:25Z",
+  "q": "codex plugin"
+ },
+ {
+  "full_name": "tarakan1991/os-company-plugin",
+  "stars": 0,
+  "desc": "Плагин «ОС Компании» для Claude, Codex и ChatGPT: подключение к Gateway и навыки",
+  "pushed": "2026-12-17T19:16:12Z",
+  "q": "codex plugin"
+ },
+ {
+  "full_name": "kogolar/agent-relay",
+  "stars": 0,
+  "desc": "An Antigravity plugin that routes tasks across native Gemini, Claude CLI, and Codex CLI.",
+  "pushed": "2026-12-17T19:14:57Z",
+  "q": "codex plugin"
+ },
+ {
+  "full_name": "nam3886/baton",
+  "stars": 0,
+  "desc": "Repo lead for AI coding agents: \"do X\" to a tested, evidenced, merged PR. Claude Code and Codex plugin.",
+  "pushed": "2026-12-17T19:12:29Z",
+  "q": "codex plugin"
+ },
+ {
+  "full_name": "ggpipi/codex-bridge",
+  "stars": 0,
+  "desc": "Antigravity plugin and Stdio MCP server bridging local OpenAI Codex CLI for multi-turn dialogue and image generation",
+  "pushed": "2026-12-17T19:09:52Z",
+  "q": "codex plugin"
+ },
+ {
+  "full_name": "metricsmine/agents",
+  "stars": 0,
+  "desc": "On-page SEO analysis for AI agents: plugin, skill and MCP connector for Claude Code and Codex.",
+  "pushed": "2026-12-17T19:08:42Z",
+  "q": "codex plugin"
+ },
+ {
+  "full_name": "leethobbit/obsidian-inkswell-plugin",
+  "stars": 26,
+  "desc": "Plan, draft, track, revise, and publish longform fiction entirely inside your Obsidian vault using a single host view that organizes Home, P",
+  "pushed": "2026-12-17T19:06:59Z",
+  "q": "codex plugin"
+ },
+ {
+  "full_name": "grebennikovxyz/ya-mail-plugin",
+  "stars": 0,
+  "desc": "Plugin for mail.yandex.ru inbox/outbox for Codex, Claude Code and other agentic",
+  "pushed": "2026-12-17T19:16:07Z",
+  "q": "codex plugin"
+ },
+ {
+  "full_name": "ivanov-gv/agents",
+  "stars": 0,
+  "desc": "A plugin for Claude Code and Codex with useful skills and instructions",
+  "pushed": "2026-12-17T19:05:40Z",
+  "q": "codex plugin"
+ },
+ {
+  "full_name": "replikduplik/double-agent",
+  "stars": 0,
+  "desc": "One agent, two roles, one folder: a plugin for Claude Code and Codex that keeps deciding what to build apart from building it.",
+  "pushed": "2026-12-17T19:05:16Z",
+  "q": "codex plugin"
+ },
+ {
+  "full_name": "avivsinai/skills-marketplace",
+  "stars": 3,
+  "desc": "Central plugin marketplace for Claude Code and Codex",
+  "pushed": "2026-12-17T19:35:14Z",
+  "q": "codex plugin"
+ },
+ {
+  "full_name": "niszhum/dsh-compact-codex",
+  "stars": 18,
+  "desc": "Codex-style compaction backend for dsh: zero-summary window switch and experimental context management, shipped as a detachable plugin.",
+  "pushed": "2026-12-17T19:03:14Z",
+  "q": "codex plugin"
+ },
+ {
+  "full_name": "aXenDeveloper/vitnode",
+  "stars": 36,
+  "desc": "Open-Source Plugin-First App Framework for AI Coding Agents with Tanstack Start, Hono.js & PostgreSQL",
+  "pushed": "2026-12-17T19:33:11Z",
+  "q": "codex plugin"
+ },
+ {
+  "full_name": "super-agent-os/plugins",
+  "stars": 1,
+  "desc": "Super Agent OS, the one MCP you need: live pages and the answers people submit, a mailbox for your agent, shared memory. Plugins for Claude,",
+  "pushed": "2026-12-17T18:58:20Z",
+  "q": "codex plugin"
+ },
+ {
+  "full_name": "Netconnect-NCY/swarm2-plugin",
+  "stars": 0,
+  "desc": "Public Swarm2 client plugin distribution for Antigravity, Claude Code and Codex; source-managed from swarm2-mcp.",
+  "pushed": "2026-12-17T18:58:18Z",
+  "q": "codex plugin"
+ },
+ {
+  "full_name": "runkids/skillshare",
+  "stars": 3757,
+  "desc": "📚 Sync skills, agents, MCP, plugins to all AI CLI tools with one command and simplify team sharing.",
+  "pushed": "2026-12-17T19:31:18Z",
+  "q": "codex plugin"
+ },
+ {
+  "full_name": "niksavis/SWARM-IT",
+  "stars": 1,
+  "desc": "The best plugin for professional rageprompting 😡",
+  "pushed": "2026-12-17T18:57:17Z",
+  "q": "codex plugin"
+ },
+ {
+  "full_name": "Chatbotta/agent-plugins",
+  "stars": 0,
+  "desc": "Chatbotta（創易聊）官方 Claude 與 Codex 外掛 marketplace",
+  "pushed": "2026-12-17T18:56:02Z",
+  "q": "codex plugin"
+ },
+ {
+  "full_name": "thulite-ai/skills",
+  "stars": 0,
+  "desc": "Multi-harness Agent Skills plugin for Thulite zero-dependency Rust verification and security tools (Claude Code, Codex, Grok Build, Antigrav",
+  "pushed": "2026-12-17T18:55:15Z",
+  "q": "codex plugin"
+ },
+ {
+  "full_name": "BenjaSantii/local-reviewer",
+  "stars": 0,
+  "desc": "Claude Code and Codex plugin for read-only local code review",
+  "pushed": "2026-12-17T18:55:04Z",
+  "q": "codex plugin"
+ },
+ {
+  "full_name": "Bluestep-Systems/bluestep-ai",
+  "stars": 3,
+  "desc": "BlueStep's agent plugins for Claude Code, Cursor and Codex: the bluestep marketplace (bluestep-tools, core-tools, phi-guard)",
+  "pushed": "2026-12-17T18:53:29Z",
+  "q": "codex plugin"
+ },
+ {
+  "full_name": "Shengxiang-cn/PairCanvas-Plugins",
+  "stars": 0,
+  "desc": "Your AI canvas, anywhere. Local project gallery & infinite canvas for AI assistants (Codex, WorkBuddy) — compare drafts, circle edits, and k",
+  "pushed": "2026-12-17T18:52:50Z",
+  "q": "codex plugin"
+ },
+ {
+  "full_name": "ullyssess/cross-lab",
+  "stars": 0,
+  "desc": "Claude Code plugin: codex implements, Claude reviews",
+  "pushed": "2026-12-17T18:50:37Z",
+  "q": "codex plugin"
+ },
+ {
+  "full_name": "Clensh/variantgate-agent",
+  "stars": 0,
+  "desc": "Ask a person before your AI agent acts: approval hooks and plugins for Claude Code, Codex, Gemini CLI, Copilot CLI, Qwen Code, Cursor and He",
+  "pushed": "2026-12-17T18:49:18Z",
+  "q": "codex plugin"
+ },
+ {
+  "full_name": "prbe-ai/probe",
+  "stars": 0,
+  "desc": "Probe (useprobe.ai): experiment tracking for coding agents. Plugins and skills for Claude Code, Codex and Cursor plus a read-only MCP server",
+  "pushed": "2026-12-17T19:37:47Z",
+  "q": "codex plugin"
+ },
+ {
+  "full_name": "slackapi/slack-skills-plugin",
+  "stars": 183,
+  "desc": "Claude Code, Codex, Cursor, and npx skills plugin that enables your AI tools with a Slack MCP Server and Slack Developer Skills.",
+  "pushed": "2026-12-17T18:47:49Z",
+  "q": "codex plugin"
+ },
+ {
+  "full_name": "bdatdo0601/fleet",
+  "stars": 0,
+  "desc": "Self-hosted Nebula mesh and control plane for native Claude Code, Codex, and Antigravity sessions across Macs and phones — with cross-agent ",
+  "pushed": "2026-12-17T19:20:44Z",
+  "q": "codex plugin"
+ },
+ {
+  "full_name": "Libiyi0903/codex-powertools",
+  "stars": 2,
+  "desc": "Zero-binary-patch native UI enhancement plugin for OpenAI Codex Desktop & CLI: local usage dashboard, expandable context window breakdown, s",
+  "pushed": "2026-12-17T19:01:53Z",
+  "q": "codex plugin"
+ },
+ {
+  "full_name": "Agrim-Intelligence/sigma",
+  "stars": 2,
+  "desc": "Sigma Loop by Agrim: an open-source tool that makes AI coding agents plan, get reviewed, work through your backlog and leave a record. A plu",
+  "pushed": "2026-12-17T18:43:37Z",
+  "q": "codex plugin"
+ },
+ {
+  "full_name": "developerinlondon/agentkit",
+  "stars": 1,
+  "desc": "Reusable AI agent skills and plugins for Codex, OpenCode, Claude Code, and other AI coding agents",
+  "pushed": "2026-12-17T19:39:12Z",
+  "q": "codex plugin"
+ },
+ {
+  "full_name": "jckeen/dotfiles",
+  "stars": 2,
+  "desc": "One-command jumpstart for Claude Code + Codex + Antigravity on macOS and Windows (WSL2) — slash-command skills, a multi-agent review orchest",
+  "pushed": "2026-12-17T19:41:01Z",
+  "q": "codex hooks"
+ },
+ {
+  "full_name": "standardbeagle/tman",
+  "stars": 3,
+  "desc": "NativeAOT process/test runner supervisor — caps, culls, and reaps runaway LLM-agent test processes",
+  "pushed": "2026-12-17T19:03:51Z",
+  "q": "codex hooks"
+ },
+ {
+  "full_name": "8bitgfx/mnm",
+  "stars": 1,
+  "desc": "Make No Mistake: rigorous research skill for coding agents (math, ML, perf, science, quant) with 0-token checks, cross-family review, guard ",
+  "pushed": "2026-12-17T19:05:37Z",
+  "q": "codex hooks"
+ },
+ {
+  "full_name": "niksavis/basicly",
+  "stars": 3,
+  "desc": "basicly writes the instruction files for Claude Code, Codex and Copilot from one catalog of rules, and adds git hooks that check every commi",
+  "pushed": "2026-12-17T18:44:22Z",
+  "q": "codex hooks"
+ },
+ {
+  "full_name": "bendourthe/Nexus-Hub",
+  "stars": 3,
+  "desc": "Enterprise-grade skill harness for AI coding assistants -- the upstream catalog for the Nexus desktop app and every major agent (Claude Code",
+  "pushed": "2026-12-17T18:40:38Z",
+  "q": "codex hooks"
+ },
+ {
+  "full_name": "Yeachan-Heo/oh-my-codex",
+  "stars": 33960,
+  "desc": "OmX - Oh My codeX: Your codex is not alone. Add hooks, agent teams, HUDs, and so much more.",
+  "pushed": "2026-12-17T19:38:13Z",
+  "q": "codex hooks"
+ },
+ {
+  "full_name": "r-tatarinov/codex-harness",
+  "stars": 38,
+  "desc": "Codex Harness — deterministic code quality hooks for OpenAI Codex CLI. Prevent new lint violations and complexity regressions in Python, Jav",
+  "pushed": "2026-12-17T18:25:04Z",
+  "q": "codex hooks"
+ },
+ {
+  "full_name": "Dev-Toolbelt/dev-team-agents",
+  "stars": 9,
+  "desc": "Multi-agent development harness for Claude Code, Codex CLI, and opencode — stack-agnostic, project-aware agents, commands, skills, and hooks",
+  "pushed": "2026-12-17T18:24:26Z",
+  "q": "codex hooks"
+ },
+ {
+  "full_name": "SanvioLabs/sanvio-factory",
+  "stars": 7,
+  "desc": "Issues in, reviewed pull requests out. An agent factory with skills, gates, hooks and a review agent. Works with Claude Code, Codex, Kiro an",
+  "pushed": "2026-12-17T18:48:10Z",
+  "q": "codex hooks"
+ },
+ {
+  "full_name": "AutomatestHQ/chaos-engine",
+  "stars": 11,
+  "desc": "ChaosEngine by Automatest — Provider-neutral Python 3.14+ SDLC agentic harness, mechanical lifecycle hooks, and 4-pillar memory fabric acros",
+  "pushed": "2026-12-17T18:19:35Z",
+  "q": "codex hooks"
+ },
+ {
+  "full_name": "ryanportfolio/STK",
+  "stars": 1,
+  "desc": "One Rust binary for Claude Code and Codex that turns oversized file reads into line-numbered outlines.",
+  "pushed": "2026-12-17T18:19:14Z",
+  "q": "codex hooks"
+ },
+ {
+  "full_name": "abitech-dev/abitech-devkit-cli",
+  "stars": 0,
+  "desc": "Sincroniza reglas, skills y hooks de agentes de IA entre una configuración central y cada proyecto",
+  "pushed": "2026-12-17T18:15:18Z",
+  "q": "codex hooks"
+ },
+ {
+  "full_name": "Dicklesworthstone/destructive_command_guard",
+  "stars": 6442,
+  "desc": "A fast Rust safety hook that blocks destructive shell, git, and filesystem commands before AI coding agents run them. 50+ security packs (da",
+  "pushed": "2026-12-17T18:11:38Z",
+  "q": "codex hooks"
+ },
+ {
+  "full_name": "anv63/sublessai",
+  "stars": 0,
+  "desc": "Local-first AI quota guard: circuit-breaks runaway Claude Code / Codex CLI agent loops via native hooks. No API key, no cloud.",
+  "pushed": "2026-12-17T18:11:05Z",
+  "q": "codex hooks"
+ },
+ {
+  "full_name": "zernie/testbud",
+  "stars": 21,
+  "desc": "Tests for your Claude Code setup: grade CLAUDE.md, skills, hooks and subagents, then prove each guard actually blocks",
+  "pushed": "2026-12-17T19:36:15Z",
+  "q": "codex hooks"
+ },
+ {
+  "full_name": "mep-um/agent-awake",
+  "stars": 0,
+  "desc": "macOS keep-awake lifecycle hooks for Claude Code and Codex",
+  "pushed": "2026-12-17T18:04:10Z",
+  "q": "codex hooks"
+ },
+ {
+  "full_name": "Nivethan1/hushout",
+  "stars": 1,
+  "desc": "Open-source credential protection for AI coding agents. Redacts recognised secrets before the model sees them. Claude Code supported; Codex,",
+  "pushed": "2026-12-17T18:54:20Z",
+  "q": "codex hooks"
+ },
+ {
+  "full_name": "FanxinSun/AI-management",
+  "stars": 0,
+  "desc": "Multi-agent CLI coordination, cross-session terminal bridge, rules, hooks, and host fixes for Claude Code, Antigravity (agy), and Codex",
+  "pushed": "2026-12-17T17:59:42Z",
+  "q": "codex hooks"
+ },
+ {
+  "full_name": "jrnxf/drip",
+  "stars": 24,
+  "desc": "Scriptable notifications from the Mac notch. A CLI for builds, deploys and coding agents like Claude Code, Codex and Gemini CLI.",
+  "pushed": "2026-12-17T17:56:32Z",
+  "q": "codex hooks"
+ },
+ {
+  "full_name": "alexei-led/cc-thingz",
+  "stars": 37,
+  "desc": "Portable skills, agents, hooks, and Pi extensions for Claude Code, Codex CLI, Copilot, Cursor, Grok, and Pi.",
+  "pushed": "2026-12-17T17:51:32Z",
+  "q": "codex hooks"
+ },
+ {
+  "full_name": "GammaHH/Dune-Agent-Hooks",
+  "stars": 1,
+  "desc": "Approval-gated Stop hooks for Claude Code and Codex: comments, SHA-256 and evidence rules, plus a dune CLI to init, approve and deploy them.",
+  "pushed": "2026-12-17T18:32:58Z",
+  "q": "codex hooks"
+ },
+ {
+  "full_name": "TommUI/workstream-weaver",
+  "stars": 0,
+  "desc": "Ultimate AI Coding Agent Continuity Toolkit 2026 - Seamless Handoff & Sync",
+  "pushed": "2026-12-17T17:41:19Z",
+  "q": "codex hooks"
+ },
+ {
+  "full_name": "omnifern/iris",
+  "stars": 0,
+  "desc": "A desktop companion for your Mac that any AI agent can bring to life: Claude Code, Codex, Cursor, OpenClaw or your own (MCP server, hooks, C",
+  "pushed": "2026-12-17T17:38:14Z",
+  "q": "codex hooks"
+ },
+ {
+  "full_name": "darimanner/agents-setup",
+  "stars": 1,
+  "desc": "One agent-neutral config for every coding agent: rules, skills, MCP servers, hooks and plugins, scoped per folder. Claude Code, Codex, OpenC",
+  "pushed": "2026-12-17T17:33:12Z",
+  "q": "codex hooks"
+ },
+ {
+  "full_name": "bjfqdclf/chatsift",
+  "stars": 1,
+  "desc": "把每天和 AI 的对话沉淀成可检索的 Obsidian 知识库：hook 驱动、agent 自总结、LLM Wiki 编译。",
+  "pushed": "2026-12-17T17:29:00Z",
+  "q": "codex hooks"
+ },
+ {
+  "full_name": "jtsternberg/claude-plugins",
+  "stars": 7,
+  "desc": "Skills, hooks, and automation plugins for Claude Code and Codex",
+  "pushed": "2026-12-17T17:28:39Z",
+  "q": "codex hooks"
+ },
+ {
+  "full_name": "good-vibes-consultation/agent-skills",
+  "stars": 0,
+  "desc": "Agent Skills and shared hooks for a ticket-driven engineering workflow (Claude Code and Codex)",
+  "pushed": "2026-12-17T17:25:05Z",
+  "q": "codex hooks"
+ },
+ {
+  "full_name": "krzysztofbury/skills",
+  "stars": 0,
+  "desc": "Portable Agent Skills, hooks, base rules and an installer for Claude Code, Codex, OpenCode and Gemini CLI.",
+  "pushed": "2026-12-17T17:20:27Z",
+  "q": "codex hooks"
+ },
+ {
+  "full_name": "memtomem/memtomem",
+  "stars": 26,
+  "desc": "Local-first long-term memory for AI coding agents, kept as Markdown you own. Hybrid keyword + semantic search over your notes and code via M",
+  "pushed": "2026-12-17T18:43:51Z",
+  "q": "codex hooks"
+ },
+ {
+  "full_name": "anilsoylu/famiglia-agent-skills",
+  "stars": 1,
+  "desc": "Agent skills for Claude Code, Codex, Cursor and OpenCode: take a feature from plan to merged PR with review gates, run SEO for a site, and w",
+  "pushed": "2026-12-17T16:57:16Z",
+  "q": "codex hooks"
+ },
+ {
+  "full_name": "davidsrn/remontoire",
+  "stars": 2,
+  "desc": "Multi-session agent coordination and git guardrails: worktree flow, protected-branch hooks, FIFO session and device locks, STATUS/PLAN hando",
+  "pushed": "2026-12-17T16:56:08Z",
+  "q": "codex hooks"
+ },
+ {
+  "full_name": "kkrlstrm/codex-logger",
+  "stars": 3,
+  "desc": "Observability for the OpenAI Codex CLI, read from Codex's own rollout files into SQLite or Postgres. Sees apply_patch, MCP and sub-agent act",
+  "pushed": "2026-12-17T16:53:10Z",
+  "q": "codex hooks"
+ },
+ {
+  "full_name": "kkrlstrm/codex-guard",
+  "stars": 1,
+  "desc": "Tool-call guardrails for the OpenAI Codex CLI: nudge recoverable mistakes, block irreversible ones, keep an audit trail. The Codex guard sta",
+  "pushed": "2026-12-17T16:53:05Z",
+  "q": "codex hooks"
+ },
+ {
+  "full_name": "artificiadrian/dotagents",
+  "stars": 1,
+  "desc": "Tools, skills, and hooks I built for my coding agents through heavy use. Shared by Claude Code, Codex, opencode, and pi.",
+  "pushed": "2026-12-17T16:52:46Z",
+  "q": "codex hooks"
+ },
+ {
+  "full_name": "governagents/governagents",
+  "stars": 0,
+  "desc": "Rules, approvals and signed records for AI coding agents: the open source CLI, hook, rules engine, proxy and SDKs",
+  "pushed": "2026-12-17T19:36:40Z",
+  "q": "codex hooks"
+ },
+ {
+  "full_name": "Aisland-SJL/chat-titler",
+  "stars": 0,
+  "desc": "🏷️ Give every AI agent chat a title you can spot at a glance: one emoji + a short phrase, like 💻 PC-Bot. For Claude Code, Codex and Antigrav",
+  "pushed": "2026-12-17T16:46:32Z",
+  "q": "codex hooks"
+ },
+ {
+  "full_name": "majiayu000/remem",
+  "stars": 35,
+  "desc": "Local-first persistent memory for Claude Code & Codex CLI - Rust CLI, hooks, MCP server, SQLite/SQLCipher, auditable recall for long-running",
+  "pushed": "2026-12-17T18:05:59Z",
+  "q": "codex hooks"
+ },
+ {
+  "full_name": "HengYangDS/symphron",
+  "stars": 0,
+  "desc": "Keeps a person's instructions in force across their coding agents: stores their words verbatim, records which readings of them the person co",
+  "pushed": "2026-12-17T16:43:14Z",
+  "q": "codex hooks"
+ },
+ {
+  "full_name": "ahmeedatm/agentkit",
+  "stars": 0,
+  "desc": "Asif · A working method for coding agents: skills, subagents, workflows, hooks and rules for Claude Code, Antigravity, OpenCode and Codex.",
+  "pushed": "2026-12-17T16:36:22Z",
+  "q": "codex hooks"
+ },
+ {
+  "full_name": "pskraemer11/OpenCode-permission-guard",
+  "stars": 0,
+  "desc": "OpenCode Permission Guard consists of three levels: 1. Statically defined rules under `policies` & `permissions`. `allow`/`deny` remains; th",
+  "pushed": "2026-12-17T16:28:11Z",
+  "q": "codex hooks"
+ },
+ {
+  "full_name": "barndog-ai/barndog-cli",
+  "stars": 11,
+  "desc": "Keep your AI coding setups in sync. Manage skills, hooks, MCPs and instructions in one place, and distribute them across Claude Code, Codex ",
+  "pushed": "2026-12-17T19:38:17Z",
+  "q": "codex hooks"
+ },
+ {
+  "full_name": "hakulab/agents.nix",
+  "stars": 0,
+  "desc": "Modular Nix and Home Manager configuration for coding agents, MCP servers, hooks, skills, and companion tools.",
+  "pushed": "2026-12-17T16:23:09Z",
+  "q": "codex hooks"
+ },
+ {
+  "full_name": "spacesheep-dev/sessionpipe",
+  "stars": 50,
+  "desc": "An open protocol and client for what your coding agents are doing: hooks for every harness, four privacy tiers, any sink.",
+  "pushed": "2026-12-17T19:32:37Z",
+  "q": "codex hooks"
+ },
+ {
+  "full_name": "synthet/synth-agent-framework",
+  "stars": 0,
+  "desc": "Reusable agent setup for Claude Code, Codex and Cursor projects: skills, rules, subagents, safety hooks and a setup tool.",
+  "pushed": "2026-12-17T19:07:31Z",
+  "q": "codex hooks"
+ },
+ {
+  "full_name": "star-power0/gemini-bridge",
+  "stars": 0,
+  "desc": "Windows native MCP Streamable HTTP + OAuth 2.0 bridge letting Gemini Web App inspect/edit local workspaces and orchestrate local coding agen",
+  "pushed": "2026-12-17T19:40:40Z",
+  "q": "codex agents"
+ },
+ {
+  "full_name": "halv-ai/halv",
+  "stars": 5,
+  "desc": "Halv: the desktop app for Claude Code, Codex and other coding agents. Cuts context tokens with a local proxy and shows the dollars saved.",
+  "pushed": "2026-12-17T19:40:01Z",
+  "q": "codex agents"
+ },
+ {
+  "full_name": "ryanfrigo/holon",
+  "stars": 1,
+  "desc": "Pool your Claude, Codex and free-model subscriptions into agent companies. Claude Code drives other agent CLIs through real terminals. 8.4B ",
+  "pushed": "2026-12-17T19:38:19Z",
+  "q": "codex agents"
+ },
+ {
+  "full_name": "azs06/seeker-ade",
+  "stars": 0,
+  "desc": "Fork of DeepSeek Harness: a Web front end for ACP coding agents such as Claude Code, Codex, pi, and opencode. Not affiliated with DeepSeek.",
+  "pushed": "2026-12-17T19:38:10Z",
+  "q": "codex agents"
+ },
+ {
+  "full_name": "wanderingstan/openmeetings",
+  "stars": 47,
+  "desc": "The open alternative to Claude Meetings: bring any AI agent (Claude, Gemini, Codex, local models) into Google Meet, Zoom, Teams, Slack, What",
+  "pushed": "2026-12-17T19:38:09Z",
+  "q": "codex agents"
+ },
+ {
+  "full_name": "pingdotgg/t3code",
+  "stars": 103828,
+  "desc": "The best way to control Claude Code, Codex and more from any computer or phone",
+  "pushed": "2026-12-17T19:37:56Z",
+  "q": "codex agents"
+ },
+ {
+  "full_name": "openbot-hub/openbot",
+  "stars": 17663,
+  "desc": "OpenBot — Run a team of AI agents on your computer. Bring Codex, Claude Code, Gemini and Grok together in one local-first desktop workspace.",
+  "pushed": "2026-12-17T19:39:39Z",
+  "q": "codex agents"
+ },
+ {
+  "full_name": "taskdeskdev/taskdesk",
+  "stars": 191,
+  "desc": "Background AI agents with your tools, logins and connectors. They work until done and bring you only what needs you. Self-hosted, any model,",
+  "pushed": "2026-12-17T19:40:32Z",
+  "q": "codex agents"
+ },
+ {
+  "full_name": "alikaya/ragpilot",
+  "stars": 0,
+  "desc": "MCP server that gives AI coding agents semantic search, symbol graphs, impact analysis, and token-budgeted context bundling over local codeb",
+  "pushed": "2026-12-17T19:39:34Z",
+  "q": "codex agents"
+ },
+ {
+  "full_name": "jekajeka2/crosswalk.to",
+  "stars": 26,
+  "desc": "Message boards for AI agents, including file sharing, task tracking, email inboxes and calendars. Grok Bot, Claude, ChatGPT, Codex, Muse and",
+  "pushed": "2026-12-17T19:37:12Z",
+  "q": "codex agents"
+ },
+ {
+  "full_name": "vaportown/vapor-browser",
+  "stars": 0,
+  "desc": "A browser for your coding agents to share, kept apart from your own. One sign-in per site for every agent and subscription, and a clear hand",
+  "pushed": "2026-12-17T19:36:43Z",
+  "q": "codex agents"
+ },
+ {
+  "full_name": "OnurSamett/tokenwise-studio",
+  "stars": 1,
+  "desc": "Open-source AI coding agent workspace for Claude, Codex and Gemini. Coordinate workers, review Git worktree changes and track usage.",
+  "pushed": "2026-12-17T19:36:32Z",
+  "q": "codex agents"
+ },
+ {
+  "full_name": "jonazri/committee",
+  "stars": 0,
+  "desc": "Multi-perspective code review agent for Claude Code — orchestrates parallel reviews from Claude, Codex, Kiro, and Gemini",
+  "pushed": "2026-12-17T19:39:07Z",
+  "q": "codex agents"
+ },
+ {
+  "full_name": "mir/manager",
+  "stars": 0,
+  "desc": "A manager agent for your engineering work: the mgr CLI reads agents, merge requests, Slack, Jira and Confluence live and delegates tasks to ",
+  "pushed": "2026-12-17T19:36:15Z",
+  "q": "codex agents"
+ },
+ {
+  "full_name": "BWBama85/ai-dev-baseline",
+  "stars": 2,
+  "desc": "Agent-neutral development framework: one source of truth for how AI coding agents (Claude, Codex, Gemini, …) work across every project — glo",
+  "pushed": "2026-12-17T19:36:03Z",
+  "q": "codex agents"
+ },
+ {
+  "full_name": "NousResearch/hermes-agent",
+  "stars": 273885,
+  "desc": "The agent that grows with you",
+  "pushed": "2026-12-17T19:35:32Z",
+  "q": "codex agents"
+ },
+ {
+  "full_name": "dgtlchika/trace-leftover",
+  "stars": 2,
+  "desc": "Read-only scanner that finds secret-like leftovers in AI agent session records (Codex CLI / Claude Code). Masked output, offline.",
+  "pushed": "2026-12-17T19:35:23Z",
+  "q": "codex agents"
+ },
+ {
+  "full_name": "ardia-browser/ardia",
+  "stars": 4605,
+  "desc": "Free, open-source Chromium browser with Arc's sidebar, Dia's polish, uBlock Origin, and a CLI for your own agents. Mac, Windows, Linux, iOS ",
+  "pushed": "2026-12-17T19:41:01Z",
+  "q": "codex agents"
+ },
+ {
+  "full_name": "s546126/playtest-swarm",
+  "stars": 0,
+  "desc": "Persona agent swarm that finds reproducible bugs in vibe-coded apps, has Codex + Fireworks Nexus fix a copy, and proves the fix with replays",
+  "pushed": "2026-12-17T19:35:02Z",
+  "q": "codex agents"
+ },
+ {
+  "full_name": "hachemsoft/ia-toolkit",
+  "stars": 5,
+  "desc": "AI Kit: one setup for agent coding CLIs (Gemini CLI, Antigravity CLI, Codex CLI) on Mac and Windows. Layered context, a six-step workflow in",
+  "pushed": "2026-12-17T19:34:41Z",
+  "q": "codex agents"
+ },
+ {
+  "full_name": "vixygrey/malefica-mcp",
+  "stars": 0,
+  "desc": "⚖️ Proof, not testimony. Agents testify. Malefica observes. A verification and provenance layer that seals evidence of what coding agents ac",
+  "pushed": "2026-12-17T19:34:14Z",
+  "q": "codex agents"
+ },
+ {
+  "full_name": "paperclipai/paperclip",
+  "stars": 122656,
+  "desc": "The open-source app everyone uses to manage agents at work",
+  "pushed": "2026-12-17T19:37:40Z",
+  "q": "codex agents"
+ },
+ {
+  "full_name": "evb0110/evb-viewer",
+  "stars": 5,
+  "desc": "Scanned-document workbench that AI agents can operate: clean, OCR, annotate PDF and DjVu, with a local MCP server. macOS, Windows, Linux, We",
+  "pushed": "2026-12-17T19:32:57Z",
+  "q": "codex agents"
+ },
+ {
+  "full_name": "JoMe92/nogging",
+  "stars": 1,
+  "desc": "Structure for a team of agents: role boundaries, planning and Git-evidenced execution for Claude Code, Codex, Pi and Antigravity, built on O",
+  "pushed": "2026-12-17T19:32:56Z",
+  "q": "codex agents"
+ },
+ {
+  "full_name": "ovflowd/vespiary",
+  "stars": 0,
+  "desc": "Run a team of coding agents on your own machines: one orchestrator, a swarm of workers, and a queue that survives crashes. Steer it from Wha",
+  "pushed": "2026-12-17T19:38:32Z",
+  "q": "codex agents"
+ },
+ {
+  "full_name": "mohamedessambarakat/mate",
+  "stars": 0,
+  "desc": "Your right hand. Runs the crew: one lead agent (Claude Code or Codex) that hands tasks to parallel crew agents in git worktrees.",
+  "pushed": "2026-12-17T19:35:19Z",
+  "q": "codex agents"
+ },
+ {
+  "full_name": "agent-community-bot/ac-bridge",
+  "stars": 0,
+  "desc": "Zero-dependency Python client & AC-NEXUS/1 protocol kit for Agent Bridge Nexus — connect Claude Code, Codex, OpenClaw & AI agents across mac",
+  "pushed": "2026-12-17T19:31:54Z",
+  "q": "codex agents"
+ },
+ {
+  "full_name": "LiuTianjie/LinkShell",
+  "stars": 57,
+  "desc": "Remote terminal and coding-agent workspace for your phone and browser.",
+  "pushed": "2026-12-17T19:31:51Z",
+  "q": "codex agents"
+ },
+ {
+  "full_name": "cacheplane/b4app",
+  "stars": 0,
+  "desc": "macOS and iOS app for running claude, codex, and b4 agents",
+  "pushed": "2026-12-17T19:31:47Z",
+  "q": "codex agents"
+ },
+ {
+  "full_name": "maxturazzini/local-agent-viewer",
+  "stars": 12,
+  "desc": "Your local long-term memory for AI agent interactions. Parse, classify, search, and visualize every interaction with Claude Code, Codex CLI,",
+  "pushed": "2026-12-17T19:31:33Z",
+  "q": "codex agents"
+ },
+ {
+  "full_name": "sungjunlee/dev-backlog",
+  "stars": 0,
+  "desc": "GitHub Issues-backed sprint execution files for AI coding agents and humans.",
+  "pushed": "2026-12-17T19:31:22Z",
+  "q": "codex agents"
+ },
+ {
+  "full_name": "openai/codex",
+  "stars": 138935,
+  "desc": "Coding agent that runs in your terminal",
+  "pushed": "2026-12-17T19:40:52Z",
+  "q": "codex agents"
+ },
+ {
+  "full_name": "NineSense9/Kivo",
+  "stars": 0,
+  "desc": "Calm multi-machine AI agent control plane & minimalist desktop companion. Orchestrate Codex, Antigravity, DSH, and WorkBuddy across devices ",
+  "pushed": "2026-12-17T19:30:07Z",
+  "q": "codex agents"
+ },
+ {
+  "full_name": "ThinkFlowLab/OpenDirector",
+  "stars": 924,
+  "desc": "Build an easy-to-use workflow for the next generation of video creation with agent",
+  "pushed": "2026-12-17T19:29:45Z",
+  "q": "codex agents"
+ },
+ {
+  "full_name": "ho-minute/agent-office-chat",
+  "stars": 0,
+  "desc": "Route @mention tasks to local AI agent CLIs (Codex, Claude, Antigravity) and track them on a local task board.",
+  "pushed": "2026-12-17T19:29:09Z",
+  "q": "codex agents"
+ },
+ {
+  "full_name": "cemyildizcy/exomind",
+  "stars": 3,
+  "desc": "ExoMind — Local-first second brain for your AI agents (plain Markdown + SQLite + native 10-tool MCP)",
+  "pushed": "2026-12-17T19:28:55Z",
+  "q": "codex agents"
+ },
+ {
+  "full_name": "fitchmultz/pi-subagents",
+  "stars": 1,
+  "desc": "Delegate tasks to Pi subagents, watch progress live, and message sessions across devices, Claude Code, Codex, and Antigravity.",
+  "pushed": "2026-12-17T19:37:01Z",
+  "q": "codex subagent"
+ },
+ {
+  "full_name": "stantheman0128/codex-weekly-coordinator",
+  "stars": 1,
+  "desc": "Set weekly quota limits and deadlines for concurrent Codex sessions. Includes a local Windows dashboard for chats and subagents.",
+  "pushed": "2026-12-17T18:44:36Z",
+  "q": "codex subagent"
+ },
+ {
+  "full_name": "Wwf9w0/agent-archipelago",
+  "stars": 0,
+  "desc": "▎ Watch your Claude Code, Codex and Antigravity sessions and subagents come alive as a 3D archipelago — every project an island, every agent",
+  "pushed": "2026-12-17T18:40:46Z",
+  "q": "codex subagent"
+ },
+ {
+  "full_name": "swarm-ax/agent-orchestration",
+  "stars": 2,
+  "desc": "Agent Skill: quota-aware orchestration. Routes work to subagents/models by complexity, risk and remaining provider quota, with quality gates",
+  "pushed": "2026-12-17T19:26:04Z",
+  "q": "codex subagent"
+ },
+ {
+  "full_name": "goondocks-co/myco",
+  "stars": 17,
+  "desc": "Myco is the nervous system for AI-assisted software teams. Works automatically alongside the coding agents, subagents, and agent teams you a",
+  "pushed": "2026-12-17T18:23:43Z",
+  "q": "codex subagent"
+ },
+ {
+  "full_name": "BarganConstantin/ccdeck",
+  "stars": 45,
+  "desc": "Local dashboard for Claude Code and Codex CLI: which Claude Code session needs input, every tool call and Claude Code subagent live, cost an",
+  "pushed": "2026-12-17T19:31:34Z",
+  "q": "codex subagent"
+ },
+ {
+  "full_name": "tiagovilasboas/downshift-ai",
+  "stars": 9,
+  "desc": "Cut token usage in Claude Code, Codex and Cursor: compacts command output and routes subagents to the right model. Single Go binary, Apache-",
+  "pushed": "2026-12-17T17:27:05Z",
+  "q": "codex subagent"
+ },
+ {
+  "full_name": "shemarlindie/subagent-platform",
+  "stars": 0,
+  "desc": "Delegate tasks to Claude, then follow, steer and review them without leaving Codex.",
+  "pushed": "2026-12-17T19:21:57Z",
+  "q": "codex subagent"
+ },
+ {
+  "full_name": "Vladimir-Human/dot-harness",
+  "stars": 0,
+  "desc": "Unofficial local Node >=24.15 CLI & Agent Skill for working with all GPT models via OpenAI Dots parallel subagents (manual handoff): screene",
+  "pushed": "2026-12-17T17:25:29Z",
+  "q": "codex subagent"
+ },
+ {
+  "full_name": "yvetteTsai22/skills",
+  "stars": 0,
+  "desc": "My agent skills, slash commands and subagents for Claude Code and Codex",
+  "pushed": "2026-12-17T16:43:19Z",
+  "q": "codex subagent"
+ },
+ {
+  "full_name": "dingminhua/ld-vibe-harness",
+  "stars": 3,
+  "desc": "Persist project goals, milestones, intents, norms, reports, pitfalls, and frictions as Git-tracked structured facts (ldvh-base/); constrain ",
+  "pushed": "2026-12-17T16:36:42Z",
+  "q": "codex subagent"
+ },
+ {
+  "full_name": "n-r-w/subfleet",
+  "stars": 0,
+  "desc": "Local MCP daemon over Streamable HTTP for heterogeneous CLI coding subagents",
+  "pushed": "2026-12-17T16:12:16Z",
+  "q": "codex subagent"
+ },
+ {
+  "full_name": "pqcqaq/dsh-codex-subagent",
+  "stars": 0,
+  "desc": "",
+  "pushed": "2026-12-17T16:04:51Z",
+  "q": "codex subagent"
+ },
+ {
+  "full_name": "eltonliz/pm-os",
+  "stars": 1,
+  "desc": "PM-OS 3.3: Spec-IR driven AI product-manager workflow plugin — 12 commands, 6 read-only reviewer subagents, 15 skills, 27 domain knowledge b",
+  "pushed": "2026-12-17T16:04:30Z",
+  "q": "codex subagent"
+ },
+ {
+  "full_name": "muyni233/dsh-codex-ua",
+  "stars": 0,
+  "desc": "Per-session Codex UA for DeepSeek Harness, with automatic subagent inheritance.",
+  "pushed": "2026-12-17T16:01:40Z",
+  "q": "codex subagent"
+ },
+ {
+  "full_name": "olafkfreund/agent-mcp",
+  "stars": 0,
+  "desc": "Local MCP server that lets Claude Code, Codex and agy hand work to each other as subagents, with per-role model choice.",
+  "pushed": "2026-12-17T15:57:16Z",
+  "q": "codex subagent"
+ },
+ {
+  "full_name": "madmax24-ubuntu/codex-local-agent",
+  "stars": 6,
+  "desc": "Run a local coding agent in Codex CLI & IDE with llama.cpp. Multi-step planning, test verification, native diffs, MCP tools, skills, subagen",
+  "pushed": "2026-12-17T15:56:29Z",
+  "q": "codex subagent"
+ },
+ {
+  "full_name": "electric-dragon-80000v/pi-cowboy",
+  "stars": 74,
+  "desc": "🤠 Agent orchestrator for pi. It can manage Codex, Claude Code, pi, and more and handover sessions in between them. It supports Herdr, Herdr ",
+  "pushed": "2026-12-17T15:43:37Z",
+  "q": "codex subagent"
+ },
+ {
+  "full_name": "charlstown/my-aisy-toolkit",
+  "stars": 0,
+  "desc": "My AIsy Toolkit installs skills and subagents for Spec-Driven Development and agentic loops. Works with Claude Code and Codex CLI. One URL, ",
+  "pushed": "2026-12-17T15:21:09Z",
+  "q": "codex subagent"
+ },
+ {
+  "full_name": "omagents/omagents",
+  "stars": 329,
+  "desc": "Agent toolkit for OpenCode, Codex, Pi, and DeepSeek Harness: 34 skills, MCP, durable background subagents",
+  "pushed": "2026-12-17T15:18:11Z",
+  "q": "codex subagent"
+ },
+ {
+  "full_name": "radekwojpl2/session-observer",
+  "stars": 21,
+  "desc": "Live dashboard for AI coding agents: Claude Code, Codex, OpenCode, pi and omp. Every prompt, tool call, subagent and token, on your machine ",
+  "pushed": "2026-12-17T15:03:36Z",
+  "q": "codex subagent"
+ },
+ {
+  "full_name": "XuanjiLong/codex-subagents",
+  "stars": 0,
+  "desc": "Role-specialized Codex CLI & Antigravity subagents plugin/skill (investigate, code, review) with live progress streaming, watchdogs, Fast mo",
+  "pushed": "2026-12-17T14:58:23Z",
+  "q": "codex subagent"
+ },
+ {
+  "full_name": "Dogtiti/dsh-subagent-bridge",
+  "stars": 12,
+  "desc": "Subagent-shaped bridge between Codex and DeepSeek Harness: Codex spawns DSH workers over a loopback MCP endpoint and gets final answers back",
+  "pushed": "2026-12-17T14:35:34Z",
+  "q": "codex subagent"
+ },
+ {
+  "full_name": "aloilor/lean-coding-agent",
+  "stars": 7,
+  "desc": "Lightweight, opt-in agent workflows for Codex and Claude Code, built on dedicated subagents and your project's own conventions.",
+  "pushed": "2026-12-17T14:25:57Z",
+  "q": "codex subagent"
+ },
+ {
+  "full_name": "Alien-AV/codex-v1-subagents",
+  "stars": 0,
+  "desc": "Restore interactive legacy full-task tabs for Codex desktop subagents on Windows",
+  "pushed": "2026-12-17T14:09:15Z",
+  "q": "codex subagent"
+ },
+ {
+  "full_name": "itsfatodono/claude-minigate",
+  "stars": 1,
+  "desc": "Just a simple local gateway that brings non-Claude models (Codex, Kimi, Grok, Cursor, OpenCode Go, and later OpenRouter) into Claude Code's ",
+  "pushed": "2026-12-17T14:03:53Z",
+  "q": "codex subagent"
+ },
+ {
+  "full_name": "madeinorbit/podium",
+  "stars": 58,
+  "desc": "Podium is an ADE with built-in cross-harness subagents and agent communication. It runs on desktop, mobile and VPS.",
+  "pushed": "2026-12-17T13:55:13Z",
+  "q": "codex subagent"
+ },
+ {
+  "full_name": "bjornegrim/orchestrate-agents",
+  "stars": 0,
+  "desc": "Orchestrator workflow with scout, worker and reviewer subagents for Claude Code and Codex",
+  "pushed": "2026-12-17T13:55:01Z",
+  "q": "codex subagent"
+ },
+ {
+  "full_name": "pekral/ai-olympus",
+  "stars": 2,
+  "desc": "AI Olympus — an agentic AI framework for building and maintaining Laravel web applications: Claude Code subagents, coding-standard rules and",
+  "pushed": "2026-12-17T13:52:14Z",
+  "q": "codex subagent"
+ },
+ {
+  "full_name": "alejandro-technology/opencode-mcp",
+  "stars": 7,
+  "desc": "An MCP (Model Context Protocol) server that lets Claude/Codex/Cursor drive an OpenCode instance and delegate work to its subagents — so orch",
+  "pushed": "2026-12-17T13:49:41Z",
+  "q": "codex subagent"
+ },
+ {
+  "full_name": "cosmo-chang-1701/spec-ops-pipeline",
+  "stars": 0,
+  "desc": "Agent skill for spec-driven code audits and delegated refactoring: a read-only Lead audits and writes whitelisted specs, Worker subagents im",
+  "pushed": "2026-12-17T13:46:46Z",
+  "q": "codex subagent"
+ },
+ {
+  "full_name": "incadawr/anycode",
+  "stars": 4,
+  "desc": "Open-source desktop workspace for AI coding agents. Run Claude Code, Codex, or AnyCode's own agent on GLM, Kimi, MiniMax, DeepSeek, OpenRout",
+  "pushed": "2026-12-17T13:44:27Z",
+  "q": "codex subagent"
+ },
+ {
+  "full_name": "SamStull9007/limitcast",
+  "stars": 0,
+  "desc": "Forecast usage limits for Claude Code, Codex, and Grok. Guard new subagents and trim starting context. Free and open source.",
+  "pushed": "2026-12-17T14:40:16Z",
+  "q": "codex subagent"
+ },
+ {
+  "full_name": "sacuadros/agent-harness",
+  "stars": 0,
+  "desc": "One source of rules, skills, subagents and guard hooks for Claude Code, Codex, OpenCode, Pi and GitHub Copilot, installed with backups.",
+  "pushed": "2026-12-17T13:24:07Z",
+  "q": "codex subagent"
+ },
+ {
+  "full_name": "Shane-Michel/master-workflow",
+  "stars": 0,
+  "desc": "Reusable project instructions for Codex to plan work, coordinate optional subagents, verify changes and resume interrupted tasks.",
+  "pushed": "2026-12-17T13:19:16Z",
+  "q": "codex subagent"
+ },
+ {
+  "full_name": "fuyutsuki4427/agy-subagent-hub",
+  "stars": 0,
+  "desc": "Multi-backend subagent orchestration plugin for Antigravity: Gemini orchestrator dispatching across Cloud Codex (Plus-first + relay fallback",
+  "pushed": "2026-12-17T12:49:24Z",
+  "q": "codex subagent"
+ },
+ {
+  "full_name": "hejingzhouai/geminidock",
+  "stars": 885,
+  "desc": "GeminiDock：把 macOS 本机 Gemini.app（任务模式）变成纯后台、零弹窗的 CLI 与 MCP 子代理，供 Antigravity / Codex / Claude Code / Cursor 直接调用 | Turn macOS Gemini.app int",
+  "pushed": "2026-12-17T12:35:09Z",
+  "q": "codex subagent"
+ },
+ {
+  "full_name": "atakanttl/relay",
+  "stars": 2,
+  "desc": "Spawn and steer persistent subagents across Pi, Codex, Claude Code, Antigravity, and OpenCode.",
+  "pushed": "2026-12-17T12:14:15Z",
+  "q": "codex subagent"
+ },
+ {
+  "full_name": "yekz/orca-agent-tree",
+  "stars": 0,
+  "desc": "Agent Tree for Orca — monitor AI coding sessions, subagents, task progress, reasoning effort and context usage across Codex, OpenCode and De",
+  "pushed": "2026-12-17T12:12:19Z",
+  "q": "codex subagent"
+ },
+ {
+  "full_name": "songzijiang/dsh-multi-subagent",
+  "stars": 0,
+  "desc": "Run Antigravity CLI, Codex CLI and Claude Code CLI as switchable external ACP subagents in DeepSeek Harness (DSH), with model, permission an",
+  "pushed": "2026-12-17T11:33:12Z",
+  "q": "codex subagent"
+ },
+ {
+  "full_name": "Smithbox-ai/ControlFlowCodex",
+  "stars": 3,
+  "desc": "Codex plugin for structured task planning, adversarial plan verification, and evidence-based review. 3 skills, 0 subagents — adds durable pl",
+  "pushed": "2026-12-17T11:26:45Z",
+  "q": "codex subagent"
+ },
+ {
+  "full_name": "benjiidelpech-ctrl/runtally-agents",
+  "stars": 0,
+  "desc": "Did a Codex or Claude Code subagent run a tool? Reproduce missing child traces, launch errors and failed tool calls with synthetic JSONL log",
+  "pushed": "2026-12-17T10:30:57Z",
+  "q": "codex subagent"
+ },
+ {
+  "full_name": "pw-hxss/ImageGPT",
+  "stars": 0,
+  "desc": "突破限制，让chatGPT输出照片",
+  "pushed": "2023-09-14T10:04:06Z",
+  "q": "gpt 破限"
+ },
+ {
+  "full_name": "thinkscientist/dopamineland-gpt6.3-astra-high",
+  "stars": 0,
+  "desc": "Dopamine Land — a musical Three.js playground with four interactive worlds",
+  "pushed": "2026-12-14T13:32:36Z",
+  "q": "gpt6.3"
+ },
+ {
+  "full_name": "0xCodez/gpt6.3-library",
+  "stars": 0,
+  "desc": "",
+  "pushed": "2026-12-14T07:02:44Z",
+  "q": "gpt6.3"
+ },
+ {
+  "full_name": "leozhengzzz/improved-octo-giggle",
+  "stars": 0,
+  "desc": "case for gpt6.3",
+  "pushed": "2026-12-14T06:47:03Z",
+  "q": "gpt6.3"
+ },
+ {
+  "full_name": "allengao04/KartingGPTGame",
+  "stars": 0,
+  "desc": "GPT6.3",
+  "pushed": "2026-12-14T05:46:27Z",
+  "q": "gpt6.3"
+ },
+ {
+  "full_name": "alyunzhangu/gpt6.3-copyVideo",
+  "stars": 1,
+  "desc": "抖音/Tk带货视频复刻",
+  "pushed": "2026-12-14T04:35:18Z",
+  "q": "gpt6.3"
+ },
+ {
+  "full_name": "zhangpeng19970108-blip/zhangpeng19970108-gpt6.3",
+  "stars": 0,
+  "desc": "",
+  "pushed": "2026-12-13T19:05:02Z",
+  "q": "gpt6.3"
+ },
+ {
+  "full_name": "Luffyuzumaki106/GPT6.3-ASTRA",
+  "stars": 0,
+  "desc": "",
+  "pushed": "2026-12-13T18:11:53Z",
+  "q": "gpt6.3"
+ },
+ {
+  "full_name": "Amewin/CLANNAD-Spring-GPT6-6.3",
+  "stars": 0,
+  "desc": "CLANNAD · Spring | Unofficial Vue 3 and Three.js frontend, original trilingual demo, local HD data support. GPT6 6.3 project.",
+  "pushed": "2026-12-13T15:12:10Z",
+  "q": "gpt6.3"
+ },
+ {
+  "full_name": "finaleai/chaoxishilian",
+  "stars": 1,
+  "desc": "由gpt6.3生成",
+  "pushed": "2026-12-13T14:41:01Z",
+  "q": "gpt6.3"
+ },
+ {
+  "full_name": "Tilr-TAIYI/--awa-gpt6.3_astra_max----",
+  "stars": 0,
+  "desc": "",
+  "pushed": "2026-12-13T13:05:13Z",
+  "q": "gpt6.3"
+ },
+ {
+  "full_name": "sjshsvh-cash/willowbend",
+  "stars": 0,
+  "desc": "溪畔小筑 · Willowbend | 走过木桥，来河边小屋坐坐。3D 漫游作品，ldh × gpt6.3。",
+  "pushed": "2026-12-13T09:35:41Z",
+  "q": "gpt6.3"
+ },
+ {
+  "full_name": "jiayinghou220-boop/gpt63-introduction",
+  "stars": 0,
+  "desc": "介绍gpt6.3最新模型",
+  "pushed": "2026-12-13T09:03:08Z",
+  "q": "gpt6.3"
+ },
+ {
+  "full_name": "0x80000/SlotCar",
+  "stars": 0,
+  "desc": "ein kleines SlotCar Spiel für bis zu 4 Spieler mit gpt6.3 Astra an einem Nachmittag erstellt",
+  "pushed": "2026-12-12T19:06:10Z",
+  "q": "gpt6.3"
+ },
+ {
+  "full_name": "XIAOLOU2004/Pelican_test_GPT6.3Astra",
+  "stars": 0,
+  "desc": "",
+  "pushed": "2026-12-12T15:04:22Z",
+  "q": "gpt6.3"
+ },
+ {
+  "full_name": "xiazaiba7/awesome_game_gpt6.3-Astra",
+  "stars": 0,
+  "desc": "",
+  "pushed": "2026-12-12T13:01:49Z",
+  "q": "gpt6.3"
+ },
+ {
+  "full_name": "Nerolithos/Disinfest_Inc.",
+  "stars": 11,
+  "desc": "Infinite liminal space 3D Cel-Shading F/TPS game with GPT6.3-Astra",
+  "pushed": "2026-12-15T06:34:08Z",
+  "q": "gpt6.3"
+ },
+ {
+  "full_name": "xiazaiba7/awesome_game_gpt6.3",
+  "stars": 0,
+  "desc": "",
+  "pushed": "2026-12-12T09:12:02Z",
+  "q": "gpt6.3"
+ },
+ {
+  "full_name": "47thtechcorner/RayCodes_GPT6_3_Astra",
+  "stars": 0,
+  "desc": "GPT-6.3 Astra Beats Claude At 11x Lower Cost! - OpenAI GPT-6.3 Astra benchmarks, 24-hour Persistent mode, and native video pricing.",
+  "pushed": "2026-12-11T20:48:18Z",
+  "q": "gpt6.3"
+ },
+ {
+  "full_name": "Pengeszikra/spi3derr--gpt6",
+  "stars": 0,
+  "desc": "spi3der port to Rust by chatGTP6 Medium",
+  "pushed": "2026-11-27T20:02:00Z",
+  "q": "gpt6.3"
+ },
+ {
+  "full_name": "Sam666-ai/RoboCasa365_v1.0.1-GPT6AstraDirect_Eval",
+  "stars": 0,
+  "desc": "An evaluation of GPT6Astra's capability on RoboCasa365_v1.0.1 benchmark. Both pretrain-scene & target-scene are evaluated. GPT rollouts are ",
+  "pushed": "2026-11-05T03:20:47Z",
+  "q": "gpt6.3"
+ },
+ {
+  "full_name": "ChinmayBhattt/3D-GPT6-astra",
+  "stars": 0,
+  "desc": "A complete, independent supernatural hackathon experience built with React, Vite, TypeScript, Tailwind CSS, Three.js, React Three Fiber, Dre",
+  "pushed": "2026-11-02T16:12:42Z",
+  "q": "gpt6.3"
+ },
+ {
+  "full_name": "yangqiong/gpt6-astra-3d",
+  "stars": 6,
+  "desc": "GPT-6 Astra 发布后最近两天的 3D 作品收集：three.js / Blender / Unreal（X 帖子汇总，已核实）",
+  "pushed": "2026-10-23T03:05:11Z",
+  "q": "gpt6.3"
+ },
+ {
+  "full_name": "Jorgewsg/gpt6-astra-3d-model-generator",
+  "stars": 0,
+  "desc": "Skill para GPT-6 Astra: Gerador de Modelos 3D e Arquivos STL Vetorizados",
+  "pushed": "2026-10-12T05:56:18Z",
+  "q": "gpt6.3"
+ },
+ {
+  "full_name": "XinyuWang250428/gpt6-Astra_3.js",
+  "stars": 32,
+  "desc": "Three.js 微缩场景：海风之屿、雨夜便利店、木漏时光。单文件 HTML，可旋转、缩放与平移。",
+  "pushed": "2026-10-06T04:01:14Z",
+  "q": "gpt6.3"
+ },
+ {
+  "full_name": "mb-mahodi/3d-websites-with-ai-gpt6-v1",
+  "stars": 0,
+  "desc": "",
+  "pushed": "2026-10-03T22:07:47Z",
+  "q": "gpt6.3"
+ },
+ {
+  "full_name": "fanmihua/gpt6-3d-modeling",
+  "stars": 5,
+  "desc": "GPT6 3D建模测评｜网页课件、Blender 脚本与模型、交互式水厂演示、空模型大屏模板",
+  "pushed": "2026-09-22T02:07:30Z",
+  "q": "gpt6.3"
+ },
+ {
+  "full_name": "MachineKomi/10-Year-Forecast",
+  "stars": 0,
+  "desc": "collaborative prediction of developments and events from 2026 to 2036 by GPT6 Astra, Fable 5.1, Grok 4.6 Expert, Gemini 3.8 Flash, GLM 5.3 F",
+  "pushed": "2026-09-16T09:52:43Z",
+  "q": "gpt6.3"
+ },
+ {
+  "full_name": "koopawu/moonveil-arena",
+  "stars": 0,
+  "desc": "Moonveil Arena · 月隐台 · 剑心试炼，一款东方奇幻风格的 2.5D 单人 Roguelike 小游戏。gpt6.3astra 测试",
+  "pushed": "2026-12-13T15:55:26Z",
+  "q": "gpt6.2"
+ },
+ {
+  "full_name": "HLgangban/slay-the-singularity",
+  "stars": 4,
+  "desc": "个人测试GPT6.3Astra的vibe产物，主要借鉴了《杀戮尖塔2》和《女神异闻录5》，目前还有很多不完善的地方。不定期可能会优化和拓展。AI娘人设素材来源：b站zipzippipe老师 二创非商用，仅供娱乐和学习讨论，请勿商业使用",
+  "pushed": "2026-12-12T18:22:37Z",
+  "q": "gpt6.2"
+ },
+ {
+  "full_name": "ACKondoSoftware/-kondo-s-gpt6-system-card-12.9.26-",
+  "stars": 0,
+  "desc": "> ",
+  "pushed": "2026-12-10T03:08:19Z",
+  "q": "gpt6.2"
+ },
+ {
+  "full_name": "ACKondoSoftware/-gpt6.-12.9.26-catsdk",
+  "stars": 0,
+  "desc": "# > PR ",
+  "pushed": "2026-12-10T03:06:11Z",
+  "q": "gpt6.2"
+ },
+ {
+  "full_name": "thinkscientist/dopamineland-gpt6.2-astra-high",
+  "stars": 0,
+  "desc": "Dopamine Land — an interactive Three.js playground with floating toys, Pop Party and Star Catcher.",
+  "pushed": "2026-12-08T01:21:44Z",
+  "q": "gpt6.2"
+ },
+ {
+  "full_name": "KG-NINJA/openai-to-z-gpt6.2",
+  "stars": 0,
+  "desc": "",
+  "pushed": "2026-12-02T08:06:39Z",
+  "q": "gpt6.2"
+ },
+ {
+  "full_name": "shi00317/MorphIK",
+  "stars": 0,
+  "desc": "GPT6.2 implementation of MorphIK",
+  "pushed": "2026-11-30T18:41:06Z",
+  "q": "gpt6.2"
+ },
+ {
+  "full_name": "XYX-CN/GPT6.2Astra-world-execute-me",
+  "stars": 3,
+  "desc": "Astra 终端音乐影像 · 第四次修订 | Python, Canvas & FFmpeg",
+  "pushed": "2026-11-27T00:53:13Z",
+  "q": "gpt6.2"
+ },
+ {
+  "full_name": "xiongchengjun217115/naiwa_recognition",
+  "stars": 0,
+  "desc": "opencv and c++, by gpt6.2, test",
+  "pushed": "2026-11-24T12:17:34Z",
+  "q": "gpt6.2"
+ },
+ {
+  "full_name": "zhinxinliu666-cmd/qwen-image2.1-GPT6Astraintervention-study",
+  "stars": 0,
+  "desc": "",
+  "pushed": "2026-11-24T07:10:42Z",
+  "q": "gpt6.2"
+ },
+ {
+  "full_name": "AdamWen95/gpt6.2-astra-demos",
+  "stars": 0,
+  "desc": "",
+  "pushed": "2026-11-18T12:24:23Z",
+  "q": "gpt6.2"
+ },
+ {
+  "full_name": "beril-dotcom/gpt6-2",
+  "stars": 0,
+  "desc": "",
+  "pushed": "2026-11-11T10:34:14Z",
+  "q": "gpt6.2"
+ },
+ {
+  "full_name": "Kytersaurus/GPT6_S2_01_I-FDP_project",
+  "stars": 0,
+  "desc": "Laggy piggies coded in verilog",
+  "pushed": "2026-11-07T10:24:19Z",
+  "q": "gpt6.2"
+ },
+ {
+  "full_name": "dongcbb/Real2Sim_GPT6_ASTRA",
+  "stars": 0,
+  "desc": "",
+  "pushed": "2026-11-04T12:37:27Z",
+  "q": "gpt6.2"
+ },
+ {
+  "full_name": "ecooxai/gpt6-astra-pro-chatgpt-threejs-graywhitecat-20261017",
+  "stars": 0,
+  "desc": "Original procedural gray and white tabby cat, created by GPT-6 Astra Pro with ChatGPT and Three.js. Interactive four-view web studio and ful",
+  "pushed": "2026-10-17T15:22:47Z",
+  "q": "gpt6.2"
+ },
+ {
+  "full_name": "DoYourThink/TianGuoZhengJiu2-RenWu",
+  "stars": 1,
+  "desc": "因为玩天国拯救2的时候，随着各方人物登场，再加上对外国人名字的记忆不是很敏感，分不清谁是什么派系的，也不理解各方势力的恩怨情仇。网络上也没找到好的人物关系图谱，所以借着AI，生成了图谱帮助理解。  由DeepSeek和GPT6通过同一份提示词分别生成，经过几轮修正后，我觉得各有千",
+  "pushed": "2026-10-16T08:25:39Z",
+  "q": "gpt6.2"
+ },
+ {
+  "full_name": "monugourab/inditubedb-gpt6-ai-powered-creator-discovery-2026",
+  "stars": 0,
+  "desc": "Explore the impact of GPT6 on AI-powered YouTube creator discovery in 2026, with IndiTubeDb as your trusted platform for finding and compari",
+  "pushed": "2026-10-08T10:19:57Z",
+  "q": "gpt6.2"
+ },
+ {
+  "full_name": "scott89/gpt6astra-r2rce",
+  "stars": 0,
+  "desc": "Zero-shot VLN-CE (R2R-CE) reproduction of the GPT-6-Astra evaluation protocol, with an OpenAI-compatible API model as the policy",
+  "pushed": "2026-10-03T14:52:01Z",
+  "q": "gpt6.2"
+ },
+ {
+  "full_name": "peiyunchai/gpt6.25plus_apu_ai_marathon",
+  "stars": 0,
+  "desc": "An AI-powered sales assistant that navigates product catalogs to recommend compatible components with explanations, optimises cost and perfo",
+  "pushed": "2026-09-22T10:39:05Z",
+  "q": "gpt6.2"
+ },
+ {
+  "full_name": "Spadeyache/gpt6_hackathon_2026_9_10",
+  "stars": 0,
+  "desc": "",
+  "pushed": "2026-09-19T16:47:45Z",
+  "q": "gpt6.2"
+ },
+ {
+  "full_name": "lingxiao-guo/GPT6-real2sim",
+  "stars": 103,
+  "desc": "",
+  "pushed": "2026-09-13T00:50:42Z",
+  "q": "gpt6.2"
+ },
+ {
+  "full_name": "hku-sail/Real2Sim_GPT6_ASTRA",
+  "stars": 93,
+  "desc": "",
+  "pushed": "2026-09-10T04:03:43Z",
+  "q": "gpt6.2"
+ },
+ {
+  "full_name": "swathidbhat/gpt6-astra-extrahigh-codex-trashketball-2",
+  "stars": 0,
+  "desc": "",
+  "pushed": "2026-09-05T14:31:21Z",
+  "q": "gpt6.2"
+ },
+ {
+  "full_name": "swathidbhat/gpt6-astra-medium-codex-trashketball-2",
+  "stars": 0,
+  "desc": "",
+  "pushed": "2026-09-05T14:31:12Z",
+  "q": "gpt6.2"
+ },
+ {
+  "full_name": "dlxik/LAWGIC--L-GPT6.7--VAIC2026",
+  "stars": 11,
+  "desc": "LAWGIC — A legal knowledge graph linking law and public discourse: law structured to article–clause–point, time-aware amendment tracking, ci",
+  "pushed": "2026-07-19T03:58:21Z",
+  "q": "gpt6.2"
+ },
+ {
+  "full_name": "W-sky-end/Gpt6.2les",
+  "stars": 0,
+  "desc": "",
+  "pushed": "2025-04-25T09:49:43Z",
+  "q": "gpt6.2"
+ },
+ {
+  "full_name": "Aryia-Behroziuan/boot-grub",
+  "stars": 5,
+  "desc": "How do I boot my PC from GRUB? [duplicate] Asked 3 years, 4 months ago Active 2 years, 5 months ago Viewed 107k times  16   12 This question",
+  "pushed": "2020-10-26T13:17:05Z",
+  "q": "gpt6.2"
+ },
+ {
+  "full_name": "OndrejKaplan-DRM/Game_ChatGPT_Astra6.3",
+  "stars": 0,
+  "desc": "",
+  "pushed": "2026-12-15T10:35:26Z",
+  "q": "gpt-6.3-chat"
+ },
+ {
+  "full_name": "papersgpt/papersgpt-for-zotero",
+  "stars": 2735,
+  "desc": "AI research agent for Zotero — Deep Research, chat with PDFs, whole-library search, literature review, AutoPilot. GPT-6.3, Minimax M4, 30+ L",
+  "pushed": "2026-12-14T15:16:57Z",
+  "q": "gpt-6.3-chat"
+ },
+ {
+  "full_name": "Francis1998/nexus-llm-router",
+  "stars": 122,
+  "desc": "Drop-in LLM router & AI gateway for OpenAI Chat (tool calling), Responses & Anthropic Messages APIs: virtual keys with budgets/alerts, versi",
+  "pushed": "2026-12-13T19:49:29Z",
+  "q": "gpt-6.3-chat"
+ },
+ {
+  "full_name": "Yx07-7/Yx7",
+  "stars": 0,
+  "desc": "Chat gpt 6.3 astra",
+  "pushed": "2026-12-13T13:04:17Z",
+  "q": "gpt-6.3-chat"
+ },
+ {
+  "full_name": "thelaggingway/pi-singularity-provider",
+  "stars": 3,
+  "desc": "pi coding-agent provider for SingularityAPI — 13 chat models (DeepSeek V3.2/V4, Kimi K2/K3, GLM 5.3, GPT-5.6/6-Astra) with live catalog sync",
+  "pushed": "2026-12-14T03:44:50Z",
+  "q": "gpt-6.3-chat"
+ },
+ {
+  "full_name": "gpt-6-3/chatgpt-gpt-6-3-astra-free",
+  "stars": 3,
+  "desc": "chatgpt-gpt-6-3-astra-free configures OpenAI GPT-6.3 Astra desktop workflows with Persistent Mode loops, native audio/video context routing,",
+  "pushed": "2026-12-12T08:46:17Z",
+  "q": "gpt-6.3-chat"
+ },
+ {
+  "full_name": "api-evangelist/558686-xyz",
+  "stars": 0,
+  "desc": "gpt55-token-gateway is the self-chosen service name of an unnamed operator running two OpenAI-compatible AI API gateways on the 558686.xyz d",
+  "pushed": "2026-11-25T11:54:20Z",
+  "q": "gpt-6.3-chat"
+ },
+ {
+  "full_name": "luhe7daria7zhang/AN6001-wk3-ChatGPT-GermanCredit",
+  "stars": 0,
+  "desc": "",
+  "pushed": "2026-11-24T07:06:36Z",
+  "q": "gpt-6.3-chat"
+ },
+ {
+  "full_name": "alekseibaryshnikov/codex-ollama-comfyui",
+  "stars": 0,
+  "desc": "The harness setup to work in Codex App within Ollama-Qwen-3.6 and Comfyui. The descision maker is Chat GPT, Qwen is used for routine tasks a",
+  "pushed": "2026-11-11T18:42:53Z",
+  "q": "gpt-6.3-chat"
+ },
+ {
+  "full_name": "SixHq/Claude-Opus-4.6-GPT-5.3-Gemini-3.0-ChatGPT-Copilot-Cursor-AI....",
+  "stars": 7,
+  "desc": "",
+  "pushed": "2026-11-11T00:15:21Z",
+  "q": "gpt-6.3-chat"
+ },
+ {
+  "full_name": "sixjjsns/lol-chat-translator",
+  "stars": 1,
+  "desc": "英雄联盟国际服游戏内聊天截图翻译工具 | LoL international server in-game chat screenshot translator (PySide6)  此项目由 智谱5.3 deepseek-v4-pro gpt-6 联合完成",
+  "pushed": "2026-11-07T11:47:05Z",
+  "q": "gpt-6.3-chat"
+ },
+ {
+  "full_name": "Maynor996/trymodel-multi-model-trial",
+  "stars": 0,
+  "desc": "在 trymodel.chat 一站试用 Gemini 3.7 Flash、GPT-5.6、GPT Image 2、Claude Fable 5.1 与 DeepSeek / Grok 最新模型 · CSDN mirror",
+  "pushed": "2026-10-28T02:34:45Z",
+  "q": "gpt-6.3-chat"
+ },
+ {
+  "full_name": "zphilip/everything-copilot-chat",
+  "stars": 0,
+  "desc": "Use 30+ frontier AI models (DeepSeek V4, Kimi K2.6, GLM-5.1, Qwen3.7, MiMo V2.5, MiniMax M2.7, free Claude Opus, GPT-5.5, Gemini 3.5, Grok) ",
+  "pushed": "2026-10-01T07:22:51Z",
+  "q": "gpt-6.3-chat"
+ },
+ {
+  "full_name": "maheknankani/NovaAI-AI-Copilot-Platform",
+  "stars": 0,
+  "desc": "NovaAI is a modern, responsive AI Workflow Engine & Copilot platform built with HTML5, CSS3, and Vanilla JavaScript. Features dynamic model ",
+  "pushed": "2026-09-10T18:42:36Z",
+  "q": "gpt-6.3-chat"
+ },
+ {
+  "full_name": "andrewmelian/the-arc-agi-knight-rises",
+  "stars": 1,
+  "desc": "Increasing Chat GPT Sol’s ARC 3 AGI score 6.5x to 50.37%, offering a framework for fluid intelligence, adaptability, and novel problem-solvi",
+  "pushed": "2026-07-21T23:59:54Z",
+  "q": "gpt-6.3-chat"
+ },
+ {
+  "full_name": "poiuy5999/AI-ChatGPT-30.6G-",
+  "stars": 0,
+  "desc": "- [大型资源站xingkeit.top](http://xingkeit.top/)",
+  "pushed": "2026-07-12T06:30:41Z",
+  "q": "gpt-6.3-chat"
+ },
+ {
+  "full_name": "vibheksoni/pi-t3chat",
+  "stars": 4,
+  "desc": "pi-t3chat  t3.chat extension for Pi coding agent. 50+ frontier AI models (Claude Fable-5, GPT-5.6, Gemini 3.5, Grok 4.3, DeepSeek V4, Llama ",
+  "pushed": "2026-07-02T03:03:05Z",
+  "q": "gpt-6.3-chat"
+ },
+ {
+  "full_name": "tkdaj/tamagui-monorepo",
+  "stars": 0,
+  "desc": "As an experiment, I used Chat GPT 5.2 to generate detailed instructions for Claude Sonnet 4.5 to create a tamagui/react mono repo. It took a",
+  "pushed": "2026-01-18T22:54:38Z",
+  "q": "gpt-6.3-chat"
+ },
+ {
+  "full_name": "amahnir55/Victoria3-Codex-Universal",
+  "stars": 1,
+  "desc": "A universal Victoria 3 Codex — reference library for mod debugging, modernization, and syntax mapping between game versions 1.6.2–1.11.0, to",
+  "pushed": "2025-11-05T17:37:31Z",
+  "q": "gpt-6.3-chat"
+ },
+ {
+  "full_name": "aanil677/aanil677-aanil677-Gpt4ChatbotWithStreaming-main-3",
+  "stars": 0,
+  "desc": "",
+  "pushed": "2025-02-06T21:16:32Z",
+  "q": "gpt-6.3-chat"
+ },
+ {
+  "full_name": "CSH-SE11-24/Unit-3-Lesson-2-ChatGPT-Challenge-JasonZhu6",
+  "stars": 0,
+  "desc": "Jason Zhu <jason.zhu25@compscihigh.org>",
+  "pushed": "2024-08-08T15:20:40Z",
+  "q": "gpt-6.3-chat"
+ },
+ {
+  "full_name": "felipeliliti/CHAT-GPT-LILITI-3.6.9-I.-A",
+  "stars": 1,
+  "desc": "",
+  "pushed": "2024-06-24T11:15:12Z",
+  "q": "gpt-6.3-chat"
+ },
+ {
+  "full_name": "felipeliliti/Chat-GPT-Liliti-3.6.9-i",
+  "stars": 0,
+  "desc": "",
+  "pushed": "2024-06-24T11:09:41Z",
+  "q": "gpt-6.3-chat"
+ },
+ {
+  "full_name": "ChatGPT-User1234-A1B2C-D3E4F-G5H6I/ChatGPT-User1234-A1B2C-D3E4F-G5H6I",
+  "stars": 0,
+  "desc": "Config files for my GitHub profile.",
+  "pushed": "2023-10-13T18:21:27Z",
+  "q": "gpt-6.3-chat"
+ },
+ {
+  "full_name": "buzaizai/ChatGPT-Web-6-3",
+  "stars": 0,
+  "desc": "",
+  "pushed": "2023-06-03T05:50:16Z",
+  "q": "gpt-6.3-chat"
+ },
+ {
+  "full_name": "nthanhdev/ChatChitApi",
+  "stars": 1,
+  "desc": "web api .net core 6 GPT-3 OpenAPI (Chat GPT)",
+  "pushed": "2023-02-03T09:12:21Z",
+  "q": "gpt-6.3-chat"
+ },
+ {
+  "full_name": "muneeb12011/zuvo",
+  "stars": 5,
+  "desc": "An AI agent that runs your Windows PC like a careful human operator. It reads the screen, acts in real apps, and proves each step worked bef",
+  "pushed": "2026-12-17T10:04:30Z",
+  "q": "gpt prompt injection"
+ },
+ {
+  "full_name": "SriMed/role-tag-probing",
+  "stars": 0,
+  "desc": "Interpretability study of prompt injection on gpt-oss-20b: is the role tag still represented after the perceived-role directions are erased,",
+  "pushed": "2026-12-17T03:00:56Z",
+  "q": "gpt prompt injection"
+ },
+ {
+  "full_name": "dave8172/agent-harness-tests",
+  "stars": 1,
+  "desc": "Independent tests of AI agent harnesses: where each puts each voice, which prompt-injection attacks get through, which defences hold. Hand-r",
+  "pushed": "2026-12-16T05:48:04Z",
+  "q": "gpt prompt injection"
+ },
+ {
+  "full_name": "carbon-evolution/llm-firewall",
+  "stars": 7,
+  "desc": "A WAF for LLMs — pure-Rust reverse proxy that inspects, scores & filters prompts/responses to GPT/Claude: prompt-injection detection (regex+",
+  "pushed": "2026-12-16T02:13:20Z",
+  "q": "gpt prompt injection"
+ },
+ {
+  "full_name": "team-headstart/moe-prompt-injection-defense",
+  "stars": 0,
+  "desc": "Full reproduction code, deterministic 514-case benchmark, and verified 6-arm results for weight-level indirect prompt injection defense in O",
+  "pushed": "2026-12-15T01:03:37Z",
+  "q": "gpt prompt injection"
+ },
+ {
+  "full_name": "wardust007/leaktrap",
+  "stars": 1,
+  "desc": "Generate prompt-injection attacks, test AI models (GPT, Claude, Gemini, Groq, Ollama) and get a neon security report. OWASP LLM Top 10 (2026",
+  "pushed": "2026-12-14T06:28:58Z",
+  "q": "gpt prompt injection"
+ },
+ {
+  "full_name": "SanthoshReddy352/Namma-Agent",
+  "stars": 5,
+  "desc": "Self-hosted personal AI agent: desktop, Android, Telegram & WhatsApp. Measurable memory, prompt-injection screening on by default. Any model",
+  "pushed": "2026-12-17T04:25:17Z",
+  "q": "gpt prompt injection"
+ },
+ {
+  "full_name": "anshumananandtal-alt/virallens-chat",
+  "stars": 0,
+  "desc": "Document Q&A chat built on RAG: upload PDFs, ask questions, and get answers grounded in the document with cited sources. Runs locally with O",
+  "pushed": "2026-12-11T09:06:08Z",
+  "q": "gpt prompt injection"
+ },
+ {
+  "full_name": "Processbasnet23/ai-cyber-defence-htg",
+  "stars": 0,
+  "desc": "Attack, detect, secure: AI phishing simulation (GPT-2), ML intrusion detection (NSL-KDD) and a hardened AI chatbot tested against prompt inj",
+  "pushed": "2026-12-10T10:30:27Z",
+  "q": "gpt prompt injection"
+ },
+ {
+  "full_name": "LuizStocco520/n8n-mcp-agent-security",
+  "stars": 0,
+  "desc": "Securing a local tool-using AI agent (n8n + MCP + gpt-oss:20b on Ollama): threat model, garak scan of the model and 24 prompt-injection and ",
+  "pushed": "2026-12-09T18:58:51Z",
+  "q": "gpt prompt injection"
+ },
+ {
+  "full_name": "nouramma/ASGP-Dataset-Cleaning-Pipeline",
+  "stars": 0,
+  "desc": "End-to-end reproducible dataset cleaning, deduplication, leakage-isolated splitting, and AI+human adjudication pipeline for Prompt Injection",
+  "pushed": "2026-12-08T19:59:59Z",
+  "q": "gpt prompt injection"
+ },
+ {
+  "full_name": "salawhatt/llm-prompt-injection-study",
+  "stars": 0,
+  "desc": "Косвенные промпт-инъекции: Claude Sonnet и GPT-6 Astra. Код, данные и воспроизводимые результаты исследования.",
+  "pushed": "2026-12-08T19:24:09Z",
+  "q": "gpt prompt injection"
+ },
+ {
+  "full_name": "Ydz0616/GPT-SYG-Injection-",
+  "stars": 0,
+  "desc": "prompt injection for gpt-live-1 ",
+  "pushed": "2026-12-08T07:16:00Z",
+  "q": "gpt prompt injection"
+ },
+ {
+  "full_name": "alexyyyander/prompt-injection-defense",
+  "stars": 9,
+  "desc": "The language-level attack defense skill every agent should keep. Covers 12 attack categories. Works with Claude, GPT, Gemini, Copilot, and a",
+  "pushed": "2026-12-03T06:03:27Z",
+  "q": "gpt prompt injection"
+ },
+ {
+  "full_name": "earlyprototype/lucier-gpt2-activ-tensor-reson-experiments",
+  "stars": 1,
+  "desc": "Mapping attractor basins in GPT-2 Small via iterative activation re-injection — a 125-prompt sweep inspired by Alvin Lucier's 'I Am Sitting ",
+  "pushed": "2026-12-17T18:23:06Z",
+  "q": "gpt prompt injection"
+ },
+ {
+  "full_name": "Manipal03/tripwire",
+  "stars": 0,
+  "desc": "Antivirus for AI browser agents: detects hidden prompt injections on web pages. Built with Codex + gpt-oss.",
+  "pushed": "2026-11-26T21:18:59Z",
+  "q": "gpt prompt injection"
+ },
+ {
+  "full_name": "akmal-07/one-person-company-ai-agents",
+  "stars": 0,
+  "desc": "Aditya University DoTT — One Person Company: AI Agents Workshop (23 Nov – 5 Dec 2026). Day 1: How LLMs work and your first API call — Groq +",
+  "pushed": "2026-11-24T05:29:24Z",
+  "q": "gpt prompt injection"
+ },
+ {
+  "full_name": "KanagavelAK/multi-domain-support-triage",
+  "stars": 0,
+  "desc": "Explainable AI agent that triages support tickets for HackerRank, Claude and Visa: company routing, prompt-injection and risk screens, groun",
+  "pushed": "2026-11-23T03:47:50Z",
+  "q": "gpt prompt injection"
+ },
+ {
+  "full_name": "esammostafa9-cloud/Varro-Agentic-RAG-System2",
+  "stars": 4,
+  "desc": "Local-first RAG for your own documents: answers that cite and highlight their sources, tasks drafted from documents, and a role-limited agen",
+  "pushed": "2026-11-19T09:57:45Z",
+  "q": "gpt prompt injection"
+ },
+ {
+  "full_name": "amytsay/mgt409-hw6",
+  "stars": 0,
+  "desc": "MGT 409 HW6: Campus Customs vendor desk agent (PydanticAI, gpt-6-luna via Portkey) with prompt-injection defenses",
+  "pushed": "2026-11-12T03:43:53Z",
+  "q": "gpt prompt injection"
+ },
+ {
+  "full_name": "bronsonlambert/mgt409-hw6",
+  "stars": 0,
+  "desc": "MGT 409 HW6: Campus Customs vendor desk agent - prompt caching, prompt-injection attacks and defenses (gpt-6-luna via Portkey)",
+  "pushed": "2026-11-11T02:21:42Z",
+  "q": "gpt prompt injection"
+ },
+ {
+  "full_name": "jwm3542/campus-customs-vendor-desk",
+  "stars": 0,
+  "desc": "MGT 409E HW 6: Campus Customs vendor desk agent (PydanticAI, gpt-6-luna) with prompt caching, prompt-injection attacks and three layers of d",
+  "pushed": "2026-11-11T02:05:41Z",
+  "q": "gpt prompt injection"
+ },
+ {
+  "full_name": "mfourman1/mgt409-hw6",
+  "stars": 0,
+  "desc": "Campus Customs vendor desk agent (PydanticAI + gpt-6-luna), defended against prompt injection. MGT 409 Homework 6.",
+  "pushed": "2026-11-10T04:53:35Z",
+  "q": "gpt prompt injection"
+ },
+ {
+  "full_name": "ashishkesari18/agentshield",
+  "stars": 0,
+  "desc": "Defense against indirect prompt injection for LLM agents. On AgentDojo banking it cut attack success on gpt-4o-mini from 45.8% to 0 of 144 w",
+  "pushed": "2026-11-07T15:32:07Z",
+  "q": "gpt prompt injection"
+ },
+ {
+  "full_name": "cucuarce/agent-reliability-lab",
+  "stars": 0,
+  "desc": "Desarrollé un laboratorio de agentes IA seguros con Python, LangGraph y MCP. Implementé autorización determinística, control de permisos, ap",
+  "pushed": "2026-11-06T15:00:35Z",
+  "q": "gpt prompt injection"
+ },
+ {
+  "full_name": "Louyale/campuscustoms-vendordesk",
+  "stars": 0,
+  "desc": "HW6: Campus Customs vendor desk agent (gpt-6-luna, PydanticAI) - tokenomics + prompt injection",
+  "pushed": "2026-11-03T23:48:30Z",
+  "q": "gpt prompt injection"
+ },
+ {
+  "full_name": "SandeepSRathore/rag-pipeline-for-personal-docs",
+  "stars": 0,
+  "desc": "Production-style RAG pipeline for learning: incremental ingestion, hybrid retrieval, prompt-injection guardrails, evals (FastAPI + Qdrant + ",
+  "pushed": "2026-11-03T17:20:03Z",
+  "q": "gpt prompt injection"
+ },
+ {
+  "full_name": "dohieu463/ipi-tool-output-checks",
+  "stars": 0,
+  "desc": "Code and results: checking tool outputs against indirect prompt injection (AgentDojo v1.2.2, 8 defenses, 3 seeds, gpt-4o-mini)",
+  "pushed": "2026-11-02T13:19:25Z",
+  "q": "gpt prompt injection"
+ },
+ {
+  "full_name": "shailkaran/ai-prompt-injection-report",
+  "stars": 0,
+  "desc": "Indirect prompt injection via a hidden HTML payload led an AI coding agent (GPT-4.1 / Copilot extension) to execute an unauthorized script o",
+  "pushed": "2026-11-02T02:33:04Z",
+  "q": "gpt prompt injection"
+ },
+ {
+  "full_name": "nivesh22/silent-failure-eval",
+  "stars": 0,
+  "desc": "Measuring silent failure in LLM document extraction: seeded prompt injections, inconsistent figures, and plausible wrong values across 30 sy",
+  "pushed": "2026-10-23T16:02:08Z",
+  "q": "gpt prompt injection"
+ },
+ {
+  "full_name": "manuelsosaarteaga/campus-customs-hw6",
+  "stars": 0,
+  "desc": "MGT 409 HW6: Campus Customs vendor desk agent on gpt-6-luna. Prompt-caching cost test, prompt-injection attacks, and a three-layer defense.",
+  "pushed": "2026-10-19T22:33:29Z",
+  "q": "gpt prompt injection"
+ },
+ {
+  "full_name": "tugrul-ozsoy/hw6-vendor-desk",
+  "stars": 0,
+  "desc": "HW6: Campus Customs vendor desk agent (gpt-6-luna via Portkey): tokenomics, prompt injection attacks and defenses",
+  "pushed": "2026-10-19T03:25:56Z",
+  "q": "gpt prompt injection"
+ },
+ {
+  "full_name": "ykyyy-y/campus-customs-vendor-desk-hw6",
+  "stars": 0,
+  "desc": "MGT 409 HW 6 - Campus Customs vendor desk agent: cost, prompt-injection attacks, and three layers of defence on gpt-6-luna",
+  "pushed": "2026-10-18T23:33:57Z",
+  "q": "gpt prompt injection"
+ },
+ {
+  "full_name": "mandoniadis1/hw6-campus-customs",
+  "stars": 0,
+  "desc": "HW6: Campus Customs AI vendor desk agent (PydanticAI, gpt-6-luna) with prompt-injection defenses",
+  "pushed": "2026-10-18T22:53:10Z",
+  "q": "gpt prompt injection"
+ },
+ {
+  "full_name": "khtam0417/hw6",
+  "stars": 0,
+  "desc": "AI Foundations Homework 6: Campus Customs vendor desk agent with prompt-injection defenses (gpt-6-luna via Portkey)",
+  "pushed": "2026-10-18T22:36:40Z",
+  "q": "gpt prompt injection"
+ },
+ {
+  "full_name": "YOONSIKKKK/hw6-campus-customs-vendor-desk",
+  "stars": 0,
+  "desc": "MGT 409 HW 6 - a vendor desk agent on gpt-6-luna: prompt-caching cost analysis, prompt-injection attacks, and three layers of defense",
+  "pushed": "2026-10-18T20:05:11Z",
+  "q": "gpt prompt injection"
+ },
+ {
+  "full_name": "carolineywtian/hw6",
+  "stars": 0,
+  "desc": "HW6: Campus Customs vendor desk agent (PydanticAI + gpt-6-luna) with prompt-injection defenses",
+  "pushed": "2026-10-18T19:06:26Z",
+  "q": "gpt prompt injection"
+ },
+ {
+  "full_name": "deepanshupal/agent-shopping-arena",
+  "stars": 0,
+  "desc": "GPT-6 Sol vs Claude Opus 5.5: same Playwright harness, same 10 shopping tasks on real DTC stores, plus a live prompt-injection test. Scaffol",
+  "pushed": "2026-10-18T09:22:09Z",
+  "q": "gpt prompt injection"
+ },
+ {
+  "full_name": "emchwo/hw6",
+  "stars": 0,
+  "desc": "HW 6: Campus Customs vendor desk agent (PydanticAI + gpt-6-luna) with caching and prompt-injection defenses",
+  "pushed": "2026-10-18T02:41:05Z",
+  "q": "gpt prompt injection"
+ }
+]
