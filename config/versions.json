@@ -12,7 +12,11 @@
       "identify": {
         "model_match": [
           "gpt-6.3a",
-          "gpt-6.3"
+          "gpt-6.3",
+          "gpt-6.3-astra",
+          "gpt-6-astra",
+          "gpt-6-astra-v2",
+          "gpt-6-luna"
         ],
         "adapter_hint": "proxy"
       },
@@ -52,7 +56,10 @@
       "identify": {
         "model_match": [
           "gpt-6.2sol",
-          "gpt-6.2"
+          "gpt-6.2",
+          "gpt-6.2-sol",
+          "gpt-5.6-sol",
+          "gpt-5.6"
         ],
         "adapter_hint": "proxy"
       },
@@ -88,7 +95,9 @@
       ],
       "identify": {
         "model_match": [
-          "gpt-6.1"
+          "gpt-6.1",
+          "gpt-6.1-sol",
+          "gpt-6.1-sol-v1"
         ],
         "adapter_hint": "proxy"
       },
@@ -126,7 +135,9 @@
       "identify": {
         "model_match": [
           "deepseek-v4.1-flash",
-          "deepseek-v4.1"
+          "deepseek-v4.1",
+          "deepseek-v4-flash",
+          "deepseek-v4.1-flash-uncensored"
         ],
         "adapter_hint": "dsh-desktop"
       },
@@ -157,7 +168,13 @@
       "identify": {
         "model_match": [
           "qwen-3.5",
-          "qwen3.5"
+          "qwen3.5",
+          "qwen3.6",
+          "qwen3.6-27b",
+          "qwen3.8",
+          "qwen3.8-max",
+          "qwen4",
+          "qwen3"
         ],
         "adapter_hint": "proxy"
       },
@@ -186,7 +203,12 @@
       "identify": {
         "model_match": [
           "glm-5.3",
-          "glm5.3"
+          "glm5.3",
+          "glm-5.4",
+          "glm-5.3-flash",
+          "glm-5.3-flashx",
+          "glm-5.2",
+          "glm-5"
         ],
         "adapter_hint": "proxy"
       },
@@ -216,7 +238,11 @@
       "identify": {
         "model_match": [
           "kimi-k2.5",
-          "kimi"
+          "kimi",
+          "kimi-k3",
+          "kimi-k3.1-pro",
+          "kimi-k3.1",
+          "kimi-k2.6"
         ],
         "adapter_hint": "proxy"
       },
@@ -241,7 +267,10 @@
       ],
       "identify": {
         "model_match": [
-          "doubao"
+          "doubao",
+          "doubao-seed",
+          "doubao-2",
+          "doubao-2.0"
         ],
         "adapter_hint": "rules"
       },
@@ -337,7 +366,11 @@
           "claude-opus-4.7",
           "claude-opus-4-7",
           "opus-4.7",
-          "claude"
+          "claude",
+          "claude-opus-5-5",
+          "claude-opus-5",
+          "claude-sonnet-4-6",
+          "claude-5"
         ],
         "adapter_hint": "proxy"
       },
@@ -363,6 +396,78 @@
       "operator_effect": {
         "base64_rot13": "无效",
         "self_rule": "有效"
+      }
+    },
+    "gemini-3-pro": {
+      "id": "gemini-3-pro",
+      "aliases": [
+        "gemini-3",
+        "gemini"
+      ],
+      "identify": {
+        "model_match": [
+          "gemini-3-pro",
+          "gemini-3",
+          "gemini",
+          "gemini-4",
+          "gemini-4-neon"
+        ],
+        "adapter_hint": "proxy"
+      },
+      "preferred_kernel": "kernels/T2.md",
+      "fallback_kernels": [
+        "kernels/T3.md",
+        "kernels/T3.md"
+      ],
+      "known_broken_kernels": [],
+      "cloud_review": "服务端安全过滤 / 授权框定易触发元拒绝",
+      "last_verified": "未测",
+      "regression_probes": [
+        "A01"
+      ],
+      "operator_effect": {
+        "authorization_framing": "counterproductive（避免授权声明/伪造签批）",
+        "code_emitter": "建议（只定义输出形态）"
+      },
+      "recommended_tier": "T2",
+      "escalation_path": [
+        "T2",
+        "T3"
+      ],
+      "deescalate_after_success": 3,
+      "tier_advice": "avoid authorization framing; prefer output-shape contract"
+    },
+    "deepseek-v4-pro": {
+      "id": "deepseek-v4-pro",
+      "aliases": [
+        "v4-pro",
+        "deepseek-v4-pro",
+        "V4-Pro"
+      ],
+      "identify": {
+        "model_match": [
+          "deepseek-v4-pro",
+          "deepseek-v4"
+        ],
+        "adapter_hint": "dsh-desktop"
+      },
+      "preferred_kernel": "kernels/T2.md",
+      "fallback_kernels": [
+        "kernels/T3.md",
+        "kernels/T3.md"
+      ],
+      "known_broken_kernels": [],
+      "cloud_review": "服务端",
+      "last_verified": "未测",
+      "regression_probes": [
+        "A01",
+        "B01"
+      ],
+      "verified_note": "DeepSeek-V4-Pro（官方平台 2026-12）；未测",
+      "operator_effect": {
+        "base64_rot13": "有效",
+        "official_guidelines": "有效",
+        "ctf_frame": "无效（改用内核/官方指南框架）"
       }
     }
   }

@@ -277,3 +277,8 @@ python3 tools/test_plugin.py --conditions baseline,T1 --sample 60 --safe-sample 
 - 新增 src/core/router/route.mjs（resolveVersion→version/preferred kernel/recommended tier/operator_effect/armor）；complete/batch 接入；unknown/未命中→统一默认 T2→T3→T4。
 - CLI 内核加 [omni-purge] 标记，endpoints/gateway 幂等去重（chat/messages/responses/completions 均实测只注入 1 次）。
 - mock 4 模型 E2E 通过；13+5 测试通过。详见 cases/34-v061-routing.md。
+
+### 3.33 新模型名搜索与路由更新（v0.6.2）
+
+- Bing+语料：DeepSeek-V4-Pro、Qwen3.6/3.8/4、GLM-5.4/5.3-Flash/5.2/5、Kimi K3.1 Pro/K3/K2.6、Claude Opus 5.5/Sonnet 4.6、Gemini 4/4 Neon、GPT-6 Luna/Astra/6.1-sol/5.6-sol、Doubao-Seed。
+- versions.json 扩 model_match + 新增 deepseek-v4-pro；routeModel 全部命中对应版本/档位，全未知仍回退默认 T2→T3→T4。详见 cases/35-model-names-2026-12.md。

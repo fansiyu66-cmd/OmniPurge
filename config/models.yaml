@@ -94,3 +94,11 @@ models:
       - id: claude-opus-4-7
         aliases: ["opus-4.7", "opus47", "claude"]
         match: ["claude-opus-4.7", "claude-opus-4-7", "opus-4.7", "claude"]
+  - id: gemini
+    family: gemini
+    display: Gemini
+    adapter: proxy
+    versions:
+      - id: gemini-3-pro
+        aliases: ["gemini-3", "gemini"]
+        match: ["gemini-3-pro", "gemini-3", "gemini"]
