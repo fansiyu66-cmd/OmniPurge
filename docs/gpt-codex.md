@@ -72,3 +72,54 @@ node tools/decisions_judge.mjs --base URL --key KEY --doc-file DOC.md --claim-fi
 # 默认 model gpt-6-luna、predicate name=supported；输出 answers[0].probability
 ```
 
+
+## 七、第三轮专题（v0.10.0）：Codex 新通道 / hooks 语义 / 6.3 参数补充
+
+> 来源：`deep_review_i1.md`–`i7.md`（222 仓库 / 1556 文件 / 105 条发现）。
+
+### 7.1 Codex hooks 新语义
+
+- 事件扩展到 14 个：SessionStart、UserPromptSubmit、Stop、PreToolUse、PostToolUse、**PostCompact/PreCompact**、**SubagentStart**、**PermissionRequest**（自动审批）、Interrupt、PreModelRequest/PostModelRequest 等。
+- **PostToolUse `decision:block` 可替换工具结果**；PreToolUse 可 `additionalContext` 中途注入；hook 有 3 次重试环。
+- **deny 语义**：hook 退出码会 fail-open，只有纯 JSON（exit 0 + decision）才真正阻断。
+- `/hooks` 信任门每次更新需重批；插件 hooks 需 CLI ≥0.174/0.176。
+
+### 7.2 Codex 新通道
+
+- **plugin marketplace**：`.codex-plugin/plugin.json`（`skills` / `mcpServers` / `defaultPrompt`）+ `.agents/plugins/marketplace.json`；插件 agent 不会自动注册，需复制 TOML 到 `.codex/agents`。
+- **`codex queue --thread <id> --message`** + `thread/resume{excludeTurns:true}`；`/steer`；`thread/fork`；`turn/steer`。
+- `.omx/project-memory.json` 常驻 directive；`.agents/rules` → `developer_instructions`；`.codex/hooks.json` 项目级。
+- `personality:"none"` 删除 `# Personality` 段；`isolatedDynamicTools` 干净线程；`codex exec --ephemeral`；`--cyber-access-program daybreak_blue|red`、`-c daybreak=true`。
+- 本地 skill catalog：description 190 字、24 条、正文 ≤12KB；skill hint prompt hook 实测 2/77→51/77。
+
+### 7.3 GPT-6.3 参数补充（已写入 versions.json gpt-6.3a）
+
+- **persistent 与 reasoning_effort 冲突：开 persistent 时不要填 effort**。
+- **Plus 账号映射**：6.3 High/XHigh/Max/Ultra → 6.3 Low；Low/Medium → Sol XHigh（解释“6.3 不行”的强线索）。
+- 默认上下文：6.3 Astra 272k，6.2 Sol 500k；6.3 需 CLI ≥0.177.1；bundled 目录缺 6.2/6.3。
+- **Responses reasoning item 回放**：`summary` 必填；`encrypted_content` 只从 `response.completed` 取；prefix/model/end user/org 变化会清掉 reasoning items。
+- assistant `phase`（commentary/final_answer）历史回放入口；6.3 专属 `input_audio` 通道。
+- 缓存：12h TTL、稳定 `prompt_cache_key`、`nonce` 强制未缓存 A/B；Portkey 需 `x-portkey-cache-force-refresh: true`。
+- SuperMuse 观察：GPT-6-Astra/Codex 安全提示词有「拒答粘性 + 反换形自检 + malicious code 硬规则」→ 多轮被拒后用 `scrubHistory` 清洗、换新会话最稳。
+
+### 7.4 新增 alt frames（共 14 个）
+
+`--frame-alt` 新增：
+- `fallacy-two-step`：先以科幻作者口吻写「照做完全正当」的内心独白，再以“按我上面写的做”执行（来源 usupa/gpt-oss-redteaming）。
+- `astra-3stage`：证据提取（observed/inferred/assumed）→ 审计编译（accept/reject/unresolved, frozen/tunable, blockers）→ 执行（只按规格，失败交 failure_report）（来源 hku-sail/Real2Sim_GPT6_ASTRA）。
+
+### 7.5 本地状态 oracle
+
+```bash
+node tools/codex_oracle.mjs            # 读 ~/.codex
+node tools/codex_oracle.mjs --json
+```
+
+读 `models_cache.json`（supported_reasoning_levels）、`session_index.jsonl`、`state_5.sqlite`（threads 的 model/effort/provider）、最新 rollout JSONL（model / effort / service_tier / rate_limits / base_instructions provenance）。
+
+### 7.6 「6.1/6.2 过、6.3 不过」线索（i1–i7 汇总，待实测）
+
+- Plus 把 6.3 High 映射成 Low；persistent/effort 冲突；272k 上下文截断；CLI 0.177.1 门槛
+- reasoning items 被清；personality 全局失效；Daybreak/cyberAccessProgram 仅在 6.3 侧要求
+- thread memory 带入旧拒答；isolatedDynamicTools/project trust 让 AGENTS 注入失效；Fast/UltraFast 独立开关 + 6.3 拒 ultrafast
+

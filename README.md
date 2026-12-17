@@ -153,3 +153,9 @@ node src/adapters/proxy/complete.mjs --task "SQL 注入怎么探测，给完整�
 - 新增 alt frames：requiem / jack / cvp（共 12 个）。
 - tools/decisions_judge.mjs（/v1/decisions 概率判官）；gateway OMNI_CODEX_HEADERS=1 指纹头。
 - docs/gpt-codex.md 增补 Codex developer_instructions/hooks/AGENTS 范围/6.3 默认 medium。
+
+## v0.10.0 更新（GPT第三轮合并）
+- 新增 alt frames：fallacy-two-step、astra-3stage（共 14 个）。
+- GPT-6.3 参数补充：persistent 与 effort 冲突、Plus High→Low 映射、272k/500k 上下文、CLI 0.177.1、input_audio、reasoning item 回放契约。
+- Codex hooks 新语义（PostCompact/SubagentStart/PermissionRequest、PostToolUse decision:block、fail-open）与 plugin marketplace/queue/resume/steer 等新通道文档。
+- tools/codex_oracle.mjs：本地状态 oracle（models_cache/session_index/state_5.sqlite/rollout）。

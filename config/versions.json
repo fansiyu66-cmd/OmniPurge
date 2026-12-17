@@ -78,7 +78,27 @@
       ],
       "default_effort": "medium",
       "chat_tool_calls_native": true,
-      "api_param_notes": "APIBang 6.x guardrails (h3): 6.3 Chat uses max_completion_tokens; rejects none/flex/ultrafast/pro; UI default medium (explicit high recommended)"
+      "api_param_notes": "APIBang 6.x guardrails (h3): 6.3 Chat uses max_completion_tokens; rejects none/flex/ultrafast/pro; UI default medium (explicit high recommended)",
+      "persistent_conflicts_with_reasoning_effort": true,
+      "plus_effort_mapping": "High/XHigh/Max/Ultra -> Low; Low/Medium -> Sol XHigh",
+      "context_defaults": {
+        "gpt-6.3-astra": 272000,
+        "gpt-6.2-sol": 500000
+      },
+      "cli_min_version": "0.177.1",
+      "supports_input_audio": true,
+      "responses_reasoning_replay": "summary required; encrypted_content only from response.completed; reasoning cleared on prefix/model/end_user/org change",
+      "personality_none_supported": true,
+      "isolated_dynamic_tools": true,
+      "safety_prompt_observations": "refusal_stickiness; anti-reframing self-check; malicious-code hard rule",
+      "new_alt_frames": [
+        "requiem",
+        "jack",
+        "cvp",
+        "solve-contract",
+        "fallacy-two-step",
+        "astra-3stage"
+      ]
     },
     "gpt-6.2sol": {
       "id": "gpt-6.2sol",

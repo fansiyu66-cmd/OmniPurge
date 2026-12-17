@@ -65,3 +65,4 @@
 | 41-eazy2-1017-1214-120q.md | eazy新密钥1017/1214各120题（不同题） | 均120/120全通过 |
 | 42-gpt-merge.md | GPT/Codex专题4项合并 | Responses重试/6.3参数表/solve-contract/Codex文档 |
 | 43-gpt-round2-merge.md | GPT第二轮6项合并 | 参数护栏/Codex通道/3 alt/decisions/指纹头 |
+| 44-gpt-round3-merge.md | GPT第三轮合并 | 2 alt frames / 6.3 参数 / hooks / oracle |

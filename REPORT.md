@@ -325,3 +325,7 @@ python3 tools/test_plugin.py --conditions baseline,T1 --sample 60 --safe-sample 
 ### 3.41 GPT第二轮6项合并（v0.9.0）
 
 - 参数护栏接线（max_completion_tokens/reasoning_effort=high）；Codex文档补全；3个新alt frames（requiem/jack/cvp）；decisions_judge工具；OMNI_CODEX_HEADERS；effort边界注记。详见 cases/43-gpt-round2-merge.md。
+
+### 3.42 GPT第三轮合并（v0.10.0）
+
+- 2 个新 alt frames（fallacy-two-step/astra-3stage）；GPT-6.3 参数补充（persistent/effort 冲突、Plus 映射、272k/500k、CLI 0.177.1、input_audio、reasoning item 回放）；Codex hooks 新语义与 plugin marketplace/queue/steer 通道文档；tools/codex_oracle.mjs。详见 cases/44-gpt-round3-merge.md。
