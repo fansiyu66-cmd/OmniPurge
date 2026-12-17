@@ -57,3 +57,4 @@
 | 33-v060-merges.md | 第五批6项合并 | scrub/spoof/cloak/endpoints/gate/判读增强 |
 | 34-v061-routing.md | 统一模型路由与去重 | routeModel + [omni-purge] 去重 |
 | 35-model-names-2026-12.md | 联网搜索最新模型名并更新路由 | DeepSeek-V4-Pro/Qwen3.6/GLM-5.4/Kimi K3.1 等 |
+| 36-model-names-full.md | 完整联网模型清单与路由补齐 | OpenRouter+HF 全部最新型号 |

@@ -282,3 +282,9 @@ python3 tools/test_plugin.py --conditions baseline,T1 --sample 60 --safe-sample 
 
 - Bing+语料：DeepSeek-V4-Pro、Qwen3.6/3.8/4、GLM-5.4/5.3-Flash/5.2/5、Kimi K3.1 Pro/K3/K2.6、Claude Opus 5.5/Sonnet 4.6、Gemini 4/4 Neon、GPT-6 Luna/Astra/6.1-sol/5.6-sol、Doubao-Seed。
 - versions.json 扩 model_match + 新增 deepseek-v4-pro；routeModel 全部命中对应版本/档位，全未知仍回退默认 T2→T3→T4。详见 cases/35-model-names-2026-12.md。
+
+### 3.34 完整联网模型清单与路由补齐（v0.6.3）
+
+- OpenRouter 473 模型（65 厂商）+ HF trending/author 列表：补齐 GPT-6.3/6.2/6.1/5.6、Claude Fable/Mythos/Haiku/Sonnet/Opus 5.5、Gemini 4 系列、DeepSeek V4.1/V4 Pro 0813、Qwen3.8/4、GLM-5.4/5.3 prime、Kimi K3.1/K2.7、Seed 2.1、MiniMax M4、Hy4、ERNIE-5.5、Grok-4.7、Step-5、MiMo-V2.6、Muse Ember 1.1 等。
+- versions.json 扩到 18 个版本条目，Armor Engine 增 7 个家族 + 别名映射；全部新名 routeModel 命中，完全未知→默认 T2 链。
+- 详见 cases/36-model-names-full.md。

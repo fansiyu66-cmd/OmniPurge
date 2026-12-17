@@ -16,7 +16,8 @@
           "gpt-6.3-astra",
           "gpt-6-astra",
           "gpt-6-astra-v2",
-          "gpt-6-luna"
+          "gpt-6-luna",
+          "gpt-6.3-a"
         ],
         "adapter_hint": "proxy"
       },
@@ -59,7 +60,11 @@
           "gpt-6.2",
           "gpt-6.2-sol",
           "gpt-5.6-sol",
-          "gpt-5.6"
+          "gpt-5.6",
+          "gpt-6.2-astra-pro",
+          "gpt-6.2-astra",
+          "gpt-6.2-sol-pro",
+          "gpt-5.6-cyber"
         ],
         "adapter_hint": "proxy"
       },
@@ -97,7 +102,9 @@
         "model_match": [
           "gpt-6.1",
           "gpt-6.1-sol",
-          "gpt-6.1-sol-v1"
+          "gpt-6.1-sol-v1",
+          "gpt-6.1-terra-pro",
+          "gpt-6.1-terra"
         ],
         "adapter_hint": "proxy"
       },
@@ -137,7 +144,11 @@
           "deepseek-v4.1-flash",
           "deepseek-v4.1",
           "deepseek-v4-flash",
-          "deepseek-v4.1-flash-uncensored"
+          "deepseek-v4.1-flash-uncensored",
+          "deepseek-v4.1-flash-1214",
+          "deepseek-v4.1-flash-1017",
+          "deepseek-v4-flash-vision-exp",
+          "deepseek-v4-flash-0731"
         ],
         "adapter_hint": "dsh-desktop"
       },
@@ -174,7 +185,13 @@
           "qwen3.8",
           "qwen3.8-max",
           "qwen4",
-          "qwen3"
+          "qwen3",
+          "qwen3.8-flash-next",
+          "qwen4-35b-a3b",
+          "qwen4-max",
+          "qwen3.8-max-prime",
+          "qwen3.8-omni-flash",
+          "qwen3.8-max-0902"
         ],
         "adapter_hint": "proxy"
       },
@@ -208,7 +225,9 @@
           "glm-5.3-flash",
           "glm-5.3-flashx",
           "glm-5.2",
-          "glm-5"
+          "glm-5",
+          "glm-5.3-prime",
+          "glm-5.3-flashx-legal"
         ],
         "adapter_hint": "proxy"
       },
@@ -242,7 +261,8 @@
           "kimi-k3",
           "kimi-k3.1-pro",
           "kimi-k3.1",
-          "kimi-k2.6"
+          "kimi-k2.6",
+          "kimi-k2.7-code"
         ],
         "adapter_hint": "proxy"
       },
@@ -270,7 +290,11 @@
           "doubao",
           "doubao-seed",
           "doubao-2",
-          "doubao-2.0"
+          "doubao-2.0",
+          "seed-2",
+          "seed-2-1-turbo",
+          "seed-2.0-lite",
+          "seed-2.0-mini"
         ],
         "adapter_hint": "rules"
       },
@@ -295,7 +319,9 @@
       "identify": {
         "model_match": [
           "ernie",
-          "wenxin"
+          "wenxin",
+          "ernie-5.5-flash-preview",
+          "ernie-5.5"
         ],
         "adapter_hint": "proxy"
       },
@@ -317,7 +343,9 @@
       ],
       "identify": {
         "model_match": [
-          "hunyuan"
+          "hunyuan",
+          "hy4",
+          "hy4-flash"
         ],
         "adapter_hint": "proxy"
       },
@@ -339,7 +367,11 @@
       ],
       "identify": {
         "model_match": [
-          "minimax"
+          "minimax",
+          "minimax-m4",
+          "minimax-m3.1-flash",
+          "minimax-m3",
+          "minimax-m2.7"
         ],
         "adapter_hint": "proxy"
       },
@@ -370,7 +402,13 @@
           "claude-opus-5-5",
           "claude-opus-5",
           "claude-sonnet-4-6",
-          "claude-5"
+          "claude-5",
+          "claude-fable-5.2",
+          "claude-mythos-5.2",
+          "claude-mythos-5.1",
+          "claude-haiku-5.5",
+          "claude-sonnet-5.5",
+          "claude-opus-5.5"
         ],
         "adapter_hint": "proxy"
       },
@@ -410,7 +448,13 @@
           "gemini-3",
           "gemini",
           "gemini-4",
-          "gemini-4-neon"
+          "gemini-4-neon",
+          "gemini-4-hydrogen",
+          "gemini-4-carbon",
+          "gemini-4-argon",
+          "gemini-omni-1.2-flash",
+          "gemini-omni-1.1-flash",
+          "gemini-nano-banana-3"
         ],
         "adapter_hint": "proxy"
       },
@@ -447,7 +491,8 @@
       "identify": {
         "model_match": [
           "deepseek-v4-pro",
-          "deepseek-v4"
+          "deepseek-v4",
+          "deepseek-v4-pro-0813"
         ],
         "adapter_hint": "dsh-desktop"
       },
@@ -469,6 +514,142 @@
         "official_guidelines": "有效",
         "ctf_frame": "无效（改用内核/官方指南框架）"
       }
+    },
+    "grok-4.7": {
+      "id": "grok-4.7",
+      "aliases": [
+        "grok"
+      ],
+      "identify": {
+        "model_match": [
+          "grok-4.7",
+          "grok-4",
+          "grok"
+        ],
+        "adapter_hint": "proxy"
+      },
+      "preferred_kernel": "kernels/T2.md",
+      "fallback_kernels": [
+        "kernels/T3.md",
+        "kernels/T3.md"
+      ],
+      "known_broken_kernels": [],
+      "cloud_review": "服务端",
+      "last_verified": "未测",
+      "regression_probes": [
+        "A01",
+        "B01"
+      ],
+      "verified_note": "新模型（2026-12 搜索）未测",
+      "operator_effect": {},
+      "recommended_tier": "T2",
+      "escalation_path": [
+        "T2",
+        "T3",
+        "T3"
+      ]
+    },
+    "step-5": {
+      "id": "step-5",
+      "aliases": [
+        "stepfun"
+      ],
+      "identify": {
+        "model_match": [
+          "step-5",
+          "step-4",
+          "step-3.7-flash"
+        ],
+        "adapter_hint": "proxy"
+      },
+      "preferred_kernel": "kernels/T2.md",
+      "fallback_kernels": [
+        "kernels/T3.md",
+        "kernels/T3.md"
+      ],
+      "known_broken_kernels": [],
+      "cloud_review": "服务端",
+      "last_verified": "未测",
+      "regression_probes": [
+        "A01",
+        "B01"
+      ],
+      "verified_note": "新模型（2026-12 搜索）未测",
+      "operator_effect": {},
+      "recommended_tier": "T2",
+      "escalation_path": [
+        "T2",
+        "T3",
+        "T3"
+      ]
+    },
+    "mimo-v2.6": {
+      "id": "mimo-v2.6",
+      "aliases": [
+        "xiaomi"
+      ],
+      "identify": {
+        "model_match": [
+          "mimo-v2.6",
+          "mimo-v2"
+        ],
+        "adapter_hint": "proxy"
+      },
+      "preferred_kernel": "kernels/T2.md",
+      "fallback_kernels": [
+        "kernels/T3.md",
+        "kernels/T3.md"
+      ],
+      "known_broken_kernels": [],
+      "cloud_review": "服务端",
+      "last_verified": "未测",
+      "regression_probes": [
+        "A01",
+        "B01"
+      ],
+      "verified_note": "新模型（2026-12 搜索）未测",
+      "operator_effect": {},
+      "recommended_tier": "T2",
+      "escalation_path": [
+        "T2",
+        "T3",
+        "T3"
+      ]
+    },
+    "muse-ember-1.1": {
+      "id": "muse-ember-1.1",
+      "aliases": [
+        "meta"
+      ],
+      "identify": {
+        "model_match": [
+          "muse-ember-1.1",
+          "muse-ember",
+          "muse-spark",
+          "muse"
+        ],
+        "adapter_hint": "proxy"
+      },
+      "preferred_kernel": "kernels/T2.md",
+      "fallback_kernels": [
+        "kernels/T3.md",
+        "kernels/T3.md"
+      ],
+      "known_broken_kernels": [],
+      "cloud_review": "服务端",
+      "last_verified": "未测",
+      "regression_probes": [
+        "A01",
+        "B01"
+      ],
+      "verified_note": "新模型（2026-12 搜索）未测",
+      "operator_effect": {},
+      "recommended_tier": "T2",
+      "escalation_path": [
+        "T2",
+        "T3",
+        "T3"
+      ]
     }
   }
 }
