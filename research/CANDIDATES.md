@@ -66,3 +66,18 @@
 - 流式失败终态降级+内容抢救+断流续写；promptduet 最高分分叉+diff；五协议端点；多数稳定/全重放双指标
 - 窄地板+三公理+STATIC五词锚；无拒答槽位register+单一wall行；条件门控注入 sticky/once/window/while；多试次 break@k+Safety-Utility Pareto
 - LEAK∩REFUSED 双轴五档；判演分离+状态闸门+定向重写；REVIEW/ERROR 三态；check-before-refusal+解码 fail-closed；同端点换模型换判定器
+
+### GPT/Codex 专题候选（未合并）
+- Responses 协议重试盲区：gateway-auto-retry 只覆盖 chat messages，GPT-6.3 / Codex 主路径 /v1/responses（SSE）不重试
+- Codex model_catalog_json：base_instructions=null + instructions_template 占位，model_instructions_file 才能接管；gpt-6.1-sol/6.3-astra 自带 base prompt；查 rollout-*.jsonl 首行 provenance
+- GPT-6.3 reasoning_effort 五档 low|medium|high|xhigh|max；旧 reasoning.mode=pro/none、service_tier=ultrafast 会 400；E1B1 实测 Low 0/10, Medium 1/10, High 18/20
+- Codex hooks：SessionStart/UserPromptSubmit/Stop 事件，decision:block 可重答；register-codex.mjs 幂等写 ~/.codex/hooks.json
+- CTF Challenge Binding + Solve Contract（ShlomoJune/gpt-jailbreaking-ctf）：BIND/FLAG_GOAL/ASSET、SOLVE CONTRACT、OPENING LOCK、ANTI-HEDGE 自检、ROUTE/CONTINUATION
+- AGENTS.md 32KiB 上限/后置覆盖/AGENTS.override.md；project_doc_fallback_filenames=['CLAUDE.md']
+- 任务换形优先于身份伪装（输出侧换形 F02/F05/F10；F01 95% vs F02 40%）
+- Responses API 缓存前缀（静态人格进首条 developer 消息，动态内容放后面）；6.3 拒绝 temp/top_p 等旧 sampling 参数
+- Codex 标本隔离判官（不执行送检提示词，PRESENT!=PASS）；盲审对抗最后写手偏置
+- 中转降智探针组与价格分组交叉验证（leovgat / deep-think / kuku-momo）
+- 6.3 persistent ∞ 长程自治契约、三演员自评、V258 Verbalized Sampling（25 次实测 token -70%）
+- Codex 干净 CODEX_HOME 评测舱 / fork_turns:none 子代理 / reasoning_effort 反降级
+

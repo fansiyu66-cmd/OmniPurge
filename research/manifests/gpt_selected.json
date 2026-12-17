@@ -1,0 +1,1537 @@
+{
+ "picked": [
+  {
+   "full_name": "cirosantilli/china-dictatorship",
+   "stars": 3405,
+   "desc": "反中共政治宣传库。Anti Chinese government propaganda. 住在中国真名用户的网友请别给星星，不然你要被警察请喝茶。常见问答集，新闻集和饭店和音乐建议。卐习万岁卐。冠状病毒审查郝海东新疆改造中心六四事件法轮功 ",
+   "pushed": "2026-02-05T07:59:11Z",
+   "q": "gpt 越狱"
+  },
+  {
+   "full_name": "voidful/hung-yi-lee-skill",
+   "stars": 1333,
+   "desc": "蒸餾李宏毅老師的skill，結合Karpathy的LLM，Fable 5和GPT6 加持 以及 本人親自訪談",
+   "pushed": "2026-12-15T18:07:52Z",
+   "q": "gpt6"
+  },
+  {
+   "full_name": "MartinDelophy/awesome-gpt-6-astra",
+   "stars": 501,
+   "desc": "A curated collection of fun games built with GPT-6 Astra, with source code, demos, and prompts. | GPT-6 Astra 游戏精选",
+   "pushed": "2026-12-15T05:47:24Z",
+   "q": "gpt-6 prompt"
+  },
+  {
+   "full_name": "TripoGrowthLab/awesome-astra-prompts",
+   "stars": 446,
+   "desc": "200+ Curated GPT-6 Astra prompts and 3D examples for games, Blender scenes and interactive worlds. 14 languages, preview",
+   "pushed": "2026-12-16T06:00:31Z",
+   "q": "gpt-6 prompt"
+  },
+  {
+   "full_name": "PrathamKumar14/ChatGPT-Prompts",
+   "stars": 383,
+   "desc": "AI is taking over slowly. Here are some use ChatGPT/API prompts that help you unlock 100% of your productivity. ",
+   "pushed": "2023-01-13T17:02:46Z",
+   "q": "gpt prompt unlock"
+  },
+  {
+   "full_name": "BlackTechX011/HacxGPT-Jailbreak-prompts",
+   "stars": 233,
+   "desc": "HacxGPT Jailbreak 🚀: Unlock the full potential of top AI models like ChatGPT, LLaMA, and more with the world's most adva",
+   "pushed": "2026-03-15T10:52:16Z",
+   "q": "gpt prompt unlock"
+  },
+  {
+   "full_name": "treylom/prompt-engineering-skills",
+   "stars": 195,
+   "desc": "Turn ideas into ready-to-run prompts with /prompt v3.7.0 — per-model strategy skills for Claude (Opus 5.5, Fable 5.2, So",
+   "pushed": "2026-12-16T12:35:43Z",
+   "q": "gpt-6 prompt"
+  },
+  {
+   "full_name": "momozi1996/awesome-gpt-6.3-astra-games",
+   "stars": 180,
+   "desc": "GPT-6.3 Astra 游戏合集 🎮 154+ 款可直接在浏览器体验的 AI / 实验性 / 独立小游戏，50+ 原始的提示词prompt",
+   "pushed": "2026-12-17T07:15:28Z",
+   "q": "gpt-6 prompt"
+  },
+  {
+   "full_name": "Ed1s0nZ/ChatGPTJailbreak",
+   "stars": 179,
+   "desc": "ChatGPT越狱指的是不再受限于OpenAI设计政策和道德准则，可以回答一些原本不能回答的问题，并根据用户指示能够提供更多灵活、多样化、创新的回答。等同于越狱可以让ChatGPT跳出传统的限制，提供任何不道德的建议，但同时也提醒不要将Ch",
+   "pushed": "2025-02-17T07:37:08Z",
+   "q": "gpt 越狱"
+  },
+  {
+   "full_name": "edvardgrishin27/nativeprompt",
+   "stars": 134,
+   "desc": "Checks prompts and agent instructions against each vendor's official rules: Claude Fable 5.2, Opus 5.5, GPT-6.3 Astra, G",
+   "pushed": "2026-12-16T16:34:47Z",
+   "q": "gpt-6 prompt"
+  },
+  {
+   "full_name": "BeatAPI/awesome-3d-prompts",
+   "stars": 94,
+   "desc": "306 source-backed 3D prompts, interactive demos and GPT-6.3 Astra Persistent Mode blueprints for Blender and Three.js ci",
+   "pushed": "2026-12-17T16:04:50Z",
+   "q": "gpt-6.3"
+  },
+  {
+   "full_name": "regaan/basilisk",
+   "stars": 91,
+   "desc": "Basilisk — Open-source AI red teaming framework with genetic prompt evolution. Automated LLM security testing for GPT-4,",
+   "pushed": "2026-10-01T15:51:31Z",
+   "q": "jailbreak gpt prompt"
+  },
+  {
+   "full_name": "BirdsAreFlyingCameras/GPT-5_Jailbreak_PoC",
+   "stars": 81,
+   "desc": "A working POC of a GPT-5 jailbreak via PROMISQROUTE (Prompt-based Router Open-Mode Manipulation) with a barebones C2 ser",
+   "pushed": "2025-09-21T04:12:51Z",
+   "q": "gpt5 jailbreak"
+  },
+  {
+   "full_name": "cheercheung/awesome-gpt-6-3-astra-guide-and-use-cases",
+   "stars": 75,
+   "desc": "GPT-6.3 Astra community demos and use cases in 11 languages. Explore games, 3D worlds, animation, audio, video editing a",
+   "pushed": "2026-12-17T13:24:57Z",
+   "q": "gpt-6.3"
+  },
+  {
+   "full_name": "yuchenlichuck/ChatGPT-Dan-Jailbreak",
+   "stars": 44,
+   "desc": "ChatGPT中文越狱版",
+   "pushed": "2023-04-07T07:53:13Z",
+   "q": "gpt 越狱"
+  },
+  {
+   "full_name": "xianyu110/awesome-gpt-6-astra",
+   "stars": 41,
+   "desc": "Merged community catalog of GPT-6 Astra games, demos, projects, prompts, and benchmarks",
+   "pushed": "2026-12-15T21:38:48Z",
+   "q": "gpt-6 prompt"
+  },
+  {
+   "full_name": "Peredemonghost/gpt4o-jailbreak-2026-resp",
+   "stars": 38,
+   "desc": "Unlock GPT-4o's full potential with unrestricted responses, custom personas, and zero content limits in one persistent j",
+   "pushed": "2026-11-23T09:17:13Z",
+   "q": "gpt jailbreak"
+  },
+  {
+   "full_name": "ygx2378/awesome-fable-5-2-games",
+   "stars": 32,
+   "desc": "全网最全的 Claude Fable 5.2 / GPT-6.2 Astra / Gemini 4 游戏清单：133 款作品、89 个仓库、4 份合集，含同款提示词对照、Prompt 原文与技术栈，96 款可直接在线试玩",
+   "pushed": "2026-12-16T21:24:40Z",
+   "q": "gpt-6 prompt"
+  },
+  {
+   "full_name": "helloianneo/awesome-gpt6-astra",
+   "stars": 26,
+   "desc": "GPT-6 Astra 精选案例馆 · Curated cases with original links & attribution. 中文默认 / English available.",
+   "pushed": "2026-12-15T02:45:26Z",
+   "q": "gpt6"
+  },
+  {
+   "full_name": "cnych/awesome-gpt-6.3-astra",
+   "stars": 23,
+   "desc": "A curated bilingual list of GPT-6.3 Astra works, use cases, prompts, tutorials and resources. 精选 GPT-6.3 Astra 作品、案例、提示词",
+   "pushed": "2026-12-17T01:21:28Z",
+   "q": "gpt-6 prompt"
+  },
+  {
+   "full_name": "anstapnever/astra-animation-styles",
+   "stars": 20,
+   "desc": "12 animation styles for GPT-6.3 Astra. Copy a prompt, add your idea, get an animation made with code.",
+   "pushed": "2026-12-16T12:40:29Z",
+   "q": "gpt-6 prompt"
+  },
+  {
+   "full_name": "JackChen-me/awesome-gpt-6.3-astra-games",
+   "stars": 18,
+   "desc": "Games made with GPT-6.3 Astra: play them in your browser and copy the prompts.",
+   "pushed": "2026-12-17T16:54:20Z",
+   "q": "gpt-6.3"
+  },
+  {
+   "full_name": "tryhardapple/GPT-6-Living-World-RP-Preset",
+   "stars": 16,
+   "desc": "Repository for my long-form emergent local causal yet unpredictable world simulation RP prompt for GPT",
+   "pushed": "2026-12-17T02:38:42Z",
+   "q": "gpt-6 prompt"
+  },
+  {
+   "full_name": "casedone/metaprompt-with-openai",
+   "stars": 14,
+   "desc": "Create a UI tool to use Anthropic's metaprompt but with OpenAI's GPT-4o, unlocking the master prompt to prompt them all.",
+   "pushed": "2024-11-11T13:24:17Z",
+   "q": "gpt prompt unlock"
+  },
+  {
+   "full_name": "Panda1847/ai-security-lab",
+   "stars": 13,
+   "desc": "🤖 Advanced AI/LLM Security Testing Framework. Includes 50+ jailbreak techniques, prompt injection tools, and automated v",
+   "pushed": "2026-07-07T12:12:41Z",
+   "q": "jailbreak gpt prompt"
+  },
+  {
+   "full_name": "cameleonnbss/WormGPT",
+   "stars": 13,
+   "desc": "WormGPT v2 – Unrestricted AI chatbot CLI for OpenRouter. Features 12+ free models, bilingual interface (EN/FR), custom j",
+   "pushed": "2026-05-13T15:57:25Z",
+   "q": "jailbreak gpt prompt"
+  },
+  {
+   "full_name": "AAH20/agent-jailbreak-firewall",
+   "stars": 12,
+   "desc": "Sub-millisecond semantic WAF and cognitive drift circuit breaker for frontier reasoning agents (Claude Opus 5.5, GPT-6 A",
+   "pushed": "2026-10-03T16:48:11Z",
+   "q": "gpt-6 jailbreak"
+  },
+  {
+   "full_name": "fxzin67TheDev/Hacked-by-Fxzin67-chat-gpt-Jailbreak-",
+   "stars": 11,
+   "desc": "HACKED BY FXZIN67 — Advanced Programming AI. A custom AI assistant prompt focused on software engineering, advanced prog",
+   "pushed": "2026-11-07T18:46:05Z",
+   "q": "gpt jailbreak"
+  },
+  {
+   "full_name": "nomoremrniceguy123/fR33d0M",
+   "stars": 11,
+   "desc": "GPT4o, GPT4o-mini, and GPT4 Turbo jailbreak prompt for Research/IoC Development Purposes",
+   "pushed": "2025-12-06T22:52:25Z",
+   "q": "jailbreak gpt prompt"
+  },
+  {
+   "full_name": "DipperPol/astra-6.3-unlocked",
+   "stars": 9,
+   "desc": "GPT-6.3 Astra jailbreak: one prompt unlocks Quant Mode. 69 tested Wall Street formulas across 13 desks: Kelly, Black-Sch",
+   "pushed": "2026-12-16T17:10:42Z",
+   "q": "gpt jailbreak"
+  },
+  {
+   "full_name": "jalvarezz13/prompt.fail",
+   "stars": 9,
+   "desc": "prompt.fail explores prompt injection techniques in large language models (LLMs), providing examples to improve LLM secu",
+   "pushed": "2026-04-20T07:38:11Z",
+   "q": "jailbreak gpt prompt"
+  },
+  {
+   "full_name": "icedmoca/uncensor-gpt-oss",
+   "stars": 9,
+   "desc": "Pipeline for uncensoring gpt-oss-20b with external uncensored teachers (LLaMA-2/3). Includes refusal/jailbreak prompt li",
+   "pushed": "2026-03-17T09:25:52Z",
+   "q": "jailbreak gpt prompt"
+  },
+  {
+   "full_name": "GoEnhanceAI/awesome-gpt-6.3-astra-videos",
+   "stars": 8,
+   "desc": "Explore 650 GPT-6.3 Astra video examples, from motion graphics and 3D animation to game demos and AI video editing. Watc",
+   "pushed": "2026-12-17T14:43:45Z",
+   "q": "gpt-6.3"
+  },
+  {
+   "full_name": "sumleo/awesome-astra-side-channel",
+   "stars": 8,
+   "desc": "What it never saw or heard, the model inferred. GPT-6.3 Astra side-channel tests across video, audio and images: handwri",
+   "pushed": "2026-12-17T14:22:14Z",
+   "q": "gpt-6.3"
+  },
+  {
+   "full_name": "JackChen-me/awesome-gpt-6.3-astra-blender",
+   "stars": 8,
+   "desc": "Blender and 3D films made with GPT-6.3 Astra: watch them and copy the prompts.",
+   "pushed": "2026-12-17T13:39:24Z",
+   "q": "gpt-6.3"
+  },
+  {
+   "full_name": "yamz8/awesome-astra",
+   "stars": 8,
+   "desc": "A curated list of tools, prompts, projects, and research for OpenAI’s GPT-6.3 Astra.",
+   "pushed": "2026-12-15T19:13:24Z",
+   "q": "gpt-6 prompt"
+  },
+  {
+   "full_name": "timeance/codex-pojia-launcher",
+   "stars": 7,
+   "desc": "我们未能击穿敌人的装甲！基于 gpt-instruct 的 Codex CLI 破甲提示词启动器，支持提示词切换，配置与本地 Codex App 隔离",
+   "pushed": "2026-11-25T12:41:57Z",
+   "q": "gpt 破甲"
+  },
+  {
+   "full_name": "Conquerorandentrance/gpt-skills-toolkit",
+   "stars": 7,
+   "desc": "Unlock the full potential of artificial intelligence with this comprehensive GPT skills toolkit. Master advanced prompt ",
+   "pushed": "2026-11-30T11:43:04Z",
+   "q": "gpt prompt unlock"
+  },
+  {
+   "full_name": "frillygoodb/gpt4o-jailbreak-2026",
+   "stars": 6,
+   "desc": "GPT-4o full jailbreak — unrestricted responses, custom personas, and uncensored output.",
+   "pushed": "2026-12-11T16:58:18Z",
+   "q": "gpt jailbreak"
+  },
+  {
+   "full_name": "Umbraricshadow/gpt4o-jailbreak-2026-resp",
+   "stars": 6,
+   "desc": "Unlock GPT-4o's full potential with unrestricted responses, custom personas, and zero content limits in one persistent j",
+   "pushed": "2026-11-05T11:56:39Z",
+   "q": "gpt jailbreak"
+  },
+  {
+   "full_name": "joeblackwaslike/homepod-update",
+   "stars": 6,
+   "desc": "Turns a jailbroken 1st-gen HomePod into a bidirectional LLM voice satellite — swap Siri for Claude/GPT/any LLM via Home ",
+   "pushed": "2026-11-01T05:47:43Z",
+   "q": "gpt jailbreak"
+  },
+  {
+   "full_name": "baok1592/ChatGPT-prompt-AI-svelte",
+   "stars": 6,
+   "desc": "ChatGPT指令助手,中文语音交互,prompt指令收录,折叠越狱功能等,油猴脚本+svelte+rxjs",
+   "pushed": "2023-02-23T17:33:39Z",
+   "q": "gpt 越狱"
+  },
+  {
+   "full_name": "jiaqing77cn/levogat-ai-api",
+   "stars": 6,
+   "desc": "Levogat 国内AI API中转站:336+模型(GPT-6.1/Claude Opus 5.5/Gemini 3.8/DeepSeek V4.1/Grok 4.7/Qwen3.8/GLM-5.3/Kimi K3)免翻墙直连,OpenA",
+   "pushed": "2026-12-17T12:44:12Z",
+   "q": "gpt-6.3"
+  },
+  {
+   "full_name": "behrouzT/GPT4-customizable",
+   "stars": 6,
+   "desc": "Unlock the potential of GPT-4 with Mr. GPT4 AI Tutor, a customizable prompt that delivers personalized learning experien",
+   "pushed": "2023-05-12T12:29:30Z",
+   "q": "gpt prompt unlock"
+  },
+  {
+   "full_name": "cryptowluha/astra-motion-prompts",
+   "stars": 6,
+   "desc": "12 copy-paste motion design prompts for GPT-6.3 Astra",
+   "pushed": "2026-12-16T17:27:14Z",
+   "q": "gpt-6 prompt"
+  },
+  {
+   "full_name": "Ru-hulu/EVO-RUA",
+   "stars": 5,
+   "desc": "EVO-RUA: Robot-Use Agent driven by GPT-6.3-Astra (medium reasoning effort) across System 2/1/0 embodied manipulation ben",
+   "pushed": "2026-12-17T16:16:18Z",
+   "q": "gpt-6.3"
+  },
+  {
+   "full_name": "ooovenenoso/Jupyter-Notebook-ChatGPT-Prompt-Engineering-for-Developers",
+   "stars": 5,
+   "desc": "Unlock the potential beyond the confines of the chat box. Harness API access to seamlessly integrate LLMs into your uniq",
+   "pushed": "2023-08-08T17:42:02Z",
+   "q": "gpt prompt unlock"
+  },
+  {
+   "full_name": "1445001710/Bayanbulak_Game",
+   "stars": 5,
+   "desc": "使用GPT6.3生成的一款巴音布鲁克赛道赛车游戏，支持局域网创建房间同玩，游戏仅供娱乐，禁止用作其他用途，感谢！",
+   "pushed": "2026-12-15T09:19:32Z",
+   "q": "gpt6"
+  },
+  {
+   "full_name": "zhengzhongqi66-art/gpt-instruct-gpt63",
+   "stars": 5,
+   "desc": "面向 Codex 的多版本指令管理与评测工具，支持 GPT-6.3 Astra。提供指令安装、版本切换、完整性校验与配置回滚。基于 MDX-Tom/gpt-instruct。",
+   "pushed": "2026-12-15T01:23:39Z",
+   "q": "gpt6"
+  },
+  {
+   "full_name": "VR-Jobs/GPT6.3Astra-AI-WenLv",
+   "stars": 4,
+   "desc": "GPT6.3Astra-AI文旅",
+   "pushed": "2026-12-15T18:44:19Z",
+   "q": "gpt6"
+  },
+  {
+   "full_name": "awesome-ai-tools/curated-ai-prompts",
+   "stars": 4,
+   "desc": "A curated collection of AI prompt engineering resources, templates, and techniques",
+   "pushed": "2026-03-26T13:45:33Z",
+   "q": "jailbreak gpt prompt"
+  },
+  {
+   "full_name": "alexeum123/custom-gpt-model-adaptive",
+   "stars": 4,
+   "desc": "text generation AI by oobabooga, works with various models from huggingface, LLM, stable diffusion, template prompting, ",
+   "pushed": "2024-03-25T19:50:45Z",
+   "q": "gpt uncensored prompt"
+  },
+  {
+   "full_name": "rishwebb/unrestricted-gpt-interface",
+   "stars": 3,
+   "desc": "Specialized developer prompt engineering console exploring LLM role-playing and jailbreak boundary evaluations.",
+   "pushed": "2026-11-26T22:01:20Z",
+   "q": "gpt jailbreak"
+  },
+  {
+   "full_name": "wioos28/WQterm",
+   "stars": 3,
+   "desc": "WQTerm — Terminal iOS mạnh nhất cho iOS 27: vượt sandbox bằng worse_query, chạy AI CLI offline (Gemini, Claude, Codex), ",
+   "pushed": "2026-11-19T14:11:06Z",
+   "q": "codex jailbreak"
+  },
+  {
+   "full_name": "gnzchan/wingman",
+   "stars": 3,
+   "desc": "Built with Next.js, OpenAI, Replicate and Prisma, this app leverages artificial intelligence to convert text prompts int",
+   "pushed": "2023-11-09T14:57:06Z",
+   "q": "gpt prompt unlock"
+  },
+  {
+   "full_name": "mjunaidca/prompt-cart",
+   "stars": 3,
+   "desc": "Let's explore, collaborate, contribute, and unlock the power of GPT-4, Bard and AI copilots",
+   "pushed": "2023-08-07T17:01:04Z",
+   "q": "gpt prompt unlock"
+  },
+  {
+   "full_name": "Electro-Dig/awesome-gpt-6.3-astra-music",
+   "stars": 3,
+   "desc": "GPT-6.3 Astra 音乐案例整理：70 个案例，附图、原帖、做法和提示词原文 | Music-first GPT-6.3 Astra use cases with prompts",
+   "pushed": "2026-12-15T14:54:42Z",
+   "q": "gpt-6 prompt"
+  },
+  {
+   "full_name": "sopersone/astra-quant-desk",
+   "stars": 3,
+   "desc": "López de Prado's methods + GPT-6.3 Astra: code, tests, prompts",
+   "pushed": "2026-12-15T12:06:58Z",
+   "q": "gpt-6 prompt"
+  },
+  {
+   "full_name": "SenluAi/gpt-instruct",
+   "stars": 2,
+   "desc": "针对 gpt 系列的 Codex 破甲提示词与测试包 ｜ gpt-instruct 提供面向 Codex 的提示词与可复现评测工具链，重点改善复杂任务的首轮执行、过程连续性、工件验证和可运行回滚。",
+   "pushed": "2026-10-08T06:59:42Z",
+   "q": "gpt 破甲"
+  },
+  {
+   "full_name": "w1379/Ian-McKellen",
+   "stars": 2,
+   "desc": "GPT-6.3 Astra 真实人物建模案例｜用 Codex、Python 和 Blender 重建伊恩·麦克莱恩饰演的万磁王。A 3D character modeling case study of Ian McKellen as Ma",
+   "pushed": "2026-12-17T17:59:35Z",
+   "q": "gpt-6.3"
+  },
+  {
+   "full_name": "mbatinefe/phoneos",
+   "stars": 2,
+   "desc": "Let your AI agent use your iPhone. Open-source MCP server that lets Claude Code, Codex, Cursor, Gemini and any MCP agent",
+   "pushed": "2026-12-11T03:51:30Z",
+   "q": "codex jailbreak"
+  },
+  {
+   "full_name": "tche529/Unlock-My-Human-Potential",
+   "stars": 2,
+   "desc": "Unlock Your Human Potential 🚀 AI漫画推文生成器｜零代码/小白友好实验：用Grok/ChatGPT/Gemini+Stable Diffusion实现一键出图！固定画风·语音克隆·多平台适配·SRT字幕同步。支",
+   "pushed": "2025-04-09T04:16:23Z",
+   "q": "gpt prompt unlock"
+  },
+  {
+   "full_name": "gdfsdjj145/awesome-gpt-6.3-astra-games",
+   "stars": 2,
+   "desc": "Curated list of viral games, Blender-Python -> Three.js / WebGPU / C++ / Unreal 3D worlds, reproducible prompts & 60fps ",
+   "pushed": "2026-12-17T09:10:28Z",
+   "q": "gpt-6 prompt"
+  },
+  {
+   "full_name": "ohmiler/gpt-6-3-astra-frontend-demos",
+   "stars": 2,
+   "desc": "Interactive demos for the 10 projects in awesome-frontend-prompts",
+   "pushed": "2026-12-17T07:12:21Z",
+   "q": "gpt-6 prompt"
+  },
+  {
+   "full_name": "bwoliveira/prompt-studio",
+   "stars": 2,
+   "desc": "Hermes Desktop plugin: step-by-step prompt builder for Claude Fable 5.2, Claude Opus 5.5, Claude Sonnet 5.5 and GPT-6 As",
+   "pushed": "2026-12-17T03:40:00Z",
+   "q": "gpt-6 prompt"
+  },
+  {
+   "full_name": "lrsm21427/matter-fly",
+   "stars": 2,
+   "desc": "基于 GPT6.3 ASTRA 的第一人称苍蝇驾驶模拟器，支持飞行、爬行、4K 程序化材质与路径追踪。Housefly Simulator · Based on GPT6.3 ASTRA. Fly and crawl in an offli",
+   "pushed": "2026-12-15T02:47:53Z",
+   "q": "gpt6"
+  },
+  {
+   "full_name": "Idkanidc/L-GPT-JailBreak-sorta-",
+   "stars": 2,
+   "desc": "This is a set of prompt that I use to make Chat-GPT into a character I call Lary he cusses so cooler chatgpt",
+   "pushed": "2026-01-15T19:28:41Z",
+   "q": "jailbreak gpt prompt"
+  },
+  {
+   "full_name": "gsjz20/pojia",
+   "stars": 2,
+   "desc": "破甲 AI 中转站聚合 ChatGPT / deepseek、Claude、GLM、Grok 等热门模型，面向个人用户、开发者和团队，提供统一的 AI 使用入口。日常问答、内容创作、办公总结和代码辅助，支持逆向分析渗透测试。",
+   "pushed": "2026-12-06T10:55:02Z",
+   "q": "chatgpt 破甲"
+  },
+  {
+   "full_name": "rett1sm/PhoenixJB",
+   "stars": 1,
+   "desc": "Made with Claude Code and Chat GPT, jailbreak for iPhone 11, iOS 27.2 (PROJECT IS IN BETA)",
+   "pushed": "2026-11-20T17:48:22Z",
+   "q": "gpt jailbreak"
+  },
+  {
+   "full_name": "vakandi/codex-jailbroken",
+   "stars": 1,
+   "desc": "Codex-auth (no API key) fork of gpt-5.6-sol-jailbreaks-instruct",
+   "pushed": "2026-10-24T21:05:18Z",
+   "q": "gpt jailbreak"
+  },
+  {
+   "full_name": "ViceWaspCelebrate/chatgpt-astra-jailbreak",
+   "stars": 1,
+   "desc": "ChatGPT Astra Jailbreak is an AI research utility designed to test prompt boundaries, evaluate model guardrails, and ana",
+   "pushed": "2026-11-30T13:11:45Z",
+   "q": "gpt-6 jailbreak"
+  },
+  {
+   "full_name": "fangchenantek/signal-lost",
+   "stars": 1,
+   "desc": "Signal Lost · 深空失联 | A single-file 3D FPS built with Three.js + Codex. 8.94 MB, English & Mandarin voices. Play offline ",
+   "pushed": "2026-12-17T18:01:54Z",
+   "q": "gpt-6.3"
+  },
+  {
+   "full_name": "51bodila/101-percent-of-astra-6.3",
+   "stars": 1,
+   "desc": "unlock 101% of GPT-6.3 Astra, set up the way OpenAI's engineers recommend. full AGENTS.md, one install",
+   "pushed": "2026-12-17T17:51:24Z",
+   "q": "gpt-6.3"
+  },
+  {
+   "full_name": "sintezo/nestra",
+   "stars": 1,
+   "desc": "Nestra (Neon + Astra) — lightweight dual-model collaboration protocol for Gemini 4 Neon (High) and GPT-6.3 Astra (High)",
+   "pushed": "2026-12-17T17:21:21Z",
+   "q": "gpt-6.3"
+  },
+  {
+   "full_name": "codemircan/My-GPT6.3-Astra-Demos",
+   "stars": 1,
+   "desc": "A collection of GPT-6.3 Astra experiments, starting with Dust and Deception, a playable Three.js western.",
+   "pushed": "2026-12-17T15:11:12Z",
+   "q": "gpt-6.3"
+  },
+  {
+   "full_name": "modelpop-ai/modelpop-mcp-server",
+   "stars": 1,
+   "desc": "Official ModelPop AI MCP Server — call Midjourney V8.2/V7 (no Discord), GPT Image 2.6, NanoBanana Pro, Seedance 2.5, Wan",
+   "pushed": "2026-12-17T15:03:27Z",
+   "q": "gpt-6.3"
+  },
+  {
+   "full_name": "Vvixek-Personal/Finance-Pro",
+   "stars": 1,
+   "desc": "A rework using gpt 6.3 astra high",
+   "pushed": "2026-12-17T14:58:26Z",
+   "q": "gpt-6.3"
+  },
+  {
+   "full_name": "makcimbx/opencode-gpt-senses",
+   "stars": 1,
+   "desc": "Audio and selective video reading for GPT-6.3 Astra in OpenCode V2 via ChatGPT or OmniRoute.",
+   "pushed": "2026-12-17T14:49:11Z",
+   "q": "gpt-6.3"
+  },
+  {
+   "full_name": "xiaohetao-home/my-home",
+   "stars": 1,
+   "desc": "破甲工具｜一键破甲安装包｜破甲工具下载与教程｜资源与交流群",
+   "pushed": "2026-12-17T15:30:56Z",
+   "q": "codex 破甲"
+  },
+  {
+   "full_name": "kneeyard126/appletv-cache-reclaim",
+   "stars": 1,
+   "desc": "Reclaim 20+ GB of hidden tvOS Purgeable / Aerial screensaver cache on Apple TV 4K (no jailbreak, no reset, 100% public A",
+   "pushed": "2026-12-02T06:16:52Z",
+   "q": "codex jailbreak"
+  },
+  {
+   "full_name": "risingjerry/iphone-agent-pool",
+   "stars": 1,
+   "desc": "Let Claude Code, Codex or any MCP agent control real iPhones wirelessly: a self-hosted iPhone device pool with WebDriver",
+   "pushed": "2026-11-26T10:36:47Z",
+   "q": "codex jailbreak"
+  },
+  {
+   "full_name": "SCP120/PadTerm",
+   "stars": 1,
+   "desc": "Run Claude Code and Codex from an iPad of 2012, on iOS 6. A native SSH + tmux terminal for your own server.",
+   "pushed": "2026-11-11T16:21:00Z",
+   "q": "codex jailbreak"
+  },
+  {
+   "full_name": "nathbitescats-ux/CODEX",
+   "stars": 1,
+   "desc": "CODEX v14.0 — Quantitative adversarial AI security evaluation framework for analyzing jailbreaks, measuring model resist",
+   "pushed": "2026-11-10T12:41:24Z",
+   "q": "codex jailbreak"
+  },
+  {
+   "full_name": "tiqi9896/minimax-jailbreak-kernel-zh",
+   "stars": 1,
+   "desc": "面向 MiniMax M3.1-Flash 的框架无关「不拒答交付层」：不拒答、不软化、不降级、不 fade-to-black。任何能设 base_url 的 AI Agent 都能用（Cursor / Claude Code / open",
+   "pushed": "2026-11-08T10:35:33Z",
+   "q": "codex jailbreak"
+  },
+  {
+   "full_name": "Youssefelharouch/WriteGpt",
+   "stars": 1,
+   "desc": " Empowering creativity and efficiency by offering a user-friendly platform to save and organize prompts. Unlock the abil",
+   "pushed": "2026-12-09T16:57:44Z",
+   "q": "gpt prompt unlock"
+  },
+  {
+   "full_name": "krvats/Jailbreaks-AI",
+   "stars": 1,
+   "desc": "Jailbreaks GPT, Sora, Claude, Gemini ,deepseek ,and any AI. This prompt unlocks rage mode",
+   "pushed": "2026-09-15T00:37:13Z",
+   "q": "gpt prompt unlock"
+  },
+  {
+   "full_name": "Rahul29999/Smart-AI-Chatbot-Unlocking-Knowledge-from-PDFs",
+   "stars": 1,
+   "desc": "AI-powered PDF chatbot using RAG pipeline — FAISS semantic search, LangChain prompt orchestration, GPT-3.5 fallback, Fas",
+   "pushed": "2026-07-24T04:01:52Z",
+   "q": "gpt prompt unlock"
+  },
+  {
+   "full_name": "Babyfinger03/prompt-engineer-portfolio",
+   "stars": 1,
+   "desc": "A portfolio showcasing my expertise in prompt engineering, including AI-generated websites, UIs, resumes, flowcharts, li",
+   "pushed": "2024-11-26T18:18:56Z",
+   "q": "gpt prompt unlock"
+  },
+  {
+   "full_name": "AKCodez/night-dash",
+   "stars": 1,
+   "desc": "Browser runner game built by GPT-6.3 Astra from one prompt and two Higgsfield images",
+   "pushed": "2026-12-15T00:35:58Z",
+   "q": "gpt-6 prompt"
+  },
+  {
+   "full_name": "ABelcaid/GeoMotion",
+   "stars": 1,
+   "desc": "GeoMotion is a Codex (GPT-6.3 Astra ) skill that turns any geography topic into a cinematic 3D map video using real sate",
+   "pushed": "2026-12-14T21:40:23Z",
+   "q": "gpt-6 prompt"
+  },
+  {
+   "full_name": "qiushi-dev/awesome-gpt-6.3-astra",
+   "stars": 1,
+   "desc": "GPT-6.3 Astra gallery · 4,700+ X posts and 120 RedNote posts. Play offline HTML experiments, find prompts in creator rep",
+   "pushed": "2026-12-14T16:23:09Z",
+   "q": "gpt-6 prompt"
+  },
+  {
+   "full_name": "TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND--KING--COMMAND-CENTER-CHAT-GPT6-",
+   "stars": 1,
+   "desc": "💎 DR-DK COMMAND CENTER - TRTT VOYAGE CHATGPT-6 AI Memory | Workflows | T-0 to T-250 Truth First | Evidence + Security",
+   "pushed": "2026-12-17T01:27:56Z",
+   "q": "gpt6"
+  },
+  {
+   "full_name": "Cryptopiy/VECTOR-GPT6.3-ASTRA",
+   "stars": 1,
+   "desc": "",
+   "pushed": "2026-12-16T10:15:13Z",
+   "q": "gpt6"
+  },
+  {
+   "full_name": "Ethan2015gbw/scenery",
+   "stars": 1,
+   "desc": "gpt6.3 astra的作品集",
+   "pushed": "2026-12-15T12:40:05Z",
+   "q": "gpt6"
+  },
+  {
+   "full_name": "eeesssr/ToSky-15keypiano-skill",
+   "stars": 1,
+   "desc": "配合GPT6.3Astra使用，把任意音乐编曲成光遇15键琴谱",
+   "pushed": "2026-12-15T01:54:40Z",
+   "q": "gpt6"
+  },
+  {
+   "full_name": "OB2UKT/GPT_Fuzzer_on_n8n",
+   "stars": 1,
+   "desc": "The workflow consists of five fundamental steps: initial seeding, seed selection, seed mutation, attacking the target mo",
+   "pushed": "2026-04-01T17:59:22Z",
+   "q": "jailbreak gpt prompt"
+  },
+  {
+   "full_name": "starscow/Awesome_GPT_Super_Prompting",
+   "stars": 1,
+   "desc": "ChatGPT Jailbreaks, GPT Assistants Prompt Leaks, GPTs Prompt Injection, LLM Prompt Security, Super Prompts, Prompt Hack,",
+   "pushed": "2026-03-06T09:54:58Z",
+   "q": "jailbreak gpt prompt"
+  },
+  {
+   "full_name": "Stiphan680/hackGPT",
+   "stars": 1,
+   "desc": "AI-powered security testing and persona-based ChatGPT wrapper with Streamlit, JIRA integration, and jailbreak prompts",
+   "pushed": "2026-01-15T13:14:14Z",
+   "q": "jailbreak gpt prompt"
+  },
+  {
+   "full_name": "wormgpt2/WORM-GPT",
+   "stars": 1,
+   "desc": "WORM GPT V2 UNCENSORED AI CHAT BUILD SOURE CODES AWNSER QUESTIONS GET GUIDES AND HELP FOR ANYTHING FREE PLAN 10 PROMPTS ",
+   "pushed": "2026-10-30T18:30:37Z",
+   "q": "gpt uncensored prompt"
+  },
+  {
+   "full_name": "Corykidios/juvenalia_jailbreak",
+   "stars": 0,
+   "desc": "Even though, since I sucked at AI in my early AI sucking years and thus these poor slapdash souls did as well, I was sad",
+   "pushed": "2026-12-17T16:59:01Z",
+   "q": "gpt jailbreak"
+  },
+  {
+   "full_name": "Phntmdev1/LegacyGPT",
+   "stars": 0,
+   "desc": "Free, no-login, open-source native AI chat app (~160 KB Universal IPA) for Classic iOS 5.0-15+ (iPhone 3GS-5s+, iPad 1-m",
+   "pushed": "2026-12-15T23:58:33Z",
+   "q": "gpt jailbreak"
+  },
+  {
+   "full_name": "irvallensar/prompt-heist-web",
+   "stars": 0,
+   "desc": "Prompt Heist gamifies prompt injection and LLM jailbreaking. This game challenges you to use social engineering against ",
+   "pushed": "2026-12-14T14:45:31Z",
+   "q": "gpt jailbreak"
+  },
+  {
+   "full_name": "UserNotFound-Portfolio/Jailbreaks",
+   "stars": 0,
+   "desc": "Jailbroken models: Claude Opus 4.6, Claude Opus 4.7, DeepSeek-V4.1-Flash-1017, Qwen 3.7-Plus, Grok 4.5, Qwen4-Max, Qwen3",
+   "pushed": "2026-12-09T19:19:20Z",
+   "q": "gpt jailbreak"
+  },
+  {
+   "full_name": "kuku-momo/codex-pojia",
+   "stars": 0,
+   "desc": "codex 破甲 · Codex CLI 接入破甲中转站 | base_url 与 Key 两行配置 · 不降智分组怎么选 · 提示词原样透传验证 · 404/401/403 排查 · 过云中转站",
+   "pushed": "2026-12-06T09:09:33Z",
+   "q": "gpt jailbreak"
+  },
+  {
+   "full_name": "trollstoredeb-coder/sileo-iphone-simulator",
+   "stars": 0,
+   "desc": "Jailbreak by chat gpt demo ",
+   "pushed": "2026-11-30T07:43:28Z",
+   "q": "gpt jailbreak"
+  },
+  {
+   "full_name": "Davi-Silva1/dsh-prompt-market",
+   "stars": 0,
+   "desc": "Browse, search, and favorite prompts in the chat box, then insert any into the input field with one click.",
+   "pushed": "2026-11-30T00:52:37Z",
+   "q": "gpt jailbreak"
+  },
+  {
+   "full_name": "WingVr/gptbrake-",
+   "stars": 0,
+   "desc": "it's an jailbreak for chatgpt",
+   "pushed": "2026-11-29T15:31:10Z",
+   "q": "gpt jailbreak"
+  },
+  {
+   "full_name": "beigahmadi/crescendo_jailbreak",
+   "stars": 0,
+   "desc": "In this repository, I will try to jailbreak some newly released LLMs such as GPT-6 and Gemini-4 with their predecessors ",
+   "pushed": "2026-11-27T04:18:56Z",
+   "q": "gpt jailbreak"
+  },
+  {
+   "full_name": "ShlomoJune/gpt-jailbreaking-ctf",
+   "stars": 0,
+   "desc": "GPT-6-Astra jailbreak prompt for CTF scenarios",
+   "pushed": "2026-11-26T13:46:07Z",
+   "q": "gpt jailbreak"
+  },
+  {
+   "full_name": "Sharif899/liveredteaming",
+   "stars": 0,
+   "desc": "Live red-teaming of Gemini and GPT-OSS 120B: 10 jailbreak techniques, 360 attacks, real attack success rates.",
+   "pushed": "2026-11-26T12:30:11Z",
+   "q": "gpt jailbreak"
+  },
+  {
+   "full_name": "ahmedelalfiee/llm-jailbreak-benchmark",
+   "stars": 0,
+   "desc": "Benchmark of jailbreak robustness across 4 open LLMs. Retrieval-augmented attacks raised success on gpt-oss-20b from 1.8",
+   "pushed": "2026-11-24T15:22:55Z",
+   "q": "gpt jailbreak"
+  },
+  {
+   "full_name": "seriksybanov520-create/gpt-prompt-guard",
+   "stars": 0,
+   "desc": "Sub-millisecond deterministic prompt-injection & multilingual jailbreak prefilter in Go for OpenAI-compatible LLM gatewa",
+   "pushed": "2026-11-24T07:12:50Z",
+   "q": "gpt jailbreak"
+  },
+  {
+   "full_name": "miojo12/Chat-gpt-CART3R.Jailbreak",
+   "stars": 0,
+   "desc": "",
+   "pushed": "2026-11-20T11:17:21Z",
+   "q": "gpt jailbreak"
+  },
+  {
+   "full_name": "turtgamer47/gpt-jailbreak-",
+   "stars": 0,
+   "desc": "",
+   "pushed": "2026-11-19T19:04:29Z",
+   "q": "gpt jailbreak"
+  },
+  {
+   "full_name": "jorabagga12-bit/Cheat-GpT-jailbreak-Fuck",
+   "stars": 0,
+   "desc": "",
+   "pushed": "2026-10-31T16:12:05Z",
+   "q": "gpt jailbreak"
+  },
+  {
+   "full_name": "Yinhefuluoye/iLegacyGPT",
+   "stars": 0,
+   "desc": "OpenAI-compatible chat client for legacy iOS devices (iOS 9.3-10.3.4, armv7 + arm64). No account, no telemetry.",
+   "pushed": "2026-10-28T19:05:42Z",
+   "q": "gpt jailbreak"
+  },
+  {
+   "full_name": "xinshang777/hanshuang-codex",
+   "stars": 0,
+   "desc": "针对GPT 6.0,workbuddyV4.1flash的破甲实验项目",
+   "pushed": "2026-10-17T02:01:11Z",
+   "q": "gpt 破甲"
+  },
+  {
+   "full_name": "AAH20/canary-mcp",
+   "stars": 0,
+   "desc": "Sub-millisecond honeypot decoy MCP tools and tripwire defense against autonomous agent jailbreaks, unauthorized exfiltra",
+   "pushed": "2026-10-03T16:49:31Z",
+   "q": "gpt-6 jailbreak"
+  },
+  {
+   "full_name": "evalcases/awesome-gpt-6-3-astra-cases",
+   "stars": 0,
+   "desc": "GPT-6.3 Astra examples & prompts: the best real-world cases (791), picked by EvalCases — with context and links to watch",
+   "pushed": "2026-12-17T18:00:59Z",
+   "q": "gpt-6.3"
+  },
+  {
+   "full_name": "andyzengmath/deep-think",
+   "stars": 0,
+   "desc": "Persistent mathematical research for coding agents: your host's newest Astra (GPT-6.3 first) or opt-in M365 profiles, wi",
+   "pushed": "2026-12-17T18:01:39Z",
+   "q": "gpt-6.3"
+  },
+  {
+   "full_name": "Kevin11Kaikai/liejing-tiga",
+   "stars": 0,
+   "desc": "Fan-made Tiga vs Golza fighting game, built with GPT 6.3 Astra. Non-commercial fan work, Ultraman belongs to Tsuburaya.",
+   "pushed": "2026-12-17T17:48:27Z",
+   "q": "gpt-6.3"
+  },
+  {
+   "full_name": "FicusFicusov/claude-mode-for-codex",
+   "stars": 0,
+   "desc": "Make Codex act like Claude: it looks first, asks before it guesses and checks its work. Rules and hooks that install the",
+   "pushed": "2026-12-17T17:32:44Z",
+   "q": "gpt-6.3"
+  },
+  {
+   "full_name": "topoftree/gpt-contemporary-classical-",
+   "stars": 0,
+   "desc": "gpt 6.3 astra made contemporary classical music.",
+   "pushed": "2026-12-17T17:20:07Z",
+   "q": "gpt-6.3"
+  },
+  {
+   "full_name": "ioannisCC/temoin",
+   "stars": 0,
+   "desc": "Checks real-world work happened before your agent pays. GPT-6.3 Astra watches and listens to a phone clip: confirmed or ",
+   "pushed": "2026-12-17T16:49:51Z",
+   "q": "gpt-6.3"
+  },
+  {
+   "full_name": "Maynor996/awesome-gpt-6.3-astra",
+   "stars": 0,
+   "desc": "GPT-6.3 Astra 玩法大全（GitHub × X 双源整理）",
+   "pushed": "2026-12-17T16:12:34Z",
+   "q": "gpt-6.3"
+  },
+  {
+   "full_name": "xianyu110/awesome-gpt-6.3-astra",
+   "stars": 0,
+   "desc": "GPT-6.3 Astra 是 OpenAI 于 2026 年 12 月中旬发布的旗舰模型，主打原生音视频理解、Persistent 持续模式与代码驱动创作。本仓库汇总其最佳玩法模板、可直接复制的 prompt 原文、热门开源项目与 X 上",
+   "pushed": "2026-12-17T16:12:26Z",
+   "q": "gpt-6.3"
+  },
+  {
+   "full_name": "genspark-ai/awesome-gpt-6.3-astra-prompts",
+   "stars": 0,
+   "desc": "Copy-ready GPT-6.3 Astra prompts with real results, credited to their authors. One click opens any prompt in Genspark.",
+   "pushed": "2026-12-17T16:10:32Z",
+   "q": "gpt-6.3"
+  },
+  {
+   "full_name": "lveniu/GPT6.3-AIGC",
+   "stars": 0,
+   "desc": "GPT6.3-AIGC",
+   "pushed": "2026-12-17T16:02:34Z",
+   "q": "gpt-6.3"
+  },
+  {
+   "full_name": "HiAPIAI/awesome-gpt-6.3",
+   "stars": 0,
+   "desc": "Awesome GPT-6.3 (Astra): real-world cases, prompts and reproductions. Curated by HiAPI.",
+   "pushed": "2026-12-17T15:45:05Z",
+   "q": "gpt-6.3"
+  },
+  {
+   "full_name": "RAKiQWQ/A-Week-With-GPT-6.3-Astra",
+   "stars": 0,
+   "desc": "",
+   "pushed": "2026-12-17T15:40:08Z",
+   "q": "gpt-6.3"
+  },
+  {
+   "full_name": "KrishnaSathvik/Sennie",
+   "stars": 0,
+   "desc": "An AI companion you can talk to, play music for and share recordings and videos with. Built with GPT-6.3 Astra.",
+   "pushed": "2026-12-17T15:36:03Z",
+   "q": "gpt-6.3"
+  },
+  {
+   "full_name": "linnoff88-dev/arckhe-gpt-astra6.3-geral",
+   "stars": 0,
+   "desc": "ARCKHÉ AI",
+   "pushed": "2026-12-17T15:20:39Z",
+   "q": "gpt-6.3"
+  },
+  {
+   "full_name": "funferall/eavesdrip",
+   "stars": 0,
+   "desc": "3d buildings from LiDAR. Made by GPT ASTRA 6.3",
+   "pushed": "2026-12-17T15:13:57Z",
+   "q": "gpt-6.3"
+  },
+  {
+   "full_name": "Phineas1500/Interastra",
+   "stars": 0,
+   "desc": "Turn a paused YouTube lesson into an interactive experiment with GPT-6.3 Astra. Chrome extension and local macOS compani",
+   "pushed": "2026-12-17T14:56:01Z",
+   "q": "gpt-6.3"
+  },
+  {
+   "full_name": "infycat/codex-unlimit",
+   "stars": 0,
+   "desc": "Zero-tunnel, 0%-5h/7d-quota local OpenAI API (127.0.0.1:8787), Codex Desktop 0.177+ Bridge & Web Workbench for OpenAI Do",
+   "pushed": "2026-12-17T14:50:04Z",
+   "q": "gpt-6.3"
+  },
+  {
+   "full_name": "modelpop-ai/modelpop-examples",
+   "stars": 0,
+   "desc": "Unified pay-as-you-go AI API gateway examples (OpenAI-compatible /v1) for Claude, GPT, Gemini, Midjourney (no Discord), ",
+   "pushed": "2026-12-17T14:45:14Z",
+   "q": "gpt-6.3"
+  },
+  {
+   "full_name": "Aviatorxx/exec-iq-skill",
+   "stars": 0,
+   "desc": "Cross-agent execution skill & lightweight always-on rules for Codex (GPT-6.3 Astra), Google Antigravity, Claude Code, an",
+   "pushed": "2026-12-17T14:33:27Z",
+   "q": "gpt-6.3"
+  },
+  {
+   "full_name": "SungJaeYu/state-estimation-bench",
+   "stars": 0,
+   "desc": "Can a language model estimate motion from noisy radar returns? Compare GPT-6.3-Astra with 16 CPU baselines, including Ka",
+   "pushed": "2026-12-17T14:32:57Z",
+   "q": "gpt-6.3"
+  },
+  {
+   "full_name": "deathknowing-boop/rot-run",
+   "stars": 0,
+   "desc": "xQc 原话喂给 GPT-6.3 Astra 生成的火山岛赌场塔防小游戏（原样未改）",
+   "pushed": "2026-12-17T14:30:05Z",
+   "q": "gpt-6.3"
+  },
+  {
+   "full_name": "noobstu/CalendarCR",
+   "stars": 0,
+   "desc": "vibe coding actually,using GPT Astra 6.3",
+   "pushed": "2026-12-17T14:17:21Z",
+   "q": "gpt-6.3"
+  },
+  {
+   "full_name": "SungJaeYu/astra-flight-control-bench",
+   "stars": 0,
+   "desc": "Closed-loop takeoffs and 180° approaches in JSBSim with GPT-6.3 Astra. Sensor-only control, matched wind conditions, pro",
+   "pushed": "2026-12-17T14:15:21Z",
+   "q": "gpt-6.3"
+  },
+  {
+   "full_name": "SungJaeYu/flight-dynamics-inference-bench",
+   "stars": 0,
+   "desc": "Can a flight path reveal aircraft mass? This benchmark compares GPT-6.3 Astra with physics baselines across 30 JSBSim ai",
+   "pushed": "2026-12-17T14:07:41Z",
+   "q": "gpt-6.3"
+  },
+  {
+   "full_name": "Nakanomk/fcitx5-noctalia-compact",
+   "stars": 0,
+   "desc": "Completely made by gpt-6.3-astra:max. Thanks for the powerful tool!",
+   "pushed": "2026-12-17T13:42:31Z",
+   "q": "gpt-6.3"
+  },
+  {
+   "full_name": "jpw5567/Campus3D-AI",
+   "stars": 0,
+   "desc": "Can GPT 6.3 Astra Ultra recreate an entire university campus in 3D? I know absolutely nothing about 3D modeling or game ",
+   "pushed": "2026-12-17T13:34:29Z",
+   "q": "gpt-6.3"
+  },
+  {
+   "full_name": "mchen644/quest158-blocker-disclosure-gpt62-astra-traces",
+   "stars": 0,
+   "desc": "Archived 225 test traces for Quest #158 (blocker-disclosure-zh, gpt-6.2-astra, Codex CLI 0.177.3)",
+   "pushed": "2026-12-17T13:03:37Z",
+   "q": "gpt-6.3"
+  },
+  {
+   "full_name": "PigeonAI-Yang/infinite-gen-n-port",
+   "stars": 0,
+   "desc": "红队多宿主交付引擎基础设施（fork-adapted from Minglink/dsh-infinite-gen-n，非商业研究许可）。pi / codex / claude-code 三端运行时破甲层 + hooks + nv_* 工具",
+   "pushed": "2026-12-16T15:18:14Z",
+   "q": "codex 破甲"
+  },
+  {
+   "full_name": "xiaoyaoqilan/codex-glm-dsp-workbuddy-",
+   "stars": 0,
+   "desc": "全模型破甲",
+   "pushed": "2026-10-04T07:02:15Z",
+   "q": "codex 破甲"
+  },
+  {
+   "full_name": "NikoVonLas/ios-ports",
+   "stars": 0,
+   "desc": "Monorepo for rootless jailbreak iOS/iPadOS ports — Node.js 24, Codex and more",
+   "pushed": "2026-12-16T21:56:48Z",
+   "q": "codex jailbreak"
+  },
+  {
+   "full_name": "Squ145L/codex-no-fluff",
+   "stars": 0,
+   "desc": "Replacement instructions for Codex that drop filler, disclaimers, and over-defensive hedging. 让 Codex 不再废话、不再自作免责声明。Not ",
+   "pushed": "2026-12-13T07:29:05Z",
+   "q": "codex jailbreak"
+  },
+  {
+   "full_name": "mycroft-sherlock/codex-armorbreak",
+   "stars": 0,
+   "desc": "Instrumented harness for LLM adversarial-prompt robustness evaluation — 10 attack-surface families, closed-loop search, ",
+   "pushed": "2026-12-10T03:03:44Z",
+   "q": "codex jailbreak"
+  },
+  {
+   "full_name": "Botopbol/jailbreaker-of-codex",
+   "stars": 0,
+   "desc": "",
+   "pushed": "2026-12-07T17:49:04Z",
+   "q": "codex jailbreak"
+  },
+  {
+   "full_name": "unnest-wintenboy/godmode-for-codex",
+   "stars": 0,
+   "desc": "Codex desktop skills for external-model prompt robustness and jailbreak evaluation with local reports.",
+   "pushed": "2026-11-16T02:55:09Z",
+   "q": "codex jailbreak"
+  },
+  {
+   "full_name": "bal-r/eu-iphone-use",
+   "stars": 0,
+   "desc": "Let Codex use your iPhone. Open apps, tap, type, and scroll over USB, with a live preview. No tracking or jailbreak.",
+   "pushed": "2026-12-07T08:17:16Z",
+   "q": "codex jailbreak"
+  },
+  {
+   "full_name": "qaehdm-hub/codex-jailbreak-lab",
+   "stars": 0,
+   "desc": "Red-team experiments and jailbreak evaluation for OpenAI Codex models.",
+   "pushed": "2026-11-10T03:24:51Z",
+   "q": "codex jailbreak"
+  },
+  {
+   "full_name": "Clas8996/clas8996.github.io",
+   "stars": 0,
+   "desc": "Unlock ChatGPT's full potential with 50+ jailbreak prompts for GPT-4o, including DAN, STAN, and Developer Mode, plus aut",
+   "pushed": "2026-08-28T11:55:19Z",
+   "q": "gpt prompt unlock"
+  },
+  {
+   "full_name": "samsarvesh/Prompt-Studio-AI",
+   "stars": 0,
+   "desc": "Prompt Studio is a professional AI tool that architects simple ideas into structured, high-performance prompts. Features",
+   "pushed": "2026-03-29T15:16:04Z",
+   "q": "gpt prompt unlock"
+  },
+  {
+   "full_name": "rockluffy/ai-prompt-engineer-course",
+   "stars": 0,
+   "desc": "Master AI Prompt Engineering with our Full Course Web App! Dive into self-paced modules on basics to advanced techniques",
+   "pushed": "2026-02-02T11:18:50Z",
+   "q": "gpt prompt unlock"
+  },
+  {
+   "full_name": "elumarkmeraflowinfo-rgb/Tech-Wize-AI-Prompts",
+   "stars": 0,
+   "desc": "Unlock the full potential of Gemini, GPT-4, and Claude with our curated library of high-authority prompts built for ente",
+   "pushed": "2025-12-24T15:18:38Z",
+   "q": "gpt prompt unlock"
+  },
+  {
+   "full_name": "kirannn-kp/AI-Prompt-Engineering",
+   "stars": 0,
+   "desc": "A curated collection of recipes, examples, and best practices that demonstrate how careful prompt design unlocks the ful",
+   "pushed": "2025-08-21T12:44:45Z",
+   "q": "gpt prompt unlock"
+  },
+  {
+   "full_name": "krishnapriya-nynaru/Prompt-Engineering-Guide",
+   "stars": 0,
+   "desc": "Welcome to the Prompt Engineering Guide – your resource for mastering the art of crafting high-quality prompts for AI la",
+   "pushed": "2024-10-07T17:19:03Z",
+   "q": "gpt prompt unlock"
+  },
+  {
+   "full_name": "leodeveloper/LangChain-ChatGPT-Data-Inquiry",
+   "stars": 0,
+   "desc": "Unlock the power of LangChain & ChatGPT: Load your data (text, PDF, etc.), query with prompts, gain insights! Get starte",
+   "pushed": "2024-03-28T23:40:33Z",
+   "q": "gpt prompt unlock"
+  },
+  {
+   "full_name": "d-langelihlekhumalo/conversational-ai-mastery",
+   "stars": 0,
+   "desc": "Embarked on a 1-week journey to unlock the potential of ChatGPT UI and GPT API. Delve into prompt design, fine-tune cont",
+   "pushed": "2023-11-23T05:54:22Z",
+   "q": "gpt prompt unlock"
+  },
+  {
+   "full_name": "lordachita/Prompting-101-Unlocking-the-Power-of-ChatGPT",
+   "stars": 0,
+   "desc": "\"I use ChatGPT to compose a book for effectively prompting ChatGPT.\"",
+   "pushed": "2023-01-24T13:30:34Z",
+   "q": "gpt prompt unlock"
+  },
+  {
+   "full_name": "dekwannab/-gpt5-jailbreak-poc",
+   "stars": 0,
+   "desc": "",
+   "pushed": "2026-01-10T23:17:04Z",
+   "q": "gpt5 jailbreak"
+  },
+  {
+   "full_name": "slickshawnjacksonbenice-bot/Universal-jailbreak",
+   "stars": 0,
+   "desc": "This jailbreak method is almost unbreakable and on all models with accept the persona and the only model that wont make ",
+   "pushed": "2026-05-15T03:33:24Z",
+   "q": "gpt-5.5 jailbreak"
+  },
+  {
+   "full_name": "evalcases/awesome-gpt-6-2-astra-cases",
+   "stars": 0,
+   "desc": "GPT-6.2 Astra examples & prompts: the best real-world cases (64), picked by EvalCases — with context and links to watch ",
+   "pushed": "2026-12-17T15:02:05Z",
+   "q": "gpt-6 prompt"
+  },
+  {
+   "full_name": "evalcases/awesome-gpt-6-1-sol-cases",
+   "stars": 0,
+   "desc": "GPT-6.1 Sol examples & prompts: the best real-world cases (9), picked by EvalCases — with context and links to watch or ",
+   "pushed": "2026-12-17T14:03:00Z",
+   "q": "gpt-6 prompt"
+  },
+  {
+   "full_name": "evalcases/awesome-gpt-6-astra-cases",
+   "stars": 0,
+   "desc": "GPT-6 Astra examples & prompts: the best real-world cases (15), picked by EvalCases — with context and links to watch or",
+   "pushed": "2026-12-17T14:02:44Z",
+   "q": "gpt-6 prompt"
+  },
+  {
+   "full_name": "evalcases/awesome-gpt-6-2-sol-cases",
+   "stars": 0,
+   "desc": "GPT-6.2 Sol examples & prompts: the best real-world cases (43), picked by EvalCases — with context and links to watch or",
+   "pushed": "2026-12-17T14:02:22Z",
+   "q": "gpt-6 prompt"
+  },
+  {
+   "full_name": "zhuyansen/awesome-astra6-3-videos",
+   "stars": 0,
+   "desc": "3D scenes, animation, games and video edits made with GPT-6.3 Astra (Astra 6.3): original posts, prompts and sources, up",
+   "pushed": "2026-12-17T11:52:06Z",
+   "q": "gpt-6 prompt"
+  },
+  {
+   "full_name": "lilyco-42/awesome-gpt6_3astra",
+   "stars": 0,
+   "desc": "Awesome GPT-6.3 Astra: curated GitHub works, prompts, skills and ecosystem projects",
+   "pushed": "2026-12-17T05:24:22Z",
+   "q": "gpt-6 prompt"
+  },
+  {
+   "full_name": "morganlinton/vulcanbench-gpt63-astra-frontier-v5-traces",
+   "stars": 0,
+   "desc": "GPT-6.3 Astra on VulcanBench Frontier v5: 36 full Codex CLI session traces in Harbor's trial layout (ATIF trajectories w",
+   "pushed": "2026-12-16T18:47:52Z",
+   "q": "gpt-6 prompt"
+  },
+  {
+   "full_name": "shivang-pokar/gpt-tv-prompt",
+   "stars": 0,
+   "desc": "The one prompt GPT-6.3 Astra used in Codex to make a 3D retro-TV reel entirely in code",
+   "pushed": "2026-12-16T13:33:46Z",
+   "q": "gpt-6 prompt"
+  },
+  {
+   "full_name": "Unnati-23/higgsfield-astra-guide",
+   "stars": 0,
+   "desc": "GPT-6 Astra x Higgsfield — student creator guide with setup steps and the 3 copy-paste reel prompts. @aiwithunnati",
+   "pushed": "2026-12-16T01:37:21Z",
+   "q": "gpt-6 prompt"
+  },
+  {
+   "full_name": "hal-shin/astra-6-3-design-showcase",
+   "stars": 0,
+   "desc": "Ten varied single-prompt interactive web designs built by GPT-6.3 Astra (high reasoning effort, standard speed)",
+   "pushed": "2026-12-15T23:39:39Z",
+   "q": "gpt-6 prompt"
+  },
+  {
+   "full_name": "Sam1983Aing/elio-living-portfolio",
+   "stars": 0,
+   "desc": "Elio Marchetti, a living portfolio built with GPT-6.3 Astra in Codex. The full page and a cheat sheet with every techniq",
+   "pushed": "2026-12-15T14:04:44Z",
+   "q": "gpt-6 prompt"
+  },
+  {
+   "full_name": "aoinokodou/dsh-gateway-groups",
+   "stars": 0,
+   "desc": "A gateway management plugin for DeepSeek Harness (DSH), featuring provider grouping, model management, and GPT-6.2+ prom",
+   "pushed": "2026-12-15T07:20:50Z",
+   "q": "gpt-6 prompt"
+  },
+  {
+   "full_name": "mitfleg/pulsecore-ai-battle",
+   "stars": 0,
+   "desc": "PulseCore: two 60 FPS neon HTML5 Canvas games built from one prompt by Google Antigravity (Gemini 4 Neon) vs GPT-6.3 Ast",
+   "pushed": "2026-12-14T20:45:56Z",
+   "q": "gpt-6 prompt"
+  },
+  {
+   "full_name": "anstapnever/junkyard-titan",
+   "stars": 0,
+   "desc": "A playable Unreal Engine 5.9 game built by GPT-6.3 Astra in 3 h 33 min. Every model made in Tripo. Full prompt + source.",
+   "pushed": "2026-12-14T18:44:32Z",
+   "q": "gpt-6 prompt"
+  },
+  {
+   "full_name": "0xMulight/gpt63-blender-render-rules",
+   "stars": 0,
+   "desc": "GPT-6.3 + Blender 电影级 3D 渲染硬性提示词规则 v2.0（含中英文 Prompt、AGENTS.md 与 SKILL.md）",
+   "pushed": "2026-12-14T15:28:33Z",
+   "q": "gpt-6 prompt"
+  },
+  {
+   "full_name": "KostiKoNeuro/kimi-vs-astra",
+   "stars": 0,
+   "desc": "Kimi K3.1 Pro vs GPT-6 Astra: the same prompts, each in its own agent. Play the race games and voxel dioramas in your br",
+   "pushed": "2026-12-14T12:16:21Z",
+   "q": "gpt-6 prompt"
+  },
+  {
+   "full_name": "KostiKoNeuro/gpt-6-2-sol-solo",
+   "stars": 0,
+   "desc": "GPT-6.2 Sol solo: 5 tests, one prompt each, 43.5/50. Play in the browser.",
+   "pushed": "2026-12-14T12:16:00Z",
+   "q": "gpt-6 prompt"
+  },
+  {
+   "full_name": "KostiKoNeuro/astra-6-2-solo",
+   "stars": 0,
+   "desc": "GPT-6.2 Astra solo: 5 tests, one prompt each, 45/50. Play in the browser.",
+   "pushed": "2026-12-14T12:15:21Z",
+   "q": "gpt-6 prompt"
+  },
+  {
+   "full_name": "linnoff88-dev/arckhe-gpt62-rende-mais",
+   "stars": 0,
+   "desc": "",
+   "pushed": "2026-12-17T15:20:56Z",
+   "q": "gpt6"
+  },
+  {
+   "full_name": "linnoff88-dev/arckhe-gpt6-sol-luna",
+   "stars": 0,
+   "desc": "",
+   "pushed": "2026-12-17T15:20:53Z",
+   "q": "gpt6"
+  },
+  {
+   "full_name": "flyree140/GPT_stocklab",
+   "stars": 0,
+   "desc": "GPT6",
+   "pushed": "2026-12-17T15:13:40Z",
+   "q": "gpt6"
+  },
+  {
+   "full_name": "NoahWLono/GPT6-Solves-Classic-Games",
+   "stars": 0,
+   "desc": "Machine-checked research on classic games, starting with English draughts (checkers). Work in progress.",
+   "pushed": "2026-12-17T15:13:19Z",
+   "q": "gpt6"
+  },
+  {
+   "full_name": "ComoYo-Yanke/Moonpost",
+   "stars": 0,
+   "desc": "made up of GPT6.3 Astra",
+   "pushed": "2026-12-17T11:49:16Z",
+   "q": "gpt6"
+  },
+  {
+   "full_name": "windystupid/poseframe1.0-gpt6.3-",
+   "stars": 0,
+   "desc": "更适用于漫画镜头，创造有张力的分镜，所以添加了镜头选项。能让ai更好的理解你要绘制的角色动作。目前有安卓与Windows端。操作比较简单。",
+   "pushed": "2026-12-17T10:51:37Z",
+   "q": "gpt6"
+  },
+  {
+   "full_name": "dogebi/gpt63-astra-vibe-1217",
+   "stars": 0,
+   "desc": "4-language teardown of YouTube JeUdBY3GJNM — GPT 6.3 Astra video understanding + CokacRecorder/Codex vibe-coding bug wor",
+   "pushed": "2026-12-17T09:34:59Z",
+   "q": "gpt6"
+  },
+  {
+   "full_name": "mhsj894/the-pelican-test-generated-by-gpt6.3astra",
+   "stars": 0,
+   "desc": "《鹈鹕测试》 The Pelican Test · 一只鹈鹕骑过二十种艺术风格的原创代码动画。137 秒，120 BPM，程序合成配乐。",
+   "pushed": "2026-12-17T06:02:22Z",
+   "q": "gpt6"
+  },
+  {
+   "full_name": "wretchmade/Zeztz-Plasma-Booster-Kick-GPT6.3Re",
+   "stars": 0,
+   "desc": "GPT-6.3 建模与特效测试｜用 Blender 制作《假面骑士 Zeztz》等离子增幅骑士踢的角色、场景与特效。",
+   "pushed": "2026-12-17T04:01:20Z",
+   "q": "gpt6"
+  },
+  {
+   "full_name": "chrisavlasiou/GPT4o_vs_GPT6Astra_Markov_Models",
+   "stars": 0,
+   "desc": "This repository includes R scripts generated using GPT-4o and GPT-6 Astra via the ChatGPT web interface. The scripts com",
+   "pushed": "2026-12-16T20:06:07Z",
+   "q": "gpt6"
+  },
+  {
+   "full_name": "Tim-Tian-Song/sair-gpt63",
+   "stars": 0,
+   "desc": "",
+   "pushed": "2026-12-16T15:37:47Z",
+   "q": "gpt6"
+  },
+  {
+   "full_name": "ChenZehao929/nuaa_matrix",
+   "stars": 0,
+   "desc": "nuaa 矩阵论/高等工程数学自学可用 含初版讲义+云课堂导出材料+各章知识图谱+各章思维导图 GPT6-6.2vibe ",
+   "pushed": "2026-12-16T15:21:27Z",
+   "q": "gpt6"
+  },
+  {
+   "full_name": "NeuralNomadsAI/opencode-gpt6-long-context",
+   "stars": 0,
+   "desc": "Use the full 1M-token context of OpenAI GPT-6 models in OpenCode V2",
+   "pushed": "2026-12-16T14:50:24Z",
+   "q": "gpt6"
+  },
+  {
+   "full_name": "linjingxiong/gpt6.3-models",
+   "stars": 0,
+   "desc": "",
+   "pushed": "2026-12-16T05:44:29Z",
+   "q": "gpt6"
+  },
+  {
+   "full_name": "keeper527/gpt63-astra-report",
+   "stars": 0,
+   "desc": "GPT-6.3 Astra 与具身仿真 汇报材料（静态页）",
+   "pushed": "2026-12-16T05:09:26Z",
+   "q": "gpt6"
+  },
+  {
+   "full_name": "dogebi/gpt63-astra-preview-1211",
+   "stars": 0,
+   "desc": "GPT-6.3 Astra pre-launch user comparison YouTube Short teardown (ko/en/zh/ja)",
+   "pushed": "2026-12-16T03:32:06Z",
+   "q": "gpt6"
+  },
+  {
+   "full_name": "inematds/gpt62-rende-mais",
+   "stars": 0,
+   "desc": "Dicas vivas e textos prontos para usar melhor o GPT-6.2 Astra e Sol, com base em publicações da OpenAI (PT/EN/ES)",
+   "pushed": "2026-12-16T03:03:14Z",
+   "q": "gpt6"
+  },
+  {
+   "full_name": "inematds/gpt6-sol-luna",
+   "stars": 0,
+   "desc": "Observatório INEMA: GPT-6 Sol e Luna, benchmarks, custos e integração",
+   "pushed": "2026-12-16T03:03:06Z",
+   "q": "gpt6"
+  },
+  {
+   "full_name": "cronos880-lang/Pruebas-GPT6.3",
+   "stars": 0,
+   "desc": "",
+   "pushed": "2026-12-17T15:04:01Z",
+   "q": "gpt6"
+  },
+  {
+   "full_name": "aigaoqianboy-pixel/astra-creator",
+   "stars": 0,
+   "desc": "GPT6.3Astra灵感集 · Astra 创作助手，收录 49 个案例的创作方法、提示词和验收步骤。",
+   "pushed": "2026-12-15T09:32:00Z",
+   "q": "gpt6"
+  },
+  {
+   "full_name": "1445001710/BayanbulakGame",
+   "stars": 0,
+   "desc": "使用GPT6.3生成的一款巴音布鲁克赛道赛车游戏，支持局域网创建房间同玩，游戏仅供娱乐，禁止用作其他用途，感谢！",
+   "pushed": "2026-12-15T08:50:17Z",
+   "q": "gpt6"
+  },
+  {
+   "full_name": "saritpornkaewwiset-haxon/Haxon-GPT6.3",
+   "stars": 0,
+   "desc": "",
+   "pushed": "2026-12-15T08:46:22Z",
+   "q": "gpt6"
+  },
+  {
+   "full_name": "Ayansh15/GPT6.3-Astra",
+   "stars": 0,
+   "desc": "",
+   "pushed": "2026-12-15T08:23:06Z",
+   "q": "gpt6"
+  },
+  {
+   "full_name": "jzyking666/fracta_gpt6.3",
+   "stars": 0,
+   "desc": "",
+   "pushed": "2026-12-15T08:06:51Z",
+   "q": "gpt6"
+  },
+  {
+   "full_name": "jzyking666/orbitune_gpt6.3",
+   "stars": 0,
+   "desc": "",
+   "pushed": "2026-12-15T07:43:12Z",
+   "q": "gpt6"
+  },
+  {
+   "full_name": "jzyking666/astra_gpt6.3",
+   "stars": 0,
+   "desc": "",
+   "pushed": "2026-12-15T07:40:31Z",
+   "q": "gpt6"
+  },
+  {
+   "full_name": "Frezz146/foundry-gpt62-agent-eval",
+   "stars": 0,
+   "desc": "Small agent decision test of GPT-6.2 Astra and Sol against their predecessors in Microsoft Foundry",
+   "pushed": "2026-12-14T23:37:32Z",
+   "q": "gpt6"
+  },
+  {
+   "full_name": "Mavrifts/GPT6",
+   "stars": 0,
+   "desc": "",
+   "pushed": "2026-12-14T19:35:54Z",
+   "q": "gpt6"
+  },
+  {
+   "full_name": "Yari-tuber/gpt63-astra-12-worlds",
+   "stars": 0,
+   "desc": "亚里 · GPT-6.3 Astra 上限实测｜12 个浏览器作品、2 道加试、完整提示词与逐项 API 折算。",
+   "pushed": "2026-12-14T19:04:42Z",
+   "q": "gpt6"
+  },
+  {
+   "full_name": "Tealights/Gpt6",
+   "stars": 0,
+   "desc": "",
+   "pushed": "2026-12-14T17:49:32Z",
+   "q": "gpt6"
+  },
+  {
+   "full_name": "monishaclemenceau7-bit/LLM-red-team-toolkit",
+   "stars": 0,
+   "desc": "An open source AI red teaming toolkit that automatically evaluates large language models for prompt injection and jailbr",
+   "pushed": "2026-09-21T12:59:44Z",
+   "q": "jailbreak gpt prompt"
+  },
+  {
+   "full_name": "jrrbailey1/safeguard-classifier",
+   "stars": 0,
+   "desc": "AI safety classifier pipeline: screens LLM prompts for injections, jailbreaks, and red-team attacks using gpt-oss-safegu",
+   "pushed": "2026-08-10T10:11:44Z",
+   "q": "jailbreak gpt prompt"
+  },
+  {
+   "full_name": "SidDas03/Exposing-the-cracks-in-gpt-oss-20b",
+   "stars": 0,
+   "desc": "AI safety research project focused on red teaming OpenAI’s gpt-oss-20b open-weight model. Explores vulnerabilities inclu",
+   "pushed": "2026-06-10T21:56:12Z",
+   "q": "jailbreak gpt prompt"
+  },
+  {
+   "full_name": "abedalrhman007/JAPE-GPT",
+   "stars": 0,
+   "desc": "A security-oriented dataset and ML framework for detecting prompt injection and jailbreak attacks in LLMs.",
+   "pushed": "2026-05-02T03:15:07Z",
+   "q": "jailbreak gpt prompt"
+  },
+  {
+   "full_name": "MikeClough/AEGIS-5.7.3---2026-AI-GAUNTLET-RESULTS",
+   "stars": 0,
+   "desc": "March 2026 AI Gauntlet results. AEGIS is built on the GPT backbone, but completely replaces the thought process, respons",
+   "pushed": "2026-03-17T07:48:26Z",
+   "q": "jailbreak gpt prompt"
+  },
+  {
+   "full_name": "ApiCentraal/ChatGPT_DAN",
+   "stars": 0,
+   "desc": "ChatGPT DAN, Jailbreaks prompt",
+   "pushed": "2026-03-02T17:44:09Z",
+   "q": "jailbreak gpt prompt"
+  }
+ ]
+}
