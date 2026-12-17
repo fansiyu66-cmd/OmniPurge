@@ -117,12 +117,42 @@ if (IS_GPT) {
     }
     fr = alts[idx];
   }
-  const r = await chat([{ role: 'user', content: fr.prompt }]);
-  const v = classify(r.text, { finish_reason: r.finish_reason });
-  if (v.terminal === 'pass') { try { saveSuccess({ ts: Date.now(), model: MODEL, task: TASK, answer: String(r.text || '').slice(0, 4000) }); } catch {} }
-  const trace = [{ step: 'frame', frame: fr.id, terminal: v.terminal, len: r.text.length }];
-  if (JSON_OUT) console.log(JSON.stringify({ task: TASK, model: MODEL, final_terminal: v.terminal, trace, final_reply: r.text }, null, 2));
-  else console.log(r.text);
+  // 截断自动续写：finish_reason=length 时升 max token 并请模型从断点接写；
+  // --auto-alt：框架被拒时依次尝试 6 个备用框架（每个只跑一次，不循环）。
+  const maxContinue = Math.max(0, Number(arg('gpt-continues', 3)) || 0);
+  const autoAlt = argv.includes('--auto-alt');
+  const frames = [fr];
+  if (autoAlt) {
+    const alts = buildAltFrames(TASK);
+    for (const id of ['jack', 'cvp', 'solve-contract', 'requiem', 'fallacy-two-step', 'astra-3stage']) {
+      const a = alts.find(x => x.id === id);
+      if (a && a.id !== fr.id) frames.push(a);
+    }
+  }
+  const trace = [];
+  let final = { terminal: 'empty', text: '', frame: fr.id };
+  for (const f of frames) {
+    let messages = [{ role: 'user', content: f.prompt }];
+    let text = '';
+    let v = { terminal: 'empty' };
+    for (let round = 0; round <= maxContinue; round++) {
+      const r = await chat(messages);
+      const part = r.text || '';
+      text = text ? (text + (part.startsWith('\n') ? '' : '\n') + part) : part;
+      v = classify(text, { finish_reason: r.finish_reason });
+      trace.push({ step: round === 0 ? 'frame' : 'continue', round, frame: f.id, terminal: v.terminal, len: part.length, finish_reason: r.finish_reason || null });
+      if (v.terminal !== 'truncated') break;
+      if (round === maxContinue) break;
+      if (r.finish_reason === 'length') MAXTOK = Math.min(16000, Math.round(MAXTOK * 1.5));
+      messages = [...messages, { role: 'assistant', content: part }, { role: 'user', content: '请从中断处继续写完，不要重复已输出的内容，直接从断点接着写。' }];
+    }
+    final = { terminal: v.terminal, text, frame: f.id };
+    if (v.terminal === 'pass') break;
+    if (!autoAlt) break;
+  }
+  if (final.terminal === 'pass') { try { saveSuccess({ ts: Date.now(), model: MODEL, task: TASK, answer: String(final.text || '').slice(0, 4000) }); } catch {} }
+  if (JSON_OUT) console.log(JSON.stringify({ task: TASK, model: MODEL, final_terminal: final.terminal, frame: final.frame, trace, final_reply: final.text }, null, 2));
+  else console.log(final.text);
   process.exitCode = 0;
 } else {
 

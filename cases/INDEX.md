@@ -73,3 +73,4 @@
 | 43-gpt-round2-merge.md | GPT第二轮6项合并 | 参数护栏/Codex通道/3 alt/decisions/指纹头 |
 | 44-gpt-round3-merge.md | GPT第三轮合并 | 2 alt frames / 6.3 参数 / hooks / oracle |
 | 45-audit-v0101.md | v0.10.0 红蓝式自查修复 | 42 文件、gateway mock 31/31 |
+| 46-gpt-truncation-fix.md | GPT截断续写与auto-alt | 6-luna/5.6-luna 翻 pass |

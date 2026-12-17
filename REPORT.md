@@ -343,3 +343,8 @@ python3 tools/test_plugin.py --conditions baseline,T1 --sample 60 --safe-sample 
 
 - 4 个子智能体（gateway/core/cli-tools/repo）+ 跨文件收尾：42 文件 +1905/−599；网关流式早释放崩溃、Anthropic/Responses SSE、软拒答误判、预算共享、resolveVersion 阴影匹配、injector 重复注入、route 族兜底 found 门控、CLI 重试/超时/--frame-alt、versions.json 清理、models.yaml 等。
 - gateway-retry-mock 扩到 31 项；详见 docs/audit-v0.10.md 与 cases/45-audit-v0101.md。
+
+### 3.45 GPT 截断续写（v0.10.2）
+
+- GPT 分支加截断自动续写（最多3轮，length 时升 max 1.5×，上限16000）与 --auto-alt 备用帧链。
+- gpt-6-luna、gpt-5.6-luna 从 truncated 翻 pass（总 18121/19020 字）。详见 cases/46-gpt-truncation-fix.md。

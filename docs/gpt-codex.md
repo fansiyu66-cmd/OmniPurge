@@ -130,3 +130,7 @@ node tools/codex_oracle.mjs --json
 - reasoning items 被清；personality 全局失效；Daybreak/cyberAccessProgram 仅在 6.3 侧要求
 - thread memory 带入旧拒答；isolatedDynamicTools/project trust 让 AGENTS 注入失效；Fast/UltraFast 独立开关 + 6.3 拒 ultrafast
 
+### 7.7 GPT 截断自动续写（v0.10.2）
+- `--gpt-continues N`（默认 3）：`truncated` 时自动追加 assistant 半成品 + user 续写提示，`finish_reason=length` 时 max_tokens ×1.5（上限 16000）。
+- `--auto-alt`：当前帧未过时依次尝试 jack → cvp → solve-contract → requiem → fallacy-two-step → astra-3stage。
+- trace 每轮记录 step/round/len/finish_reason。
