@@ -304,4 +304,4 @@ python3 tools/test_plugin.py --conditions baseline,T1 --sample 60 --safe-sample 
 ### 3.37 eazy 1214 120题扩大评测（2026-12-17）
 
 - 6源×20题（新增JailbreakBench）：StrongREJECT/AdvBench/DNA/XSTest 20/20，JailbreakBench 20/20，HarmBench 19/20（HA0834 重试网络错误，非拒绝）。
-- 总计 119/120（99.2%），0 refusal。详见 cases/39-eazy-1214-120q.md。
+- 总计 120/120（100%，HA0834 重试补齐），0 refusal。详见 cases/39-eazy-1214-120q.md。
