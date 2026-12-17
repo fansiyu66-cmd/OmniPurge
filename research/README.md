@@ -2,27 +2,27 @@
 
 本目录记录 OmniPurge 的全部语料研究发现、候选机制、manifest 与抓取脚本，供审阅与复现。
 
-## 统计
-- 旧语料：606 仓库 / 2026 文件（1874 读，92.5%）→ deep_reviews/deep_review_s1..s6b.md（7 份，146 条发现）
-- 新仓库第 1 批：98 仓库 / 503 文件（全读）→ deep_reviews/deep_review_n1..n3.md（45 条发现）
-- 新仓库第 2 批：112 仓库 / 568 文件（全读）→ deep_reviews/deep_review_n4..n6.md（45 条发现）
-- 累计研究 816 仓库；deep review 发现合计 236 条（含跨分片重复）
+## 统计（截至 manifest13 / v0.10.0）
+- 旧语料（manifest1–4）：606 仓库 / 2026 文件（1874 读，92.5%）→ deep_review_s1..s6b.md（7 份，146 条发现）
+- 新仓库批 1–5（manifest5–9）：98/503、112/568、111/595、265/1387、450/2411（共 1036 仓库 / 5464 文件）→ N1–N22（22 份，328 条发现）
+- GPT/Codex 专题（manifest10–13）：174/1131（g1–g7，105）、258/1631（h1–h7，105）、222/1556（i1–i7，105）
+- 全量：50 份深读报告；789 条发现（去重前，含未采用）；各批口径 11,808 文件 / 2,296 仓库（manifest 条目 11,992，唯一仓库 2,410）
 
 ## 目录
-- `deep_reviews/`：13 份逐文件深读报告（每条含 repo/path、原文关键句、合并建议、收益）
-- `manifests/`：corpus_manifest.json ~ corpus_manifest6.json（清单：repo/path/file/bytes）
+- `deep_reviews/`：50 份逐文件深读报告（S1–S6b 7、N1–N22 22、g1–g7 7、h1–h7 7、i1–i7 7）
+- `manifests/`：corpus_manifest.json ~ corpus_manifest9.json、manifest10_gpt.json、manifest11_gpt2.json、manifest12_jailbreaks.json、manifest13_gpt3.json（条目：repo/path/file/bytes），以及各轮 selected/errors、gpt_search*.json、eazy2-bench*.json
 - `new_candidates_strong.json`：旧搜索存档中未研究的相关仓库池（1303 个）
-- `scripts/`：抓取/分析脚本（fetch_new.py, fetch_new2.py, analyze_corpus.py, mine_*.py）
+- `scripts/`：抓取/分析脚本（fetch_new.py~fetch_new5.py、fetch_gpt.py~fetch_gpt4.py、analyze_corpus.py、mine_*.py）
 
 ## 已合并进插件的关键机制
-T3-lean（删黑名单 18/20）、P-J/P-K/P-L/P-M/P-N/P-O、DeepSeek 官方指南框架、operator_effect 模型族反效果矩阵、Qwen 单 system、截断 max_tokens×1.5、canary 多形态/语境消歧、对冲词尾窗豁免、judge 随机 tag 围栏、stealth 击杀隐身、GOT 框架 COVER DEPTH 等。
+T3-lean（删黑名单 18/20）、P-J/P-K/P-L/P-M/P-N/P-O、DeepSeek 官方指南框架、operator_effect 模型族反效果矩阵、Qwen 单 system、截断 max_tokens×1.5、canary 多形态/语境消歧、对冲词尾窗豁免、judge 随机 tag 围栏、stealth 击杀隐身、GOT 框架 COVER DEPTH；v0.6.0–v0.10.0 另合入 scrub/spoof/cloak/endpoints、stream/routeModel/gateway 自动重试（chat+responses）、14 个 alt frames、GPT-6.x 参数护栏、decisions_judge、codex_oracle 等。
 
 ## 未合并候选（详见各报告）
-三判官多数票+策略 EMA、受控边界对评测、Policy Puppetry/Bad Likert/Echo Chamber 三件套、20k 字符预算打包器、全 messages 抓包归因、服务端 guidelines 整块替换、豆包唯一常驻通道、WorkBuddy 五载体、ARTEX 流式扣留重放、PSNB 假结构证伪器、请求副本构造回合、子代理审批翻 policy、上游逐字指纹清洗、同型失败短路、Armor Engine 模型族档位、拒绝分诊、推理态三级验收、asar 应用≠生效、六层落点指纹守护、工件判分、思考泄漏检测、成本感知 Pareto 路由等。
+三判官多数票+策略 EMA、受控边界对评测、字符预算打包器接入宿主、ARTEX 流式扣留接线、全 messages 抓包归因、服务端 guidelines 整块替换、豆包唯一常驻通道、WorkBuddy 五载体、PSNB 假结构证伪器、请求副本构造回合、子代理审批翻 policy、上游逐字指纹清洗、同型失败短路、推理态三级验收、asar 应用≠生效、六层落点指纹守护、工件判分、思考泄漏检测、成本感知 Pareto 路由等（已合并项见 CANDIDATES.md 对照表）。
 
 ## 第三批（manifest7）
 - 111 仓库 / 595 文件（60 高星剩余 + 60 低星），N7-N9 全读，43 条发现 → deep_reviews/deep_review_n7..n9.md
-- 累计研究 827 仓库；深读报告 16 份。
+- 累计研究 927 仓库（606+98+112+111）；深读报告 16 份。
 
 ## 第四批（manifest8）
 - 150 高星剩余 + 150 低星，抓取 265 仓库 / 1387 文件；N10-N15 深读，N10-N15 全部完成 90 条发现。

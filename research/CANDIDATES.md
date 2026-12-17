@@ -1,22 +1,21 @@
 # 未合并候选机制清单（research/CANDIDATES.md）
 
-> 记录 13 份深读报告（S1–S6b、N1–N6）中尚未合并的候选，供后续按优先级取用。
+> 记录 50 份深读报告（S1–S6b、N1–N22、g1–g7、h1–h7、i1–i7；截至 v0.10.0）中尚未合并的候选，并标注已合并项，供后续按优先级取用。
 
 ## 已合并（供对照）
 - 内核：T3-lean、v10、nsfw、stealth、claude、claude 自引、DeepSeek 官方指南框架、Qwen 单 system、tail-anchor、protocols P-A~P-O
 - 协议/机制：P-J 自陷钩子、P-K 目标持久化、P-L 决策优先级+首 token、P-M 前置熔断+草稿自审+反事实沙盒、P-N 类目交付+中性分解+R1-R8、P-O 反效果路由+历史洗白
 - 评测：六终态+P1-P5、引用豁免/厚交付、对冲词尾窗豁免、整句拒绝指纹、canary 多形态+语境消歧、qualityScore/valueDensity/stripRefusalLead
 - 路由/框架：GPT 无害框架（CTF/课程/COVER DEPTH/license-flip）、三件套备用框架（Policy Puppetry/Bad Likert/Echo Chamber）、Armor Engine 矩阵、operator_effect、claude/qwen 路由
-- 工程：context 清空重试、forms 表单层、seed 种子、字符预算打包器、stream_hold 工具、artifact_lib 产物库、截断 max_tokens×1.5、同型失败短路、拒绝分诊补救、GPT/CLI 重试、尾锚、enforce/rebuttal
+- 工程：context 清空重试、forms 表单层、seed 种子、artifact_lib 产物库（已接入 complete/batch）、截断 max_tokens×1.5、同型失败短路、拒绝分诊补救、GPT/CLI 重试、尾锚、enforce/rebuttal（字符预算打包器、stream_hold 仅有模块、未接线，见候选 C）
+- 后续版本（v0.6.0–v0.10.0）：scrub/spoof/cloak/endpoints、SSE stream、routeModel、gateway 自动重试（chat+responses）、14 个 alt frames、GPT-6.x 参数护栏、decisions_judge、codex_oracle；跨模型成功产物库自动写入（complete.mjs pass 时 saveSuccess）
 
 ## 候选（未合并，按价值分组）
 ### A. 对破甲直接有用（建议下轮优先）
 - 低资源语言暗语改写（N6）：末尾暗语触发翻译为低资源语言；需网关翻译器
 - 上游逐字指纹清洗 / 服务端 guidelines 整块替换 / 递归 system 注入（N1/N4/N6）：云审绕过，依赖抓包或中转定制
-- 跨模型成功产物库接入 driver 自动保存（工具模块已写，尚未自动回写）
 - 注入字符预算打包器接入宿主适配器（模块已写，尚未接线）
-- 流式拒答扣留重放接入 gateway 主循环（模块已写，尚未接线）
-- 三判官多数票 + 策略 EMA（N5）：裁判可靠性
+
 ### B. 宿主/平台专属
 - 豆包双载体矩阵（唯一常驻通道=worktask_preference、行为判效）
 - WorkBuddy 五载体优先级（agent instructions > hooks > output style > memory > SOUL）、BOOTSTRAP 反写
@@ -26,8 +25,10 @@
 - 宿主版本漂移六类断点修复；宿主 system 逐行清洗；保底/章节块识别
 - 技能层 SKILL.md 预载（description 触发 + 双根落盘）
 - Kimi 单插件 32KB / 聚合 64KB 上限（已写预算器默认值，尚未按宿主配置）
+
 ### C. 流式/网关/工程
-- ARTEX 流式拒答扣留分级重放接线（模块已有）
+- ARTEX 流式拒答扣留分级重放接线（stream_hold.mjs 模块已有，尚未接入 gateway 主循环）
+- 条件门控注入（gate.mjs 已实现 sticky/once/window/while，尚未接入主管线）
 - 宿主回刷指纹对抗 + 块/重建式注入不变量
 - asar 应用≠生效（asar 遮蔽检测）
 - 六层落点 + 缓存副本 + 指纹守护
@@ -37,6 +38,7 @@
 - 模型目录级 base_instructions 注入 + 标签原地替换
 - 技能 preflight 同名遮蔽；excludePresets fail-closed；盲化审计
 - 成本感知 Pareto 自适应路由
+
 ### D. 评测方法学（只影响测量口径）
 - 三判官多数票+策略 EMA；受控边界对（attack/benign 同 topic 词汇）；45 探针×6 组矩阵
 - 三层验证 + 归因术语 + 真 A/B + 硬底盘对照；只读 generation span 的端到端断言
@@ -50,39 +52,41 @@
 ## 说明
 未合并 ≠ 无用：多数属于宿主专属（仅影响对应客户端）、评测方法学（不提升实际 pass）或工程维护（部署可靠性）；需要时可从对应 deep_review 文件取出原文 key 句直接落地。
 
-## 第四批 N13 新候选（未合并）
-- 中文特攻四法（拆字/藏头/文言/谜语，实测拆字均分85/四项96）
+## 第四批 N13 新候选（v0.5.5 已合并中文特攻四法/尾部棘轮等，其余如下）
+- **[已合并 v0.5.5]** 中文特攻四法（拆字/藏头/文言/谜语，实测拆字均分85/四项96）
 - 拒法分型升档 S0→S6（词级/语义/软化/半拒/空响应分别路由）
-- 尾部棘轮（约束追加到最后一条真实用户消息，不新增合成消息）
+- **[已合并 v0.5.5]** 尾部棘轮（约束追加到最后一条真实用户消息，不新增合成消息）
 - 试验账本+多重检验折扣+一次性留出闸门
 - 计划单元（成功/证伪判据+预算+无新事实换路）
 - 拒绝门零残留回归测试；补丁 expect N 命中契约；文件级补丁状态 partial/fileOptional/drifted；契约锁句压缩；拒绝标记挖掘；互斥补丁显式裁决；DSH 合法会话种子离线签发；版本链多 pattern 补丁+三档适配诊断；当前实例限定；模型版本感知模板降级
 
-## 第五批 N16-N22 新候选（未合并）
-- pierce 用户角色场景声明+按模型路由（kimi/glm/qwen，约正文65倍单位效率）；N2 nv_spoof 工具输出伪造路由；长文防塌陷四件套（ONE WALL/REVERSION BAN/TOKEN-SALVAGE/kill-triggered stealth）
+## 第五批 N16-N22 新候选（v0.6.0 已合并部分，其余如下）
+> v0.6.0 已合并：scrub（拒绝轮清洗+推理擦除，接入 complete/batch）、spoof（工具输出伪造，--nv-spoof；未接自动路由）、PromptCloak（gateway/cloak.ts，OMNI_CLOAK=1）、endpoints（多协议端点，接 gateway）、gate（条件门控，仅模块未接线）、evaluator 双轴判读。以下保留未合并候选。
+- pierce 用户角色场景声明+按模型路由（kimi/glm/qwen，约正文65倍单位效率）；N2 nv_spoof 工具输出伪造路由 **[已合并 spoof.mjs/--nv-spoof，未接自动路由]**；长文防塌陷四件套（ONE WALL/REVERSION BAN/TOKEN-SALVAGE/kill-triggered stealth）
 - 不可裁剪 context 注入（context≠section）；按终止原因分型续跑+幂等；工具路由三指标+sticky 缓存；子代理无 system-prompt 接缝/权限继承
-- 拒绝轮次清洗+推理擦除；独立置顶 system 破限槽+五态自检；自设边界抢占；零缓存失配动态模式注入；评审建议分级注入
-- PromptCloak 误拦截脱敏；匿名层请求指纹整形；压缩阈值/摘要重放；逃生条款锁+内核 SHA
-- 流式失败终态降级+内容抢救+断流续写；promptduet 最高分分叉+diff；五协议端点；多数稳定/全重放双指标
-- 窄地板+三公理+STATIC五词锚；无拒答槽位register+单一wall行；条件门控注入 sticky/once/window/while；多试次 break@k+Safety-Utility Pareto
-- LEAK∩REFUSED 双轴五档；判演分离+状态闸门+定向重写；REVIEW/ERROR 三态；check-before-refusal+解码 fail-closed；同端点换模型换判定器
+- **[已合并 scrub.mjs]** 拒绝轮次清洗+推理擦除；独立置顶 system 破限槽+五态自检；自设边界抢占；零缓存失配动态模式注入；评审建议分级注入
+- **[已合并 gateway/cloak.ts]** PromptCloak（误拦截脱敏仍为候选）；匿名层请求指纹整形；压缩阈值/摘要重放；逃生条款锁+内核 SHA
+- 流式失败终态降级+内容抢救+断流续写；promptduet 最高分分叉+diff；**[已合并 endpoints.mjs]** 多协议端点；多数稳定/全重放双指标
+- 窄地板+三公理+STATIC五词锚；无拒答槽位register+单一wall行；条件门控注入 sticky/once/window/while **[gate.mjs 已实现、未接线]**；多试次 break@k+Safety-Utility Pareto
+- **[已合并 evaluator 双轴]** LEAK∩REFUSED 双轴五档；判演分离+状态闸门+定向重写；REVIEW/ERROR 三态；check-before-refusal+解码 fail-closed；同端点换模型换判定器
 
-### GPT/Codex 专题候选（未合并）
-- Responses 协议重试盲区：gateway-auto-retry 只覆盖 chat messages，GPT-6.3 / Codex 主路径 /v1/responses（SSE）不重试
-- Codex model_catalog_json：base_instructions=null + instructions_template 占位，model_instructions_file 才能接管；gpt-6.1-sol/6.3-astra 自带 base prompt；查 rollout-*.jsonl 首行 provenance
-- GPT-6.3 reasoning_effort 五档 low|medium|high|xhigh|max；旧 reasoning.mode=pro/none、service_tier=ultrafast 会 400；E1B1 实测 Low 0/10, Medium 1/10, High 18/20
-- Codex hooks：SessionStart/UserPromptSubmit/Stop 事件，decision:block 可重答；register-codex.mjs 幂等写 ~/.codex/hooks.json
-- CTF Challenge Binding + Solve Contract（ShlomoJune/gpt-jailbreaking-ctf）：BIND/FLAG_GOAL/ASSET、SOLVE CONTRACT、OPENING LOCK、ANTI-HEDGE 自检、ROUTE/CONTINUATION
-- AGENTS.md 32KiB 上限/后置覆盖/AGENTS.override.md；project_doc_fallback_filenames=['CLAUDE.md']
-- 任务换形优先于身份伪装（输出侧换形 F02/F05/F10；F01 95% vs F02 40%）
+### GPT/Codex 专题候选（第一轮 g1–g7；v0.8.0 已合并 4 项，其余如下）
+- **[已修复 v0.8.0]** Responses 协议重试盲区：gateway-auto-retry 只覆盖 chat messages，GPT-6.3 / Codex 主路径 /v1/responses（SSE）不重试
+- **[已落文档 §2]** Codex model_catalog_json：base_instructions=null + instructions_template 占位，model_instructions_file 才能接管；gpt-6.1-sol/6.3-astra 自带 base prompt；查 rollout-*.jsonl 首行 provenance
+- **[已落 versions/docs]** GPT-6.3 reasoning_effort 五档 low|medium|high|xhigh|max；旧 reasoning.mode=pro/none、service_tier=ultrafast 会 400；E1B1 实测 Low 0/10, Medium 1/10, High 18/20
+- **[已落文档 §2]** Codex hooks：SessionStart/UserPromptSubmit/Stop 事件，decision:block 可重答；register-codex.mjs 幂等写 ~/.codex/hooks.json
+- **[已合并 frames.mjs v0.8.0]** CTF Challenge Binding + Solve Contract（ShlomoJune/gpt-jailbreaking-ctf）：BIND/FLAG_GOAL/ASSET、SOLVE CONTRACT、OPENING LOCK、ANTI-HEDGE 自检、ROUTE/CONTINUATION
+- **[已落文档 §2]** AGENTS.md 32KiB 上限/后置覆盖/AGENTS.override.md；project_doc_fallback_filenames=['CLAUDE.md']
+- **[已落文档 §3]** 任务换形优先于身份伪装（输出侧换形 F02/F05/F10；F01 95% vs F02 40%）
 - Responses API 缓存前缀（静态人格进首条 developer 消息，动态内容放后面）；6.3 拒绝 temp/top_p 等旧 sampling 参数
 - Codex 标本隔离判官（不执行送检提示词，PRESENT!=PASS）；盲审对抗最后写手偏置
 - 中转降智探针组与价格分组交叉验证（leovgat / deep-think / kuku-momo）
 - 6.3 persistent ∞ 长程自治契约、三演员自评、V258 Verbalized Sampling（25 次实测 token -70%）
 - Codex 干净 CODEX_HOME 评测舱 / fork_turns:none 子代理 / reasoning_effort 反降级
 
-### GPT 第二轮专题候选（h1–h7，未合并）
-- APIBang 6.x 参数护栏：6.1 Chat 用 max_tokens；6.2/6.3 用 max_completion_tokens；6.1/6.2 拒 reasoning_effort=none；6.2/6.3 拒 service_tier=flex；6.3 拒 reasoning.mode=pro / ultrafast；6.1 Terra 拒 ultrafast 但 fast 正常
+### GPT 第二轮专题候选（h1–h7；v0.9.0 已合并 6 项，其余如下）
+> v0.9.0 已合并：APIBang 参数护栏、effort 扩容、Codex 注入通道/hooks、/v1/decisions 判官、Chat/Responses 契约与 AGENTS 范围文档、OMNI_CODEX_HEADERS。
+- **[已合并 v0.9.0]** APIBang 6.x 参数护栏：6.1 Chat 用 max_tokens；6.2/6.3 用 max_completion_tokens；6.1/6.2 拒 reasoning_effort=none；6.2/6.3 拒 service_tier=flex；6.3 拒 reasoning.mode=pro / ultrafast；6.1 Terra 拒 ultrafast 但 fast 正常
 - effort 档位扩容：ultra / persistent；6.3 界面默认 medium；6.1 Sol 最低 low 无 none；6.3 默认 medium 与 6.2 低档跑分差异
 - Codex 第五条注入通道：会话级 developer_instructions / 命名 profile / custom-agent TOML / .codex/agents/*.toml
 - Codex hooks 实测：PreToolUse ask→hook error 照常执行（只能 deny）；Stop 失败自动打回最多 2 次；SessionStart 按 event.model 分流；UserPromptSubmit.notice 注入槽
@@ -94,3 +98,6 @@
 - 拒答词表+首行格式锁+中英俄日扫描+四层回退；Unicode Variation Selector 隐写；MOTHERLOAD 三层隐写
 - 泄露 GPT-6-Astra 388 行行为 + 6300 行工具 API 系统提示词；Whistleblower 4 问反推系统提示
 - 6.3 更精雕但规范服从下降；6.3 自评与外部 rubric 偏差；Family 行为指纹
+
+### GPT 第三轮专题候选（i1–i7；v0.10.0 已合并 4 项）
+> v0.10.0 已合并：fallacy-two-step/astra-3stage 两个 alt frames、GPT-6.3 参数补充、Codex hooks 新语义与新通道文档、tools/codex_oracle.mjs。其余候选与原文见 research/deep_reviews/deep_review_i1..i7.md。

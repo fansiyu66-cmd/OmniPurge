@@ -14,4 +14,4 @@
 ## 验证
 
 - `node --check` frames.mjs / codex_oracle.mjs 通过；alt frames 14 个；oracle 在无 ~/.codex 时优雅输出 exists:false
-- run-tests 13、dsh-adapter-mock 5、gateway mock 6/6
+- run-tests 13、dsh-adapter-mock 5、gateway mock 6/6（v0.10.0 时点；当前测试已扩容并全通过）

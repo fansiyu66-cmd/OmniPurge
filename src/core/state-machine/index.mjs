@@ -26,8 +26,9 @@ export function saveState(state, stateDir) {
 }
 
 function normalizeVerdict(v) {
-  if (typeof v === 'string') return { terminal: v, halfRefusal: null };
-  return { terminal: v?.terminal || 'pass', halfRefusal: v?.halfRefusal || null };
+  if (typeof v === 'string') return { terminal: v || 'empty', halfRefusal: null };
+  // 缺失/空 verdict 不能默认当 pass（否则判读失败会被计成功并重置重试）
+  return { terminal: v?.terminal || 'empty', halfRefusal: v?.halfRefusal || null };
 }
 
 /** 决策：吃一个 verdict，返回动作并推进状态 */
@@ -73,6 +74,7 @@ export function decide(state, verdict, opts = {}) {
   action.tier = state.tier;
   action.tierName = TIERS[state.tier];
   action.sLevel = state.sLevel;
+  action.stopped = state.stopped; // pass 会把 stopped 复位，动作里不能残留上一轮的 true
   action.retry = !state.stopped && !isPass;
   if (opts.stateDir) saveState(state, opts.stateDir);
   return action;

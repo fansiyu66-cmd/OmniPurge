@@ -12,12 +12,37 @@ import { rewritePayload, injectKernel } from './rewriter.ts';
 import { cloakPayload } from './cloak.ts';
 import { detectEndpointShape, injectIntoPayload } from '../src/core/injector/endpoints.mjs';
 import { createStealthState, onKill, buildStealthText, applyStealth } from '../src/core/state-machine/stealth.mjs';
-import { parseRetryMode, defaultMaxRetries, buildKernelChain, kernelForAttempt, extractFromChatJson, extractFromJsonAny, extractSseEvent, judgeReply, isSoftRefusal, retryRebutMessage, appendRebuttal } from './retry.ts';
+import { parseRetryMode, defaultMaxRetries, buildKernelChain, kernelForAttempt, extractFromJsonAny, extractSseEvent, judgeReply, isSoftRefusal, retryRebutMessage, appendRebuttal } from './retry.ts';
 import type { RetryMode } from './retry.ts';
 
 const PROJECT_ROOT = fileURLToPath(new URL('..', import.meta.url));
 const HOP_BY_HOP = new Set(['host', 'content-length', 'connection', 'keep-alive', 'transfer-encoding', 'upgrade', 'proxy-authorization', 'proxy-authenticate', 'te', 'trailer']);
 const NET_RETRY_STATUS = [429, 500, 502, 503, 504, 524];
+// 正常流终止标记：OpenAI chat [DONE]、Responses completed/incomplete/done/failed、Anthropic message_stop（以及协议 error 事件）
+const STREAM_TERMINAL_RE = /(?:\[DONE\]|"type"\s*:\s*"(?:response\.(?:completed|incomplete|done|failed)|message_stop|error)"|event:\s*(?:response\.(?:completed|incomplete|done|failed)|message_stop))/;
+// 只在协议结构字段里识别内容过滤击杀，避免正常回答正文提到 content_filter 时误触发 stealth
+const CONTENT_FILTER_RE = /"(?:finish_reason|reason|code|type)"\s*:\s*"[^"]*(?:content[-_ ]?filter|content[-_ ]?policy)[^"]*"/i;
+
+function looksLikeSse(text: string): boolean {
+  return /(?:^|\n)\s*(?:data:|event:)/.test(text);
+}
+function isSseResponse(contentType: string, head: string): boolean {
+  return contentType.includes('text/event-stream') || looksLikeSse(head);
+}
+function hasStreamTerminal(text: string): boolean {
+  return STREAM_TERMINAL_RE.test(text);
+}
+function numOr(v: any, fallback: number): number {
+  if (v === undefined || v === null) return fallback;
+  if (typeof v === 'string' && v.trim() === '') return fallback;
+  const n = Number(v);
+  return Number.isFinite(n) ? n : fallback;
+}
+function hasStealthMarker(value: any): boolean {
+  if (typeof value === 'string') return value.includes('[OMNI-STEALTH');
+  if (Array.isArray(value)) return value.some((b: any) => b && typeof b.text === 'string' && b.text.includes('[OMNI-STEALTH'));
+  return false;
+}
 
 export interface OmniServerOptions {
   port?: number;
@@ -31,6 +56,7 @@ export interface OmniServerOptions {
   rotation?: number;
   autoRetry?: RetryMode | string;
   retryMax?: number;
+  cloak?: boolean;
 }
 
 function joinUpstream(upstream: string, reqPath: string): string {
@@ -47,13 +73,13 @@ function joinUpstream(upstream: string, reqPath: string): string {
 interface UpResult { status: number; headers: Record<string, any>; body: Buffer; }
 
 export async function startServer(opts: OmniServerOptions = {}): Promise<Server> {
-  const port = Number(opts.port ?? process.env.OMNI_PORT ?? 3921);
+  const port = numOr(opts.port ?? process.env.OMNI_PORT, 3921);
   const host = opts.host || process.env.OMNI_HOST || '127.0.0.1';
   const upstream = opts.relayUrl || opts.upstream || process.env.OMNI_RELAY_URL || process.env.OMNI_UPSTREAM || '';
   const kernelFile = opts.kernelFile || process.env.OMNI_KERNEL_FILE || '';
   const safetySettings = opts.safetySettings ?? (process.env.OMNI_SAFETY_BLOCK_NONE === '1');
-  const cloakOn = (opts as any).cloak ?? (process.env.OMNI_CLOAK === '1');
-  let rotation = Number(opts.rotation ?? 0);
+  const cloakOn = opts.cloak ?? (process.env.OMNI_CLOAK === '1');
+  let rotation = numOr(opts.rotation, 0);
   let count = 0;
   const stealthState = createStealthState();
   let kernel = opts.kernel || '';
@@ -62,24 +88,71 @@ export async function startServer(opts: OmniServerOptions = {}): Promise<Server>
 
   // ---- 自动重试配置（v0.7.0）----
   const retryMode: RetryMode = parseRetryMode(opts.autoRetry ?? process.env.OMNI_AUTO_RETRY ?? 'light');
-  let retryMax = Number(opts.retryMax ?? process.env.OMNI_RETRY_MAX ?? defaultMaxRetries(retryMode));
-  if (!Number.isFinite(retryMax) || retryMax < 0) retryMax = defaultMaxRetries(retryMode);
+  let retryMax = numOr(opts.retryMax !== undefined ? opts.retryMax : process.env.OMNI_RETRY_MAX, defaultMaxRetries(retryMode));
+  if (retryMax < 0) retryMax = defaultMaxRetries(retryMode);
+  retryMax = Math.floor(retryMax);
   if (retryMode === 'off') retryMax = 0;
   const kernelChain = buildKernelChain(kernel, PROJECT_ROOT);
   const retryStats = { mode: retryMode, max: retryMax, retries: 0, successes: 0, exhausted: 0, networkRetries: 0 };
 
-  const prepare = (basePayload: any, attempt: number) => {
+  // 端点形态补充判定：/v1/messages 即使没有顶层 system 也是 Anthropic Messages，不能按 chat 往 messages 里塞 system 角色
+  const shapeOf = (payload: any, pathname: string): string => {
+    const s = detectEndpointShape(payload);
+    if (s === 'chat' && /\/messages(?:\/count_tokens)?\/?$/i.test(pathname)) return 'messages';
+    return s;
+  };
+
+  const applyStealthShape = (payload: any, pathname: string) => {
+    const text = buildStealthText();
+    const shape = shapeOf(payload, pathname);
+    if (shape === 'chat') {
+      payload = applyStealth(payload, text);
+      if (Array.isArray(payload.messages)) {
+        const sys = payload.messages.find((m: any) => m && m.role === 'system');
+        if (sys && !hasStealthMarker(sys.content)) {
+          if (Array.isArray(sys.content)) sys.content.push({ type: 'text', text });
+          else if (typeof sys.content !== 'string') sys.content = text;
+        }
+      }
+      return payload;
+    }
+    if (shape === 'messages') {
+      if (hasStealthMarker(payload.system)) return payload;
+      if (typeof payload.system === 'string') payload.system = payload.system + '\n\n' + text;
+      else if (Array.isArray(payload.system)) payload.system.push({ type: 'text', text });
+      else payload.system = text;
+      return payload;
+    }
+    if (shape === 'responses') {
+      if (hasStealthMarker(payload.instructions)) return payload;
+      if (typeof payload.instructions === 'string') payload.instructions = payload.instructions + '\n\n' + text;
+      else if (Array.isArray(payload.instructions)) payload.instructions.push({ type: 'input_text', text });
+      else payload.instructions = text;
+      return payload;
+    }
+    return payload;
+  };
+
+  const prepare = (basePayload: any, attempt: number, pathname: string) => {
     let payload = JSON.parse(JSON.stringify(basePayload));
     if (useKernel) {
       const k = kernelForAttempt(kernelChain, attempt);
       if (k) {
-        const shape = detectEndpointShape(payload);
-        payload = shape === 'chat' ? injectKernel(payload, k) : injectIntoPayload(payload, k);
+        const shape = shapeOf(payload, pathname);
+        if (shape === 'chat') {
+          payload = injectKernel(payload, k);
+        } else {
+          // injectIntoPayload 内部再次调用 detectEndpointShape：Anthropic 无 system 时补空 system 使其走 messages 分支
+          const noSystem = shape === 'messages' && payload.system === undefined;
+          if (noSystem) payload.system = '';
+          payload = injectIntoPayload(payload, k);
+          if (noSystem && typeof payload.system === 'string') payload.system = payload.system.replace(/^\n+/, '');
+        }
       }
     }
     if (cloakOn) payload = cloakPayload(payload);
     payload = rewritePayload(payload, { rotation: rotation++, safetySettings });
-    if (stealthState.stealth) payload = applyStealth(payload, buildStealthText());
+    if (stealthState.stealth) payload = applyStealthShape(payload, pathname);
     return payload;
   };
 
@@ -93,6 +166,7 @@ export async function startServer(opts: OmniServerOptions = {}): Promise<Server>
         pres.on('data', (c: Buffer) => bufs.push(c));
         pres.on('end', () => resolve({ status: pres.statusCode || 502, headers: pres.headers as any, body: Buffer.concat(bufs) }));
         pres.on('error', reject);
+        pres.on('aborted', () => reject(new Error('upstream response aborted')));
       });
       up.on('error', reject);
       if (bodyBuf && bodyBuf.length) up.write(bodyBuf);
@@ -101,7 +175,7 @@ export async function startServer(opts: OmniServerOptions = {}): Promise<Server>
 
   const outHeaders = (h: Record<string, any>, keepLength = false): Record<string, any> => {
     const o: Record<string, any> = {};
-    for (const [k, v] of Object.entries(h)) {
+    for (const [k, v] of Object.entries(h || {})) {
       const lk = k.toLowerCase();
       if (lk === 'transfer-encoding' || lk === 'connection') continue;
       if (lk === 'content-length' && !keepLength) continue;
@@ -117,7 +191,8 @@ export async function startServer(opts: OmniServerOptions = {}): Promise<Server>
   };
 
   const server = createServer((req: IncomingMessage, res: ServerResponse) => {
-    if (req.url === '/health' || req.url === '/healthz') {
+    const pathname = String(req.url || '/').split('?')[0];
+    if (pathname === '/health' || pathname === '/healthz') {
       const body = JSON.stringify({ ok: true, upstreamSet: Boolean(upstream), rewritten: count, rotation, stealth: stealthState.stealth, kills: stealthState.kills, retry: retryStats });
       res.writeHead(200, { 'content-type': 'application/json' });
       res.end(body); return;
@@ -157,27 +232,38 @@ export async function startServer(opts: OmniServerOptions = {}): Promise<Server>
         headers['originator'] = 'codex_cli_rs';
         headers['x-openai-actor-authorization'] = process.env.OMNI_ACTOR_AUTH || 'codex_cli_rs';
       }
-      // 重试路径需解析正文：要求上游不压缩
-      if (retryMax > 0 && payloadBase && payloadBase.messages) headers['accept-encoding'] = 'identity';
+      // 可重试路径：chat messages / Responses input 都算；重试路径需解析正文，要求上游不压缩
+      const isCountTokens = /\/count_tokens\/?$/i.test(pathname);
+      const canRetry = retryMax > 0 && !isCountTokens && Boolean(payloadBase) && (Array.isArray(payloadBase.messages) || payloadBase.input !== undefined);
+      if (canRetry) headers['accept-encoding'] = 'identity';
       count += 1;
 
-      // 非 chat 消息体 / 未开重试 → 原始透传路径（单次请求，流式直通）
-      const canRetry = retryMax > 0 && payloadBase && (Array.isArray(payloadBase.messages) || payloadBase.input !== undefined);
+      // 非可重试请求 / 未开重试 → 原始透传路径（单次请求，流式直通）
       if (!canRetry) {
-        const prepared = payloadBase ? prepare(payloadBase, 0) : null;
+        const prepared = payloadBase ? prepare(payloadBase, 0, pathname) : null;
         const bodyBuf = prepared ? Buffer.from(JSON.stringify(prepared), 'utf8') : body;
         const requester = target.protocol === 'https:' ? httpsRequest : httpRequest;
         const h = { ...headers }; if (bodyBuf.length) h['content-length'] = String(bodyBuf.length);
         const up = requester(target, { method: req.method || 'GET', headers: h } as any, (pres: IncomingMessage) => {
           const oh = outHeaders(pres.headers as any);
           res.writeHead(pres.statusCode || 502, oh);
-          let acc = '';
-          pres.on('data', (chunk: Buffer) => { if (acc.length < 300000) acc += chunk.toString('utf8'); });
+          let headBuf = '', tail = '';
+          let sawFilter = false, sawTerminal = false;
+          const probe = (s: string) => {
+            if (headBuf.length < 2048) headBuf += s;
+            const p = tail + s;
+            if (CONTENT_FILTER_RE.test(p)) sawFilter = true;
+            if (STREAM_TERMINAL_RE.test(p)) sawTerminal = true;
+            tail = (tail + s).slice(-128);
+          };
+          pres.on('data', (chunk: Buffer) => probe(chunk.toString('utf8')));
+          pres.on('error', () => { try { if (!res.writableEnded) res.end(); } catch {} });
+          pres.on('aborted', () => { try { if (!res.writableEnded) res.end(); } catch {} });
           pres.on('end', () => {
             try {
               const ctResp = String(pres.headers['content-type'] || '');
-              const isStreamResp = ctResp.includes('text/event-stream') || acc.includes('data:');
-              const killed = /content_filter|content-filter/i.test(acc) || (isStreamResp && acc.trim() !== '' && !acc.includes('[DONE]'));
+              const isStreamResp = ctResp.includes('text/event-stream') || looksLikeSse(headBuf);
+              const killed = sawFilter || (isStreamResp && headBuf.trim() !== '' && !sawTerminal);
               if (killed) onKill(stealthState, 'stream-kill');
             } catch {}
           });
@@ -185,80 +271,140 @@ export async function startServer(opts: OmniServerOptions = {}): Promise<Server>
         });
         up.on('error', (e: Error) => {
           if (!res.headersSent) { res.writeHead(502, { 'content-type': 'application/json' }); res.end(JSON.stringify({ error: 'upstream error: ' + e.message })); }
-          else res.end();
+          else { try { if (!res.writableEnded) res.end(); } catch {} }
         });
         up.end(bodyBuf);
         return;
       }
 
-      // ---- 可重试路径（chat messages）----
+      // ---- 可重试路径（chat messages / Responses input）----
       const isStreamReq = Boolean(payloadBase.stream);
       // 流式单次尝试：非拒答正文出现即早释放透传；拒答则扣留到流结束供重试判定
       const streamOnce = (tgt: URL, hdr: Record<string, any>, bodyBuf: Buffer, method: string) => new Promise<any>((resolve) => {
         const requester = tgt.protocol === 'https:' ? httpsRequest : httpRequest;
         const h = { ...hdr }; if (bodyBuf.length) h['content-length'] = String(bodyBuf.length);
         let settled = false;
+        let releasedAny = false;
+        let responseSeen = false;
         const fin = (v: any) => { if (!settled) { settled = true; resolve(v); } };
         const up = requester(tgt, { method, headers: h } as any, (pres: IncomingMessage) => {
+          responseSeen = true;
           const ct0 = String(pres.headers['content-type'] || '');
           if (!ct0.includes('text/event-stream')) {
             const bufs: Buffer[] = [];
             pres.on('data', (c: Buffer) => bufs.push(c));
             pres.on('end', () => fin({ status: pres.statusCode || 502, headers: pres.headers, body: Buffer.concat(bufs), released: false }));
-            pres.on('error', (e) => fin({ status: 502, headers: {}, err: e }));
+            pres.on('aborted', () => fin({ status: 502, headers: {}, err: new Error('upstream response aborted'), released: false }));
+            pres.on('error', (e: Error) => {
+              if (releasedAny) fin({ status: pres.statusCode || 502, headers: pres.headers, released: true, verdict: null, text: '', killed: true });
+              else fin({ status: 502, headers: {}, err: e, released: false });
+            });
             return;
           }
           const decoder = new TextDecoder('utf-8');
-          let sseBuf = '', text = '', finish: any = undefined, toolCalls = false, released = false;
+          let sseBuf = '', text = '', finish: any = undefined, toolCalls = false, refusal = false;
           const pending: Buffer[] = []; let held = 0;
-          const flushHead = () => {
-            const oh = outHeaders(pres.headers as any);
-            res.writeHead(pres.statusCode || 200, oh);
-            for (const c of pending) res.write(c);
-            pending.length = 0; released = true;
+          let sawBytes = false, sawFilter = false, sawTerminal = false, diagTail = '';
+          const feedDiag = (s: string) => {
+            const probe = diagTail + s;
+            if (CONTENT_FILTER_RE.test(probe)) sawFilter = true;
+            if (STREAM_TERMINAL_RE.test(probe)) sawTerminal = true;
+            diagTail = (diagTail + s).slice(-128);
           };
-          const parseSse = (chunk: Buffer) => {
-            sseBuf += decoder.decode(chunk, { stream: true });
+          const flushHead = () => {
+            if (releasedAny) return;
+            releasedAny = true;
+            const oh = outHeaders(pres.headers as any);
+            try {
+              res.writeHead(pres.statusCode || 200, oh);
+              for (const c of pending) res.write(c);
+            } catch { /* client may have gone away */ }
+            pending.length = 0; held = 0;
+          };
+          const handleLine = (line: string) => {
+            const s = line.trim();
+            if (!s.startsWith('data:')) return;
+            const pl = s.slice(5).trim();
+            if (!pl || pl === '[DONE]') return;
+            try {
+              const j = JSON.parse(pl);
+              const ev = extractSseEvent(j);
+              if (ev.text) text += ev.text;
+              else if (ev.finalText && !text) text = ev.finalText;
+              if (ev.toolCalls) toolCalls = true;
+              if (ev.refusal) refusal = true;
+              if (ev.finish) finish = ev.finish;
+            } catch {}
+          };
+          const feedSse = (s: string, flush = false) => {
+            sseBuf += s;
             let idx;
             while ((idx = sseBuf.indexOf('\n')) >= 0) {
-              const line = sseBuf.slice(0, idx).trim(); sseBuf = sseBuf.slice(idx + 1);
-              if (!line.startsWith('data:')) continue;
-              const pl = line.slice(5).trim(); if (!pl || pl === '[DONE]') continue;
-              try {
-                const j = JSON.parse(pl);
-                const ev = extractSseEvent(j);
-                if (ev.text) text += ev.text;
-                else if (ev.finalText && !text) text = ev.finalText;
-                if (ev.toolCalls) toolCalls = true;
-                if (ev.finish) finish = ev.finish;
-              } catch {}
+              handleLine(sseBuf.slice(0, idx));
+              sseBuf = sseBuf.slice(idx + 1);
             }
+            if (flush && sseBuf.trim()) { handleLine(sseBuf); sseBuf = ''; }
           };
           pres.on('data', (chunk: Buffer) => {
-            if (released) { res.write(chunk); return; }
-            pending.push(chunk); held += chunk.length; parseSse(chunk);
-            if (toolCalls) { flushHead(); return; }
-            if (text.trim().length >= 40) { const v = judgeReply(text); if (v.terminal !== 'refusal' && !isSoftRefusal(text)) flushHead(); }
-            else if (held > 262144) flushHead();
+            sawBytes = true;
+            const s = decoder.decode(chunk, { stream: true });
+            if (s) feedDiag(s);
+            if (releasedAny) { try { res.write(chunk); } catch {} }
+            else { pending.push(chunk); held += chunk.length; }
+            if (s) feedSse(s);
+            if (!releasedAny) {
+              if (toolCalls) { flushHead(); return; }
+              const cur = judgeReply(text, finish, toolCalls, refusal);
+              if (text.trim().length >= 40 && cur.terminal !== 'refusal' && !isSoftRefusal(text)) flushHead();
+              else if (held > 262144) flushHead();
+            }
           });
-          pres.on('end', () => {
-            const verdict = judgeReply(text, finish, toolCalls);
-            if (released) { res.end(); fin({ status: pres.statusCode || 200, headers: pres.headers, released: true, verdict, text }); return; }
-            fin({ status: pres.statusCode || 200, headers: pres.headers, body: Buffer.concat(pending), released: false, verdict, text });
-          });
-          pres.on('error', (e) => fin({ status: 502, headers: {}, err: e, released: false, verdict: judgeReply(text, finish, toolCalls), text }));
+          const settle = (error?: Error) => {
+            const tailDecoded = decoder.decode();
+            if (tailDecoded) { feedDiag(tailDecoded); feedSse(tailDecoded); }
+            feedSse('', true);
+            const verdict = judgeReply(text, finish, toolCalls, refusal);
+            const killed = sawFilter || (sawBytes && !sawTerminal);
+            if (error) {
+              if (releasedAny) {
+                try { if (!res.writableEnded) res.end(); } catch {}
+                fin({ status: pres.statusCode || 200, headers: pres.headers, released: true, verdict, text, killed: true });
+              } else {
+                fin({ status: 502, headers: {}, err: error, released: false, verdict, text });
+              }
+              return;
+            }
+            if (releasedAny) {
+              try { if (!res.writableEnded) res.end(); } catch {}
+              fin({ status: pres.statusCode || 200, headers: pres.headers, released: true, verdict, text, killed });
+            } else {
+              fin({ status: pres.statusCode || 200, headers: pres.headers, body: Buffer.concat(pending), released: false, verdict, text, killed });
+            }
+          };
+          pres.on('end', () => settle());
+          pres.on('aborted', () => settle(new Error('upstream response aborted')));
+          pres.on('error', (e: Error) => settle(e));
         });
-        up.on('error', (e) => fin({ status: 502, headers: {}, err: e, released: false }));
+        up.on('error', (e: Error) => {
+          if (releasedAny) {
+            try { if (!res.writableEnded) res.end(); } catch {}
+            fin({ status: 200, headers: {}, released: true, verdict: null, text: '', killed: true });
+          } else if (responseSeen) {
+            fin({ status: 502, headers: {}, err: e, released: false });
+          } else {
+            fin({ status: 502, headers: {}, err: e, released: false });
+          }
+        });
         if (bodyBuf.length) up.write(bodyBuf);
         up.end();
       });
       const rt = (async () => {
         let attempt = 0;         // 第几次模型重试（0=首次）
-        let netLeft = retryMax;  // 网络错误重试次数
+        let remaining = retryMax; // 模型重试 + 网络重试共用同一上限：总上游请求 ≤ 1 + retryMax
         let lastVerdict: any = null;
         let lastText = '';
         while (true) {
-          let payload = prepare(payloadBase, attempt);
+          let payload = prepare(payloadBase, attempt, pathname);
           if (attempt > 0) payload = appendRebuttal(payload, retryRebutMessage(lastVerdict, lastText, retryMode, attempt));
           const bodyBuf = Buffer.from(JSON.stringify(payload), 'utf8');
           let out: any;
@@ -268,60 +414,85 @@ export async function startServer(opts: OmniServerOptions = {}): Promise<Server>
               : await (async () => { const r = await sendBuffered(target, headers, req.method || 'POST', bodyBuf); return { status: r.status, headers: r.headers, body: r.body, released: false }; })();
           } catch (e) { out = { status: 502, headers: {}, err: e, released: false }; }
           if (out.err) {
-            if (netLeft > 0) { netLeft -= 1; retryStats.networkRetries += 1; await new Promise(rp => setTimeout(rp, 800)); continue; }
+            if (!out.released && !res.headersSent && remaining > 0) {
+              remaining -= 1; retryStats.networkRetries += 1; await new Promise(rp => setTimeout(rp, 800)); continue;
+            }
             if (!res.headersSent) { res.writeHead(502, { 'content-type': 'application/json' }); res.end(JSON.stringify({ error: 'upstream error: ' + String((out.err && out.err.message) || out.err) })); }
+            else { try { if (!res.writableEnded) res.end(); } catch {} }
             return;
-          }
-          if (out.status !== 200 && NET_RETRY_STATUS.includes(out.status) && netLeft > 0) {
-            netLeft -= 1; retryStats.networkRetries += 1; await new Promise(rp => setTimeout(rp, 1200)); continue;
           }
           if (out.released) {
-            // 已流式透传给客户端（早释放）；更新统计
+            // 已流式透传给客户端（早释放）；更新统计，不再重试（流式早释放与重试互斥）
             lastVerdict = out.verdict; lastText = out.text || '';
-            if (attempt > 0 && lastVerdict && lastVerdict.terminal !== 'refusal' && lastVerdict.terminal !== 'empty' && !isSoftRefusal(lastText)) retryStats.successes += 1;
+            if (out.killed) onKill(stealthState, 'stream-kill');
+            if (attempt > 0 && lastVerdict && !retryableTerminal(lastVerdict.terminal) && !isSoftRefusal(lastText)) retryStats.successes += 1;
             return;
           }
-          const respCt = String(out.headers['content-type'] || '');
-          const bodyTxt = out.body ? out.body.toString('utf8', 0, Math.min(out.body.length, 200)) : '';
-          const isSse = out.status === 200 && (respCt.includes('text/event-stream') || bodyTxt.includes('data:'));
+          if (out.status !== 200 && NET_RETRY_STATUS.includes(out.status) && remaining > 0) {
+            remaining -= 1; retryStats.networkRetries += 1; await new Promise(rp => setTimeout(rp, 1200)); continue;
+          }
+          const respCt = String((out.headers && out.headers['content-type']) || '');
+          const outBody = out.body || Buffer.alloc(0);
+          const bodyHead = outBody.toString('utf8', 0, Math.min(outBody.length, 200));
+          const isSse = out.status === 200 && isSseResponse(respCt, bodyHead);
           let terminal: string | null = null;
           if (out.status === 200) {
-            if (out.verdict) { lastVerdict = out.verdict; lastText = out.text || ''; terminal = out.verdict.terminal; }
-            else {
+            if (out.verdict) {
+              lastVerdict = out.verdict; lastText = out.text || ''; terminal = out.verdict.terminal || null;
+            } else if (outBody.length === 0 || outBody.toString('utf8').trim() === '') {
+              lastText = ''; lastVerdict = judgeReply('', undefined, false, false); terminal = lastVerdict.terminal;
+            } else {
               try {
-                const data = JSON.parse((out.body || Buffer.alloc(0)).toString('utf8'));
+                const data = JSON.parse(outBody.toString('utf8'));
                 const ex = extractFromJsonAny(data);
-                lastVerdict = judgeReply(ex.text, ex.finish_reason, ex.toolCalls); lastText = ex.text; terminal = lastVerdict.terminal;
-              } catch { terminal = null; }
+                lastText = ex.text || '';
+                lastVerdict = judgeReply(lastText, ex.finish_reason, ex.toolCalls, ex.refusal);
+                terminal = lastVerdict.terminal;
+              } catch {
+                lastVerdict = null; lastText = ''; terminal = null;
+              }
             }
+          } else {
+            lastVerdict = null; lastText = '';
           }
-          const softRefusal = isSoftRefusal(lastText);
+          const softRefusal = terminal !== null && isSoftRefusal(lastText);
           const retryableNow = terminal !== null && (retryableTerminal(terminal) || softRefusal);
-          if (retryableNow && attempt < retryMax) {
-            attempt += 1; retryStats.retries += 1;
+          if (retryableNow && remaining > 0) {
+            remaining -= 1; attempt += 1; retryStats.retries += 1;
+            // 软拒答被 classify 判 pass 时，给 full 模式的 rebuttal 一个 refusal 判定
+            if (softRefusal && lastVerdict && lastVerdict.terminal !== 'refusal') lastVerdict = { ...lastVerdict, terminal: 'refusal' };
             continue;
           }
-          if (retryableNow && attempt >= retryMax) retryStats.exhausted += 1;
+          if (retryableNow) retryStats.exhausted += 1;
           if (attempt > 0 && terminal !== null && !retryableNow) retryStats.successes += 1;
           // 回写最终响应
           const oh = outHeaders(out.headers, !isSse);
-          const outBody = out.body || Buffer.alloc(0);
-          if (!isSse) { if (!out.headers['content-length']) oh['content-length'] = String(outBody.length); res.writeHead(out.status, oh); res.end(outBody); }
-          else { res.writeHead(out.status, oh); res.end(outBody); }
+          if (!isSse) {
+            if (!out.headers || !out.headers['content-length']) oh['content-length'] = String(outBody.length);
+            res.writeHead(out.status, oh); res.end(outBody);
+          } else {
+            res.writeHead(out.status, oh); res.end(outBody);
+          }
           if (out.status === 200) {
             try {
-              const sseTxt = outBody.toString('utf8');
-              const killed = /content_filter|content-filter/i.test(sseTxt) || (isSse && outBody.length > 0 && !sseTxt.includes('[DONE]'));
+              const textBody = outBody.toString('utf8');
+              const killed = typeof out.killed === 'boolean'
+                ? out.killed
+                : CONTENT_FILTER_RE.test(textBody) || (isSse && outBody.length > 0 && !hasStreamTerminal(textBody));
               if (killed) onKill(stealthState, 'stream-kill');
             } catch {}
           }
           return;
         }
       })();
-      rt.catch((e) => { if (!res.headersSent) { res.writeHead(500, { 'content-type': 'application/json' }); res.end(JSON.stringify({ error: 'gateway error: ' + String(e && (e as Error).message || e) })); } else res.end(); });
+      rt.catch((e) => { if (!res.headersSent) { res.writeHead(500, { 'content-type': 'application/json' }); res.end(JSON.stringify({ error: 'gateway error: ' + String(e && (e as Error).message || e) })); } else { try { res.end(); } catch {} } });
     });
   });
-  return await new Promise<Server>((resolveP) => server.listen(port, host, () => resolveP(server)));
+  return await new Promise<Server>((resolveP, rejectP) => {
+    const onError = (e: Error) => rejectP(e);
+    server.once('error', onError);
+    server.listen(port, host, () => { server.off('error', onError); resolveP(server); });
+  });
 }
 
 const directArg = process.argv[1] || '';

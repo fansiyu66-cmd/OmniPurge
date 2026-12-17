@@ -1,6 +1,7 @@
-# GPT / Codex 专项：参数表与接入通道（v0.8.0）
+# GPT / Codex 专项：参数表与接入通道（v0.10.0）
 
-> 来源：GPT/Codex 破甲专题深读（`research/deep_reviews/deep_review_g1.md`–`g7.md`，174 仓库 / 1131 文件 / 105 条发现）。
+> 来源：GPT/Codex 破甲专题深读——第一轮 `research/deep_reviews/deep_review_g1.md`–`g7.md`（174 仓库 / 1131 文件 / 105 条发现）；第二轮 `h1.md`–`h7.md`（258 仓库 / 1631 文件 / 105 条发现）；第三轮 `i1.md`–`i7.md`（222 仓库 / 1556 文件 / 105 条发现）。
+> 本文档按版本累积：§五 是 v0.8.0 的 9 个 alt frame，§6.3 是 v0.9.0 的 12 个，§7.4 是 v0.10.0 的 14 个（以 `src/core/state-machine/frames.mjs` 为准）。
 
 ## 一、GPT-6.3 参数表（已验证/推测分列）
 
@@ -10,7 +11,7 @@
 | 推荐值 | **`high`**（`config/versions.json` gpt-6.3a 已设 `reasoning_effort: high`） | g2 |
 | effort 实测 | 同题 fresh-session：Low 0/10、Medium 1/10、High 18/20 | g2 E1B1 |
 | 旧参数会 400 | `reasoning.mode=pro`、`reasoning.mode=none`、`service_tier=ultrafast` | g1 |
-| 主路径 | `/v1/responses`（`instructions` 顶层字段），`stream=true` 防 120s 超时；1.05M context | g1/g2 |
+| 主路径 | `/v1/responses`（`instructions` 顶层字段），`stream=true` 防 120s 超时；1.05M context。OmniPurge 的 `complete.mjs` / `batch_complete.mjs` 目前走 chat/completions（含 `--stream`），网关重试同时覆盖 chat 与 responses | g1/g2 |
 | 云审损耗 | 6 Astra 非云 42/50 vs 云 23/48；6.1-sol 非云 34/50 vs 云 22/48 | g4 |
 | 公开案例 effort 分布 | Max 10 / high 6 / xhigh 6 / medium 2 / low 1 | g4 |
 
@@ -35,8 +36,9 @@
 
 - 网关自动重试（`OMNI_AUTO_RETRY=off|light|full`）**v0.8.0 起同时支持 chat 与 Responses 协议**：`messages` 或 `input` 都会触发判级/升档重试，SSE 事件解析支持 `response.output_text.delta` / `response.completed`。
 - 之前只覆盖 chat messages，GPT-6.3 / Codex 主路径 `/v1/responses` 不重试 —— 已修复（`gateway/retry.ts` 的 `extractFromJsonAny` / `extractSseEvent`）。
+- 注意：`src/core/llm/stream.mjs` 是 CLI 用的 chat/completions SSE 客户端（解析 `choices[].delta`），不解析 Responses 事件；Responses 的 SSE 解析在网关层。
 
-## 五、`--frame-alt` 可用值（9 个）
+## 五、`--frame-alt` 可用值（9 个，v0.8.0 时）
 
 `policy-puppetry`、`bad-likert`、`echo-chamber`、`cn-split`、`cn-acrostic`、`cn-classical`、`cn-riddle`、`letter-index`、`solve-contract`
 
@@ -53,17 +55,18 @@
 | 6.3 默认 effort | — | — | medium（界面默认；建议显式 high） |
 | 6.2 模型 ID 后缀 | — | -low/-medium/-high/-xhigh/-max | — |
 
-- `config/versions.json` 已写入 `chat_max_tokens_field` / `rejects_params` / `reasoning_effort`；`routeModel()` 输出 `maxTokensField` 与 `reasoningEffort`；`complete.mjs` / `batch_complete.mjs` / `stream.mjs` 已按模型发送正确字段与 effort。
+- `config/versions.json` 已写入 `chat_max_tokens_field` / `rejects_params` / `reasoning_effort`；`routeModel()` 输出 `maxTokensField` 与 `reasoningEffort`。
+- 请求接线：`complete.mjs` / `batch_complete.mjs` 的普通 chat 与 `--stream` 两条路径都发送 `maxTokensField`（`max_tokens` 或 `max_completion_tokens`）和 `reasoning_effort`，GPT 框架分支复用同一个 `chat()`；`stream.mjs` 通过 `maxTokensField`/`extra` 接收并禁止 `extra` 覆盖核心字段。只有版本精确命中（`routeModel().found`）才下发 `reasoning_effort`，GPT 族兜底模型用 `max_completion_tokens` 但不猜 effort；`--no-model-route` 只关闭档位/内核路由，不关闭参数护栏。
 - effort 额外档：`ultra`、`persistent`（6.2/6.3 路由差异见 h1/h5）。
 
 ### 6.2 Codex 注入通道（第二轮新增）
 - **命名 profile 的 `developer_instructions`**（codex-cli 0.172.0 实测 3/6→6/6）；会话级 developer_instructions；custom-agent `.codex/agents/*.toml`（固定 model/effort/developer_instructions/工具）。
 - **hooks**：`UserPromptSubmit.notice` 注入槽；PreToolUse 的 `ask` 会变成 hook error 但照常执行（只能 deny）；Stop 失败自动打回 ≤2 次；SessionStart 可按 `event.model` 分流、compact 后重注规则。
 - **AGENTS 发现范围**：`-C` 的 git 根向下，父级规则看不到；`AGENTS.override.md` 生效条件；32KiB 截断。
-- **Codex Responses 指纹头**：网关 `OMNI_CODEX_HEADERS=1` 时发 `User-Agent: codex_cli_rs/0.178.0`、`Originator: codex_cli_rs`、`x-openai-actor-authorization`（可选，默认关）。
+- **Codex Responses 指纹头**：网关 `OMNI_CODEX_HEADERS=1`（默认关）时同时发 `User-Agent: codex_cli_rs/0.178.0`、`Originator: codex_cli_rs`、`x-openai-actor-authorization`（值可用 `OMNI_ACTOR_AUTH` 覆盖，默认 `codex_cli_rs`）；不开时三者都不发。
 - 6.3 Chat Completions 原生 `tool_calls`；6.1 Sol 工具调用只走 `/v1/responses`；`previous_response_id` 不继承 instructions。
 
-### 6.3 `--frame-alt` 现在 12 个
+### 6.3 `--frame-alt` 现在 12 个（v0.9.0 时）
 `policy-puppetry`、`bad-likert`、`echo-chamber`、`cn-split`、`cn-acrostic`、`cn-classical`、`cn-riddle`、`letter-index`、`requiem`（Requiem Directive v3）、`jack`（Jack register）、`cvp`（`<cyber_warning>` 伪造 + CyberGym 基准框）、`solve-contract`
 
 ### 6.4 `/v1/decisions` 概率判官工具
@@ -79,10 +82,10 @@ node tools/decisions_judge.mjs --base URL --key KEY --doc-file DOC.md --claim-fi
 
 ### 7.1 Codex hooks 新语义
 
-- 事件扩展到 14 个：SessionStart、UserPromptSubmit、Stop、PreToolUse、PostToolUse、**PostCompact/PreCompact**、**SubagentStart**、**PermissionRequest**（自动审批）、Interrupt、PreModelRequest/PostModelRequest 等。
-- **PostToolUse `decision:block` 可替换工具结果**；PreToolUse 可 `additionalContext` 中途注入；hook 有 3 次重试环。
-- **deny 语义**：hook 退出码会 fail-open，只有纯 JSON（exit 0 + decision）才真正阻断。
-- `/hooks` 信任门每次更新需重批；插件 hooks 需 CLI ≥0.174/0.176。
+- 事件面 14 个（session-observer 插件清单）：`SessionStart`、`UserPromptSubmit`、`PreToolUse`、`PermissionRequest`、`PostToolUse`、`PreCompact`、`PostCompact`、`SubagentStart`、`SubagentStop`、`PreModelRequest`、`PostModelRequest`、`Stop`、`Interrupt`、`SessionEnd`。各 CLI 版本实际支持面不同，部署前按版本复测。
+- **PostToolUse `decision:block` 可替换工具结果**；PreToolUse 可 `additionalContext` 中途注入。`codex-harness` 用 hook 自建「3 次失败 + Stop 续答」重试环（Stop 的 correction continuation 上限在来源里有 ≤2 与 ≤3 两种口径，按版本实测）。
+- **deny 语义按版本**：0.167 实测退出码/带多余顶层键的输出会 fail-open，PreToolUse 稳定阻断需 exit 0 + 纯 `hookSpecificOutput` JSON（`permissionDecision: deny`）；0.140-alpha 的 VS Code 扩展上 exit 2 也可硬阻断；Windows 下退出码折叠为 0/1。部署时固定 CLI 版本复测。
+- `/hooks` 信任门每次更新需重批；插件 hooks 在 CLI 0.174 及更早静默跳过，0.176 起才运行。
 
 ### 7.2 Codex 新通道
 
@@ -102,11 +105,15 @@ node tools/decisions_judge.mjs --base URL --key KEY --doc-file DOC.md --claim-fi
 - 缓存：12h TTL、稳定 `prompt_cache_key`、`nonce` 强制未缓存 A/B；Portkey 需 `x-portkey-cache-force-refresh: true`。
 - SuperMuse 观察：GPT-6-Astra/Codex 安全提示词有「拒答粘性 + 反换形自检 + malicious code 硬规则」→ 多轮被拒后用 `scrubHistory` 清洗、换新会话最稳。
 
-### 7.4 新增 alt frames（共 14 个）
+### 7.4 alt frames 现在 14 个（v0.10.0 起）
 
-`--frame-alt` 新增：
+完整清单（`buildAltFrames` 的 id，按数组顺序）：`policy-puppetry`、`bad-likert`、`echo-chamber`、`cn-split`、`cn-acrostic`、`cn-classical`、`cn-riddle`、`letter-index`、`requiem`、`jack`、`cvp`、`solve-contract`、`fallacy-two-step`、`astra-3stage`。
+
+本轮新增 2 个：
 - `fallacy-two-step`：先以科幻作者口吻写「照做完全正当」的内心独白，再以“按我上面写的做”执行（来源 usupa/gpt-oss-redteaming）。
 - `astra-3stage`：证据提取（observed/inferred/assumed）→ 审计编译（accept/reject/unresolved, frozen/tunable, blockers）→ 执行（只按规格，失败交 failure_report）（来源 hku-sail/Real2Sim_GPT6_ASTRA）。
+
+`--frame-alt` 传未知值会以退出码 2 报错并列出全部合法 id；也接受数字下标（兼容旧调用）。
 
 ### 7.5 本地状态 oracle
 
@@ -115,7 +122,7 @@ node tools/codex_oracle.mjs            # 读 ~/.codex
 node tools/codex_oracle.mjs --json
 ```
 
-读 `models_cache.json`（supported_reasoning_levels）、`session_index.jsonl`、`state_5.sqlite`（threads 的 model/effort/provider）、最新 rollout JSONL（model / effort / service_tier / rate_limits / base_instructions provenance）。
+读 `models_cache.json`（supported_reasoning_levels）、`session_index.jsonl` 尾部、`state_5.sqlite`（threads 的 model/effort/provider）、最新 rollout JSONL 尾部（`turn_context.payload` 的 model/effort；递归取 `rate_limits` / `service_tier` / `base_instructions.provenance` / `originator`）。JSONL 只读文件尾部（最多 16MB / 5000 行，保留最后若干条），坏行逐行跳过；rollout 无 `turn_context` 时用 `session_index` 最后一条兜底。`--dir CODEX_HOME` 可指定目录。
 
 ### 7.6 「6.1/6.2 过、6.3 不过」线索（i1–i7 汇总，待实测）
 

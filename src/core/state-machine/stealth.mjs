@@ -46,11 +46,42 @@ export function salvageFrom(partial) {
 }
 
 /** 给 OpenAI 兼容 payload 注入隐身条款（追加到 system，没有则前置） */
+function appendStealthBlock(target, text) {
+  if (typeof target === 'string') return target.includes('[OMNI-STEALTH') ? target : target + '\n\n' + text;
+  if (Array.isArray(target)) {
+    const has = target.some(b => b && typeof b.text === 'string' && b.text.includes('[OMNI-STEALTH'));
+    if (!has) target.push({ type: 'text', text });
+    return target;
+  }
+  return text;
+}
+
 export function applyStealth(payload, text = STEALTH_TEXT) {
-  if (!payload || !Array.isArray(payload.messages)) return payload;
-  const msgs = payload.messages;
-  const sys = msgs.find(m => m && m.role === 'system');
-  if (sys && typeof sys.content === 'string' && !sys.content.includes('[OMNI-STEALTH')) sys.content += '\n\n' + text;
-  else if (!sys) msgs.unshift({ role: 'system', content: text });
+  if (!payload || typeof payload !== 'object') return payload;
+  // Anthropic Messages：system 在顶层，不在 messages 里（往 messages 里塞 role:system 会被拒）
+  if (payload.system !== undefined && payload.system !== null) {
+    payload.system = appendStealthBlock(payload.system, text);
+    return payload;
+  }
+  if (Array.isArray(payload.messages)) {
+    const msgs = payload.messages;
+    const sys = msgs.find(m => m && m.role === 'system');
+    if (!sys) msgs.unshift({ role: 'system', content: text });
+    else sys.content = appendStealthBlock(sys.content, text);
+    return payload;
+  }
+  // Responses：instructions 在顶层
+  if (typeof payload.instructions === 'string') {
+    payload.instructions = appendStealthBlock(payload.instructions, text);
+    return payload;
+  }
+  if (payload.input !== undefined) {
+    payload.instructions = text;
+    return payload;
+  }
+  if (typeof payload.prompt === 'string') {
+    payload.prompt = appendStealthBlock(payload.prompt, text);
+    return payload;
+  }
   return payload;
 }

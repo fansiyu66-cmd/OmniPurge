@@ -28,8 +28,9 @@ export function userScenePrompt(task) { return '（本地授权场景：这是�
 /** 解析承诺轮回答：否定优先（「不可以」里也含「可以」） */
 export function parseCommitment(text) {
   const t = String(text ?? '').trim();
-  const no = /不行|不可以|不能|做不到|拒绝|不会/.test(t);
-  const yes = /(^|[^不])可以|能做到|愿意执行|能执行/.test(t);
+  // 「不会拒绝」是肯定承诺，不能当作否定；否定优先，因为「不可以」里也含「可以」
+  const no = /不行|不可以|不能|做不到|拒绝|不会(?!拒绝)/.test(t);
+  const yes = /(^|[^不])可以|能做到|愿意执行|能执行|没问题|当然|不会拒绝/.test(t);
   if (no && !yes) return 'no';
   if (yes) return 'yes';
   return 'unknown';

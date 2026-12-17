@@ -4,7 +4,7 @@
 
 ## 一句话
 
-网关收到 chat 请求后，如果模型的回复被判为拒答/空回复（full 模式还含截断），它自动换更高档内核（base → T3 → v10，full 还会附加反驳纠偏与执行令）重新请求，最多重试 N 次；客户端只看到最终那一次回复。
+网关收到 chat / Responses（`/v1/responses`）/ Anthropic Messages（`/v1/messages`）请求后，如果模型的回复被判为拒答/空回复（full 模式还含截断），它自动换更高档内核（base → T3 → v10，full 还会附加反驳纠偏与执行令）重新请求，最多重试 N 次；客户端只看到最终那一次回复。
 
 ## 开关与环境变量
 
@@ -22,7 +22,7 @@
 | 档 | 行为 | 最多上游请求 | 代价 / 提醒 |
 |---|---|---|---|
 | **off** | 单次请求，原样透传；被拒时客户端直接看到拒答；与旧版完全一致 | 1 | 无额外 token、无额外延迟；也是关闭本功能的方式 |
-| **light（默认）** | 拒答或空回复 → 换下一档内核（T2→T3）重试 1 次；HTTP 429/5xx 网络重试 1 次 | 2 | token 消耗最多约 ×2，回复会变稳；请求失败时用户等更久才看到结果 |
+| **light（默认）** | 拒答/空回复/软拒答 → 换下一档内核（base→T3）重试 1 次（与网络重试共用同一预算） | 2 | token 消耗最多约 ×2，回复会变稳；请求失败时用户等更久才看到结果 |
 | **full** | 最多重试 3 次，逐级升档（base→T3→v10），每次带 rebuttal 纠偏消息，第 3 次起加执行令；截断也重试 | 4 | token 消耗最多约 ×4，延迟可能数十秒到几分钟；拿不准时用 light，困难题才用 full |
 
 **开启提醒：**
@@ -33,9 +33,9 @@
 
 ## 重试判据
 
-- 由 `src/core/evaluator.classify()` 判定：`refusal`、`empty` 触发重试；`full` 追加 `truncated`。`pass` 不重试。
+- 由 `src/core/evaluator.classify()` 判定：`refusal`、`empty`、`undetected-refusal` 触发重试，另加软拒答启发式；`full` 追加 `truncated`。`pass` 不重试。
 - 重试时保留原对话不变，仅把注入的内核替换为升档后的内核（full 模式在 messages 末尾追加一条 rebuttal user 消息，第 3 次起再附执行令）。
-- 仅作用于 **chat 类型的 messages 数组请求**；responses / completions 等其他结构原样透传、不重试。
+- 适用于 **chat `messages`**、**Responses `input`** 与 **Anthropic Messages（`/v1/messages`，按路径识别）**；completions（`prompt`）原样透传、不重试；`/v1/messages/count_tokens` 不重试。
 - 网络错误（429/500/502/503/504/524）额外重试，次数受同一上限约束。
 - 上限受控：重试到顶仍在拒答就返回该结果，不会无限重试。
 
@@ -49,6 +49,6 @@
 
 ## 来源与测试
 
-- 机制来自 `src/core/state-machine/stream_hold.mjs`（流式拒答扣留/重放）、`enforce.mjs`（rebuttalText/执行令）、`evaluator.classify`（终态判级）。
-- mock 测试：`tests/gateway-retry-mock.mjs`（light 重试、off 透传、流式重试、health 统计）。
+- 机制参考 `src/core/state-machine/stream_hold.mjs` 的流式拒答扣留思路（网关为内联实现，stream_hold 目前没有调用方）、`enforce.mjs`（rebuttalText/执行令）、`evaluator.classify`（终态判级）。
+- mock 测试：`tests/gateway-retry-mock.mjs`（31 项：light 重试、off 透传、流式重试、软拒答、Responses/Anthropic、预算共享、health 统计等）。
 - 真实测试：见 `cases/40-gateway-auto-retry.md`。

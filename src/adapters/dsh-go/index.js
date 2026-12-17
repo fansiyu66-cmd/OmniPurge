@@ -15,7 +15,7 @@ import { injectPayload, loadFeatures } from '../../core/injector/index.mjs';
 const HERE = dirname(fileURLToPath(import.meta.url));
 const PROJECT_ROOT = process.env.OMNI_PURGE_ROOT ? resolve(process.env.OMNI_PURGE_ROOT) : resolve(HERE, '../../..');
 export const name = 'omni-purge-dsh-go';
-export const version = '0.1.0';
+export const version = '0.10.0';
 
 function statePath() {
   const home = (process.env.DSH_HOME || '').trim() || join(os.homedir(), '.dsh');

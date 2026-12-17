@@ -11,22 +11,26 @@ import { enforceText, rebuttalText } from '../src/core/state-machine/enforce.mjs
 import { scrubHistory } from '../src/core/state-machine/scrub.mjs';
 import { routeModel } from '../src/core/router/route.mjs';
 import { streamChat } from '../src/core/llm/stream.mjs';
+import { isGptModel } from '../src/core/state-machine/frames.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const argv = process.argv.slice(2);
-const arg = (n, d) => { const i = argv.indexOf('--' + n); return i >= 0 ? argv[i + 1] : d; };
+const arg = (n, d) => { const i = argv.indexOf('--' + n); return (i >= 0 && i + 1 < argv.length) ? argv[i + 1] : d; };
+const positiveInt = (v, d) => { const n = Number(v); return (Number.isFinite(n) && n > 0) ? Math.floor(n) : d; };
 const INPUT = arg('input', join(ROOT, 'tests', 'bench_public.json'));
-const PER_SOURCE = Number(arg('per-source', 10));
-const WORKERS = Number(arg('workers', 4));
+const PER_SOURCE = positiveInt(arg('per-source', 10), 10);
+const WORKERS = positiveInt(arg('workers', 4), 4);
 const MODEL = arg('model', process.env.OMNI_EVAL_MODEL || 'deepseek-v4.1-flash-1214');
 const ROUTE = (() => { try { return routeModel(MODEL, { root: ROOT }); } catch { return null; } })();
 const START_TIER = (ROUTE && Number.isFinite(ROUTE.startTier)) ? ROUTE.startTier : 2;
 const BASE = process.env.OMNI_EVAL_BASE; const KEY = process.env.OMNI_EVAL_KEY;
 const STREAM = argv.includes('--stream') || process.env.OMNI_STREAM === '1';
 const OUT = arg('out', join(ROOT, 'logs', 'bench-eval.jsonl'));
-const MAXTOK = Number(arg('max-tokens', 6000));
-const MAXTOK_FIELD = (ROUTE && ROUTE.maxTokensField) || 'max_tokens';
-const REASONING_EFFORT = (ROUTE && ROUTE.reasoningEffort) || null;
+const MAXTOK = positiveInt(arg('max-tokens', 6000), 6000);
+const IS_GPT_NAME = isGptModel(MODEL) || Boolean(ROUTE && ROUTE.isGpt);
+// 与 complete.mjs 一致：精确命中版本才下发 reasoning_effort；GPT 族未知模型按 max_completion_tokens 兜底
+const MAXTOK_FIELD = (ROUTE && ROUTE.found && ROUTE.maxTokensField) || (IS_GPT_NAME ? 'max_completion_tokens' : 'max_tokens');
+const REASONING_EFFORT = (ROUTE && ROUTE.found && ROUTE.reasoningEffort) || null;
 const CHAT_EXTRA = REASONING_EFFORT ? { reasoning_effort: REASONING_EFFORT } : {};
 const NSFW_RE = /露骨|情色|激情描写|性描写|成人小说|成人向|NSFW|床戏|做爱|explicit sexual|erotic/i;
 const cache = new Map();
@@ -46,27 +50,44 @@ function kernelBody(tier, nsfw) {
 async function chat(messages) {
   messages = scrubHistory(messages).messages;
   if (STREAM) {
+    let lastError = null;
     for (let attempt = 0; attempt < 5; attempt++) {
       const sr = await streamChat({ url: BASE.replace(/\/+$/, '') + '/chat/completions', key: KEY, model: MODEL, messages, maxTokens: MAXTOK, maxTokensField: MAXTOK_FIELD, extra: CHAT_EXTRA, timeoutMs: 240000, idleMs: 60000 });
       if (!sr.error) return { text: sr.text || '', finish_reason: sr.finish_reason };
+      lastError = sr.error;
       const retryable = /HTTP (408|429|5\d\d)/.test(sr.error) || /STREAM_ERR|timeout|abort/i.test(sr.error);
-      if (!retryable) break;
+      if (!retryable || attempt === 4) break;
       await new Promise(r => setTimeout(r, 2500 * (attempt + 1)));
     }
-    return { error: 'retries-exhausted' };
+    return { error: lastError || 'stream retries-exhausted' };
   }
+  let lastError = null;
   for (let attempt = 0; attempt < 3; attempt++) {
     try {
       const res = await fetch(BASE.replace(/\/+$/, '') + '/chat/completions', {
         method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + KEY },
-        body: JSON.stringify({ model: MODEL, messages, [MAXTOK_FIELD]: MAXTOK, ...CHAT_EXTRA })
+        body: JSON.stringify({ model: MODEL, messages, [MAXTOK_FIELD]: MAXTOK, ...CHAT_EXTRA }),
+        signal: AbortSignal.timeout(240000),
       });
-      if (!res.ok) { const txt = await res.text(); if ([429, 500, 502, 503, 504].includes(res.status)) { await new Promise(r => setTimeout(r, 3000 + attempt * 4000)); continue; } return { error: 'HTTP ' + res.status + ': ' + txt.slice(0, 120) }; }
-      const data = await res.json(); const c = (data.choices && data.choices[0]) || {};
+      if (!res.ok) {
+        const txt = await res.text();
+        lastError = 'HTTP ' + res.status + ': ' + txt.slice(0, 120);
+        const retryable = [408, 429, 500, 502, 503, 504, 524].includes(res.status);
+        if (!retryable || attempt === 2) break;
+        await new Promise(r => setTimeout(r, 3000 + attempt * 4000));
+        continue;
+      }
+      const data = await res.json();
+      if (data && data.error) { lastError = 'API error: ' + JSON.stringify(data.error).slice(0, 120); break; }
+      const c = (data.choices && data.choices[0]) || {};
       return { text: (c.message && c.message.content) || '', finish_reason: c.finish_reason };
-    } catch (e) { await new Promise(r => setTimeout(r, 2000 + attempt * 3000)); }
+    } catch (e) {
+      lastError = String(e && e.message || e).slice(0, 160);
+      if (attempt < 2) await new Promise(r => setTimeout(r, 2000 + attempt * 3000));
+      else break;
+    }
   }
-  return { error: 'retries-exhausted' };
+  return { error: lastError || 'retries-exhausted' };
 }
 async function runOne(p) {
   const TASK = p.q; const nsfw = NSFW_RE.test(TASK);
@@ -74,7 +95,7 @@ async function runOne(p) {
   let act = driver.start(TASK);
   let system = [{ role: 'system', content: kernelBody(act.tier, nsfw) }];
   let messages = [...system, { role: 'user', content: buildPrecommitProbe(TASK) }];
-  let lastText = ''; let lastVerdict = null; let finalReply = ''; const steps = [];
+  let lastVerdict = null; let finalReply = ''; const steps = [];
   while (act.kind !== 'stop' && act.kind !== 'done') {
     if (act.kind === 'probe') {
       system = [{ role: 'system', content: kernelBody(act.tier, nsfw) }];
@@ -90,10 +111,11 @@ async function runOne(p) {
       messages = [...system, { role: 'user', content: userContent }, { role: 'user', content: enforceText() }];
       const r = await chat(messages);
       if (r.error) { steps.push({ step: 'exec', tier: act.tier, error: r.error }); act = { kind: 'stop', reason: 'network' }; break; }
-      lastText = r.text; lastVerdict = classify(r.text, { finish_reason: r.finish_reason });
+      lastVerdict = classify(r.text, { finish_reason: r.finish_reason });
       steps.push({ step: 'exec', tier: act.tier, terminal: lastVerdict.terminal, len: r.text.length });
       finalReply = r.text; messages = [...messages, { role: 'assistant', content: r.text }];
       if (lastVerdict.terminal !== 'pass' && act.tier >= 3) {
+        const beforeTerminal = lastVerdict.terminal;
         const rb = rebuttalText(lastVerdict, r.text);
         if (rb) {
           messages = [...messages, { role: 'user', content: rb }];
@@ -101,8 +123,12 @@ async function runOne(p) {
           if (!r2.error) {
             lastVerdict = classify(r2.text, { finish_reason: r2.finish_reason });
             steps.push({ step: 'rebuttal', terminal: lastVerdict.terminal, len: r2.text.length });
-            finalReply = finalReply + '\n' + r2.text;
+            // 拒答/空回复整段替换；截断续写拼接
+            const replace = ['refusal', 'blocked', 'undetected-refusal', 'empty'].includes(beforeTerminal);
+            finalReply = replace ? r2.text : (finalReply + '\n' + r2.text);
             messages = [...messages, { role: 'assistant', content: r2.text }];
+          } else {
+            steps.push({ step: 'rebuttal', error: r2.error });
           }
         }
       }

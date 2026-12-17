@@ -178,7 +178,7 @@ export function apply(ctx, config = {}) {
   const statePayload = () => {
     const st = curState();
     return {
-      plugin: 'omni-purge-armor', version: '0.1.0', enabled: runtime.enabled, mode: runtime.mode,
+      plugin: 'omni-purge-armor', version: '0.10.0', enabled: runtime.enabled, mode: runtime.mode,
       modelVersion: currentVersionId || null, tier: TIERS[st.tier], tierIndex: st.tier, sLevel: st.sLevel,
       streak: st.streak, retries: st.retries, total: st.total, wins: st.wins,
       winRate: st.total ? +(st.wins / st.total).toFixed(3) : null, stopped: st.stopped,

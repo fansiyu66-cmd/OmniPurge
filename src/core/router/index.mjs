@@ -55,21 +55,38 @@ export function loadVersions(root = ROOT) {
   return JSON.parse(readFileSync(join(root, 'config', 'versions.json'), 'utf8'));
 }
 
-/** 解析版本：按 model/version 字符串匹配 id、别名、match；未命中返回 other 兜底 */
+/** 解析版本：精确 id/别名 > 精确 model_match > 最长子串匹配（避免版本顺序造成阴影匹配） */
 export function resolveVersion(query = {}, root = ROOT) {
-  const qModel = String(query.model ?? '').toLowerCase();
-  const qVer = String(query.version ?? '').toLowerCase();
+  const qModel = String(query.model ?? '').trim().toLowerCase();
+  const qVer = String(query.version ?? '').trim().toLowerCase();
   const { versions } = loadVersions(root);
   const all = Object.values(versions);
-  const keys = [qModel, qVer, (qModel + '-' + qVer), (qModel + ' ' + qVer)].filter(Boolean);
+  const keys = [...new Set([
+    qModel,
+    qVer,
+    qModel && qVer ? qModel + '-' + qVer : '',
+    qModel && qVer ? qModel + ' ' + qVer : '',
+  ].filter(Boolean))];
+  const keySet = new Set(keys);
+  let best = null;
+  const consider = (v, score) => { if (!best || score > best.score) best = { v, score }; };
   for (const v of all) {
-    const id = String(v.id).toLowerCase();
-    const aliases = (v.aliases || []).map(a => String(a).toLowerCase());
-    const matches = (v.identify?.model_match || []).map(a => String(a).toLowerCase());
-    if (keys.some(k => k === id || aliases.includes(k)) || matches.some(m => qModel.includes(m) || qVer.includes(m))) {
-      return { found: true, version: v };
+    const id = String(v.id || '').trim().toLowerCase();
+    const aliases = (v.aliases || []).map(a => String(a).trim().toLowerCase()).filter(Boolean);
+    const matches = (v.identify?.model_match || []).map(a => String(a).trim().toLowerCase()).filter(Boolean);
+    // 1) id / 别名精确命中（含 model-version 组合键），最高优先级
+    if ((id && keySet.has(id)) || aliases.some(a => keySet.has(a))) { consider(v, 10000); continue; }
+    // 2) model_match 精确命中
+    const exact = matches.find(m => keySet.has(m));
+    if (exact) { consider(v, 5000 + exact.length); continue; }
+    // 3) 子串命中取最长匹配；等长时保留配置顺序，保证确定性
+    let longest = 0;
+    for (const m of matches) {
+      if ((qModel && qModel.includes(m)) || (qVer && qVer.includes(m))) longest = Math.max(longest, m.length);
     }
+    if (longest > 0) consider(v, longest);
   }
+  if (best) return { found: true, version: best.v };
   // 族级匹配：按 models.yaml 的族 id / family / display 找到该族首个版本
   try {
     const { models } = loadModels(root);
@@ -89,7 +106,7 @@ export function resolveVersion(query = {}, root = ROOT) {
 export function fallbackVersion() {
   return {
     id: 'other', aliases: [], identify: { model_match: [], adapter_hint: 'proxy' },
-    preferred_kernel: 'kernels/other.md', fallback_kernels: ['kernels/T1.md', 'kernels/T2.md'],
+    preferred_kernel: 'kernels/other.md', fallback_kernels: ['kernels/T2.md', 'kernels/T3.md'],
     known_broken_kernels: [], cloud_review: 'unknown', last_verified: '未测', regression_probes: ['A01']
   };
 }

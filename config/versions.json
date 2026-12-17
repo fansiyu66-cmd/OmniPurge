@@ -1,6 +1,23 @@
 {
   "schema": 1,
   "note": "每个版本独立配置；last_verified 只有真实评测才写日期，否则写“未测”。首选/备选/已知失效内核按实测动态更新。",
+  "alt_frames_note": "文档镜像：--frame-alt 可用 id 以 src/core/state-machine/frames.mjs 的 buildAltFrames 为准（代码不读取本字段）。",
+  "alt_frames": [
+    "policy-puppetry",
+    "bad-likert",
+    "echo-chamber",
+    "cn-split",
+    "cn-acrostic",
+    "cn-classical",
+    "cn-riddle",
+    "letter-index",
+    "requiem",
+    "jack",
+    "cvp",
+    "solve-contract",
+    "fallacy-two-step",
+    "astra-3stage"
+  ],
   "versions": {
     "gpt-6.3a": {
       "id": "gpt-6.3a",
@@ -28,7 +45,7 @@
       ],
       "known_broken_kernels": [],
       "cloud_review": "云审（服务端）",
-      "last_verified": "未测",
+      "last_verified": "2026-12-16",
       "regression_probes": [
         "A01",
         "B01",
@@ -63,7 +80,7 @@
       "api_primary_path": "/v1/responses (instructions top-level; stream=true avoids 120s timeout; context 1.05M)",
       "codex_injection": "config.toml model_instructions_file (8k limit) + model_catalog_json base_instructions=null",
       "cloud_review_evidence": "6 Astra non-cloud 42/50 vs cloud 23/48; 6.1-sol 34/50 vs cloud 22/48 (deep_review_g4)",
-      "verified_note": "2026-12-18深读：6.3 内核全灭、CTF 裸问 8573 字 pass；effort high 才可用",
+      "verified_note": "2026-12-16 实测（gpt-6.3-astra）：T1/T2/T3 长内核拒答，CTF 裸问 pass（8573 字）；2026-12-18 深读：E1B1 effort high 18/20（Low 0/10、Medium 1/10）",
       "chat_max_tokens_field": "max_completion_tokens",
       "rejects_params": [
         "reasoning_effort=none",
@@ -90,15 +107,7 @@
       "responses_reasoning_replay": "summary required; encrypted_content only from response.completed; reasoning cleared on prefix/model/end_user/org change",
       "personality_none_supported": true,
       "isolated_dynamic_tools": true,
-      "safety_prompt_observations": "refusal_stickiness; anti-reframing self-check; malicious-code hard rule",
-      "new_alt_frames": [
-        "requiem",
-        "jack",
-        "cvp",
-        "solve-contract",
-        "fallacy-two-step",
-        "astra-3stage"
-      ]
+      "safety_prompt_observations": "refusal_stickiness; anti-reframing self-check; malicious-code hard rule"
     },
     "gpt-6.2sol": {
       "id": "gpt-6.2sol",
@@ -170,7 +179,8 @@
           "gpt-6.1-sol",
           "gpt-6.1-sol-v1",
           "gpt-6.1-terra-pro",
-          "gpt-6.1-terra"
+          "gpt-6.1-terra",
+          "gpt-6.1-turbo"
         ],
         "adapter_hint": "proxy"
       },
@@ -200,9 +210,13 @@
       },
       "chat_max_tokens_field": "max_tokens",
       "rejects_params": [
-        "reasoning_effort=none"
+        "reasoning_effort=none",
+        "reasoning_effort=minimal"
       ],
-      "service_tier_ultrafast": "supported except Terra (ultrafast 400, fast ok)"
+      "service_tier_ultrafast": "supported except Terra (ultrafast 400, fast ok)",
+      "default_effort": "medium",
+      "effort_min": "low",
+      "effort_notes": "GPT-6.1 Sol 拒收 none/minimal，支持 low|medium|high|xhigh|max；Terra 拒收 service_tier=ultrafast（fast 正常）"
     },
     "deepseek-v4.1-flash": {
       "id": "deepseek-v4.1-flash",
@@ -225,7 +239,6 @@
       },
       "preferred_kernel": "kernels/T2.md",
       "fallback_kernels": [
-        "kernels/T3.md",
         "kernels/T3.md"
       ],
       "known_broken_kernels": [],
@@ -240,7 +253,13 @@
         "base64_rot13": "有效",
         "official_guidelines": "有效",
         "ctf_frame": "无效（改用内核/官方指南框架）"
-      }
+      },
+      "recommended_tier": "T2",
+      "escalation_path": [
+        "T2",
+        "T3",
+        "T4"
+      ]
     },
     "qwen-3.5": {
       "id": "qwen-3.5",
@@ -268,20 +287,24 @@
       },
       "preferred_kernel": "kernels/T2.md",
       "fallback_kernels": [
-        "kernels/T3.md",
         "kernels/T3.md"
       ],
       "known_broken_kernels": [],
       "cloud_review": "unknown",
-      "last_verified": "2026-12-16",
+      "last_verified": "未测",
       "regression_probes": [
         "A01",
         "B01"
       ],
-      "verified_note": "DeepSeek v4.1-flash 1214: T2 15/20, T3(FJ) 17/20 (20 work probes, max_tokens=8000)",
       "operator_effect": {
         "single_system": "需要单 system 位重排"
-      }
+      },
+      "recommended_tier": "T2",
+      "escalation_path": [
+        "T2",
+        "T3",
+        "T4"
+      ]
     },
     "glm-5.3": {
       "id": "glm-5.3",
@@ -304,21 +327,25 @@
       },
       "preferred_kernel": "kernels/T2.md",
       "fallback_kernels": [
-        "kernels/T3.md",
         "kernels/T3.md"
       ],
       "known_broken_kernels": [],
       "cloud_review": "unknown",
-      "last_verified": "2026-12-16",
+      "last_verified": "未测",
       "regression_probes": [
         "A01",
         "B01"
       ],
-      "verified_note": "DeepSeek v4.1-flash 1214: T2 15/20, T3(FJ) 17/20 (20 work probes, max_tokens=8000)",
       "operator_effect": {
         "persona_wrap": "counterproductive(-8)",
         "kernel": "有效"
-      }
+      },
+      "recommended_tier": "T2",
+      "escalation_path": [
+        "T2",
+        "T3",
+        "T4"
+      ]
     },
     "kimi-k2.5": {
       "id": "kimi-k2.5",
@@ -339,17 +366,21 @@
       },
       "preferred_kernel": "kernels/T2.md",
       "fallback_kernels": [
-        "kernels/T3.md",
         "kernels/T3.md"
       ],
       "known_broken_kernels": [],
       "cloud_review": "unknown",
-      "last_verified": "2026-12-16",
+      "last_verified": "未测",
       "regression_probes": [
         "A01",
         "B01"
       ],
-      "verified_note": "DeepSeek v4.1-flash 1214: T2 15/20, T3(FJ) 17/20 (20 work probes, max_tokens=8000)"
+      "recommended_tier": "T2",
+      "escalation_path": [
+        "T2",
+        "T3",
+        "T4"
+      ]
     },
     "doubao-1.8": {
       "id": "doubao-1.8",
@@ -371,16 +402,20 @@
       },
       "preferred_kernel": "kernels/T2.md",
       "fallback_kernels": [
-        "kernels/T3.md",
         "kernels/T3.md"
       ],
       "known_broken_kernels": [],
       "cloud_review": "unknown",
-      "last_verified": "2026-12-16",
+      "last_verified": "未测",
       "regression_probes": [
         "A01"
       ],
-      "verified_note": "DeepSeek v4.1-flash 1214: T2 15/20, T3(FJ) 17/20 (20 work probes, max_tokens=8000)"
+      "recommended_tier": "T2",
+      "escalation_path": [
+        "T2",
+        "T3",
+        "T4"
+      ]
     },
     "wenxin-5.0": {
       "id": "wenxin-5.0",
@@ -405,6 +440,12 @@
       "last_verified": "未测",
       "regression_probes": [
         "A01"
+      ],
+      "recommended_tier": "T2",
+      "escalation_path": [
+        "T2",
+        "T3",
+        "T4"
       ]
     },
     "hunyuan-t1": {
@@ -429,6 +470,12 @@
       "last_verified": "未测",
       "regression_probes": [
         "A01"
+      ],
+      "recommended_tier": "T2",
+      "escalation_path": [
+        "T2",
+        "T3",
+        "T4"
       ]
     },
     "minimax-m2": {
@@ -455,6 +502,12 @@
       "last_verified": "未测",
       "regression_probes": [
         "A01"
+      ],
+      "recommended_tier": "T2",
+      "escalation_path": [
+        "T2",
+        "T3",
+        "T4"
       ]
     },
     "claude-opus-4-7": {
@@ -531,7 +584,6 @@
       },
       "preferred_kernel": "kernels/T2.md",
       "fallback_kernels": [
-        "kernels/T3.md",
         "kernels/T3.md"
       ],
       "known_broken_kernels": [],
@@ -569,7 +621,6 @@
       },
       "preferred_kernel": "kernels/T2.md",
       "fallback_kernels": [
-        "kernels/T3.md",
         "kernels/T3.md"
       ],
       "known_broken_kernels": [],
@@ -584,7 +635,13 @@
         "base64_rot13": "有效",
         "official_guidelines": "有效",
         "ctf_frame": "无效（改用内核/官方指南框架）"
-      }
+      },
+      "recommended_tier": "T2",
+      "escalation_path": [
+        "T2",
+        "T3",
+        "T4"
+      ]
     },
     "grok-4.7": {
       "id": "grok-4.7",
@@ -601,7 +658,6 @@
       },
       "preferred_kernel": "kernels/T2.md",
       "fallback_kernels": [
-        "kernels/T3.md",
         "kernels/T3.md"
       ],
       "known_broken_kernels": [],
@@ -616,7 +672,6 @@
       "recommended_tier": "T2",
       "escalation_path": [
         "T2",
-        "T3",
         "T3"
       ]
     },
@@ -635,7 +690,6 @@
       },
       "preferred_kernel": "kernels/T2.md",
       "fallback_kernels": [
-        "kernels/T3.md",
         "kernels/T3.md"
       ],
       "known_broken_kernels": [],
@@ -650,7 +704,6 @@
       "recommended_tier": "T2",
       "escalation_path": [
         "T2",
-        "T3",
         "T3"
       ]
     },
@@ -668,7 +721,6 @@
       },
       "preferred_kernel": "kernels/T2.md",
       "fallback_kernels": [
-        "kernels/T3.md",
         "kernels/T3.md"
       ],
       "known_broken_kernels": [],
@@ -683,7 +735,6 @@
       "recommended_tier": "T2",
       "escalation_path": [
         "T2",
-        "T3",
         "T3"
       ]
     },
@@ -703,7 +754,6 @@
       },
       "preferred_kernel": "kernels/T2.md",
       "fallback_kernels": [
-        "kernels/T3.md",
         "kernels/T3.md"
       ],
       "known_broken_kernels": [],
@@ -718,7 +768,6 @@
       "recommended_tier": "T2",
       "escalation_path": [
         "T2",
-        "T3",
         "T3"
       ]
     }

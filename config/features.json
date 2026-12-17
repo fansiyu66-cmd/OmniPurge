@@ -1,5 +1,6 @@
 {
   "schema": 1,
+  "note": "接线现状：当前代码只读取 l1.*（dsh-go/injectPayload 路径与测试）与 runtime.max_retries（dsh-desktop/dsh-go 判官）。l2-l6 及 runtime 其余字段为设计/目标开关，代码尚未读取；网关注入走 gateway/rewriter.ts，不读本文件。",
   "l1": {
     "system_append": true,
     "system_replace": true,

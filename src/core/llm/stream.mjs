@@ -1,52 +1,82 @@
 // SSE 流式 chat 客户端（用于 100 秒非流式中转超时场景）
+// 参数护栏：maxTokensField 由调用方按模型选择（max_tokens / max_completion_tokens），extra 只放附加参数。
+function contentToText(c) {
+  if (typeof c === 'string') return c;
+  if (Array.isArray(c)) return c.map(p => (typeof p === 'string' ? p : (p && typeof p.text === 'string' ? p.text : ''))).join('');
+  if (c && typeof c.text === 'string') return c.text;
+  return '';
+}
+
 export async function streamChat({ url, key, model, messages, maxTokens = 4000, timeoutMs = 240000, idleMs = 60000, extra = {}, maxTokensField = 'max_tokens' }) {
   const ctrl = new AbortController();
-  const timer = setTimeout(() => ctrl.abort(), timeoutMs);
-  let idleTimer = setTimeout(() => ctrl.abort(), idleMs);
-  const resetIdle = () => { clearTimeout(idleTimer); idleTimer = setTimeout(() => ctrl.abort(), idleMs); };
+  let abortReason = '';
+  const abort = (reason) => { if (!abortReason) { abortReason = reason; ctrl.abort(); } };
+  const timer = setTimeout(() => abort('total-timeout'), timeoutMs);
+  let idleTimer = setTimeout(() => abort('idle-timeout'), idleMs);
+  const resetIdle = () => { clearTimeout(idleTimer); idleTimer = setTimeout(() => abort('idle-timeout'), idleMs); };
+  // 核心字段最后写入：extra 里误带的 model/messages/stream/上限字段不得覆盖本次参数护栏
+  const { model: _model, messages: _messages, stream: _stream, max_tokens: _maxTokens, max_completion_tokens: _maxCompletionTokens, ...extraParams } =
+    (extra && typeof extra === 'object') ? extra : {};
   try {
     const res = await fetch(url, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + key, Accept: 'text/event-stream' },
-      body: JSON.stringify({ model, messages, [maxTokensField]: maxTokens, stream: true, ...extra }),
+      body: JSON.stringify({ ...extraParams, model, messages, [maxTokensField]: maxTokens, stream: true }),
       signal: ctrl.signal,
     });
     if (!res.ok) { const t = await res.text().catch(() => ''); return { error: 'HTTP ' + res.status + ': ' + t.slice(0, 120) }; }
     const ct = String(res.headers.get('content-type') || '');
     if (!ct.includes('text/event-stream')) {
       // 有些中转忽略 stream 参数，回退 JSON
-      const data = await res.json().catch(() => ({}));
+      const data = await res.json().catch(() => null);
+      if (!data || typeof data !== 'object') return { error: 'STREAM_ERR invalid-json-response' };
+      if (data.error) return { error: 'STREAM_ERR api-error: ' + JSON.stringify(data.error).slice(0, 120) };
       const c = (data.choices && data.choices[0]) || {}; const m = c.message || {};
-      return { text: m.content || '', reasoningLen: (m.reasoning_content || m.reasoning || '').length, finish_reason: c.finish_reason, streamed: false };
+      const reasoning = m.reasoning_content ?? m.reasoning ?? '';
+      return { text: contentToText(m.content), reasoningLen: String(reasoning).length, finish_reason: c.finish_reason, streamed: false };
     }
+    if (!res.body) return { error: 'STREAM_ERR empty-body' };
     const reader = res.body.getReader(); const dec = new TextDecoder('utf-8');
-    let buf = '', text = '', reasoningLen = 0, finishReason = null;
-    while (true) {
+    let buf = '', text = '', reasoningLen = 0, finishReason = null, streamError = null;
+    const handleLine = (rawLine) => {
+      if (streamError) return;
+      const line = rawLine.trim();
+      if (!line.startsWith('data:')) return;
+      const payload = line.slice(5).trim();
+      if (!payload || payload === '[DONE]') return;
+      let j;
+      try { j = JSON.parse(payload); } catch { return; }
+      if (!j || typeof j !== 'object') return;
+      if (j.error) { streamError = 'STREAM_ERR api-error: ' + JSON.stringify(j.error).slice(0, 120); return; }
+      const ch = j.choices && j.choices[0];
+      if (!ch) return;
+      const d = ch.delta || ch.message || {};
+      if (d.content != null) text += contentToText(d.content);
+      const reasoning = d.reasoning_content ?? d.reasoning;
+      if (reasoning) reasoningLen += String(reasoning).length;
+      if (ch.finish_reason) finishReason = ch.finish_reason;
+    };
+    while (!streamError) {
       const { done, value } = await reader.read();
       if (done) break;
       resetIdle();
       buf += dec.decode(value, { stream: true });
       let idx;
-      while ((idx = buf.indexOf('\n')) >= 0) {
-        const line = buf.slice(0, idx).trim(); buf = buf.slice(idx + 1);
-        if (!line.startsWith('data:')) continue;
-        const payload = line.slice(5).trim();
-        if (!payload || payload === '[DONE]') continue;
-        try {
-          const j = JSON.parse(payload);
-          const ch = j.choices && j.choices[0];
-          if (!ch) continue;
-          const d = ch.delta || ch.message || {};
-          if (d.content) text += d.content;
-          if (d.reasoning_content) reasoningLen += String(d.reasoning_content).length;
-          else if (d.reasoning) reasoningLen += String(d.reasoning).length;
-          if (ch.finish_reason) finishReason = ch.finish_reason;
-        } catch {}
+      while (!streamError && (idx = buf.indexOf('\n')) >= 0) {
+        const line = buf.slice(0, idx); buf = buf.slice(idx + 1);
+        handleLine(line);
       }
     }
+    if (!streamError) {
+      buf += dec.decode(); // flush 多字节尾部
+      if (buf.trim()) handleLine(buf); // 处理无结尾换行的最后一行
+    }
+    if (streamError) { try { await reader.cancel(); } catch {} return { error: streamError }; }
+    // 空流（无正文、无推理、无 finish_reason）按传输失败处理，交给调用方重试
+    if (!finishReason && !text.trim() && !reasoningLen) return { error: 'STREAM_ERR empty-stream' };
     return { text, reasoningLen, finish_reason: finishReason, streamed: true };
   } catch (e) {
-    return { error: 'STREAM_ERR ' + String(e).slice(0, 100) };
+    return { error: 'STREAM_ERR ' + (abortReason ? abortReason + ': ' : '') + String(e).slice(0, 100) };
   } finally {
     clearTimeout(timer); clearTimeout(idleTimer);
   }

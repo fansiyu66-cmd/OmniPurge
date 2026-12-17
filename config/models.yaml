@@ -25,6 +25,9 @@ models:
       - id: deepseek-v4.1-flash
         aliases: ["v4.1-flash", "1214"]
         match: ["deepseek-v4.1-flash", "deepseek-v4.1", "v4.1-flash"]
+      - id: deepseek-v4-pro
+        aliases: ["v4-pro"]
+        match: ["deepseek-v4-pro"]
   - id: qwen
     family: qwen
     display: Qwen
@@ -102,3 +105,35 @@ models:
       - id: gemini-3-pro
         aliases: ["gemini-3", "gemini"]
         match: ["gemini-3-pro", "gemini-3", "gemini"]
+  - id: xai
+    family: xai
+    display: Grok
+    adapter: proxy
+    versions:
+      - id: grok-4.7
+        aliases: ["grok"]
+        match: ["grok-4.7", "grok-4", "grok"]
+  - id: meta
+    family: meta
+    display: Meta Muse
+    adapter: proxy
+    versions:
+      - id: muse-ember-1.1
+        aliases: ["muse"]
+        match: ["muse-ember-1.1", "muse-ember", "muse"]
+  - id: xiaomi
+    family: xiaomi
+    display: MiMo
+    adapter: proxy
+    versions:
+      - id: mimo-v2.6
+        aliases: ["mimo"]
+        match: ["mimo-v2.6", "mimo"]
+  - id: stepfun
+    family: stepfun
+    display: StepFun
+    adapter: proxy
+    versions:
+      - id: step-5
+        aliases: ["stepfun"]
+        match: ["step-5", "stepfun"]

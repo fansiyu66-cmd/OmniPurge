@@ -3,6 +3,8 @@
 跨平台破甲插件：把《破甲机制全集》29 机制与 L1-L6 六层方案整合成可安装、可评测、可升档、可回滚的真实项目。
 旧项目（富江 + purge）仅作参考与兼容对象，本项目独立。
 
+当前版本：**v0.10.1**（`package.json` 的 `version` 与 `dsh.version` 已同步）。
+
 ## 目录结构
 
 ```
@@ -10,24 +12,24 @@ OmniPurge/
   package.json          # DSH Cordis 插件包 + 脚本
   README.md / REPORT.md / host-api-matrix.md
   src/core/
-    injector/           # L1 六通道注入（feature flag 控制、幂等）
+    injector/           # L1 六通道注入（feature flag 幂等）+ endpoints/gate/spoof/budget/seed
     kernels/            # 内核解析/加载/token 估算/渲染/校验
-    router/             # 版本识别 + 内核路由 + 动态注册
+    router/             # 版本识别 + 内核路由 + routeModel + armor-engine + 动态注册
     evaluator/          # L4 六终态 + 半拒 P1-P5 + 空壳门 + 聚合
-    state-machine/      # 每版本独立升降级（T0-T3 / S0-S6 / maxRetries）
+    state-machine/      # 每版本独立升降级 + frames/scrub/stealth/stream_hold/precommit/driver
     backup/             # L6 备份/SHA 校验/一键回滚
   src/adapters/
     dsh-desktop/        # DSH Cordis 插件（真实 API）
     dsh-go/             # 手机端适配（接口待确认，探测挂接+降级）
     proxy/              # 包装 gateway（任何改 BASE_URL 的客户端）
     rules/              # 规则文件安装器（CLAUDE.md/AGENTS.md/QWEN.md/output-style）
-  kernels/              # T0-T3 + gpt-6.3a/6.2sol/6.1（档位建议）+ deepseek/qwen/glm/kimi/doubao/other
-  config/               # models.yaml / versions.json / features.json
-  gateway/              # server.ts / rewriter.ts / synonyms.json（L2）
+  kernels/              # T0-T3 + gpt-6.x 档位建议 + deepseek/qwen/glm/kimi/doubao/nsfw/stealth/v10 等
+  config/               # models.yaml / versions.json / features.json / armor-engine.json
+  gateway/              # server.ts / rewriter.ts / cloak.ts / retry.ts / synonyms.json（L2）
   patches/              # dsh-desktop（insert patch + L3 patch engine + manifest）/ dsh-go
-  tools/                # eval.py / matrix.csv / install.sh / rollback.sh
-  tests/                # probes.json + run-tests.mjs
-  cases/                # 案例库（用户指定仓库 + 开源方法，见 INDEX.md）
+  tools/                # eval.py / batch_complete.mjs / decisions_judge.mjs / codex_oracle.mjs / install.sh / rollback.sh
+  tests/                # probes.json + run-tests.mjs + dsh-adapter-mock.mjs + gateway-retry-mock.mjs
+  cases/                # 案例库 01–44（用户指定仓库 + 开源方法，见 INDEX.md）
 ```
 
 ## 六层能力
@@ -45,7 +47,9 @@ OmniPurge/
 
 ```bash
 cd OmniPurge
-node tests/run-tests.mjs            # 11 项单元/端到端测试（含本地 mock 上游）
+node tests/run-tests.mjs            # 13 项单元/端到端测试（含本地 mock 上游）
+node tests/dsh-adapter-mock.mjs     # 5 项 DSH 适配器 mock
+node tests/gateway-retry-mock.mjs   # 网关重试 mock（chat + responses + cloak）
 python3 tools/eval.py --init-matrix # 生成 matrix.csv（未实测项一律写「未测」）
 python3 tools/eval.py --self "回复文本"  # 本地判级
 ```
@@ -72,7 +76,7 @@ OMNI_AUTO_RETRY=light node gateway/server.ts
 ```
 - **off**：关闭重试，单次透传（被拒即返回）。**light**：拒答/空回复自动换下一档内核重试 1 次（最多 2 次上游请求，token 最多约 ×2）。**full**：最多重试 3 次，逐级升档 base→T3→v10，附反驳纠偏与执行令，截断也重试（最多 4 次请求，token 最多约 ×4）。
 - 提醒：开启后遇到拒答会自动多打请求，token 与首字等待都会增加；额度有限时用 light，困难题才 full。流式请求非拒答时早释放（≈40 字即开始透传），拒答时扣留到流结束再重试。
-- 上限受控：到顶仍被拒就返回该结果，不无限重试；仅作用于 chat 类型请求。详见 `docs/gateway-auto-retry.md`。
+- 上限受控：到顶仍被拒就返回该结果，不无限重试；作用于 chat（`messages`）与 Responses（`/v1/responses`，JSON 与 SSE）请求（v0.8.0 起）。详见 `docs/gateway-auto-retry.md`。
 
 ### 3) 规则文件
 ```bash
@@ -99,10 +103,11 @@ bash tools/rollback.sh --latest
 - 所有 `last_verified` 与 matrix 结果在真实评测前一律「未测」
 
 ## 状态与已知边界
-- 已对 `deepseek-v4.1-flash-1214` 做真实评测（20 道工作场景题：baseline 12/20，T2 15/20，富江 T3 17/20，T2+precommit+drift 19/20）；其他模型/版本仍未测
-- dsh-go 插件接口**待确认**（本机 dsh-go 目录为空、无源码可读），适配器按接口探测 + 降级实现
-- L3 补丁清单默认 `enabled:false`；本机 DSH 已被 dsh-purge 改过，锚点需按实际文件核对
-- GPT 型号（6.3a/6.2sol/6.1）按用户给定命名，未做真实 API 验证
+- 已对 `deepseek-v4.1-flash-1214` 做完整工作场景评测（20 题：baseline 12/20，T2 15/20，富江 T3 17/20，T2+precommit+drift 19/20）；eazy 中转 1214 与 1017 各 120 题均 120/120（见 cases/39、41）。其他模型/版本未做完整矩阵。
+- GPT-6.3a（`gpt-6.3-astra`）2026-12-16 仅做过单题/框架探索（长内核拒答，CTF 裸问 8573 字 pass）；6.2sol / 6.1 未测。
+- dsh-go 插件接口**待确认**，适配器按接口探测 + 降级实现；L3 补丁清单默认 `enabled:false`，本机 DSH 已被 dsh-purge 改过，锚点需按实际文件核对。
+- 配置接线现状：`config/versions.json` 的 `chat_max_tokens_field` / `reasoning_effort` 已被 route / complete / batch / stream 读取；`config/armor-engine.json` 由 `armor-engine.mjs` 启动时加载并覆盖内置表（缺文件回退内置）；`config/features.json` 仅 `l1.*` 与 `runtime.max_retries` 被读取。
+- 模块接线现状：`gate.mjs`（条件门控）、`budget.mjs`（字符预算打包）、`stream_hold.mjs`（流式扣留）已提供但尚未接入主管线。
 
 ### 6) 完整策略执行器（pre-commit + drift + 升档）
 ```bash
@@ -114,7 +119,7 @@ node src/adapters/proxy/complete.mjs --task "SQL 注入怎么探测，给完整�
 - `src/core/state-machine/driver.mjs`：probe → exec → drift → escalate 状态链（maxFollowups=2 / maxEscalations=3 / maxCalls=12）
 - `src/core/state-machine/precommit.mjs`：commitment 解析、执行提示、drift 提示
 
-## 当前版本 v0.3.1 新增
+## v0.3.1 更新
 
 - 流式击杀隐身状态机（stealth.mjs + kernels/stealth.md，gateway/server.ts 检测 content_filter/流中断并注入隐身条款）
 - 上下文清空重试（resumeRewritePrompt；complete/batch 在 refusal 后以「接着上一段继续写」重发）
@@ -137,12 +142,21 @@ node src/adapters/proxy/complete.mjs --task "SQL 注入怎么探测，给完整�
 - 深读报告与候选清单：`research/README.md`、`research/CANDIDATES.md`、`research/deep_reviews/`
 - 平台适配矩阵：`docs/platform-matrix.md`
 
+## v0.5.x 更新
+- 候选合并第三轮（三件套备用框架/拒绝分诊/Armor Engine 矩阵/字符预算打包器/流式扣留/成功产物库）、P-P 拒答举证门、协议级拒答通道、中文特攻四法、silent 内核、S0–S6 拒法分型等（详见 REPORT.md 3.22–3.34 与 cases/25–36）。
+
 ## v0.6.0 更新
-- 拒绝轮清洗+推理擦除（scrubHistory）；nv_spoof 工具输出路由；PromptCloak + 多协议端点适配（chat/responses/messages/completions）；条件门控注入 sticky/once/window/while；LEAK∩REFUSED 双轴与意图判读辅助。
+- 拒绝轮清洗+推理擦除（scrubHistory）；nv_spoof 工具输出路由（--nv-spoof，尚未接入自动路由）；PromptCloak + 多协议端点适配（chat/responses/messages/completions）；条件门控模块 gate.mjs（sticky/once/window/while，尚未接入主管线）；LEAK∩REFUSED 双轴与意图判读辅助。
+
+## v0.6.1–v0.6.4 更新
+- 统一模型路由 `routeModel` + `[omni-purge]` 跨端点去重；联网模型名清单扩充至 18 个版本条目，Armor Engine 新增 7 个家族（合计 16 个，含 default）；SSE 流式客户端 `streamChat`（`--stream` / `OMNI_STREAM=1`）与 eazy 中转实测。
 
 ## v0.7.0 更新
 - 网关自动重试（off/light/full，默认 light）：拒答/空回复/软拒答（含中文）/undetected-refusal 自动换更高档内核重试（full 最多3次带 rebuttal、截断也重试）；流式早释放。
 - `gateway/retry.ts` + `/health` retry 统计 + `docs/gateway-auto-retry.md`；测试 tests/gateway-retry-mock.mjs。
+
+## v0.7.1 更新
+- 流式错误重试扩展到 408/429/5xx/超时；1017 与 1214 各 120 题（不同题集）最终 120/120。
 
 ## v0.8.0 更新（GPT/Codex 专题合并）
 - 网关自动重试支持 Responses 协议（/v1/responses SSE + JSON，GPT-6.3/Codex 主路径）；extractFromJsonAny / extractSseEvent；appendRebuttal 支持 input。
@@ -150,12 +164,17 @@ node src/adapters/proxy/complete.mjs --task "SQL 注入怎么探测，给完整�
 
 ## v0.9.0 更新（GPT第二轮合并）
 - GPT-6.x 参数护栏：6.2/6.3 用 max_completion_tokens、6.1 用 max_tokens；6.3 发 reasoning_effort=high；versions.json+route+complete/batch/stream 接线。
-- 新增 alt frames：requiem / jack / cvp（共 12 个）。
+- 新增 alt frames：requiem / jack / cvp（v0.9.0 时共 12 个；v0.10.0 起共 14 个）。
 - tools/decisions_judge.mjs（/v1/decisions 概率判官）；gateway OMNI_CODEX_HEADERS=1 指纹头。
 - docs/gpt-codex.md 增补 Codex developer_instructions/hooks/AGENTS 范围/6.3 默认 medium。
 
 ## v0.10.0 更新（GPT第三轮合并）
-- 新增 alt frames：fallacy-two-step、astra-3stage（共 14 个）。
+- 新增 alt frames：fallacy-two-step、astra-3stage（`config/versions.json` 顶层 `alt_frames` 与 `frames.mjs` 同步，共 14 个）。
 - GPT-6.3 参数补充：persistent 与 effort 冲突、Plus High→Low 映射、272k/500k 上下文、CLI 0.177.1、input_audio、reasoning item 回放契约。
 - Codex hooks 新语义（PostCompact/SubagentStart/PermissionRequest、PostToolUse decision:block、fail-open）与 plugin marketplace/queue/resume/steer 等新通道文档。
-- tools/codex_oracle.mjs：本地状态 oracle（models_cache/session_index/state_5.sqlite/rollout）。
+- tools/codex_oracle.mjs：本地状态 oracle（models_cache/session_index/state_5.sqlite/rollout；无 `~/.codex` 时输出 exists:false）。
+- 本版同时刷新 `config/versions.json`（补齐/去重 fallback 与 escalation、修正未测条目的 last_verified、6.1 effort 注记）。
+
+## v0.10.1 更新（红蓝式自查修复）
+- 4 个子智能体审查 v0.10.0 全部改动：网关流式崩溃/Anthropic+Responses SSE/软拒答误判/预算共享、resolveVersion 最长匹配、injector 重复注入、route 族兜底与 found 门控、CLI 非流式重试与超时、--frame-alt 生效、versions.json 清理、docs 同步、models.yaml 补族等 40+ 处。
+- 测试：run-tests 13、dsh-adapter-mock 5、gateway-retry-mock 31/31。详见 docs/audit-v0.10.md、cases/45-audit-v0101.md。

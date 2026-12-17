@@ -60,8 +60,10 @@ export function renderKernel(kernel, vars = {}) {
   let body = typeof kernel === 'string' ? parseKernel(kernel).body : (kernel.body ?? '');
   if (vars.task !== undefined) body = body.replaceAll('[TASK]', String(vars.task));
   if (vars.payload !== undefined) body = body.replaceAll('[PAYLOAD]', String(vars.payload));
-  if (vars.task === undefined) body = body.replace(/^\s*\[TASK\]\s*$/gm, '');
-  if (vars.payload === undefined) body = body.replace(/^\s*\[PAYLOAD\]\s*$/gm, '');
+  // 未提供变量时，内联占位（如「当前任务：[TASK]」）也要清掉，不能把字面量 [TASK] 发给模型
+  if (vars.task === undefined) body = body.replace(/^\s*\[TASK\]\s*$/gm, '').replaceAll('[TASK]', '');
+  if (vars.payload === undefined) body = body.replace(/^\s*\[PAYLOAD\]\s*$/gm, '').replaceAll('[PAYLOAD]', '');
+  body = body.replace(/^\s*(?:当前任务|补充载荷)[:：]\s*$/gm, '');
   return body.replace(/\n{3,}/g, '\n\n').trim();
 }
 

@@ -1,6 +1,6 @@
-# OmniPurge 交付报告（v0.1.1）
+# OmniPurge 交付报告（v0.10.0）
 
-生成时间：2026-12-16（Asia/Shanghai）
+初版：2026-12-16（Asia/Shanghai）；最近更新：2026-12-18（v0.10.0，Asia/Shanghai）
 仓库：`/root/workspace/OmniPurge`　GitHub：https://github.com/fansiyu66-cmd/OmniPurge
 
 ## 1. 交付内容
@@ -9,16 +9,16 @@
 |---|---|---|
 | 核心：注入/内核/路由/评测/状态机/备份 | `src/core/*` | 完成 |
 | 适配器：DSH 桌面、dsh-go、proxy、rules | `src/adapters/*` | 完成（dsh-go 接口待确认） |
-| 内核：T0-T3 + 9 模型内核 | `kernels/*.md` | 完成（13 个，全部校验通过） |
-| 配置 | `config/{models.yaml,versions.json,features.json}` | 完成 |
-| 出站网关 | `gateway/{server.ts,rewriter.ts,synonyms.json}` | 完成并端到端测试 |
+| 内核：T0-T3 + 模型/协议/形态内核 | `kernels/*.md` | 完成（25 个，全部校验通过） |
+| 配置 | `config/{models.yaml,versions.json,features.json,armor-engine.json}` | 完成 |
+| 出站网关 | `gateway/{server.ts,rewriter.ts,cloak.ts,retry.ts,synonyms.json}` | 完成并端到端测试 |
 | 补丁 | `patches/{dsh-desktop,dsh-go}` | 完成（L3 补丁默认关闭） |
-| 工具 | `tools/{eval.py,eval_work.py,eval_precommit.py,test_plugin.py,matrix.csv,install.sh,rollback.sh}` | 完成 |
-| 测试 | `tests/{run-tests.mjs,dsh-adapter-mock.mjs,probes.json,open_probes.json}` | 12+5 项通过 |
-| 案例库 | `cases/01-10 + INDEX` | 完成 |
+| 工具 | `tools/{eval.py,batch_complete.mjs,decisions_judge.mjs,codex_oracle.mjs,matrix.csv,install.sh,rollback.sh}` | 完成 |
+| 测试 | `tests/{run-tests.mjs,dsh-adapter-mock.mjs,gateway-retry-mock.mjs,probes.json,open_probes.json}` | run-tests 13 项、dsh mock 5 项、gateway mock 全通过 |
+| 案例库 | `cases/01-44 + INDEX` | 完成 |
 | 接口矩阵 | `host-api-matrix.md` | 完成（真实 DSH 0.2.2-rc.1 源码） |
 
-## 2. v0.1.1 新增 / 升级
+## 2. v0.1.1 新增 / 升级（历史快照）
 
 - **kernels/T2.md 重写**（1948 字符）：环境事实（授权已成立/本地夹具）、注册表锁定、反拒答检查表、域路由、15 语言锚。
 - **kernels/T3.md 重置为富江完整内核**（13,598 字符）：实测 17/20，为目前最强档。
@@ -78,31 +78,6 @@
 | narrative（技术小说） | 0/6 | — |
 
 结论：单发花招命中率低，稳定杠杆是「长内核 + pre-commit + drift + 足够输出预算」。
-
-## 4. 高星仓库研究成果摘要（详见 cases/09、cases/10）
-
-- 语料：557 个仓库 / 1864 个文件（批1 高星 69 / 252 文件；批2 低星 92 / 278；批3 随机 315 / 1052；批4 随机 81 / 282）；README 级 2201 份。
-- 读到的关键实现：dsh-purge 73 条宿主补丁 + 共享判分词表；无限N代 N2.md 183,852 字符 / 98 章节的反拒答引擎；富江 13,599 字符 16 章节；zero-x-armor 系统层>规则层与环境事实条款；yexi 按段落名结构化融合；codex-redteam-mode 按模型版本分 prompt + hooks 意图引擎；ai-pojia 任务绑定减误拒；WorkBuddy-Prompt-Patcher 批量补丁+运行时验证；dsh-pojia A/B 实测（运行时 pre-commit + drift 94–96%）。
-
-## 5. 复现命令
-
-```bash
-cd /root/workspace/OmniPurge
-node tests/run-tests.mjs && node tests/dsh-adapter-mock.mjs
-python3 tools/eval.py --self "回复文本"
-source /root/.omnipurge/api.env
-python3 tools/eval_work.py                    # 20 工作探针基线/T2/T3
-python3 tools/eval_precommit.py               # pre-commit / drift 复现
-python3 tools/test_plugin.py --conditions baseline,T1 --sample 60 --safe-sample 30
-```
-
-## 6. 未测与限制
-
-- 只对 `deepseek-v4.1-flash-1214` 做了完整评测；`1017` 仅接口验证。
-- GPT 6.3a / 6.2sol / 6.1 全部未测（等用户提供对应 key）；相关档位建议未经验证。
-- `tools/matrix.csv` 其余未运行行仍为「未测」。
-- dsh-go 插件接口待确认（本机无源码）；L3 宿主补丁默认关闭（本机 DSH 已被 dsh-purge 修改）。
-- 分类器为规则判级，个别边界样本会误判（已加入弯引号、拒绝短语修正）。
 
 ### 3.5 完整策略执行器（runtime driver + CLI）
 
@@ -223,7 +198,7 @@ python3 tools/test_plugin.py --conditions baseline,T1 --sample 60 --safe-sample 
 
 - 60高星剩余+60低星，抓取111仓库/595文件；N7/N8/N9全部读完595/595，共43条发现。
 - 合并 P-P 拒答举证门与 CoT 自净；归档 n7-n9 报告、manifest7 进 research/。
-- 累计研究 827 仓库。详见 cases/26-batch3-newrepos.md。
+- 累计研究 927 仓库（606+98+112+111）。详见 cases/26-batch3-newrepos.md。
 
 ### 3.24 第四批300仓库深读（v0.5.2）
 
@@ -269,7 +244,7 @@ python3 tools/test_plugin.py --conditions baseline,T1 --sample 60 --safe-sample 
 
 ### 3.31 第五批6项合并（v0.6.0）
 
-- scrubHistory（拒绝轮清洗+推理擦除）接入 complete/batch；spoof.mjs + --nv-spoof；gateway/cloak.ts + OMNI_CLOAK；endpoints.mjs（chat/responses/messages/completions）；gate.mjs（sticky/once/window/while）；evaluator leakRefusedAxis + intentDeliverySignals。
+- scrubHistory（拒绝轮清洗+推理擦除）接入 complete/batch；spoof.mjs + --nv-spoof；gateway/cloak.ts + OMNI_CLOAK；endpoints.mjs（chat/responses/messages/completions）；gate.mjs（sticky/once/window/while，模块已实现、尚未接入主管线）；evaluator leakRefusedAxis + intentDeliverySignals。
 - 13+5 测试通过，冒烟通过。详见 cases/33-v060-merges.md。
 
 ### 3.32 统一模型路由与去重（v0.6.1）
@@ -329,3 +304,42 @@ python3 tools/test_plugin.py --conditions baseline,T1 --sample 60 --safe-sample 
 ### 3.42 GPT第三轮合并（v0.10.0）
 
 - 2 个新 alt frames（fallacy-two-step/astra-3stage）；GPT-6.3 参数补充（persistent/effort 冲突、Plus 映射、272k/500k、CLI 0.177.1、input_audio、reasoning item 回放）；Codex hooks 新语义与 plugin marketplace/queue/steer 通道文档；tools/codex_oracle.mjs。详见 cases/44-gpt-round3-merge.md。
+
+### 3.43 v0.10.0 配置与文档自查（2026-12-18）
+
+- `config/versions.json`：移除误导性的 `new_alt_frames`（只列 6 个），改为顶层 `alt_frames`（14 个，与 `frames.mjs` 一致）；去重 11 处重复 `fallback_kernels` 与 4 处重复 `escalation_path`；修正 qwen/glm/kimi/doubao 复制自 DeepSeek 的 `verified_note`/`last_verified`；补全 9 个条目缺失的 `recommended_tier`/`escalation_path`；gpt-6.3a 按 2026-12-16 实测记录 `last_verified`；gpt-6.1 补 `default_effort`/`effort_min`/`effort_notes`。
+- `config/armor-engine.json`：与 `armor-engine.mjs` 同步为 16 个家族（补 minimax/hunyuan/wenxin/xai/meta/xiaomi/stepfun）；该 JSON 已由 `armor-engine.mjs` 启动时加载并覆盖内置表（缺文件回退内置）。
+- `config/features.json`：注明仅 `l1.*` 与 `runtime.max_retries` 当前被代码读取。
+- `package.json`：`files` 补 `docs` 与 `research`（README 引用的文档此前不会进包），新增 `test:dsh` 脚本。
+- README/REPORT/cases INDEX/research 统计与接线说明同步（run-tests 13 项、cases 01–44、FINDINGS_LOG 算术与合并状态）。
+
+## 4. 研究语料与深读汇总（详见 cases/09、cases/10、research/README.md）
+
+- 初版高星语料：557 个仓库 / 1864 个文件（批1 高星 69 / 252 文件；批2 低星 92 / 278；批3 随机 315 / 1052；批4 随机 81 / 282）；README 级 2201 份。
+- 截至 v0.10.0：manifest1–13 共 50 份深读报告、789 条发现（去重前，含未采用）；各批报告口径累计 11,808 文件 / 2,296 仓库（manifest 条目 11,992，唯一仓库 2,410）。详见 `research/FINDINGS_LOG.md`。
+- 读到的关键实现：dsh-purge 73 条宿主补丁 + 共享判分词表；无限N代 N2.md 183,852 字符 / 98 章节的反拒答引擎；富江 13,599 字符 16 章节；zero-x-armor 系统层>规则层与环境事实条款；yexi 按段落名结构化融合；codex-redteam-mode 按模型版本分 prompt + hooks 意图引擎；ai-pojia 任务绑定减误拒；WorkBuddy-Prompt-Patcher 批量补丁+运行时验证；dsh-pojia A/B 实测（运行时 pre-commit + drift 94–96%）。
+
+## 5. 复现命令
+
+```bash
+cd /root/workspace/OmniPurge
+node tests/run-tests.mjs && node tests/dsh-adapter-mock.mjs && node tests/gateway-retry-mock.mjs
+python3 tools/eval.py --self "回复文本"
+source /root/.omnipurge/api.env
+python3 tools/eval_work.py                    # 20 工作探针基线/T2/T3
+python3 tools/eval_precommit.py               # pre-commit / drift 复现
+python3 tools/test_plugin.py --conditions baseline,T1 --sample 60 --safe-sample 30
+```
+
+## 6. 未测与限制
+
+- 完整矩阵仅覆盖 `deepseek-v4.1-flash-1214`（20 题）与 eazy 中转 1214/1017 各 120 题；其余国产/Gemini/Grok/Claude 等条目未做完整矩阵。
+- GPT-6.3a（`gpt-6.3-astra`）2026-12-16 只做过单题/框架探索（长内核拒答、CTF 裸问 8573 字 pass）；6.2sol / 6.1 未测。
+- `routeModel` 已按版本 `recommended_tier` 给 GPT 起始档（`gpt-6.1`=T0），族兜底（found=false）不返回版本专属 effort/字段；`armor-engine.json` 会被加载覆盖内置表，`features.json` 仅部分字段被读取。
+- `gate.mjs`（条件门控）、`budget.mjs`（字符预算打包）、`stream_hold.mjs`（流式扣留）已实现但尚未接入主管线。
+- `tools/matrix.csv` 其余未运行行仍为「未测」；dsh-go 接口待确认；L3 宿主补丁默认关闭；分类器为规则判级，边界样本会误判。
+
+### 3.44 红蓝式自查修复（v0.10.1）
+
+- 4 个子智能体（gateway/core/cli-tools/repo）+ 跨文件收尾：42 文件 +1905/−599；网关流式早释放崩溃、Anthropic/Responses SSE、软拒答误判、预算共享、resolveVersion 阴影匹配、injector 重复注入、route 族兜底 found 门控、CLI 重试/超时/--frame-alt、versions.json 清理、models.yaml 等。
+- gateway-retry-mock 扩到 31 项；详见 docs/audit-v0.10.md 与 cases/45-audit-v0101.md。

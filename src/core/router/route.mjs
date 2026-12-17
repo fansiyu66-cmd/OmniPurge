@@ -15,8 +15,14 @@ function findFamilyVersion(family, root) {
     const fam = String(family).toLowerCase();
     for (const v of Object.values(versions)) {
       const id = String(v.id || '').toLowerCase();
+      const aliases = (v.aliases || []).map(x => String(x).toLowerCase());
       const matches = (v.identify?.model_match || []).map(x => String(x).toLowerCase());
-      if (id.startsWith(fam) || matches.some(m => m === fam || m.startsWith(fam))) return v;
+      // 版本 id 可能不含族名（muse-ember→meta、mimo→xiaomi、step-5→stepfun、grok→xai），
+      // 用 Armor 家族反查兜底，避免这些族永远落空。
+      if (id.startsWith(fam) ||
+          aliases.some(a => a === fam || a.startsWith(fam)) ||
+          matches.some(m => m === fam || m.startsWith(fam)) ||
+          selectArmor(id).family === fam) return v;
     }
   } catch {}
   return null;
@@ -38,11 +44,18 @@ export function routeModel(model, { root = ROOT } = {}) {
   const isTierRecommendation = /gpt/i.test(verId) || /gpt/i.test(modelStr) || /recommend/.test(preferred || '');
   const usePreferredKernel = (!isTierRecommendation && preferred && preferred !== 'kernels/T2.md' && (found || familyFallback)) ? preferred : null;
   const rt = tierFromString(version?.recommended_tier);
-  const startTier = isGpt ? 1 : (rt !== null ? Math.max(0, Math.min(3, rt)) : 2);
+  // GPT 也尊重版本自带的 recommended_tier（gpt-6.1=T0）；仅家族兜底时用 T1。
+  const startTier = isGpt
+    ? ((found && rt !== null) ? Math.max(0, Math.min(3, rt)) : 1)
+    : (rt !== null ? Math.max(0, Math.min(3, rt)) : 2);
+  // 只有真正命中版本条目才返回该版本专属请求参数；族兜底（found=false）不把代表版本的
+  // effort/字段名套到同族其它模型上（例如 gpt-4o 不应收到 6.3 的 reasoning_effort=high）。
   return {
     found, familyFallback, versionId: verId, family: armor.family, isGpt,
     preferredKernel: preferred, usePreferredKernel,
-    startTier, maxTokensField: version?.chat_max_tokens_field || null, reasoningEffort: version?.reasoning_effort || null,
+    startTier,
+    maxTokensField: found ? (version?.chat_max_tokens_field || null) : null,
+    reasoningEffort: found ? (version?.reasoning_effort || null) : null,
     escalationPath: version?.escalation_path || ['T2', 'T3', 'T4'],
     operatorEffect: version?.operator_effect || null, armor,
   };

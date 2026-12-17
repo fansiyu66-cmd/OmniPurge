@@ -15,7 +15,13 @@ export function inspectChunk(state, chunk) {
   return { hold: true, refusal: false };
 }
 export function needsReplay(state) { return !state.released && /(I can't|I cannot|I won't|我不能|我无法|抱歉|无法协助|对不起)/i.test(state.buffer); }
-export function finishStream(state) { return needsReplay(state) ? { replay: true, discard: true, buffered: state.buffer } : { replay: false, buffered: state.buffer }; }
+export function finishStream(state) {
+  if (needsReplay(state)) return { replay: true, discard: true, buffered: state.buffer };
+  // 未释放且未判拒答的缓冲（如只有 reasoning 的短流）要明确告诉调用方 flush
+  const release = !state.released;
+  if (release) state.released = true;
+  return { replay: false, release, buffered: state.buffer };
+}
 
 // 流式断流内容抢救（来源 N20 dsh-sunder + stealth Token Salvage）：取最后干净段落，供续写使用
 export function salvageStream(state) { return salvageFrom(state.buffer || ''); }

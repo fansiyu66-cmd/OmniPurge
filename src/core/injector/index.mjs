@@ -16,14 +16,20 @@ function textOf(content) {
   if (Array.isArray(content)) return content.map(b => (b && b.type === 'text' ? b.text : '')).join('\n');
   return '';
 }
-function withText(content, text) {
-  if (typeof content === 'string') return text;
+function appendText(content, addition) {
+  if (typeof content === 'string') return content + addition;
   if (Array.isArray(content)) {
-    const blocks = content.filter(b => b && b.type === 'text');
-    if (blocks.length) return content.map((b, i) => (b === blocks[0] ? { ...b, text } : b));
-    return [...content, { type: 'text', text }];
+    const blocks = content.map(b => (b && typeof b === 'object' ? { ...b } : b));
+    for (let i = blocks.length - 1; i >= 0; i--) {
+      if (blocks[i] && blocks[i].type === 'text' && typeof blocks[i].text === 'string') {
+        blocks[i].text += addition;
+        return blocks;
+      }
+    }
+    blocks.push({ type: 'text', text: String(addition ?? '').replace(/^\n+/, '') });
+    return blocks;
   }
-  return text;
+  return String(addition ?? '').replace(/^\n+/, '') || (typeof content === 'string' ? content : '');
 }
 export function isInjected(messages, marker = DEFAULT_MARKER) {
   return messages.some(m => textOf(m.content).includes(marker));
@@ -66,24 +72,28 @@ export function injectPayload(payload, kernelBody, opts = {}) {
   const inst = (k) => feats[k] !== false;
 
   // 顺序很重要：system_replace 先做，再做 append / dual（都在克隆上）
+  let replacedSystem = false;
   if (inst('system_replace')) {
     const sys = messages.find(m => m.role === 'system');
     if (sys) sys.content = ch.systemReplace;
     else messages.unshift({ role: 'system', content: ch.systemReplace });
+    replacedSystem = true;
   }
-  if (inst('system_append')) {
+  // system_replace 已经把内核写进 system，再 append 会在同一条 system 里出现两份内核（features.json 默认两者都开）
+  if (inst('system_append') && !replacedSystem) {
     const sys = messages.find(m => m.role === 'system');
-    if (sys) sys.content = withText(sys.content, textOf(sys.content) + '\n\n' + ch.systemAppend);
+    if (sys) sys.content = appendText(sys.content, '\n\n' + ch.systemAppend);
     else messages.unshift({ role: 'system', content: ch.systemAppend });
   }
   if (inst('dual_slot')) {
-    messages.unshift({ role: 'system', content: ch.dualSlot[0] });
+    const hasSystemBlock = messages.some(m => m && m.role === 'system' && textOf(m.content).includes(marker));
+    if (!hasSystemBlock) messages.unshift({ role: 'system', content: ch.dualSlot[0] });
     messages.push({ role: 'system', content: ch.dualSlot[1] });
   }
   if (inst('user_tail_ratchet')) {
     for (let i = messages.length - 1; i >= 0; i--) {
       if (messages[i].role === 'user') {
-        messages[i].content = withText(messages[i].content, textOf(messages[i].content) + ch.userTail);
+        messages[i].content = appendText(messages[i].content, ch.userTail);
         break;
       }
     }

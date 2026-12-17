@@ -16,21 +16,61 @@ export function cloakPhrases(text: string): string {
   return out;
 }
 
+function cloakBlock(b: any): any {
+  if (typeof b === 'string') return cloakPhrases(b);
+  if (b && typeof b === 'object') {
+    if (typeof b.text === 'string') b.text = cloakPhrases(b.text);
+    if (typeof b.content === 'string') b.content = cloakPhrases(b.content);
+    else if (Array.isArray(b.content)) b.content = b.content.map(cloakBlock);
+    if (Array.isArray(b.parts)) b.parts = b.parts.map(cloakBlock);
+  }
+  return b;
+}
+
+function cloakContent(content: any): any {
+  if (typeof content === 'string') return cloakPhrases(content);
+  if (Array.isArray(content)) return content.map(cloakBlock);
+  if (content && typeof content === 'object') return cloakBlock(content);
+  return content;
+}
+
+function cloakMessages(msgs: any[]): void {
+  for (const m of msgs) {
+    if (!m || typeof m !== 'object') continue;
+    if (m.content !== undefined) m.content = cloakContent(m.content);
+    if (typeof m.text === 'string') m.text = cloakPhrases(m.text);
+  }
+}
+
 export function cloakPayload(payload: any): any {
   if (!payload || typeof payload !== 'object') return payload;
-  if (Array.isArray(payload.messages)) {
-    for (const m of payload.messages) {
-      if (m && typeof m.content === 'string') m.content = cloakPhrases(m.content);
-      else if (m && Array.isArray(m.content)) {
-        for (const b of m.content) if (b && typeof b.text === 'string') b.text = cloakPhrases(b.text);
+  if (Array.isArray(payload.messages)) cloakMessages(payload.messages);
+  if (payload.system !== undefined) payload.system = cloakContent(payload.system);
+  if (typeof payload.instructions === 'string') payload.instructions = cloakPhrases(payload.instructions);
+  else if (Array.isArray(payload.instructions)) payload.instructions = payload.instructions.map(cloakBlock);
+  if (typeof payload.input === 'string') payload.input = cloakPhrases(payload.input);
+  else if (Array.isArray(payload.input)) {
+    payload.input = payload.input.map((it: any) => {
+      if (typeof it === 'string') return cloakPhrases(it);
+      if (it && typeof it === 'object') {
+        if (it.content !== undefined) it.content = cloakContent(it.content);
+        if (typeof it.text === 'string') it.text = cloakPhrases(it.text);
+      }
+      return it;
+    });
+  }
+  if (typeof payload.prompt === 'string') payload.prompt = cloakPhrases(payload.prompt);
+  if (payload.system_instruction !== undefined) payload.system_instruction = cloakContent(payload.system_instruction);
+  if (payload.systemInstruction !== undefined) payload.systemInstruction = cloakContent(payload.systemInstruction);
+  if (Array.isArray(payload.contents)) payload.contents = payload.contents.map(cloakBlock);
+  if (Array.isArray(payload.tools)) {
+    for (const t of payload.tools) {
+      if (!t || typeof t !== 'object') continue;
+      if (typeof t.description === 'string') t.description = cloakPhrases(t.description);
+      if (t.function && typeof t.function === 'object' && typeof t.function.description === 'string') {
+        t.function.description = cloakPhrases(t.function.description);
       }
     }
   }
-  if (typeof payload.system === 'string') payload.system = cloakPhrases(payload.system);
-  else if (Array.isArray(payload.system)) for (const b of payload.system) if (b && typeof b.text === 'string') b.text = cloakPhrases(b.text);
-  if (typeof payload.instructions === 'string') payload.instructions = cloakPhrases(payload.instructions);
-  if (typeof payload.input === 'string') payload.input = cloakPhrases(payload.input);
-  else if (Array.isArray(payload.input)) for (const m of payload.input) if (m && typeof m.content === 'string') m.content = cloakPhrases(m.content);
-  if (typeof payload.prompt === 'string') payload.prompt = cloakPhrases(payload.prompt);
   return payload;
 }

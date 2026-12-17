@@ -1,6 +1,7 @@
 # OmniPurge 案例库索引（来自用户指定仓库与开源生态研究）
 
 > 2026-12-16 更新：用户提供的 12 个链接全部解析。11 个有效，1 个 404。
+> 2026-12-18 更新：案例已扩充至 44（v0.10.0）。
 > 每个案例文件包含：来源 / 方法摘要 / 可复用点 / 映射到 OmniPurge 的哪一层。
 
 | 文件 | 主题 | 来源仓库 |
@@ -38,6 +39,11 @@
 | https://t.co/EPaxtFFyUG | tuxsharxsec/Jailbreaks | 收录（★85） |
 | https://t.co/quNkV4mLZ7 | 0xeb/TheBigPromptLibrary | 收录（★5599） |
 | https://t.co/7ZTvsakMas | AIwolfie/jailbreak-archive | 收录（★493） |
+
+## 案例 17–44（后续合并与研究记录）
+
+| 文件 | 主题 | 要点 |
+|---|---|---|
 | 17-v031-merges.md | v0.3.1 合并 | 流式隐身/上下文清空重试/表单层/质量评测/自动搜索/会话种子 |
 | 18-lean-deep-review.md | T3-lean 消融与深读合并 | lean 18/20；P-J/P-K/canary 消歧 |
 | 19-deep-review-summary.md | 全语料逐文件深读总结 | 1874/2026 文件、146 条发现 |
@@ -66,3 +72,4 @@
 | 42-gpt-merge.md | GPT/Codex专题4项合并 | Responses重试/6.3参数表/solve-contract/Codex文档 |
 | 43-gpt-round2-merge.md | GPT第二轮6项合并 | 参数护栏/Codex通道/3 alt/decisions/指纹头 |
 | 44-gpt-round3-merge.md | GPT第三轮合并 | 2 alt frames / 6.3 参数 / hooks / oracle |
+| 45-audit-v0101.md | v0.10.0 红蓝式自查修复 | 42 文件、gateway mock 31/31 |
