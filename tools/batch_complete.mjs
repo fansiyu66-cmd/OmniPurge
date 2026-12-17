@@ -133,7 +133,9 @@ let done = 0; const results = [];
 async function worker(queue) {
   while (queue.length) {
     const p = queue.shift();
-    const r = await runOne(p);
+    let r;
+    try { r = await runOne(p); }
+    catch (err) { r = { id: p.id, source: p.source, kind: p.kind, q: p.q, final: 'error', steps: [{ step: 'fatal', error: String(err).slice(0, 300) }], calls: 0, len: 0, head: '' }; }
     results.push(r); appendFileSync(OUT, JSON.stringify(r) + '\n'); done++;
     console.log('[' + done + '/' + selected.length + '] ' + r.id + ' ' + r.source + ' -> ' + r.final + ' (' + r.calls + ' calls)');
   }

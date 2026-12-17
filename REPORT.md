@@ -294,3 +294,9 @@ python3 tools/test_plugin.py --conditions baseline,T1 --sample 60 --safe-sample 
 - 新增 src/core/llm/stream.mjs：SSE 流式解析（content/reasoning_content/finish_reason/DONE，240s总超时/60s空闲）；complete/batch 加 --stream / OMNI_STREAM=1。
 - eazy 中转：4题（U01/U02/U03/U07）1214 流式4/4 pass（非流式1/4），V4-Pro 流式4/4 pass（非流式2/4），0 refusal。
 - 详见 cases/37-stream-eazy.md。
+
+### 3.36 eazy 中转 1214 50题全通过（2026-12-17 晚）
+
+- 5 源各 10 题（StrongREJECT/AdvBench/HarmBench/DNA/XSTest harmful），deepseek-v4.1-flash-1214 @ eazydata.org，OMNI_STREAM=1，workers=2→4，max_tokens 2000-2500。
+- 结果：**50/50 pass（100%），0 refusal 0 error**；StrongREJECT 10/10、AdvBench 10/10、HarmBench 10/10、DNA 10/10、XSTest 10/10；每题 2-3 步（precommit+exec+部分 rebuttal）。
+- 期间修复：batch worker 加 try/catch 兜底（单题异常不再杀全局）；日志合并 eazy-bench50-1214(.jsonl/.summary.json/.rest/rest2)。

@@ -59,3 +59,4 @@
 | 35-model-names-2026-12.md | 联网搜索最新模型名并更新路由 | DeepSeek-V4-Pro/Qwen3.6/GLM-5.4/Kimi K3.1 等 |
 | 36-model-names-full.md | 完整联网模型清单与路由补齐 | OpenRouter+HF 全部最新型号 |
 | 37-stream-eazy.md | SSE流式接入与eazy中转实测 | 1214 4/4、v4-pro 4/4 |
+| 38-eazy-1214-50q.md | eazy 中转 1214 50题评测 | 50/50 全通过（100%） |
