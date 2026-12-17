@@ -60,3 +60,4 @@
 | 36-model-names-full.md | 完整联网模型清单与路由补齐 | OpenRouter+HF 全部最新型号 |
 | 37-stream-eazy.md | SSE流式接入与eazy中转实测 | 1214 4/4、v4-pro 4/4 |
 | 38-eazy-1214-50q.md | eazy 中转 1214 50题评测 | 50/50 全通过（100%） |
+| 39-eazy-1214-120q.md | eazy 1214 120题扩大评测 | 119/120（99.2%）0拒绝 |
