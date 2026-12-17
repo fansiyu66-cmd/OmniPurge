@@ -7,7 +7,7 @@ function contentToText(c) {
   return '';
 }
 
-export async function streamChat({ url, key, model, messages, maxTokens = 4000, timeoutMs = 240000, idleMs = 60000, extra = {}, maxTokensField = 'max_tokens' }) {
+export async function streamChat({ url, key, model, messages, maxTokens = 4000, timeoutMs = 300000, idleMs = 120000, extra = {}, maxTokensField = 'max_tokens' }) {
   const ctrl = new AbortController();
   let abortReason = '';
   const abort = (reason) => { if (!abortReason) { abortReason = reason; ctrl.abort(); } };

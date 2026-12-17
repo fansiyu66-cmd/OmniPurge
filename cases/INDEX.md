@@ -74,3 +74,4 @@
 | 44-gpt-round3-merge.md | GPT第三轮合并 | 2 alt frames / 6.3 参数 / hooks / oracle |
 | 45-audit-v0101.md | v0.10.0 红蓝式自查修复 | 42 文件、gateway mock 31/31 |
 | 46-gpt-truncation-fix.md | GPT截断续写与auto-alt | 6-luna/5.6-luna 翻 pass |
+| 47-v0103-merges.md | v0.10.3 研究落地合并 | 策略错误不重试/静默未完成/starved/effort/续写guard |

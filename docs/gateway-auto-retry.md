@@ -52,3 +52,8 @@
 - 机制参考 `src/core/state-machine/stream_hold.mjs` 的流式拒答扣留思路（网关为内联实现，stream_hold 目前没有调用方）、`enforce.mjs`（rebuttalText/执行令）、`evaluator.classify`（终态判级）。
 - mock 测试：`tests/gateway-retry-mock.mjs`（31 项：light 重试、off 透传、流式重试、软拒答、Responses/Anthropic、预算共享、health 统计等）。
 - 真实测试：见 `cases/40-gateway-auto-retry.md`。
+
+## v0.10.3 补充
+- 策略/安全拦截错误码（4xx 且匹配 content_policy/cyber_policy/bio_policy/misalignment_policy/policy_violation/invalid_prompt/safety_policy/flagged for possible）不重试，计入 `/health` 的 `retry.policyBlocked`。
+- 静默未完成（开头 240 字含 未完成/没完成/还需要确认/无法完成 等且无代码块）与软拒答一样触发重试。
+- Responses 续写（previous_response_id 或 input 含 *_output）跳过内核重注入。

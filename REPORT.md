@@ -348,3 +348,7 @@ python3 tools/test_plugin.py --conditions baseline,T1 --sample 60 --safe-sample 
 
 - GPT 分支加截断自动续写（最多3轮，length 时升 max 1.5×，上限16000）与 --auto-alt 备用帧链。
 - gpt-6-luna、gpt-5.6-luna 从 truncated 翻 pass（总 18121/19020 字）。详见 cases/46-gpt-truncation-fix.md。
+
+### 3.46 v0.10.3 研究落地（网络情报+第四轮）
+
+- 策略错误不重试+policyBlocked；静默未完成；reasoning-starved 双分支；超时 300s/120s；--effort；Responses 续写 guard；research/SUMMARY.md。详见 cases/47-v0103-merges.md。

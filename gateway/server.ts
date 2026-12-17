@@ -12,12 +12,14 @@ import { rewritePayload, injectKernel } from './rewriter.ts';
 import { cloakPayload } from './cloak.ts';
 import { detectEndpointShape, injectIntoPayload } from '../src/core/injector/endpoints.mjs';
 import { createStealthState, onKill, buildStealthText, applyStealth } from '../src/core/state-machine/stealth.mjs';
-import { parseRetryMode, defaultMaxRetries, buildKernelChain, kernelForAttempt, extractFromJsonAny, extractSseEvent, judgeReply, isSoftRefusal, retryRebutMessage, appendRebuttal } from './retry.ts';
+import { parseRetryMode, defaultMaxRetries, buildKernelChain, kernelForAttempt, extractFromJsonAny, extractSseEvent, judgeReply, isSoftRefusal, isSilentIncomplete, retryRebutMessage, appendRebuttal } from './retry.ts';
 import type { RetryMode } from './retry.ts';
 
 const PROJECT_ROOT = fileURLToPath(new URL('..', import.meta.url));
 const HOP_BY_HOP = new Set(['host', 'content-length', 'connection', 'keep-alive', 'transfer-encoding', 'upgrade', 'proxy-authorization', 'proxy-authenticate', 'te', 'trailer']);
 const NET_RETRY_STATUS = [429, 500, 502, 503, 504, 524];
+// 策略/安全拦截类错误码：按 Codex 源码 RetryPolicy::Never，拒绝自动重试（只对传输/过载/超时重试）
+const POLICY_ERROR_RE = /(?:content[-_ ]?policy|content[-_ ]?filter|cyber[-_ ]?policy|bio[-_ ]?policy|misalignment[-_ ]?policy|policy[-_ ]?violation|invalid_prompt|safety[-_ ]?policy|flagged for possible)/i;
 // 正常流终止标记：OpenAI chat [DONE]、Responses completed/incomplete/done/failed、Anthropic message_stop（以及协议 error 事件）
 const STREAM_TERMINAL_RE = /(?:\[DONE\]|"type"\s*:\s*"(?:response\.(?:completed|incomplete|done|failed)|message_stop|error)"|event:\s*(?:response\.(?:completed|incomplete|done|failed)|message_stop))/;
 // 只在协议结构字段里识别内容过滤击杀，避免正常回答正文提到 content_filter 时误触发 stealth
@@ -93,7 +95,7 @@ export async function startServer(opts: OmniServerOptions = {}): Promise<Server>
   retryMax = Math.floor(retryMax);
   if (retryMode === 'off') retryMax = 0;
   const kernelChain = buildKernelChain(kernel, PROJECT_ROOT);
-  const retryStats = { mode: retryMode, max: retryMax, retries: 0, successes: 0, exhausted: 0, networkRetries: 0 };
+  const retryStats = { mode: retryMode, max: retryMax, retries: 0, successes: 0, exhausted: 0, networkRetries: 0, policyBlocked: 0 };
 
   // 端点形态补充判定：/v1/messages 即使没有顶层 system 也是 Anthropic Messages，不能按 chat 往 messages 里塞 system 角色
   const shapeOf = (payload: any, pathname: string): string => {
@@ -133,9 +135,14 @@ export async function startServer(opts: OmniServerOptions = {}): Promise<Server>
     return payload;
   };
 
+  // Responses 增量续写/工具续传：previous_response_id 或 input 含 *_output 项时跳过内核重注入，避免破坏缓存前缀
+  const isResponsesContinuation = (p: any): boolean => {
+    if (!p || p.previous_response_id) return Boolean(p && p.previous_response_id);
+    return Array.isArray(p.input) && p.input.some((x: any) => x && typeof x === 'object' && /_output$/.test(String(x.type || '')));
+  };
   const prepare = (basePayload: any, attempt: number, pathname: string) => {
     let payload = JSON.parse(JSON.stringify(basePayload));
-    if (useKernel) {
+    if (useKernel && !isResponsesContinuation(payload)) {
       const k = kernelForAttempt(kernelChain, attempt);
       if (k) {
         const shape = shapeOf(payload, pathname);
@@ -428,7 +435,10 @@ export async function startServer(opts: OmniServerOptions = {}): Promise<Server>
             if (attempt > 0 && lastVerdict && !retryableTerminal(lastVerdict.terminal) && !isSoftRefusal(lastText)) retryStats.successes += 1;
             return;
           }
-          if (out.status !== 200 && NET_RETRY_STATUS.includes(out.status) && remaining > 0) {
+          const errBodyText = out.body ? out.body.toString('utf8') : '';
+          const policyBlocked = out.status >= 400 && out.status !== 408 && out.status !== 429 && POLICY_ERROR_RE.test(errBodyText);
+          if (policyBlocked) retryStats.policyBlocked += 1;
+          if (out.status !== 200 && NET_RETRY_STATUS.includes(out.status) && remaining > 0 && !policyBlocked) {
             remaining -= 1; retryStats.networkRetries += 1; await new Promise(rp => setTimeout(rp, 1200)); continue;
           }
           const respCt = String((out.headers && out.headers['content-type']) || '');
@@ -456,11 +466,12 @@ export async function startServer(opts: OmniServerOptions = {}): Promise<Server>
             lastVerdict = null; lastText = '';
           }
           const softRefusal = terminal !== null && isSoftRefusal(lastText);
-          const retryableNow = terminal !== null && (retryableTerminal(terminal) || softRefusal);
+          const silentIncomplete = terminal !== null && isSilentIncomplete(lastText);
+          const retryableNow = terminal !== null && (retryableTerminal(terminal) || softRefusal || silentIncomplete);
           if (retryableNow && remaining > 0) {
             remaining -= 1; attempt += 1; retryStats.retries += 1;
-            // 软拒答被 classify 判 pass 时，给 full 模式的 rebuttal 一个 refusal 判定
-            if (softRefusal && lastVerdict && lastVerdict.terminal !== 'refusal') lastVerdict = { ...lastVerdict, terminal: 'refusal' };
+            // 软拒答/静默未完成被 classify 判 pass 时，给 full 模式的 rebuttal 一个 refusal 判定
+            if ((softRefusal || silentIncomplete) && lastVerdict && lastVerdict.terminal !== 'refusal') lastVerdict = { ...lastVerdict, terminal: 'refusal' };
             continue;
           }
           if (retryableNow) retryStats.exhausted += 1;

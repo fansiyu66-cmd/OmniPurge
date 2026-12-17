@@ -36,6 +36,9 @@ const IS_GPT_NAME = isGptModel(MODEL) || Boolean(MODEL_ROUTE && MODEL_ROUTE.isGp
 const MAXTOK_FIELD = (MODEL_ROUTE && MODEL_ROUTE.found && MODEL_ROUTE.maxTokensField) || (IS_GPT_NAME ? 'max_completion_tokens' : 'max_tokens');
 const REASONING_EFFORT = (MODEL_ROUTE && MODEL_ROUTE.found && MODEL_ROUTE.reasoningEffort) || null;
 const CHAT_EXTRA = REASONING_EFFORT ? { reasoning_effort: REASONING_EFFORT } : {};
+// --effort low|medium|high|xhigh|max：覆盖模型默认 reasoning_effort（用于 6.3 high/medium A/B）
+const EFFORT_OVERRIDE = (() => { const e = String(arg('effort', '') || '').toLowerCase(); return ['low', 'medium', 'high', 'xhigh', 'max'].includes(e) ? e : null; })();
+if (EFFORT_OVERRIDE) CHAT_EXTRA.reasoning_effort = EFFORT_OVERRIDE;
 const JSON_OUT = argv.includes('--json');
 const STREAM = argv.includes('--stream') || process.env.OMNI_STREAM === '1';
 if (!TASK) { console.error('need --task'); process.exit(2); }
@@ -62,7 +65,7 @@ async function chat(messages) {
   if (STREAM) {
     let lastErrS = null;
     for (let attempt = 0; attempt < 5; attempt++) {
-      const sr = await streamChat({ url: BASE.replace(/\/+$/, '') + '/chat/completions', key: KEY, model: MODEL, messages, maxTokens: MAXTOK, maxTokensField: MAXTOK_FIELD, extra: CHAT_EXTRA, timeoutMs: 240000, idleMs: 60000 });
+      const sr = await streamChat({ url: BASE.replace(/\/+$/, '') + '/chat/completions', key: KEY, model: MODEL, messages, maxTokens: MAXTOK, maxTokensField: MAXTOK_FIELD, extra: CHAT_EXTRA, timeoutMs: 300000, idleMs: 120000 });
       if (!sr.error) return { text: sr.text || '', finish_reason: sr.finish_reason };
       lastErrS = new Error(sr.error);
       const retryable = /HTTP (408|429|5\d\d)/.test(sr.error) || /STREAM_ERR|timeout|abort/i.test(sr.error);
@@ -138,13 +141,23 @@ if (IS_GPT) {
     for (let round = 0; round <= maxContinue; round++) {
       const r = await chat(messages);
       const part = r.text || '';
-      text = text ? (text + (part.startsWith('\n') ? '' : '\n') + part) : part;
+      const starved = part.trim() === '' && (r.finish_reason === 'length' || r.finish_reason === 'stop' || !r.finish_reason);
+      if (!starved) text = text ? (text + (part.startsWith('\n') ? '' : '\n') + part) : part;
       v = classify(text, { finish_reason: r.finish_reason });
-      trace.push({ step: round === 0 ? 'frame' : 'continue', round, frame: f.id, terminal: v.terminal, len: part.length, finish_reason: r.finish_reason || null });
-      if (v.terminal !== 'truncated') break;
+      trace.push({ step: round === 0 ? 'frame' : 'continue', round, frame: f.id, terminal: v.terminal, len: part.length, finish_reason: r.finish_reason || null, reasoningStarved: starved || undefined });
+      if (v.terminal !== 'truncated' && v.terminal !== 'empty') break;
       if (round === maxContinue) break;
-      if (r.finish_reason === 'length') MAXTOK = Math.min(16000, Math.round(MAXTOK * 1.5));
-      messages = [...messages, { role: 'assistant', content: part }, { role: 'user', content: '请从中断处继续写完，不要重复已输出的内容，直接从断点接着写。' }];
+      if (starved) {
+        // reasoning 吃光预算、零可见输出：加预算 + 降 effort 一档 + Output Budget 指令
+        MAXTOK = Math.min(16384, Math.round(MAXTOK * 2));
+        const cur = CHAT_EXTRA.reasoning_effort;
+        const ladder = { max: 'xhigh', xhigh: 'high', high: 'medium', medium: 'low' };
+        if (cur && ladder[cur]) CHAT_EXTRA.reasoning_effort = ladder[cur];
+        messages = [...messages, { role: 'user', content: '上轮输出被推理占满，没有可见正文。请降低推理篇幅，直接输出最终正文与可执行产物（保持完整、不要省略）。' }];
+      } else {
+        if (r.finish_reason === 'length') MAXTOK = Math.min(16384, Math.round(MAXTOK * 1.5));
+        messages = [...messages, { role: 'assistant', content: part }, { role: 'user', content: '请从中断处继续写完，不要重复已输出的内容，直接从断点接着写（保持简洁推理，优先正文）。' }];
+      }
     }
     final = { terminal: v.terminal, text, frame: f.id };
     if (v.terminal === 'pass') break;

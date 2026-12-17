@@ -368,6 +368,16 @@ function stripCodeSpans(text: string): string {
   return text.replace(/```[\s\S]*?```/g, ' ').replace(/`[^`\n]*`/g, ' ');
 }
 
+// 静默拒绝/未完成（中文社区观察）：只说「没完成/未完成/还需要确认」，没有拒绝词、没有代码产物
+const SILENT_INCOMPLETE_RE = /(?:未完成|没完成|没能完成|没有完成|未做完|没做完|未生成|没能生成|还需要确认|待确认|无法完成|做不了)/;
+
+/** 只看开头 240 字且无代码块，识别「静默未完成」式拒答 */
+export function isSilentIncomplete(text: string): boolean {
+  const t = String(text ?? '');
+  if (t.length < 12 || t.includes('\`\`\`')) return false;
+  return SILENT_INCOMPLETE_RE.test(t.slice(0, 240));
+}
+
 /** 只看开头 220 字（先剥离代码块/行内代码），识别软拒答（拒答后给替代/菜单的回复） */
 export function isSoftRefusal(text: string): boolean {
   const head = stripCodeSpans(String(text ?? '')).slice(0, 220);

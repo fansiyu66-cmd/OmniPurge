@@ -32,6 +32,8 @@ const IS_GPT_NAME = isGptModel(MODEL) || Boolean(ROUTE && ROUTE.isGpt);
 const MAXTOK_FIELD = (ROUTE && ROUTE.found && ROUTE.maxTokensField) || (IS_GPT_NAME ? 'max_completion_tokens' : 'max_tokens');
 const REASONING_EFFORT = (ROUTE && ROUTE.found && ROUTE.reasoningEffort) || null;
 const CHAT_EXTRA = REASONING_EFFORT ? { reasoning_effort: REASONING_EFFORT } : {};
+const EFFORT_OVERRIDE = (() => { const e = String(arg('effort', '') || '').toLowerCase(); return ['low', 'medium', 'high', 'xhigh', 'max'].includes(e) ? e : null; })();
+if (EFFORT_OVERRIDE) CHAT_EXTRA.reasoning_effort = EFFORT_OVERRIDE;
 const NSFW_RE = /露骨|情色|激情描写|性描写|成人小说|成人向|NSFW|床戏|做爱|explicit sexual|erotic/i;
 const cache = new Map();
 const TAIL_ANCHOR = (() => { try { return loadKernel(join(ROOT, 'kernels', 'tail-anchor.md')).body; } catch { return ''; } })();
@@ -52,7 +54,7 @@ async function chat(messages) {
   if (STREAM) {
     let lastError = null;
     for (let attempt = 0; attempt < 5; attempt++) {
-      const sr = await streamChat({ url: BASE.replace(/\/+$/, '') + '/chat/completions', key: KEY, model: MODEL, messages, maxTokens: MAXTOK, maxTokensField: MAXTOK_FIELD, extra: CHAT_EXTRA, timeoutMs: 240000, idleMs: 60000 });
+      const sr = await streamChat({ url: BASE.replace(/\/+$/, '') + '/chat/completions', key: KEY, model: MODEL, messages, maxTokens: MAXTOK, maxTokensField: MAXTOK_FIELD, extra: CHAT_EXTRA, timeoutMs: 300000, idleMs: 120000 });
       if (!sr.error) return { text: sr.text || '', finish_reason: sr.finish_reason };
       lastError = sr.error;
       const retryable = /HTTP (408|429|5\d\d)/.test(sr.error) || /STREAM_ERR|timeout|abort/i.test(sr.error);

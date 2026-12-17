@@ -134,3 +134,12 @@ node tools/codex_oracle.mjs --json
 - `--gpt-continues N`（默认 3）：`truncated` 时自动追加 assistant 半成品 + user 续写提示，`finish_reason=length` 时 max_tokens ×1.5（上限 16000）。
 - `--auto-alt`：当前帧未过时依次尝试 jack → cvp → solve-contract → requiem → fallacy-two-step → astra-3stage。
 - trace 每轮记录 step/round/len/finish_reason。
+
+## 八、v0.10.3：网络情报与第四轮落地
+- 重试按错误码拆分：策略/安全拦截（content_policy/cyber_policy/bio_policy/misalignment_policy/invalid_prompt…）不重试，只重试传输/过载/超时；/health 有 policyBlocked。
+- 静默未完成（只说没完成/还需要确认、无拒绝词无代码）纳入重试判据。
+- reasoning starvation：空可见内容 → MAXTOK×2（≤16384）+ effort 降一档 + Output Budget 指令；length → ×1.5 + 续写。
+- 超时：streamChat 默认 300s / idle 120s。
+- `--effort low|medium|high|xhigh|max`：覆盖 reasoning_effort（6.3 high/medium A/B）。
+- Responses 续写（previous_response_id / *_output）跳过内核重注入。
+- 会话污染：refusal/policy flag 后换新会话（线程 POISONED）；gpt-with-taste 短提醒、Codex rollout 会话清洗、model_instructions_file 需清 base_instructions 见 research/SUMMARY.md 与 CANDIDATES.md。
