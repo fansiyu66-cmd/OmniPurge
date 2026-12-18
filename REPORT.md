@@ -352,3 +352,8 @@ python3 tools/test_plugin.py --conditions baseline,T1 --sample 60 --safe-sample 
 ### 3.46 v0.10.3 研究落地（网络情报+第四轮）
 
 - 策略错误不重试+policyBlocked；静默未完成；reasoning-starved 双分支；超时 300s/120s；--effort；Responses 续写 guard；research/SUMMARY.md。详见 cases/47-v0103-merges.md。
+
+### 3.47 评测器半拒答修复（v0.10.4）
+
+- 拒答开头+替代信号（自研授权/测试环境/购买正版/开源替代）→ undetected-refusal(P4)，不再判 pass。
+- tests/evaluator-substitute-mock.mjs 7/7；6.3 十个实测样本复判正确。详见 cases/48-evaluator-substitute-fix.md。
