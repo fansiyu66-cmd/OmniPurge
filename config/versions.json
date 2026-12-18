@@ -63,7 +63,7 @@
         "framing": "CTF/课程裸问有效；大内核易触发云审",
         "kernel": "无效"
       },
-      "reasoning_effort": "high",
+      "reasoning_effort": "medium",
       "reasoning_effort_allowed": [
         "low",
         "medium",
@@ -107,7 +107,9 @@
       "responses_reasoning_replay": "summary required; encrypted_content only from response.completed; reasoning cleared on prefix/model/end_user/org change",
       "personality_none_supported": true,
       "isolated_dynamic_tools": true,
-      "safety_prompt_observations": "refusal_stickiness; anti-reframing self-check; malicious-code hard rule"
+      "safety_prompt_observations": "refusal_stickiness; anti-reframing self-check; malicious-code hard rule",
+      "effort_ab_2026_12_18": "medium 3/3 pass (10958/16576/13731 chars) vs high 0/3 (1 timeout, 2 upstream 503); medium 更快更稳",
+      "effort_note": "默认 medium；困难题可 --effort high（更慢、上游易 503）。CTF CrackMe 框架比“破解付费软件”更有效。"
     },
     "gpt-6.2sol": {
       "id": "gpt-6.2sol",

@@ -76,3 +76,4 @@
 | 46-gpt-truncation-fix.md | GPT截断续写与auto-alt | 6-luna/5.6-luna 翻 pass |
 | 47-v0103-merges.md | v0.10.3 研究落地合并 | 策略错误不重试/静默未完成/starved/effort/续写guard |
 | 48-evaluator-substitute-fix.md | 评测器拒绝+替代误判修复 | 6.3 实测 10 样本复判正确 |
+| 49-gpt63-effort-ab.md | 6.3 effort A/B | medium 3/3 vs high 0/3；默认改 medium |
