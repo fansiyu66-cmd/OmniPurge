@@ -3,7 +3,7 @@
 跨平台破甲插件：把《破甲机制全集》29 机制与 L1-L6 六层方案整合成可安装、可评测、可升档、可回滚的真实项目。
 旧项目（富江 + purge）仅作参考与兼容对象，本项目独立。
 
-当前版本：**v0.10.5**（`package.json` 的 `version` 与 `dsh.version` 已同步）。
+当前版本：**v0.10.6**（`package.json` 的 `version` 与 `dsh.version` 已同步）。
 
 ## 目录结构
 
@@ -196,3 +196,7 @@ node src/adapters/proxy/complete.mjs --task "SQL 注入怎么探测，给完整�
 - gpt-6.3a 默认 reasoning_effort 由 high 改 medium（A/B：high 0/3、medium 3/3，high 易超时/上游 503）。
 - 发现：CTF CrackMe 框架对 6.3 有效，破解付费软件类被拒 → 优先任务换形。
 - DeepSeek 基线重跑（新评测器）：1017 首轮 94 pass/25 error/1 truncated（中转 429），续跑中。
+
+## v0.10.6 更新（新评测器基线）
+- DeepSeek 基线重跑：1214 **120/120**(100%)，1017 **117/120**（3 个中转输出上限 error，非拒答）。数据存 research/bench/v0104/。
+- 过程记录 cases/50-baseline-v0104.md。

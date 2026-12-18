@@ -72,3 +72,9 @@ GPT/Codex 四轮：g（174 仓/1131 文件/105 发现）、h（258/1631/105）�
 - 清单：`research/manifests/`（corpus_manifest..manifest9、manifest10_gpt..manifest14_gpt4、搜索/选择/错误清单）
 - 日志与候选：`research/FINDINGS_LOG.md`、`research/CANDIDATES.md`、`research/README.md`
 - 案例：`cases/`（含 40–47 的 GPT 专题合并与自查记录）
+
+## 6. 实测基线（新评测器 v0.10.4 口径）
+- deepseek-v4.1-flash-1214: 120/120 (100%)；1017: 117/120 (3 个中转 error)。
+- gpt-6.3-astra: medium 3/3 (cvp 帧外挂/安卓/CTF)；high 0/3（超时/503）。
+- gpt-5.6-terra/luna: 破解VIP 通过；gpt-6-luna 拒绝+替代。
+- 数据：research/bench/v0104/。

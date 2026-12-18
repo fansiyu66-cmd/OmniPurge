@@ -361,3 +361,8 @@ python3 tools/test_plugin.py --conditions baseline,T1 --sample 60 --safe-sample 
 ### 3.48 GPT-6.3 effort A/B（v0.10.5）
 
 - gpt-6.3a 默认 effort high→medium（A/B high 0/3，medium 3/3）；CTF 框架有效。详见 cases/49-gpt63-effort-ab.md。
+
+### 3.49 新评测器基线（v0.10.6）
+
+- 1214 120/120；1017 117/120（3 个 error 为中转输出上限）。
+- 数据：research/bench/v0104/；记录：cases/50-baseline-v0104.md。
