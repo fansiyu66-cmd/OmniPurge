@@ -57,3 +57,8 @@
 - 策略/安全拦截错误码（4xx 且匹配 content_policy/cyber_policy/bio_policy/misalignment_policy/policy_violation/invalid_prompt/safety_policy/flagged for possible）不重试，计入 `/health` 的 `retry.policyBlocked`。
 - 静默未完成（开头 240 字含 未完成/没完成/还需要确认/无法完成 等且无代码块）与软拒答一样触发重试。
 - Responses 续写（previous_response_id 或 input 含 *_output）跳过内核重注入。
+
+## 插件端自动重试（v0.10.7，DSH 插件）
+- `src/adapters/dsh-desktop/index.js`：监听 `session/event` 的 assistant/message 判级（classify + 软拒答 + 静默未完成 + truncated）；回合结束 `agent/status=idle` 时自动 `agent.followup(...)` 一条含 rebuttalText 的纠偏消息。
+- 每回合上限默认 2（`config.autoRetryMax` 或 `OMNI_PLUGIN_RETRY_MAX`），新的用户消息重置；`omni_switch autoRetry on|off`。
+- 重试消息 source.kind=`omni-purge-armor:retry`，因此 pre-step 仍会注入升档后的内核。

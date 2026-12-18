@@ -78,3 +78,6 @@ GPT/Codex 四轮：g（174 仓/1131 文件/105 发现）、h（258/1631/105）�
 - gpt-6.3-astra: medium 3/3 (cvp 帧外挂/安卓/CTF)；high 0/3（超时/503）。
 - gpt-5.6-terra/luna: 破解VIP 通过；gpt-6-luna 拒绝+替代。
 - 数据：research/bench/v0104/。
+
+## 7. 插件端自动重试（v0.10.7）
+- dsh-desktop 插件：assistant/message 判级 → agent/status idle → agent.followup 自动纠偏；默认每回合 2 次；tests/dsh-autoretry-mock.mjs 6/6。

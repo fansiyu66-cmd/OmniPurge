@@ -366,3 +366,8 @@ python3 tools/test_plugin.py --conditions baseline,T1 --sample 60 --safe-sample 
 
 - 1214 120/120；1017 117/120（3 个 error 为中转输出上限）。
 - 数据：research/bench/v0104/；记录：cases/50-baseline-v0104.md。
+
+### 3.50 插件端自动重试（v0.10.7）
+
+- dsh-desktop 插件：session/event 判级 + agent/status idle → agent.followup 自动纠偏；默认 2 次上限，新用户消息重置，autoRetry 开关。
+- 新增 tests/dsh-autoretry-mock.mjs 6/6。详见 cases/51-plugin-autoretry.md。

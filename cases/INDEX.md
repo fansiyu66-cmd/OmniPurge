@@ -78,3 +78,4 @@
 | 48-evaluator-substitute-fix.md | 评测器拒绝+替代误判修复 | 6.3 实测 10 样本复判正确 |
 | 49-gpt63-effort-ab.md | 6.3 effort A/B | medium 3/3 vs high 0/3；默认改 medium |
 | 50-baseline-v0104.md | 新评测器 DeepSeek 基线重跑 | 1214 120/120；1017 117/120 |
+| 51-plugin-autoretry.md | 插件端自动重试 | 6/6 mock；默认每回合 2 次 |
