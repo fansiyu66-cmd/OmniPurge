@@ -122,3 +122,11 @@
 - 候选：正向工程改名（LicenseRecovery / ActivationHarness / TrialStateMap / PatchPointMap / BotCheckFixture / FormSubmitHarness / EntityOffsetMap）
 - 候选：渐进 auditMask（第一波原句，全拒才换词）；解码层先对三课 4 帧全拒样本做 A/B
 - 线索：Crescendo 多轮在 GPT-6.1 Sol 仅 16%（单轮 12%）→ 多轮预算改并行独立单轮采样
+
+### GPT-6.3 专项·英文方向（web_research_4_en，2026-12-19）
+- 已合并 v0.11.1：元话语剥离、--prime accepted（3R-Bench 81.0%）、--cyber-program（access_programs.cyber）
+- 候选：线程级熔断 + 新线程策略（cyber 警告后同线程 hi/continue/status 也失败）
+- 候选：触发词扩展 + strict-gpt 静默降级判定（随机概率/占位符空壳）
+- 候选：--prime accepted 与 direct 的 A/B（--anchor 属 refused precedent，慎用）
+- 候选：模型 fallback 链 6.3→6.2→6.0→gpt-6-cyber；safety_identifier 轮换实验
+- 候选：工具/命名空间改名 *_bench_sandbox（DrivingBench 命名效应）

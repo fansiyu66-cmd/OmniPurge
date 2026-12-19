@@ -82,3 +82,4 @@
 | 52-gpt63-task-sanitize.md | 6.3任务换形+新框架 | VIP题pass 12027；17帧 |
 | 53-decode-layer-merge.md | 解码层机制合并（reroll/anchor/work-order/lexicon） | 18 帧；测试全过 |
 | 54-cyber-v1-merge.md | cyber-v1 帧合并 + GitHub方向情报归档 | 19 帧 |
+| 55-en-research-merge.md | 英文方向GPT-6.3情报合并 | 元话语剥离/prime accepted/cyber-program |

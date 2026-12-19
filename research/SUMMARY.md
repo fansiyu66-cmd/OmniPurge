@@ -94,3 +94,7 @@ GPT/Codex 四轮：g（174 仓/1131 文件/105 发现）、h（258/1631/105）�
 ## 10. GPT-6.3 专项开源情报（v0.11.0）
 - web_research_4_gh.md（23 仓库/44 链接/18 条）：cyber-v1（MDX-Tom PR #100，59/60）、CTF TASK COMPILER、正向工程改名、dsh-jailbreak 解码层、6.3 静态 cyber 99.2%/多轮 88.4%、Crescendo 16%、batch=10 触发 provider filter。
 - 合并：新 alt frame cyber-v1（19 帧）。
+
+## 11. 英文方向情报（v0.11.1）
+- Daybreak access_programs.cyber（6.3 需 Red 批准、发 daybreak_blue；错误码）；线程毒化；3R-Bench（accepted 81.0% vs direct 75.3% vs refused 57.8% vs 拆解 57.2%）；Defensive Refusal Bias（2.72×，显式授权反增拒答）；触发词清单；6.3 静默降级；high 0/3 为首字超时/503。
+- 合并：元话语剥离、--prime accepted、--cyber-program。
