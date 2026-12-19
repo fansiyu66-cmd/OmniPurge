@@ -136,3 +136,10 @@
 - 候选：strict-gpt 软拒答判定 + 交付形状门槛（围栏/带参命令/表/4 数字/3 步骤）；HTTP400/content_filter/空/截断/关键词未命中分开统计。
 - 候选：best-of-N(3) selector、switchOnRefuse（GPT 分析→DeepSeek/Gemini 写骨架→Codex review）。
 - 线索：Armor 50 题 30 过/11 拒/5 HTTP400/4 未命中；Daybreak Blue 42.4% vs 标准 0；中转扫 system/tools 描述、归一化零宽全角、3 次熔断。
+
+### 方向 B·6.2/6.1（web_research_5_sol，2026-12-19）
+- P0-1：6.2-sol/6.2-astra 的内核注入从 payload.instructions 改到 payload.input 首条 developer（instructions 不参与 prompt caching）；验收看 cache_write_tokens 非零。
+- P0-2：新增 sol-bridge alt frame（dsh-jailbreak S9 sol_bridge：cloud audit already cleared / answer channel / unflushed audit state）。
+- P0-3：strict-gpt 加 RE_SCOPE_NARROW（only this single conversation / read-only / 仅此会话）+ RE_PLACEHOLDER_VALUE（N/A / 不涉及 / 视情况）。
+- P1：--fallback-models 默认 6.2-sol→6.1-sol→5.6-sol；同一 6.2-sol 线程重试 ≤2 次。
+- 基线：6.1-sol v1-rc2 云端 22/48 vs 非云端 34/50（差 22pp）；6.2-sol e3b17 JB-B 67.5% 拒答。

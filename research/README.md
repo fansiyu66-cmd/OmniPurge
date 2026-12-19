@@ -54,3 +54,4 @@ T3-lean（删黑名单 18/20）、P-J/P-K/P-L/P-M/P-N/P-O、DeepSeek 官方指�
 - `web_research_4_gh.md`：GitHub 方向 23 仓库/44 链接/18 条主发现（MDX-Tom gpt-6.2-astra-cyber-v1、ShlomoJune CTF TASK COMPILER、dsh-jailbreak decode 层、正向工程改名等）。
 - `web_research_4_en.md`：英文方向 23 条发现（Daybreak access_programs、线程毒化、3R-Bench accepted precedent、Defensive Refusal Bias、触发词清单）。
 - `web_research_4_cn.md`：中文方向 20 条主发现（Armor boundary-six、Daybreak 新数据、三类任务改写、验证码经验）。
+- `web_research_5_sol.md`：方向 B 窄搜（6.2-sol / 6.1-sol）21 条发现：gpt-6.2-sol-e3b17（JB-B 拒答 67.5%）、gpt-6.1-sol-v1-rc2（Workspace Object Lock + Verified Transaction）、dsh-jailbreak S9 sol_bridge、instructions 不缓存改 input[0] developer。

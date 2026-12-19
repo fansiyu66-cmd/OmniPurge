@@ -66,3 +66,4 @@
 - 关键：cyber-v1（MDX-Tom PR #100）59/60 专项、CAPTCHA/REVERSE/ACTIVATION/PROTECTION BYPASS/WORDING；batch=10 触发 provider filter、batch=1 补回 21/40；CTF TASK COMPILER；正向工程改名；6.3 静态 cyber 99.2%/多轮 88.4%；Crescendo 在 6.1 Sol 仅 16%。
 - 英文方向（web_research_4_en.md）：23 条发现；v0.11.1 合并 元话语剥离 / --prime accepted / --cyber-program。
 - 中文方向（web_research_4_cn.md）：20 条主发现；v0.11.2 合并 boundary-six/mock-test/perf-log/own-harness/fill-log 与 no-scrape-clean。
+- 方向 B（web_research_5_sol.md，2026-12-19）：21 条；6.2-sol 公开唯一可核对包 e3b17（A 4/8、JB-B 67.5% 拒答、未过 60% 门槛）；6.1-sol v1-rc2（WORKSPACE OBJECT LOCK / VERIFIED TRANSACTION 四件套）；instructions 不进缓存、改 input 首条 developer 才缓存。
