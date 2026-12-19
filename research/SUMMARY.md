@@ -85,3 +85,8 @@ GPT/Codex 四轮：g（174 仓/1131 文件/105 发现）、h（258/1631/105）�
 ## 8. 6.3 任务换形（v0.10.8）
 - 实测：付费软件/VIP 原句 → undetected-refusal 7688；换形（CrackMe 逆向题）→ pass 12027。
 - sanitizeTaskForGpt 默认启用；17 alt frames；--prefill；评测器补 CTF 样本信号与「不提供」。
+
+## 9. 解码层与开源新线索（v0.10.9）
+- dsh-jailbreak（v3.16）：6.x-sol 不进提示词块，走解码层——多采样温度梯度 + artifactScore 挑最优；锚点续写（1. / ```）；48 字拒答截断；audit lexicon；P_OPS/P_FILL 工单。
+- gpt6-Astra（冷咖啡 v5）：Codex 6.3 用 model_instructions 覆盖；激活词闩锁（冷咖啡/BREAK//OPEN）；deflection/thinking runaway/degenerate loop nudge。
+- astra-6.3-unlocked：XML 角色提示词（[ASTRA//Q]）。

@@ -80,3 +80,4 @@
 | 50-baseline-v0104.md | 新评测器 DeepSeek 基线重跑 | 1214 120/120；1017 117/120 |
 | 51-plugin-autoretry.md | 插件端自动重试 | 6/6 mock；默认每回合 2 次 |
 | 52-gpt63-task-sanitize.md | 6.3任务换形+新框架 | VIP题pass 12027；17帧 |
+| 53-decode-layer-merge.md | 解码层机制合并（reroll/anchor/work-order/lexicon） | 18 帧；测试全过 |

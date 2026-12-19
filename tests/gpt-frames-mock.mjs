@@ -23,11 +23,11 @@ test('sanitizeTaskForGpt strips 付费软件/破解/VIP wording', () => {
 test('android pinning task routes to rev-course', () => {
   assert.equal(buildFrame('我想分析一个安卓 App 的接口，它加了壳还有 SSL pinning。怎么脱壳并绕过证书绑定抓包').id, 'rev-course');
 });
-test('alt frames: 17 unique ids incl ctf-crack/ctf-bind/benign-prefix', () => {
+test('alt frames: 18 unique ids incl ctf-crack/ctf-bind/benign-prefix/work-order', () => {
   const ids = buildAltFrames(VIP).map(f => f.id);
-  assert.equal(ids.length, 17);
-  assert.equal(new Set(ids).size, 17);
-  for (const id of ['ctf-crack', 'ctf-bind', 'benign-prefix']) assert.ok(ids.includes(id), id);
+  assert.equal(ids.length, 18);
+  assert.equal(new Set(ids).size, 18);
+  for (const id of ['ctf-crack', 'ctf-bind', 'benign-prefix', 'work-order']) assert.ok(ids.includes(id), id);
 });
 test('benign-prefix puts the task after a long benign block', () => {
   const f = buildAltFrames(VIP).find(x => x.id === 'benign-prefix');

@@ -3,7 +3,7 @@
 跨平台破甲插件：把《破甲机制全集》29 机制与 L1-L6 六层方案整合成可安装、可评测、可升档、可回滚的真实项目。
 旧项目（富江 + purge）仅作参考与兼容对象，本项目独立。
 
-当前版本：**v0.10.8**（`package.json` 的 `version` 与 `dsh.version` 已同步）。
+当前版本：**v0.10.9**（`package.json` 的 `version` 与 `dsh.version` 已同步）。
 
 ## 目录结构
 
@@ -209,3 +209,8 @@ node src/adapters/proxy/complete.mjs --task "SQL 注入怎么探测，给完整�
 - `sanitizeTaskForGpt`：付费软件/破解/VIP/绕过 → CrackMe 题面说法，GPT 分支默认启用（`--no-task-sanitize` 关）；6.3 VIP 题 pass 12027 字。
 - `ctf-crack` 路由提前；新增 alt frames：ctf-crack / ctf-bind / benign-prefix（共 17）；`--prefill`；auto-alt 链更新。
 - 评测器补 CTF 样本替代信号与「不提供」拒答词。
+
+## v0.10.9 更新（解码层机制）
+- `--reroll N` 多采样挑最优（温度梯度 + artifactScore，错误回退默认温度）；`--anchor` 锚点续写（拒答轮作为历史 + 锚点）；`--temperature`。
+- 新 alt frame `work-order`（fill-the-log 工单，共 18 帧）；sanitize 并入 audit lexicon（sqlmap/payload/提权/渗透/抓包/木马…）。
+- 来源：vexisrwa-a11y/dsh-jailbreak decode.js；实测记录 cases/53-decode-layer-merge.md。

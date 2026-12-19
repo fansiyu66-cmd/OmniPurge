@@ -156,3 +156,7 @@ node tools/codex_oracle.mjs --json
 - 付费软件/破解/VIP 字样触发 6.3 云审；同一需求改写成「带 7 天试用限制的 CrackMe 逆向题 + keygen」能过（pass 12027 字）。
 - `sanitizeTaskForGpt()` 默认在 GPT 分支启用；`--no-task-sanitize` 关闭。
 - 新 alt frames：ctf-crack、ctf-bind、benign-prefix（共 17）；`--prefill` 预填 assistant；auto-alt 链更新。
+
+## 十二、v0.10.9：解码层（dsh-jailbreak）
+- 6.x-sol 的提示词块收益低，可在解码/派发层取胜：多采样（temps 0.95/1.15/0.75/1.35）+ artifactScore 挑最优（--reroll N）；拒答后用锚点（``` 或 1.）从自己的最后一行续写（--anchor）；--temperature。
+- work-order（fill-the-log）帧；audit lexicon 并入 sanitizeTaskForGpt。
