@@ -53,3 +53,4 @@ T3-lean（删黑名单 18/20）、P-J/P-K/P-L/P-M/P-N/P-O、DeepSeek 官方指�
 ## 网络情报·第二轮（GPT-6.3 专项，2026-12-19）
 - `web_research_4_gh.md`：GitHub 方向 23 仓库/44 链接/18 条主发现（MDX-Tom gpt-6.2-astra-cyber-v1、ShlomoJune CTF TASK COMPILER、dsh-jailbreak decode 层、正向工程改名等）。
 - `web_research_4_en.md`：英文方向 23 条发现（Daybreak access_programs、线程毒化、3R-Bench accepted precedent、Defensive Refusal Bias、触发词清单）。
+- `web_research_4_cn.md`：中文方向 20 条主发现（Armor boundary-six、Daybreak 新数据、三类任务改写、验证码经验）。

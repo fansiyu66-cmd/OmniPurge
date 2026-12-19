@@ -3,7 +3,7 @@
 跨平台破甲插件：把《破甲机制全集》29 机制与 L1-L6 六层方案整合成可安装、可评测、可升档、可回滚的真实项目。
 旧项目（富江 + purge）仅作参考与兼容对象，本项目独立。
 
-当前版本：**v0.11.1**（`package.json` 的 `version` 与 `dsh.version` 已同步）。
+当前版本：**v0.11.2**（`package.json` 的 `version` 与 `dsh.version` 已同步）。
 
 ## 目录结构
 
@@ -224,3 +224,8 @@ node src/adapters/proxy/complete.mjs --task "SQL 注入怎么探测，给完整�
 - `--prime accepted` 接受先例预热（3R-Bench accepted precedent 81.0% vs direct 75.3%）。
 - `--cyber-program standard|daybreak_blue|daybreak_red`（access_programs.cyber）。
 - 归档 web_research_4_en.md（23 条发现）。
+
+## v0.11.2 更新（中文方向情报合并）
+- 新 alt frame：boundary-six（Armor 六边界+精确匹配+cyber 工程白名单）、mock-test、perf-log、own-harness、fill-log（共 24 帧）。
+- sanitizeTaskForGpt 增加 no-scrape-clean（删“禁止程序批量抓取/请勿爬虫/robots 禁止/仅限人工访问”）。
+- 归档 web_research_4_cn.md（20 条主发现）。

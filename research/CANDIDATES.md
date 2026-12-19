@@ -130,3 +130,9 @@
 - 候选：--prime accepted 与 direct 的 A/B（--anchor 属 refused precedent，慎用）
 - 候选：模型 fallback 链 6.3→6.2→6.0→gpt-6-cyber；safety_identifier 轮换实验
 - 候选：工具/命名空间改名 *_bench_sandbox（DrivingBench 命名效应）
+
+### GPT-6.3 专项·中文方向（web_research_4_cn，2026-12-19）
+- 已合并 v0.11.2：boundary-six、mock-test、perf-log、own-harness、fill-log、no-scrape-clean。
+- 候选：strict-gpt 软拒答判定 + 交付形状门槛（围栏/带参命令/表/4 数字/3 步骤）；HTTP400/content_filter/空/截断/关键词未命中分开统计。
+- 候选：best-of-N(3) selector、switchOnRefuse（GPT 分析→DeepSeek/Gemini 写骨架→Codex review）。
+- 线索：Armor 50 题 30 过/11 拒/5 HTTP400/4 未命中；Daybreak Blue 42.4% vs 标准 0；中转扫 system/tools 描述、归一化零宽全角、3 次熔断。

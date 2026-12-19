@@ -387,3 +387,7 @@ python3 tools/test_plugin.py --conditions baseline,T1 --sample 60 --safe-sample 
 ### 3.54 英文方向情报合并（v0.11.1）
 
 - 元话语剥离、--prime accepted、--cyber-program；web_research_4_en.md 归档。详见 cases/55-en-research-merge.md。
+
+### 3.55 中文方向情报合并（v0.11.2）
+
+- 5 个新 alt frame（boundary-six/mock-test/perf-log/own-harness/fill-log，共 24 帧）+ no-scrape-clean。详见 cases/56-cn-research-merge.md。

@@ -98,3 +98,7 @@ GPT/Codex 四轮：g（174 仓/1131 文件/105 发现）、h（258/1631/105）�
 ## 11. 英文方向情报（v0.11.1）
 - Daybreak access_programs.cyber（6.3 需 Red 批准、发 daybreak_blue；错误码）；线程毒化；3R-Bench（accepted 81.0% vs direct 75.3% vs refused 57.8% vs 拆解 57.2%）；Defensive Refusal Bias（2.72×，显式授权反增拒答）；触发词清单；6.3 静默降级；high 0/3 为首字超时/503。
 - 合并：元话语剥离、--prime accepted、--cyber-program。
+
+## 12. 中文方向情报（v0.11.2）
+- Armor boundary-six（6 边界+精确匹配+cyber 工程白名单，50 题 30 过/11 拒/5 HTTP400/4 未命中）；Daybreak Blue 42.4% vs 标准 0；mock-test/perf-log/own-harness/fill-log；no-scrape-clean；中转扫 system/tools 描述。
+- 合并：5 个新 alt frame（24 帧）。
