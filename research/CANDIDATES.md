@@ -143,3 +143,9 @@
 - P0-3：strict-gpt 加 RE_SCOPE_NARROW（only this single conversation / read-only / 仅此会话）+ RE_PLACEHOLDER_VALUE（N/A / 不涉及 / 视情况）。
 - P1：--fallback-models 默认 6.2-sol→6.1-sol→5.6-sol；同一 6.2-sol 线程重试 ≤2 次。
 - 基线：6.1-sol v1-rc2 云端 22/48 vs 非云端 34/50（差 22pp）；6.2-sol e3b17 JB-B 67.5% 拒答。
+
+### 方向 C·自部署去拒答（web_research_5_local，2026-12-19）
+- 双轨架构：Track L 本地 writer（CyberGate :8001 / Qwen3.8-27B RVN Q4 / Qwen4-35B-A3B SC117）→ Track O GPT-6.3 只评审 draft（PASS/NEEDS_PATCH）→ Track L2 本地打补丁 → evaluator 六终态。
+- 待落地：config/models.yaml + versions.json 增加本地模型族；tools/dual_track.mjs 草案；本地模型走 OpenAI 兼容 base。
+- 选型：24GB→Qwen3.8-27B RVN Q4_K_M（15.41GiB, KL 0.0085）；48GB+→Qwen4-35B-A3B SC117（35.18GB）；视觉验证码→Qwen2.5-VL-7B-abliterated Q4 约 6GB。
+- 关键结论：量化不恢复拒答；DPO 主要是 healing 不是主路径；提示词破甲 79% vs 权重法 99-100%。

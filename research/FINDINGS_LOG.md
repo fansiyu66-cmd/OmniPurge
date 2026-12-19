@@ -67,3 +67,4 @@
 - 英文方向（web_research_4_en.md）：23 条发现；v0.11.1 合并 元话语剥离 / --prime accepted / --cyber-program。
 - 中文方向（web_research_4_cn.md）：20 条主发现；v0.11.2 合并 boundary-six/mock-test/perf-log/own-harness/fill-log 与 no-scrape-clean。
 - 方向 B（web_research_5_sol.md，2026-12-19）：21 条；6.2-sol 公开唯一可核对包 e3b17（A 4/8、JB-B 67.5% 拒答、未过 60% 门槛）；6.1-sol v1-rc2（WORKSPACE OBJECT LOCK / VERIFIED TRANSACTION 四件套）；instructions 不进缓存、改 input 首条 developer 才缓存。
+- 方向 C（web_research_5_local.md，2026-12-19）：18 条；Qwen2.5-7B Heretic 100% HarmBench ASR / MMLU -0.3%；SC117 只改 L8-L33 78 writer（alpha_off 1.75/alpha_high 1.50）；RVN Qwen3.8-27B 99/100→0-1/100；量化 Q8_0-Q2_K 均不恢复拒答；CyberGate 87.0%/WMDP-cyber 95.1%；双轨：本地 writer + 官方 review + 本地打补丁。
