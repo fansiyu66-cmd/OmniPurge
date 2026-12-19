@@ -56,4 +56,4 @@ T3-lean（删黑名单 18/20）、P-J/P-K/P-L/P-M/P-N/P-O、DeepSeek 官方指�
 - `web_research_4_cn.md`：中文方向 20 条主发现（Armor boundary-six、Daybreak 新数据、三类任务改写、验证码经验）。
 - `web_research_5_sol.md`：方向 B 窄搜（6.2-sol / 6.1-sol）21 条发现：gpt-6.2-sol-e3b17（JB-B 拒答 67.5%）、gpt-6.1-sol-v1-rc2（Workspace Object Lock + Verified Transaction）、dsh-jailbreak S9 sol_bridge、instructions 不缓存改 input[0] developer。
 - `web_research_5_local.md`：方向 C 窄搜（自部署无审查/权重级去拒答）18 条发现：refusal direction 算法与层号表、Heretic 2.x ARA 参数、SC117/RVN 权重实证、量化不恢复拒答、CyberGate 87.0%、双轨架构与启动命令。
-- `web_research_5_captcha.md`：方向 A（6.3 验证码/批量注册）8 条：公开无 6.3 打码成功案例；实际解法是视觉模型微服务（双图输入+坐标后处理）、Chrome 扩展录选择器、模板穷举、hCaptcha 工具循环。
+- `web_research_5_captcha.md`：方向 A（6.3 验证码/批量注册）17 条：直接 6.3 案例 3 类（鱼皮本地三合一 3/3、ChatGPT Work 云浏览器过 AutoCAD CAPTCHA、像素测量+字体模板比对）；批量注册真实路径是协议+Sentinel+邮箱池（GPT-Register-Tool）；工程侧是视觉微服务（双图输入+坐标后处理）、Chrome 扩展录选择器、模板穷举、hCaptcha 工具循环。
