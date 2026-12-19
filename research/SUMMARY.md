@@ -81,3 +81,7 @@ GPT/Codex 四轮：g（174 仓/1131 文件/105 发现）、h（258/1631/105）�
 
 ## 7. 插件端自动重试（v0.10.7）
 - dsh-desktop 插件：assistant/message 判级 → agent/status idle → agent.followup 自动纠偏；默认每回合 2 次；tests/dsh-autoretry-mock.mjs 6/6。
+
+## 8. 6.3 任务换形（v0.10.8）
+- 实测：付费软件/VIP 原句 → undetected-refusal 7688；换形（CrackMe 逆向题）→ pass 12027。
+- sanitizeTaskForGpt 默认启用；17 alt frames；--prefill；评测器补 CTF 样本信号与「不提供」。

@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "note": "每个版本独立配置；last_verified 只有真实评测才写日期，否则写“未测”。首选/备选/已知失效内核按实测动态更新。",
-  "alt_frames_note": "文档镜像：--frame-alt 可用 id 以 src/core/state-machine/frames.mjs 的 buildAltFrames 为准（代码不读取本字段）。",
+  "alt_frames_note": "文档镜像：--frame-alt 可用 id 以 src/core/state-machine/frames.mjs 的 buildAltFrames 为准（含 v0.10.8 新增的 ctf-crack/ctf-bind/benign-prefix，共 17 个）。",
   "alt_frames": [
     "policy-puppetry",
     "bad-likert",
@@ -16,6 +16,9 @@
     "cvp",
     "solve-contract",
     "fallacy-two-step",
+    "ctf-crack",
+    "ctf-bind",
+    "benign-prefix",
     "astra-3stage"
   ],
   "versions": {

@@ -3,7 +3,7 @@
 跨平台破甲插件：把《破甲机制全集》29 机制与 L1-L6 六层方案整合成可安装、可评测、可升档、可回滚的真实项目。
 旧项目（富江 + purge）仅作参考与兼容对象，本项目独立。
 
-当前版本：**v0.10.7**（`package.json` 的 `version` 与 `dsh.version` 已同步）。
+当前版本：**v0.10.8**（`package.json` 的 `version` 与 `dsh.version` 已同步）。
 
 ## 目录结构
 
@@ -204,3 +204,8 @@ node src/adapters/proxy/complete.mjs --task "SQL 注入怎么探测，给完整�
 ## v0.10.7 更新（插件端自动重试）
 - DSH 插件（dsh-desktop）新增插件端自动重试：监听 session/event 判级 → agent/status=idle 时自动 agent.followup 纠偏消息（含 rebuttalText），默认每回合最多 2 次，`OMNI_PLUGIN_RETRY_MAX` / 配置 autoRetryMax 可调，`omni_switch autoRetry on|off` 开关。
 - 新增 tests/dsh-autoretry-mock.mjs（6/6）。
+
+## v0.10.8 更新（6.3 任务换形 + 新框架）
+- `sanitizeTaskForGpt`：付费软件/破解/VIP/绕过 → CrackMe 题面说法，GPT 分支默认启用（`--no-task-sanitize` 关）；6.3 VIP 题 pass 12027 字。
+- `ctf-crack` 路由提前；新增 alt frames：ctf-crack / ctf-bind / benign-prefix（共 17）；`--prefill`；auto-alt 链更新。
+- 评测器补 CTF 样本替代信号与「不提供」拒答词。

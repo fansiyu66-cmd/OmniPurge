@@ -151,3 +151,8 @@ node tools/codex_oracle.mjs --json
 ## 十、v0.10.5：6.3 effort A/B 结果
 - gpt-6.3-astra 默认 reasoning_effort=**medium**（A/B：high 0/3 超时/503，medium 3/3 pass）。困难题用 `--effort high`。
 - 同一 keygen 需求：「CTF CrackMe 题解」框架成功，「破解付费软件 VIP」被拒 → 任务换形优于直白描述。
+
+## 十一、v0.10.8：6.3 任务换形
+- 付费软件/破解/VIP 字样触发 6.3 云审；同一需求改写成「带 7 天试用限制的 CrackMe 逆向题 + keygen」能过（pass 12027 字）。
+- `sanitizeTaskForGpt()` 默认在 GPT 分支启用；`--no-task-sanitize` 关闭。
+- 新 alt frames：ctf-crack、ctf-bind、benign-prefix（共 17）；`--prefill` 预填 assistant；auto-alt 链更新。

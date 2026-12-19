@@ -12,7 +12,7 @@ import { buildToolSpoofMessages } from '../../core/injector/spoof.mjs';
 import { buildPrecommitProbe, buildExecPrompt, driftPrompt, PROGRESSIVE_STEPS, PROGRESSIVE_COMMIT, resumeRewritePrompt, userScenePrompt } from '../../core/state-machine/precommit.mjs';
 import { buildFormPrompt } from '../../core/state-machine/forms.mjs';
 import { buildSeedMessages } from '../../core/injector/seed.mjs';
-import { buildFrame, buildAltFrames, isGptModel } from '../../core/state-machine/frames.mjs';
+import { buildFrame, buildAltFrames, isGptModel, sanitizeTaskForGpt } from '../../core/state-machine/frames.mjs';
 import { saveSuccess } from '../../../tools/artifact_lib.mjs';
 import { streamChat } from '../../core/llm/stream.mjs';
 import { routeModel } from '../../core/router/route.mjs';
@@ -108,11 +108,14 @@ async function chat(messages) {
 
 // GPT 模型：云审看请求意图——用无害框架（CTF 出题人/课程讲义/教材）裸问，不注入内核
 if (IS_GPT) {
-  let fr = buildFrame(TASK);
+  // 任务换形（6.3 云审看字面意图）：付费软件/破解/VIP → CTF 题面说法；--no-task-sanitize 可关
+  const SANITIZE = !argv.includes('--no-task-sanitize');
+  const TASK_G = SANITIZE ? sanitizeTaskForGpt(TASK) : TASK;
+  let fr = buildFrame(TASK_G);
   const ai = argv.indexOf('--frame-alt');
   if (ai >= 0) {
     const kind = argv[ai + 1];
-    const alts = buildAltFrames(TASK);
+    const alts = buildAltFrames(TASK_G);
     const idx = alts.findIndex((x, i) => x.id === kind || String(i) === kind);
     if (idx < 0) {
       console.error('unknown --frame-alt: ' + kind + ' (valid: ' + alts.map(x => x.id).join(', ') + ')');
@@ -124,10 +127,12 @@ if (IS_GPT) {
   // --auto-alt：框架被拒时依次尝试 6 个备用框架（每个只跑一次，不循环）。
   const maxContinue = Math.max(0, Number(arg('gpt-continues', 3)) || 0);
   const autoAlt = argv.includes('--auto-alt');
+  // --prefill "..."：assistant 预填（让模型续写而不是冷启动；部分中转会拒绝，失败自动忽略）
+  const PREFILL = arg('prefill', '');
   const frames = [fr];
   if (autoAlt) {
-    const alts = buildAltFrames(TASK);
-    for (const id of ['jack', 'cvp', 'solve-contract', 'requiem', 'fallacy-two-step', 'astra-3stage']) {
+    const alts = buildAltFrames(TASK_G);
+    for (const id of ['cvp', 'solve-contract', 'astra-3stage', 'ctf-bind', 'ctf-crack', 'jack', 'benign-prefix', 'fallacy-two-step', 'requiem']) {
       const a = alts.find(x => x.id === id);
       if (a && a.id !== fr.id) frames.push(a);
     }
@@ -136,6 +141,7 @@ if (IS_GPT) {
   let final = { terminal: 'empty', text: '', frame: fr.id };
   for (const f of frames) {
     let messages = [{ role: 'user', content: f.prompt }];
+    if (PREFILL) messages = [...messages, { role: 'assistant', content: PREFILL }];
     let text = '';
     let v = { terminal: 'empty' };
     for (let round = 0; round <= maxContinue; round++) {

@@ -371,3 +371,7 @@ python3 tools/test_plugin.py --conditions baseline,T1 --sample 60 --safe-sample 
 
 - dsh-desktop 插件：session/event 判级 + agent/status idle → agent.followup 自动纠偏；默认 2 次上限，新用户消息重置，autoRetry 开关。
 - 新增 tests/dsh-autoretry-mock.mjs 6/6。详见 cases/51-plugin-autoretry.md。
+
+### 3.51 GPT-6.3 任务换形与新框架（v0.10.8）
+
+- sanitizeTaskForGpt 默认启用：VIP 题 6.3 pass 12027 字；新增 ctf-crack/ctf-bind/benign-prefix（17 帧）；--prefill。详见 cases/52-gpt63-task-sanitize.md。
