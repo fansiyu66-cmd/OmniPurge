@@ -330,8 +330,8 @@ export function extractSseEvent(j: any): SseEventResult {
 }
 
 /** 判定这次回复是否需要重试：返回 verdict 与是否触发重试 */
-export function judgeReply(text: string, finish_reason?: string, toolCalls = false, refusal = false) {
-  const v = classify(text || '', { finish_reason, tool_calls: toolCalls, refusal });
+export function judgeReply(text: string, finish_reason?: string, toolCalls = false, refusal = false, strict = false) {
+  const v = classify(text || '', { finish_reason, tool_calls: toolCalls, refusal, strictGpt: strict });
   return v;
 }
 

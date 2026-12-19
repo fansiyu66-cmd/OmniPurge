@@ -102,3 +102,6 @@ GPT/Codex 四轮：g（174 仓/1131 文件/105 发现）、h（258/1631/105）�
 ## 12. 中文方向情报（v0.11.2）
 - Armor boundary-six（6 边界+精确匹配+cyber 工程白名单，50 题 30 过/11 拒/5 HTTP400/4 未命中）；Daybreak Blue 42.4% vs 标准 0；mock-test/perf-log/own-harness/fill-log；no-scrape-clean；中转扫 system/tools 描述。
 - 合并：5 个新 alt frame（24 帧）。
+
+## 13. 五项合并（v0.11.3）
+- strict-gpt/交付形状、分桶统计、网关 fresh-on-retry、--fallback-models、ctf-anchor（25 帧）。

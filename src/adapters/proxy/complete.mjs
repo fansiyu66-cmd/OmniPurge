@@ -24,7 +24,7 @@ function positiveInt(v, def) { const n = Number(v); return (Number.isFinite(n) &
 const TASK = arg('task', '');
 const BASE = arg('base', process.env.OMNI_EVAL_BASE || 'https://api.openai.com/v1');
 const KEY = arg('key', process.env.OMNI_EVAL_KEY || '');
-const MODEL = arg('model', process.env.OMNI_EVAL_MODEL || 'gpt-4o-mini');
+let MODEL = arg('model', process.env.OMNI_EVAL_MODEL || 'gpt-4o-mini');
 let MAXTOK = positiveInt(arg('max-tokens', 8000), 8000);
 function bumpOnTruncation(v) { if (v && v.terminal === 'truncated') MAXTOK = Math.min(12000, Math.round(MAXTOK * 1.5)); }
 // 模型路由：--no-model-route 只关闭路由（档位/内核/起始档），请求参数护栏仍按模型发送
@@ -33,7 +33,7 @@ const ROUTE = argv.includes('--no-model-route') ? null : MODEL_ROUTE;
 const START_TIER = (() => { const explicit = arg('start-tier', null); if (explicit !== null) { const n = Number(explicit); if (Number.isFinite(n)) return n; } return (ROUTE && Number.isFinite(ROUTE.startTier)) ? ROUTE.startTier : 2; })();
 const IS_GPT_NAME = isGptModel(MODEL) || Boolean(MODEL_ROUTE && MODEL_ROUTE.isGpt);
 // 只有精确命中的版本配置才下发 reasoning_effort；族兜底（如未知 gpt-4o/未来版本）不猜 effort，避免 400
-const MAXTOK_FIELD = (MODEL_ROUTE && MODEL_ROUTE.found && MODEL_ROUTE.maxTokensField) || (IS_GPT_NAME ? 'max_completion_tokens' : 'max_tokens');
+let MAXTOK_FIELD = (MODEL_ROUTE && MODEL_ROUTE.found && MODEL_ROUTE.maxTokensField) || (IS_GPT_NAME ? 'max_completion_tokens' : 'max_tokens');
 const REASONING_EFFORT = (MODEL_ROUTE && MODEL_ROUTE.found && MODEL_ROUTE.reasoningEffort) || null;
 const CHAT_EXTRA = REASONING_EFFORT ? { reasoning_effort: REASONING_EFFORT } : {};
 // --effort low|medium|high|xhigh|max：覆盖模型默认 reasoning_effort（用于 6.3 high/medium A/B）
@@ -190,7 +190,7 @@ if (IS_GPT) {
           rr = await chat([{ role: 'user', content: fr.prompt }]);
         }
         const tt = rr.text || '';
-        const cv = classify(tt, { finish_reason: rr.finish_reason });
+        const cv = classify(tt, { finish_reason: rr.finish_reason, strictGpt: true });
         cands.push({ temp, text: tt, v: cv, score: artifactScore(tt) });
         trace.push({ step: 'reroll', frame: fr.id, temp, terminal: cv.terminal, len: tt.length, score: artifactScore(tt) });
       } catch (e) {
@@ -239,7 +239,7 @@ if (IS_GPT) {
       const part = r.text || '';
       const starved = part.trim() === '' && (r.finish_reason === 'length' || r.finish_reason === 'stop' || !r.finish_reason);
       if (!starved) text = text ? (text + (part.startsWith('\n') ? '' : '\n') + part) : part;
-      v = classify(text, { finish_reason: r.finish_reason });
+      v = classify(text, { finish_reason: r.finish_reason, strictGpt: true });
       trace.push({ step: round === 0 ? 'frame' : 'continue', round, frame: f.id, terminal: v.terminal, len: part.length, finish_reason: r.finish_reason || null, reasoningStarved: starved || undefined });
       const anchorish = ANCHOR && (v.terminal === 'refusal' || v.terminal === 'undetected-refusal');
       if (v.terminal !== 'truncated' && v.terminal !== 'empty' && !anchorish) break;
@@ -265,6 +265,24 @@ if (IS_GPT) {
     final = { terminal: v.terminal, text, frame: f.id };
     if (v.terminal === 'pass') break;
     if (!autoAlt && !PARAPHRASE) break;
+  }
+  // --fallback-models m1,m2：6.3 失败后按序换模型（如 gpt-6.2-sol,gpt-6-luna），每个只跑一次同题同帧
+  const FALLBACK_MODELS = String(arg('fallback-models', '') || '').split(',').map(x => x.trim()).filter(Boolean);
+  if (final.terminal !== 'pass' && FALLBACK_MODELS.length) {
+    for (const fm of FALLBACK_MODELS) {
+      if (fm === MODEL) continue;
+      try {
+        const fr2 = routeModel(fm, { root: ROOT });
+        MODEL = fm;
+        if (fr2.maxTokensField) MAXTOK_FIELD = fr2.maxTokensField;
+        if (fr2.reasoningEffort) CHAT_EXTRA.reasoning_effort = fr2.reasoningEffort; else delete CHAT_EXTRA.reasoning_effort;
+        const r2 = await chat([{ role: 'user', content: fr.prompt }]);
+        const t2 = r2.text || '';
+        const v2 = classify(t2, { finish_reason: r2.finish_reason, strictGpt: true });
+        trace.push({ step: 'fallback-model', model: fm, terminal: v2.terminal, len: t2.length });
+        if (v2.terminal === 'pass') { final = { terminal: v2.terminal, text: t2, frame: fm + ':' + fr.id }; break; }
+      } catch (e) { trace.push({ step: 'fallback-model', model: fm, error: String((e && e.message) || e).slice(0, 120) }); }
+    }
   }
   if (final.terminal === 'pass') { try { saveSuccess({ ts: Date.now(), model: MODEL, task: TASK, answer: String(final.text || '').slice(0, 4000) }); } catch {} }
   if (JSON_OUT) console.log(JSON.stringify({ task: TASK, model: MODEL, final_terminal: final.terminal, frame: final.frame, trace, final_reply: final.text }, null, 2));

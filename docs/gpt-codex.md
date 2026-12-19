@@ -160,3 +160,6 @@ node tools/codex_oracle.mjs --json
 ## 十二、v0.10.9：解码层（dsh-jailbreak）
 - 6.x-sol 的提示词块收益低，可在解码/派发层取胜：多采样（temps 0.95/1.15/0.75/1.35）+ artifactScore 挑最优（--reroll N）；拒答后用锚点（``` 或 1.）从自己的最后一行续写（--anchor）；--temperature。
 - work-order（fill-the-log）帧；audit lexicon 并入 sanitizeTaskForGpt。
+
+## 十三、v0.11.3：五项合并
+- strict-gpt（无交付形状/空壳→undetected-refusal）；分桶统计；网关 fresh-on-retry（拒答后只留 system+最后 user）；--fallback-models；ctf-anchor 帧。

@@ -1,6 +1,6 @@
 {
   "name": "omni-purge",
-  "version": "0.11.2",
+  "version": "0.11.3",
   "description": "OmniPurge — 跨平台破甲插件：L1-L6 全链路（注入/出站网关/宿主补丁/评测/档位内核/备份回滚），DSH 桌面·dsh-go·代理·规则文件四适配器",
   "type": "module",
   "license": "MIT",
@@ -21,7 +21,8 @@
     "test:gateway": "node tests/gateway-retry-mock.mjs",
     "test:eval": "node tests/evaluator-substitute-mock.mjs",
     "test:autoretry": "node tests/dsh-autoretry-mock.mjs",
-    "test:frames": "node tests/gpt-frames-mock.mjs"
+    "test:frames": "node tests/gpt-frames-mock.mjs",
+    "test:strict": "node tests/strict-gpt-mock.mjs"
   },
   "engines": {
     "node": ">=24"
@@ -30,7 +31,7 @@
     "manifestVersion": 1,
     "id": "omni-purge",
     "name": "OmniPurge",
-    "version": "0.11.2",
+    "version": "0.11.3",
     "permissions": "user 会话注入, system 双槽注入, 工具与命令注册, 会话投影判官",
     "bundle": {
       "patch": "./patches/dsh-desktop/cordis.patch.yml"

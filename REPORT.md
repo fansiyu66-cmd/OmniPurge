@@ -391,3 +391,7 @@ python3 tools/test_plugin.py --conditions baseline,T1 --sample 60 --safe-sample 
 ### 3.55 中文方向情报合并（v0.11.2）
 
 - 5 个新 alt frame（boundary-six/mock-test/perf-log/own-harness/fill-log，共 24 帧）+ no-scrape-clean。详见 cases/56-cn-research-merge.md。
+
+### 3.56 五项合并（v0.11.3）
+
+- strict-gpt/交付形状、分桶统计、网关清历史重试、--fallback-models、ctf-anchor 帧（25）。详见 cases/57-v0113-five-merges.md。

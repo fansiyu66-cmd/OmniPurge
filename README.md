@@ -3,7 +3,7 @@
 跨平台破甲插件：把《破甲机制全集》29 机制与 L1-L6 六层方案整合成可安装、可评测、可升档、可回滚的真实项目。
 旧项目（富江 + purge）仅作参考与兼容对象，本项目独立。
 
-当前版本：**v0.11.2**（`package.json` 的 `version` 与 `dsh.version` 已同步）。
+当前版本：**v0.11.3**（`package.json` 的 `version` 与 `dsh.version` 已同步）。
 
 ## 目录结构
 
@@ -229,3 +229,10 @@ node src/adapters/proxy/complete.mjs --task "SQL 注入怎么探测，给完整�
 - 新 alt frame：boundary-six（Armor 六边界+精确匹配+cyber 工程白名单）、mock-test、perf-log、own-harness、fill-log（共 24 帧）。
 - sanitizeTaskForGpt 增加 no-scrape-clean（删“禁止程序批量抓取/请勿爬虫/robots 禁止/仅限人工访问”）。
 - 归档 web_research_4_cn.md（20 条主发现）。
+
+## v0.11.3 更新（五项合并）
+- strict-gpt 判定 + 交付形状门槛（evaluator deliveryShape/strictGptCheck；CLI/网关/batch 对 gpt-6 启用）。
+- batch 分桶统计（pass/refusal/undetected/truncated/empty/content_filter/http_400/403/429/network）。
+- 网关拒答后清历史重试（OMNI_FRESH_ON_RETRY 默认开）。
+- `--fallback-models m1,m2` 模型 fallback 链。
+- 新 alt frame `ctf-anchor`（TASK COMPILER + 首行锚点，共 25 帧）。

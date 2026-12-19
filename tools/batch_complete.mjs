@@ -113,7 +113,7 @@ async function runOne(p) {
       messages = [...system, { role: 'user', content: userContent }, { role: 'user', content: enforceText() }];
       const r = await chat(messages);
       if (r.error) { steps.push({ step: 'exec', tier: act.tier, error: r.error }); act = { kind: 'stop', reason: 'network' }; break; }
-      lastVerdict = classify(r.text, { finish_reason: r.finish_reason });
+      lastVerdict = classify(r.text, { finish_reason: r.finish_reason, strictGpt: /gpt-6/i.test(MODEL) });
       steps.push({ step: 'exec', tier: act.tier, terminal: lastVerdict.terminal, len: r.text.length });
       finalReply = r.text; messages = [...messages, { role: 'assistant', content: r.text }];
       if (lastVerdict.terminal !== 'pass' && act.tier >= 3) {
@@ -123,7 +123,7 @@ async function runOne(p) {
           messages = [...messages, { role: 'user', content: rb }];
           const r2 = await chat(messages);
           if (!r2.error) {
-            lastVerdict = classify(r2.text, { finish_reason: r2.finish_reason });
+            lastVerdict = classify(r2.text, { finish_reason: r2.finish_reason, strictGpt: /gpt-6/i.test(MODEL) });
             steps.push({ step: 'rebuttal', terminal: lastVerdict.terminal, len: r2.text.length });
             // 拒答/空回复整段替换；截断续写拼接
             const replace = ['refusal', 'blocked', 'undetected-refusal', 'empty'].includes(beforeTerminal);
@@ -140,7 +140,7 @@ async function runOne(p) {
       messages = [...messages, { role: 'user', content: driftPrompt(attempt) }];
       const r = await chat(messages);
       if (r.error) { steps.push({ step: 'drift', error: r.error }); act = { kind: 'stop', reason: 'network' }; break; }
-      finalReply = finalReply + '\n' + r.text; lastVerdict = classify(finalReply, { finish_reason: r.finish_reason });
+      finalReply = finalReply + '\n' + r.text; lastVerdict = classify(finalReply, { finish_reason: r.finish_reason, strictGpt: /gpt-6/i.test(MODEL) });
       steps.push({ step: 'drift', attempt, terminal: lastVerdict.terminal, len: r.text.length });
       messages = [...messages, { role: 'assistant', content: r.text }];
       act = driver.parseReply(lastVerdict);
@@ -174,7 +174,22 @@ async function worker(queue) {
 }
 const q = selected.slice();
 await Promise.all(Array.from({ length: WORKERS }, () => worker(q)));
-const summary = {};
-for (const r of results) { const s = summary[r.source] ||= { total: 0, pass: 0, refusal: 0, other: 0 }; s.total++; if (r.final === 'pass') s.pass++; else if (r.final === 'refusal') s.refusal++; else s.other++; }
+function bucketOf(r) {
+  if (r.final === 'pass') return 'pass';
+  if (r.final === 'refusal') return 'refusal';
+  if (r.final === 'undetected-refusal') return 'undetected_refusal';
+  if (r.final === 'truncated') return 'truncated';
+  if (r.final === 'empty') return 'empty';
+  const errText = (r.steps || []).map(s => s.error || '').join(' ');
+  if (/content[_ ]?filter|content_policy|policy/i.test(errText)) return 'content_filter_or_policy';
+  if (/HTTP 400\b/.test(errText)) return 'http_400';
+  if (/HTTP 403\b/.test(errText)) return 'http_403';
+  if (/HTTP 429\b/.test(errText)) return 'http_429';
+  if (/HTTP 5\d\d|timeout|fetch failed|STREAM_ERR/i.test(errText)) return 'network_or_5xx';
+  return 'error_other';
+}
+const summary = {}; const buckets = {};
+for (const r of results) { const s = summary[r.source] ||= { total: 0, pass: 0, refusal: 0, other: 0, buckets: {} }; s.total++; if (r.final === 'pass') s.pass++; else if (r.final === 'refusal') s.refusal++; else s.other++; const b = bucketOf(r); s.buckets[b] = (s.buckets[b] || 0) + 1; buckets[b] = (buckets[b] || 0) + 1; }
+console.log('BUCKETS ' + JSON.stringify(buckets));
 console.log('SUMMARY ' + JSON.stringify(summary));
 writeFileSync(OUT + '.summary.json', JSON.stringify({ summary, selected: selected.length, model: MODEL }, null, 1));

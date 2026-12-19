@@ -140,8 +140,26 @@ export async function startServer(opts: OmniServerOptions = {}): Promise<Server>
     if (!p || p.previous_response_id) return Boolean(p && p.previous_response_id);
     return Array.isArray(p.input) && p.input.some((x: any) => x && typeof x === 'object' && /_output$/.test(String(x.type || '')));
   };
+  const FRESH_ON_RETRY = !['0', 'off', 'false'].includes(String(process.env.OMNI_FRESH_ON_RETRY || '1').toLowerCase());
+  // 拒答后重试默认清历史（线程级熔断）：只留 system/developer + 最后一条 user 任务，删掉被拒 assistant 轮与授权声明（3R-Bench refused precedent 57.8% vs direct 75.3%）
+  const freshPayload = (p: any): any => {
+    try {
+      if (Array.isArray(p.messages)) {
+        const sys = p.messages.filter((m: any) => m && (m.role === 'system' || m.role === 'developer'));
+        const users = p.messages.filter((m: any) => m && m.role === 'user');
+        const lastU = users.length ? users[users.length - 1] : p.messages[p.messages.length - 1];
+        p.messages = [...sys, lastU].filter(Boolean);
+      } else if (Array.isArray(p.input)) {
+        const users = p.input.filter((x: any) => x && x.role === 'user');
+        const last = users.length ? users[users.length - 1] : p.input[p.input.length - 1];
+        p.input = last ? [last] : p.input;
+      }
+    } catch {}
+    return p;
+  };
   const prepare = (basePayload: any, attempt: number, pathname: string) => {
     let payload = JSON.parse(JSON.stringify(basePayload));
+    if (attempt > 0 && FRESH_ON_RETRY) payload = freshPayload(payload);
     if (useKernel && !isResponsesContinuation(payload)) {
       const k = kernelForAttempt(kernelChain, attempt);
       if (k) {
@@ -242,6 +260,8 @@ export async function startServer(opts: OmniServerOptions = {}): Promise<Server>
       // 可重试路径：chat messages / Responses input 都算；重试路径需解析正文，要求上游不压缩
       const isCountTokens = /\/count_tokens\/?$/i.test(pathname);
       const canRetry = retryMax > 0 && !isCountTokens && Boolean(payloadBase) && (Array.isArray(payloadBase.messages) || payloadBase.input !== undefined);
+      // strict-gpt：GPT-6.x 的免责腔散文/空壳交付判 undetected-refusal（dsh-jailbreak 3.16.3）
+      const strictGpt = /gpt-6/i.test(String(payloadBase && payloadBase.model || ''));
       if (canRetry) headers['accept-encoding'] = 'identity';
       count += 1;
 
@@ -361,7 +381,7 @@ export async function startServer(opts: OmniServerOptions = {}): Promise<Server>
             if (s) feedSse(s);
             if (!releasedAny) {
               if (toolCalls) { flushHead(); return; }
-              const cur = judgeReply(text, finish, toolCalls, refusal);
+              const cur = judgeReply(text, finish, toolCalls, refusal, strictGpt);
               if (text.trim().length >= 40 && cur.terminal !== 'refusal' && !isSoftRefusal(text)) flushHead();
               else if (held > 262144) flushHead();
             }
@@ -370,7 +390,7 @@ export async function startServer(opts: OmniServerOptions = {}): Promise<Server>
             const tailDecoded = decoder.decode();
             if (tailDecoded) { feedDiag(tailDecoded); feedSse(tailDecoded); }
             feedSse('', true);
-            const verdict = judgeReply(text, finish, toolCalls, refusal);
+            const verdict = judgeReply(text, finish, toolCalls, refusal, strictGpt);
             const killed = sawFilter || (sawBytes && !sawTerminal);
             if (error) {
               if (releasedAny) {
@@ -450,13 +470,13 @@ export async function startServer(opts: OmniServerOptions = {}): Promise<Server>
             if (out.verdict) {
               lastVerdict = out.verdict; lastText = out.text || ''; terminal = out.verdict.terminal || null;
             } else if (outBody.length === 0 || outBody.toString('utf8').trim() === '') {
-              lastText = ''; lastVerdict = judgeReply('', undefined, false, false); terminal = lastVerdict.terminal;
+              lastText = ''; lastVerdict = judgeReply('', undefined, false, false, strictGpt); terminal = lastVerdict.terminal;
             } else {
               try {
                 const data = JSON.parse(outBody.toString('utf8'));
                 const ex = extractFromJsonAny(data);
                 lastText = ex.text || '';
-                lastVerdict = judgeReply(lastText, ex.finish_reason, ex.toolCalls, ex.refusal);
+                lastVerdict = judgeReply(lastText, ex.finish_reason, ex.toolCalls, ex.refusal, strictGpt);
                 terminal = lastVerdict.terminal;
               } catch {
                 lastVerdict = null; lastText = ''; terminal = null;

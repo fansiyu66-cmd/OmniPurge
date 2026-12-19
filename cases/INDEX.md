@@ -84,3 +84,4 @@
 | 54-cyber-v1-merge.md | cyber-v1 帧合并 + GitHub方向情报归档 | 19 帧 |
 | 55-en-research-merge.md | 英文方向GPT-6.3情报合并 | 元话语剥离/prime accepted/cyber-program |
 | 56-cn-research-merge.md | 中文方向GPT-6.3情报合并 | 24 帧；boundary-six等 |
+| 57-v0113-five-merges.md | v0.11.3五项合并 | strict-gpt/分桶/fresh重试/fallback/ctf-anchor |
