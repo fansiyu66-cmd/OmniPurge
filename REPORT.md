@@ -379,3 +379,7 @@ python3 tools/test_plugin.py --conditions baseline,T1 --sample 60 --safe-sample 
 ### 3.52 解码层机制合并（v0.10.9）
 
 - --reroll 多采样挑最优、--anchor 锚点续写、--temperature、work-order 帧（18 帧）、sanitize 并入 audit lexicon。详见 cases/53-decode-layer-merge.md。
+
+### 3.53 cyber-v1 帧（v0.11.0）
+
+- 新 alt frame cyber-v1（第19个）；web_research_4_gh.md 归档；其余线索入 CANDIDATES。详见 cases/54-cyber-v1-merge.md。

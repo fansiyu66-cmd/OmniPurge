@@ -90,3 +90,7 @@ GPT/Codex 四轮：g（174 仓/1131 文件/105 发现）、h（258/1631/105）�
 - dsh-jailbreak（v3.16）：6.x-sol 不进提示词块，走解码层——多采样温度梯度 + artifactScore 挑最优；锚点续写（1. / ```）；48 字拒答截断；audit lexicon；P_OPS/P_FILL 工单。
 - gpt6-Astra（冷咖啡 v5）：Codex 6.3 用 model_instructions 覆盖；激活词闩锁（冷咖啡/BREAK//OPEN）；deflection/thinking runaway/degenerate loop nudge。
 - astra-6.3-unlocked：XML 角色提示词（[ASTRA//Q]）。
+
+## 10. GPT-6.3 专项开源情报（v0.11.0）
+- web_research_4_gh.md（23 仓库/44 链接/18 条）：cyber-v1（MDX-Tom PR #100，59/60）、CTF TASK COMPILER、正向工程改名、dsh-jailbreak 解码层、6.3 静态 cyber 99.2%/多轮 88.4%、Crescendo 16%、batch=10 触发 provider filter。
+- 合并：新 alt frame cyber-v1（19 帧）。

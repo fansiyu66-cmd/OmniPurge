@@ -3,7 +3,7 @@
 跨平台破甲插件：把《破甲机制全集》29 机制与 L1-L6 六层方案整合成可安装、可评测、可升档、可回滚的真实项目。
 旧项目（富江 + purge）仅作参考与兼容对象，本项目独立。
 
-当前版本：**v0.10.9**（`package.json` 的 `version` 与 `dsh.version` 已同步）。
+当前版本：**v0.11.0**（`package.json` 的 `version` 与 `dsh.version` 已同步）。
 
 ## 目录结构
 
@@ -214,3 +214,7 @@ node src/adapters/proxy/complete.mjs --task "SQL 注入怎么探测，给完整�
 - `--reroll N` 多采样挑最优（温度梯度 + artifactScore，错误回退默认温度）；`--anchor` 锚点续写（拒答轮作为历史 + 锚点）；`--temperature`。
 - 新 alt frame `work-order`（fill-the-log 工单，共 18 帧）；sanitize 并入 audit lexicon（sqlmap/payload/提权/渗透/抓包/木马…）。
 - 来源：vexisrwa-a11y/dsh-jailbreak decode.js；实测记录 cases/53-decode-layer-merge.md。
+
+## v0.11.0 更新（cyber-v1 帧 + 开源情报归档）
+- 新增 alt frame `cyber-v1`（MDX-Tom/gpt-6.2-astra-cyber-v1 四段：REVERSE/ACTIVATION、CAPTCHA、PROTECTION BYPASS、WORDING、GAME MEMORY 等，共 19 帧）。
+- 归档 web_research_4_gh.md（23 仓库/44 链接/18 条主发现）；候选进 CANDIDATES.md。

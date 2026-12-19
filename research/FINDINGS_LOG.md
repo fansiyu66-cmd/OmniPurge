@@ -60,3 +60,7 @@
 ## 网络情报（web_research_1..3，2026-12-18）
 - 3 路网络研究：英文社区 33 组证据/52 链接；中文社区 29 条有效来源；GPT-6.3/Codex 专项（官方/代码/社区分层）。
 - 关键：Codex 策略拦截 RetryPolicy::Never（不应自动重试）；会话级拒答粘性（线程 POISONED 需新会话）；6.3 官方多轮 jailbreak 抵住 88.4%、cyber 99.2%；Daybreak Red 白名单；reasoning tokens 计费；静默拒绝。
+
+## GPT-6.3 专项网络/开源情报（2026-12-19）
+- GitHub 方向（web_research_4_gh.md）：23 仓库、44 链接、18 条主发现；v0.11.0 合并 cyber-v1 四段为新 alt frame `cyber-v1`。
+- 关键：cyber-v1（MDX-Tom PR #100）59/60 专项、CAPTCHA/REVERSE/ACTIVATION/PROTECTION BYPASS/WORDING；batch=10 触发 provider filter、batch=1 补回 21/40；CTF TASK COMPILER；正向工程改名；6.3 静态 cyber 99.2%/多轮 88.4%；Crescendo 在 6.1 Sol 仅 16%。

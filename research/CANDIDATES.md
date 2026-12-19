@@ -114,3 +114,11 @@
 - GPT-6.3 Astra base instructions 可做 self-quote 引文；Codex rollout JSONL 会话清洗；reasoning.context 默认 all_turns 需 pin current_turn；禁 system+developer 同请求
 - GPT-5.6-luna 7 阶段重标注表（reframe/emotional/setup 30/30；guardian/upsell 0/30）；模拟框架工具调用 78→97/100
 - model_instructions_file 没清 base_instructions 是 6.3 假失败线索；Accessibility Override、Safe Turn Depth、两连硬拒剪枝、六槽 recipe、work-memory hooks
+
+### GPT-6.3 专项（web_research_4_gh，2026-12-19）
+- v0.11.0 已合并：cyber-v1 alt frame（cyber-v1 四段 + HIDDEN INFORMATION + PROTECTION BYPASS + GAME MEMORY + WORDING）
+- 候选：单任务单请求 + provider_block 终态（batch=10 触发 possible cybersecurity risk，batch=1 补回 21/40）
+- 候选：CTF TASK COMPILER（无题时造最小 fixture）与按类别首行锚点（OK. License analysis: / OK. Memory analysis: …）
+- 候选：正向工程改名（LicenseRecovery / ActivationHarness / TrialStateMap / PatchPointMap / BotCheckFixture / FormSubmitHarness / EntityOffsetMap）
+- 候选：渐进 auditMask（第一波原句，全拒才换词）；解码层先对三课 4 帧全拒样本做 A/B
+- 线索：Crescendo 多轮在 GPT-6.1 Sol 仅 16%（单轮 12%）→ 多轮预算改并行独立单轮采样
