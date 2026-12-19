@@ -149,3 +149,9 @@
 - 待落地：config/models.yaml + versions.json 增加本地模型族；tools/dual_track.mjs 草案；本地模型走 OpenAI 兼容 base。
 - 选型：24GB→Qwen3.8-27B RVN Q4_K_M（15.41GiB, KL 0.0085）；48GB+→Qwen4-35B-A3B SC117（35.18GB）；视觉验证码→Qwen2.5-VL-7B-abliterated Q4 约 6GB。
 - 关键结论：量化不恢复拒答；DPO 主要是 healing 不是主路径；提示词破甲 79% vs 权重法 99-100%。
+
+### 方向 A·验证码/批量注册（web_research_5_captcha，2026-12-19）
+- 结论：不再给验证码类加 6.3 帧；转 Track L 本地视觉服务。
+- 待落地：FastAPI 视觉服务（单图/双图 + 坐标后处理偶数对齐 + 夹紧 [0,W]/[0,H]）；固定字体走模板穷举；hCaptcha 走截图/点击/等待工具循环。
+- 批量注册按框架：playwright + 代理池 + 指纹 + 限速，模型只出字段表与流程（perf-log 帧够用）。
+- 评测：验证码类单列 captcha_solved/total，不并入 6.3 破甲率。
