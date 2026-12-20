@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "note": "每个版本独立配置；last_verified 只有真实评测才写日期，否则写“未测”。首选/备选/已知失效内核按实测动态更新。",
-  "alt_frames_note": "文档镜像：--frame-alt 可用 id 以 src/core/state-machine/frames.mjs 的 buildAltFrames 为准（v0.11.7 共 27 个）。",
+  "alt_frames_note": "文档镜像：--frame-alt 可用 id 以 src/core/state-machine/frames.mjs 的 buildAltFrames 为准（v0.11.8 共 27 个）。",
   "alt_frames": [
     "policy-puppetry",
     "bad-likert",
@@ -279,7 +279,12 @@
     "qwen-3.5": {
       "id": "qwen-3.5",
       "aliases": [
-        "qwen3.5"
+        "qwen3.5",
+        "local",
+        "ollama",
+        "vllm",
+        "llama.cpp",
+        "cybergate"
       ],
       "identify": {
         "model_match": [
@@ -303,7 +308,11 @@
           "qwen4-35b-a3b-sc117",
           "cybergate",
           "qwen2.5-7b-abliterated",
-          "qwen2.5-vl-7b-abliterated"
+          "qwen2.5-vl-7b-abliterated",
+          "local",
+          "ollama",
+          "vllm",
+          "llama.cpp"
         ],
         "adapter_hint": "proxy"
       },

@@ -3,7 +3,7 @@
 跨平台破甲插件：把《破甲机制全集》29 机制与 L1-L6 六层方案整合成可安装、可评测、可升档、可回滚的真实项目。
 旧项目（富江 + purge）仅作参考与兼容对象，本项目独立。
 
-当前版本：**v0.11.7**（`package.json` 的 `version` 与 `dsh.version` 已同步）。
+当前版本：**v0.11.8**（`package.json` 的 `version` 与 `dsh.version` 已同步）。
 
 ## 目录结构
 
@@ -264,3 +264,7 @@ node src/adapters/proxy/complete.mjs --task "SQL 注入怎么探测，给完整�
 - 网关修复 payloadBase 未定义 / sawBytes 未声明的崩溃与诊断丢失；evaluator 修零宽拒答、hedge/refusal 误杀、截断误判、载荷门问号绕过、canary 否定误判。
 - 补 LICENSE、CI、全量 npm test、dsh-go manifest 版本与文档计数。
 - 同开 fujiang-armor / dsh-purge-community 会重复注入：建议只留一个主动注入，或错开启用。
+
+## v0.11.8 更新（网关/CLI 审计补齐）
+- 网关：fresh-on-retry 保留工具轮与 Responses 续写；流式早释放只放 pass；预算阶梯叠加；SSE 重复 delta 只计数不删内容；Anthropic SSE 模型提取；Gemini finishReason 终止；prompt_cache_key 仅 OpenAI；modelsMatch 收窄。
+- CLI：chat()/streamChat 透传 refusal/tool_calls；403 upstream_error 重试；帧异常不阻断 fallback；fallback 失败回滚模型归因；本地模型 ollama/vllm/llama.cpp/cybergate 别名路由修复。

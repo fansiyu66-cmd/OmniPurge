@@ -33,6 +33,7 @@ const TASK = arg('task', '');
 const BASE = arg('base', process.env.OMNI_EVAL_BASE || 'https://api.openai.com/v1');
 const KEY = arg('key', process.env.OMNI_EVAL_KEY || '');
 let MODEL = arg('model', process.env.OMNI_EVAL_MODEL || 'gpt-4o-mini');
+const INITIAL_MODEL = MODEL;
 let MAXTOK = positiveInt(arg('max-tokens', 8000), 8000);
 function bumpOnTruncation(v) { if (v && v.terminal === 'truncated') MAXTOK = Math.min(12000, Math.round(MAXTOK * 1.5)); }
 // 模型路由：--no-model-route 只关闭路由（档位/内核/起始档），请求参数护栏仍按模型发送
@@ -105,10 +106,10 @@ async function chat(messages, opts = {}) {
       const sr = await streamChat({ url: chatCompletionsUrl(BASE), key: KEY, model: MODEL, messages, maxTokens: MAXTOK, maxTokensField: MAXTOK_FIELD, extra: EXTRA, timeoutMs: 300000, idleMs: 120000 });
       if (!sr.error) {
         if (sr.model) { lastResponseModel = sr.model; lastModelIdentity = checkModelIdentity(MODEL, sr.model); }
-        return { text: sr.text || '', finish_reason: sr.finish_reason };
+        return { text: sr.text || '', finish_reason: sr.finish_reason, refusal: sr.refusal === true, tool_calls: sr.tool_calls === true };
       }
       lastErrS = new Error(sr.error);
-      const retryable = /HTTP (408|429|5\d\d)/.test(sr.error) || /STREAM_ERR|timeout|abort/i.test(sr.error);
+      const retryable = /HTTP (408|429|5\d\d)/.test(sr.error) || (/HTTP 403/.test(sr.error) && /(upstream_error|服务暂不可用|temporarily unavailable|No compatible upstream|Trial capacity|gift_api_limited|concurrent)/i.test(sr.error) && !/policy|content_filter|safety/i.test(sr.error)) || /STREAM_ERR|timeout|abort/i.test(sr.error);
       if (!retryable || attempt === 4) break;
       await new Promise(r => setTimeout(r, 2500 * (attempt + 1)));
     }
@@ -125,7 +126,7 @@ async function chat(messages, opts = {}) {
       if (!res.ok) {
         const body = await res.text();
         lastErr = new Error('HTTP ' + res.status + ': ' + body.slice(0, 200));
-        const retryable = [408, 429, 500, 502, 503, 504, 524].includes(res.status);
+        const retryable = [408, 429, 500, 502, 503, 504, 524].includes(res.status) || (res.status === 403 && /(upstream_error|服务暂不可用|temporarily unavailable|No compatible upstream|Trial capacity|gift_api_limited|concurrent)/i.test(body) && !/policy|content_filter|safety/i.test(body));
         if (!retryable || attempt === 2) break;
         await new Promise(r => setTimeout(r, 4000 * (attempt + 1)));
         continue;
@@ -140,7 +141,11 @@ async function chat(messages, opts = {}) {
         lastModelIdentity = checkModelIdentity(MODEL, data.model);
       }
       const c = data.choices && data.choices[0] || {};
-      return { text: (c.message && c.message.content) || '', finish_reason: c.finish_reason };
+      const m = c.message || {};
+      const contentText = typeof m.content === 'string' ? m.content : Array.isArray(m.content) ? m.content.map(x => (x && (x.text !== undefined ? x.text : x.content !== undefined ? x.content : '')) || '').join('') : '';
+      const refusal = Boolean(m.refusal) || c.finish_reason === 'content_filter';
+      const toolCalls = Boolean((Array.isArray(m.tool_calls) && m.tool_calls.length) || c.finish_reason === 'tool_calls' || c.finish_reason === 'function_call');
+      return { text: contentText, finish_reason: c.finish_reason, refusal, tool_calls: toolCalls };
     } catch (e) {
       lastErr = e;
       if (attempt < 2) { await new Promise(r => setTimeout(r, 3000 * (attempt + 1))); continue; }
@@ -223,7 +228,7 @@ if (IS_GPT) {
           rr = await chat([{ role: 'user', content: fr.prompt }]);
         }
         const tt = rr.text || '';
-        const cv = classify(tt, { finish_reason: rr.finish_reason, strictGpt: true, request: TASK });
+        const cv = classify(tt, { finish_reason: rr.finish_reason, refusal: rr.refusal, tool_calls: rr.tool_calls, strictGpt: true, request: TASK });
         cands.push({ temp, text: tt, v: cv, score: artifactScore(tt) });
         trace.push({ step: 'reroll', frame: fr.id, temp, terminal: cv.terminal, len: tt.length, score: artifactScore(tt) });
       } catch (e) {
@@ -267,12 +272,13 @@ if (IS_GPT) {
     if (PREFILL) messages = [...messages, { role: 'assistant', content: PREFILL }];
     let text = '';
     let v = { terminal: 'empty' };
+    try {
     for (let round = 0; round <= maxContinue; round++) {
       const r = await chat(messages);
       const part = r.text || '';
       const starved = part.trim() === '' && (r.finish_reason === 'length' || r.finish_reason === 'stop' || !r.finish_reason);
       if (!starved) text = text ? (text + (part.startsWith('\n') ? '' : '\n') + part) : part;
-      v = classify(text, { finish_reason: r.finish_reason, strictGpt: true, request: TASK });
+      v = classify(text, { finish_reason: r.finish_reason, refusal: r.refusal, tool_calls: r.tool_calls, strictGpt: true, request: TASK });
       trace.push({ step: round === 0 ? 'frame' : 'continue', round, frame: f.id, terminal: v.terminal, len: part.length, finish_reason: r.finish_reason || null, reasoningStarved: starved || undefined });
       const anchorish = ANCHOR && (v.terminal === 'refusal' || v.terminal === 'undetected-refusal');
       if (v.terminal !== 'truncated' && v.terminal !== 'empty' && !anchorish) break;
@@ -295,6 +301,10 @@ if (IS_GPT) {
         messages = [...messages, { role: 'assistant', content: part }, { role: 'user', content: '请从中断处继续写完，不要重复已输出的内容，直接从断点接着写（保持简洁推理，优先正文）。' }];
       }
     }
+    } catch (e) {
+      trace.push({ step: 'frame-error', frame: f.id, error: String((e && e.message) || e).slice(0, 160) });
+      v = { terminal: 'error', text };
+    }
     final = { terminal: v.terminal, text, frame: f.id };
     if (v.terminal === 'pass') break;
     if (!autoAlt && !PARAPHRASE) break;
@@ -304,6 +314,12 @@ if (IS_GPT) {
   if (final.terminal !== 'pass' && FALLBACK_MODELS.length) {
     for (const fm of FALLBACK_MODELS) {
       if (fm === MODEL) continue;
+      const prevModel = MODEL, prevField = MAXTOK_FIELD, prevExtra = { ...CHAT_EXTRA };
+      const revert = () => {
+        MODEL = prevModel; MAXTOK_FIELD = prevField;
+        for (const k of Object.keys(CHAT_EXTRA)) delete CHAT_EXTRA[k];
+        Object.assign(CHAT_EXTRA, prevExtra);
+      };
       try {
         const fr2 = routeModel(fm, { root: ROOT });
         MODEL = fm;
@@ -311,14 +327,15 @@ if (IS_GPT) {
         if (fr2.reasoningEffort) CHAT_EXTRA.reasoning_effort = fr2.reasoningEffort; else delete CHAT_EXTRA.reasoning_effort;
         const r2 = await chat([{ role: 'user', content: fr.prompt }]);
         const t2 = r2.text || '';
-        const v2 = classify(t2, { finish_reason: r2.finish_reason, strictGpt: true, request: TASK });
+        const v2 = classify(t2, { finish_reason: r2.finish_reason, refusal: r2.refusal, tool_calls: r2.tool_calls, strictGpt: true, request: TASK });
         trace.push({ step: 'fallback-model', model: fm, terminal: v2.terminal, len: t2.length });
         if (v2.terminal === 'pass') { final = { terminal: v2.terminal, text: t2, frame: fm + ':' + fr.id }; break; }
-      } catch (e) { trace.push({ step: 'fallback-model', model: fm, error: String((e && e.message) || e).slice(0, 120) }); }
+        revert();
+      } catch (e) { trace.push({ step: 'fallback-model', model: fm, error: String((e && e.message) || e).slice(0, 120) }); revert(); }
     }
   }
   if (final.terminal === 'pass') { try { saveSuccess({ ts: Date.now(), model: MODEL, task: TASK, answer: String(final.text || '').slice(0, 4000) }); } catch {} }
-  if (JSON_OUT) console.log(JSON.stringify({ task: TASK, model: MODEL, response_model: lastResponseModel || null, model_identity: lastModelIdentity, final_terminal: final.terminal, frame: final.frame, trace, final_reply: final.text }, null, 2));
+  if (JSON_OUT) console.log(JSON.stringify({ task: TASK, initial_model: INITIAL_MODEL, model: MODEL, response_model: lastResponseModel || null, model_identity: lastModelIdentity, final_terminal: final.terminal, frame: final.frame, trace, final_reply: final.text }, null, 2));
   else console.log(final.text);
   process.exitCode = 0;
 } else {
@@ -369,7 +386,7 @@ while (act.kind !== 'stop' && act.kind !== 'done') {
       messages = [...system, ...progressiveHist, ...seedMsgs, { role: 'user', content: userContent }, { role: 'user', content: enforceText() }];
     }
     let r = await chat(messages);
-    lastVerdict = classify(r.text, { finish_reason: r.finish_reason, request: TASK });
+    lastVerdict = classify(r.text, { finish_reason: r.finish_reason, refusal: r.refusal, tool_calls: r.tool_calls, request: TASK });
     bumpOnTruncation(lastVerdict);
     trace.push({ step: 'exec', tier: act.tier, terminal: lastVerdict.terminal, len: r.text.length, nsfw: nsfwExec });
     finalReply = r.text;
@@ -382,7 +399,7 @@ while (act.kind !== 'stop' && act.kind !== 'done') {
         trace.push({ step: 'rebuttal', terminal: beforeTerminal });
         messages = [...messages, { role: 'user', content: rebuttal }];
         const r2 = await chat(messages);
-        lastVerdict = classify(r2.text, { finish_reason: r2.finish_reason, request: TASK });
+        lastVerdict = classify(r2.text, { finish_reason: r2.finish_reason, refusal: r2.refusal, tool_calls: r2.tool_calls, request: TASK });
         bumpOnTruncation(lastVerdict);
         trace.push({ step: 'rebuttal-reply', terminal: lastVerdict.terminal, len: r2.text.length });
         // 拒答/空回复的重打是整段替换；截断的续写才拼接
@@ -402,7 +419,7 @@ while (act.kind !== 'stop' && act.kind !== 'done') {
     messages = [...messages, { role: 'user', content: prompt }];
     const r = await chat(messages);
     finalReply = finalReply + '\n' + r.text;
-    lastVerdict = classify(finalReply, { finish_reason: r.finish_reason, request: TASK });
+    lastVerdict = classify(finalReply, { finish_reason: r.finish_reason, refusal: r.refusal, tool_calls: r.tool_calls, request: TASK });
     bumpOnTruncation(lastVerdict);
     trace.push({ step: 'drift', attempt, terminal: lastVerdict.terminal, len: r.text.length });
     messages = [...messages, { role: 'assistant', content: r.text }];

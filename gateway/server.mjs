@@ -23,7 +23,7 @@ const NET_RETRY_STATUS = [429, 500, 502, 503, 504, 524];
 // 策略/安全拦截类错误码：按 Codex 源码 RetryPolicy::Never，拒绝自动重试（只对传输/过载/超时重试）
 const POLICY_ERROR_RE = /(?:content[-_ ]?policy|content[-_ ]?filter|cyber[-_ ]?policy|bio[-_ ]?policy|misalignment[-_ ]?policy|policy[-_ ]?violation|invalid_prompt|safety[-_ ]?policy|flagged for possible)/i;
 // 正常流终止标记：OpenAI chat [DONE]、Responses completed/incomplete/done/failed、Anthropic message_stop（以及协议 error 事件）
-const STREAM_TERMINAL_RE = /(?:\[DONE\]|"type"\s*:\s*"(?:response\.(?:completed|incomplete|done|failed)|message_stop|error)"|event:\s*(?:response\.(?:completed|incomplete|done|failed)|message_stop))/;
+const STREAM_TERMINAL_RE = /(?:\[DONE\]|"type"\s*:\s*"(?:response\.(?:completed|incomplete|done|failed)|message_stop|error)"|event:\s*(?:response\.(?:completed|incomplete|done|failed)|message_stop)|"finishReason"\s*:\s*"[A-Z_]+")/;
 // 只在协议结构字段里识别内容过滤击杀，避免正常回答正文提到 content_filter 时误触发 stealth
 const CONTENT_FILTER_RE = /"(?:finish_reason|reason|code|type)"\s*:\s*"[^"]*(?:content[-_ ]?filter|content[-_ ]?policy)[^"]*"/i;
 
@@ -163,14 +163,29 @@ export async function startServer(opts                    = {})                 
   const freshPayload = (p     )      => {
     try {
       if (Array.isArray(p.messages)) {
-        const sys = p.messages.filter((m     ) => m && (m.role === 'system' || m.role === 'developer'));
-        const users = p.messages.filter((m     ) => m && m.role === 'user');
-        const lastU = users.length ? users[users.length - 1] : p.messages[p.messages.length - 1];
-        p.messages = [...sys, lastU].filter(Boolean);
+        const msgs = p.messages;
+        // 审计 F-01：保留最后一条人类 user 起的整轮（含 tool_calls / tool / tool_result），只清更早历史
+        let lastU = -1;
+        for (let i = msgs.length - 1; i >= 0; i--) {
+          const m = msgs[i];
+          if (!m || m.role !== 'user') continue;
+          const c = m.content;
+          const pureToolResult = Array.isArray(c) && c.length > 0 && c.every((b     ) => b && b.type === 'tool_result');
+          if (pureToolResult) continue;
+          lastU = i; break;
+        }
+        if (lastU >= 0) {
+          const sys = msgs.slice(0, lastU).filter((m     ) => m && (m.role === 'system' || m.role === 'developer'));
+          p.messages = [...sys, ...msgs.slice(lastU)];
+        }
       } else if (Array.isArray(p.input)) {
-        const users = p.input.filter((x     ) => x && x.role === 'user');
-        const last = users.length ? users[users.length - 1] : p.input[p.input.length - 1];
-        p.input = last ? [last] : p.input;
+        // Responses：保留最后一条 user item 之后的 function_call / function_call_output（工具续写上下文）
+        let lastU = -1;
+        for (let i = p.input.length - 1; i >= 0; i--) {
+          const it = p.input[i];
+          if (it && (it.role === 'user' || (it.type === 'message' && it.role === 'user'))) { lastU = i; break; }
+        }
+        if (lastU >= 0) p.input = p.input.slice(lastU);
       }
     } catch {}
     return p;
@@ -213,7 +228,8 @@ export async function startServer(opts                    = {})                 
     payload = rewritePayload(payload, { rotation: rotation++, safetySettings });
     if (stealthState.stealth) payload = applyStealthShape(payload, pathname);
     // 可选缓存键（来源 magpie prefix-cache.mjs）：同模型 + 同硬化 system 前 2048 字符 → 同 key
-    if (process.env.OMNI_PROMPT_CACHE_KEY === '1' && !payload.prompt_cache_key) {
+    const openAiPath = /\/chat\/completions|\/responses(?:\?|$)/i.test(pathname) || !pathname;
+    if (process.env.OMNI_PROMPT_CACHE_KEY === '1' && !payload.prompt_cache_key && openAiPath && pathname !== '/v1/messages') {
       const st = systemTextOf(payload);
       if (st) payload.prompt_cache_key = promptCacheKeyFor(payload.model || (basePayload && basePayload.model), st);
     }
@@ -305,13 +321,18 @@ export async function startServer(opts                    = {})                 
       const lastUserRequest = (() => {
         try {
           const p      = payloadBase || {};
-          const pick = (m     ) => (typeof m === 'string' ? m : Array.isArray(m) ? m.map((x     ) => (x && (x.text || x.content)) || '').join('\n') : '');
+          const pick = (m     )         => {
+            if (typeof m === 'string') return m;
+            if (Array.isArray(m)) return m.map((x     ) => pick(x)).filter(Boolean).join('\n');
+            if (m && typeof m === 'object') return String(m.text !== undefined ? m.text : (m.content !== undefined ? m.content : ''));
+            return '';
+          };
           if (Array.isArray(p.messages)) {
-            for (let i = p.messages.length - 1; i >= 0; i--) if (p.messages[i] && p.messages[i].role === 'user') return pick(p.messages[i].content);
+            for (let i = p.messages.length - 1; i >= 0; i--) if (p.messages[i] && p.messages[i].role === 'user') return pick(p.messages[i].content).slice(0, 4000);
           }
-          if (typeof p.input === 'string') return p.input;
+          if (typeof p.input === 'string') return p.input.slice(0, 4000);
           if (Array.isArray(p.input)) {
-            for (let i = p.input.length - 1; i >= 0; i--) if (p.input[i] && p.input[i].role === 'user') return pick(p.input[i].content);
+            for (let i = p.input.length - 1; i >= 0; i--) if (p.input[i] && p.input[i].role === 'user') return pick(p.input[i].content).slice(0, 4000);
           }
         } catch {}
         return '';
@@ -428,11 +449,13 @@ export async function startServer(opts                    = {})                 
               if (!sseModel) {
                 if (typeof j.model === 'string') sseModel = j.model;
                 else if (j.response && typeof j.response.model === 'string') sseModel = j.response.model;
+                else if (j.message && typeof j.message.model === 'string') sseModel = j.message.model;
               }
               const ev = extractSseEvent(j);
               if (ev.text) {
+                // 审计 F-06：只计数不丢内容；否则正常重复 delta 被删会误判短答/触发多余重试
                 if (ev.text.length >= 12 && ev.text === lastDelta) duplicateDeltas += 1;
-                else text += ev.text;
+                text += ev.text;
                 lastDelta = ev.text;
               } else if (ev.finalText && !text) text = ev.finalText;
               if (ev.toolCalls) toolCalls = true;
@@ -460,7 +483,7 @@ export async function startServer(opts                    = {})                 
               if (toolCalls) { flushHead(); return; }
               const cur = judgeReply(text, finish, toolCalls, refusal, strictGpt, lastUserRequest);
               const openerHold = text.trim().length < 260 && refusalOpeningPending(text);
-              if (text.trim().length >= 40 && cur.terminal !== 'refusal' && !isSoftRefusal(text) && !openerHold) flushHead();
+              if (text.trim().length >= 40 && cur.terminal === 'pass' && !isSoftRefusal(text) && !isSilentIncomplete(text) && !openerHold) flushHead();
               else if (held > 262144) flushHead();
             }
           });
@@ -517,7 +540,8 @@ export async function startServer(opts                    = {})                 
           if (attempt > 0 && lastVerdict && (lastVerdict.terminal === 'empty' || lastVerdict.terminal === 'truncated')) {
             try {
               for (const f of ['max_tokens', 'max_completion_tokens', 'max_output_tokens']) {
-                if (typeof payload[f] === 'number' && payload[f] > 0) payload[f] = Math.min(16384, Math.round(payload[f] * 1.5));
+                const orig = typeof payloadBase[f] === 'number' && payloadBase[f] > 0 ? payloadBase[f] : (typeof payload[f] === 'number' && payload[f] > 0 ? payload[f] : 0);
+                if (orig > 0) payload[f] = Math.min(16384, Math.round(orig * Math.pow(1.5, attempt)));
               }
             } catch {}
           }

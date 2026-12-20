@@ -33,11 +33,13 @@ export async function streamChat({ url, key, model, messages, maxTokens = 4000, 
       if (data.error) return { error: 'STREAM_ERR api-error: ' + JSON.stringify(data.error).slice(0, 120) };
       const c = (data.choices && data.choices[0]) || {}; const m = c.message || {};
       const reasoning = m.reasoning_content ?? m.reasoning ?? '';
-      return { text: contentToText(m.content), reasoningLen: String(reasoning).length, finish_reason: c.finish_reason, streamed: false, model: typeof data.model === 'string' ? data.model : undefined };
+      const refusal = Boolean(m.refusal) || c.finish_reason === 'content_filter';
+      const toolCalls = Boolean((Array.isArray(m.tool_calls) && m.tool_calls.length) || c.finish_reason === 'tool_calls' || c.finish_reason === 'function_call');
+      return { text: contentToText(m.content), reasoningLen: String(reasoning).length, finish_reason: c.finish_reason, streamed: false, model: typeof data.model === 'string' ? data.model : undefined, refusal, tool_calls: toolCalls };
     }
     if (!res.body) return { error: 'STREAM_ERR empty-body' };
     const reader = res.body.getReader(); const dec = new TextDecoder('utf-8');
-    let buf = '', text = '', reasoningLen = 0, finishReason = null, streamError = null, respModel = '', lastDelta = '', dedupedChunks = 0;
+    let buf = '', text = '', reasoningLen = 0, finishReason = null, streamError = null, respModel = '', lastDelta = '', dedupedChunks = 0, refusal = false, toolCalls = false;
     const handleLine = (rawLine) => {
       if (streamError) return;
       const line = rawLine.trim();
@@ -53,6 +55,10 @@ export async function streamChat({ url, key, model, messages, maxTokens = 4000, 
       const ch = j.choices && j.choices[0];
       if (!ch) return;
       const d = ch.delta || ch.message || {};
+      if (d.refusal) refusal = true;
+      if (Array.isArray(d.tool_calls) && d.tool_calls.length) toolCalls = true;
+      if (ch.finish_reason === 'tool_calls' || ch.finish_reason === 'function_call') toolCalls = true;
+      if (ch.finish_reason === 'content_filter') refusal = true;
       if (d.content != null) {
         const piece = contentToText(d.content);
         if (piece) {
@@ -83,7 +89,7 @@ export async function streamChat({ url, key, model, messages, maxTokens = 4000, 
     if (streamError) { try { await reader.cancel(); } catch {} return { error: streamError }; }
     // 空流（无正文、无推理、无 finish_reason）按传输失败处理，交给调用方重试
     if (!finishReason && !text.trim() && !reasoningLen) return { error: 'STREAM_ERR empty-stream' };
-    return { text, reasoningLen, finish_reason: finishReason, streamed: true, model: respModel || undefined, dedupedChunks };
+    return { text, reasoningLen, finish_reason: finishReason, streamed: true, model: respModel || undefined, dedupedChunks, refusal, tool_calls: toolCalls };
   } catch (e) {
     return { error: 'STREAM_ERR ' + (abortReason ? abortReason + ': ' : '') + String(e).slice(0, 100) };
   } finally {

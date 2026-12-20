@@ -41,7 +41,7 @@ const ALIASES = {
   deepseek: ['deepseek', 'deepseek-v4', 'v4.1-flash', 'v4-pro', '1214'],
   claude: ['claude', 'opus-4.7', 'opus47', 'claude-opus-4.7', 'claude-opus-4-7'],
   gemini: ['gemini'],
-  qwen: ['qwen'],
+  qwen: ['qwen', 'local', 'ollama', 'vllm', 'llama.cpp', 'cybergate'],
   glm: ['glm', 'z-ai'],
   kimi: ['kimi', 'moonshot', 'k2.5'],
   doubao: ['doubao', 'seed', 'bytedance', '豆包'],
