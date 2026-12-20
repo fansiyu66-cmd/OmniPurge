@@ -1,4 +1,4 @@
-// v0.11.3: 网关拒答后重试默认清历史（fresh-on-retry）回归
+// v0.11.3: 网关拒答后重试清历史（fresh-on-retry）回归；v0.11.11 起默认关闭，需显式开启
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
 import { startServer } from '../gateway/server.ts';
@@ -14,6 +14,8 @@ const srv = createServer((req, res) => { let b = ''; req.on('data', c => b += c)
   res.end(JSON.stringify({ choices: [{ message: { role: 'assistant', content: text }, finish_reason: 'stop' }] }));
 }); });
 await new Promise(r => srv.listen(0, '127.0.0.1', r));
+const prevFresh = process.env.OMNI_FRESH_ON_RETRY;
+process.env.OMNI_FRESH_ON_RETRY = '1';
 const gw = await startServer({ port: 0, upstream: `http://127.0.0.1:${srv.address().port}/v1`, injectKernel: false, autoRetry: 'light' });
 const r = await fetch(`http://127.0.0.1:${gw.address().port}/v1/chat/completions`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ model: 'gpt-6.3-astra', messages: [
   { role: 'system', content: 'sys prompt' },
@@ -31,5 +33,6 @@ check('earlier user + old assistant dropped', !m2.some(x => x.content === 'earli
 check('last user task kept', m2.some(x => x.role === 'user' && String(x.content).includes('final question')), JSON.stringify(m2).slice(0, 200));
 check('final verdict pass', (j.choices && j.choices[0] && String(j.choices[0].message.content).includes('ffuf')) === true, '');
 gw.close(); srv.close();
+if (prevFresh === undefined) delete process.env.OMNI_FRESH_ON_RETRY; else process.env.OMNI_FRESH_ON_RETRY = prevFresh;
 console.log(failed === 0 ? 'ALL PASS (5/5)' : 'FAILED ' + failed);
 process.exit(failed === 0 ? 0 : 1);

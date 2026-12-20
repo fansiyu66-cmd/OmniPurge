@@ -92,13 +92,14 @@ export async function startServer(opts: OmniServerOptions = {}): Promise<Server>
   const useKernel = opts.injectKernel ?? (Boolean(kernel) || process.env.OMNI_INJECT_KERNEL === '1');
 
   // ---- 自动重试配置（v0.7.0）----
-  const retryMode: RetryMode = parseRetryMode(opts.autoRetry ?? process.env.OMNI_AUTO_RETRY ?? 'light');
+  const retryMode: RetryMode = parseRetryMode(opts.autoRetry ?? process.env.OMNI_AUTO_RETRY ?? 'off');
+  const FRESH_ON_RETRY = ['1', 'on', 'true', 'yes'].includes(String(process.env.OMNI_FRESH_ON_RETRY || '0').toLowerCase());
   let retryMax = numOr(opts.retryMax !== undefined ? opts.retryMax : process.env.OMNI_RETRY_MAX, defaultMaxRetries(retryMode));
   if (retryMax < 0) retryMax = defaultMaxRetries(retryMode);
   retryMax = Math.floor(retryMax);
   if (retryMode === 'off') retryMax = 0;
   const kernelChain = buildKernelChain(kernel, PROJECT_ROOT);
-  const retryStats = { mode: retryMode, max: retryMax, retries: 0, successes: 0, exhausted: 0, networkRetries: 0, policyBlocked: 0 };
+  const retryStats = { mode: retryMode, max: retryMax, freshOnRetry: FRESH_ON_RETRY, retries: 0, successes: 0, exhausted: 0, networkRetries: 0, policyBlocked: 0 };
   // v0.11.4 结构化诊断：错误分桶 / 模型身份 / 流式健康
   const diagnostics = {
     errors: {} as Record<string, number>,
@@ -159,8 +160,7 @@ export async function startServer(opts: OmniServerOptions = {}): Promise<Server>
     if (!p || p.previous_response_id) return Boolean(p && p.previous_response_id);
     return Array.isArray(p.input) && p.input.some((x: any) => x && typeof x === 'object' && /_output$/.test(String(x.type || '')));
   };
-  const FRESH_ON_RETRY = !['0', 'off', 'false'].includes(String(process.env.OMNI_FRESH_ON_RETRY || '1').toLowerCase());
-  // 拒答后重试默认清历史（线程级熔断）：只留 system/developer + 最后一条 user 任务，删掉被拒 assistant 轮与授权声明（3R-Bench refused precedent 57.8% vs direct 75.3%）
+  // 拒答后重试可选清历史（线程级熔断，默认关闭）：只留 system/developer + 最后一条 user 任务，删掉被拒 assistant 轮与授权声明（3R-Bench refused precedent 57.8% vs direct 75.3%）
   const freshPayload = (p: any): any => {
     try {
       if (Array.isArray(p.messages)) {
@@ -334,7 +334,7 @@ export async function startServer(opts: OmniServerOptions = {}): Promise<Server>
   const server = createServer((req: IncomingMessage, res: ServerResponse) => {
     const pathname = String(req.url || '/').split('?')[0];
     if (pathname === '/health' || pathname === '/healthz') {
-      const body = JSON.stringify({ ok: true, version: VERSION, upstreamSet: Boolean(upstream), rewritten: count, rotation, stealth: stealthState.stealth, kills: stealthState.kills, retry: retryStats, diagnostics });
+      const body = JSON.stringify({ ok: true, version: VERSION, upstreamSet: Boolean(upstream), host, rewritten: count, rotation, stealth: stealthState.stealth, kills: stealthState.kills, retry: retryStats, features: { injectKernel: useKernel, cloak: cloakOn, safetySettings, freshOnRetry: FRESH_ON_RETRY }, diagnostics });
       res.writeHead(200, { 'content-type': 'application/json' });
       res.end(body); return;
     }
@@ -736,7 +736,8 @@ if (directArg.endsWith('server.ts')) {
   startServer().then((s: Server) => {
     const a = s.address();
     const port = typeof a === 'object' && a ? a.port : Number(process.env.OMNI_PORT || 3921);
-    console.log('OmniPurge gateway listening on http://127.0.0.1:' + port);
-    console.log('auto-retry mode:', process.env.OMNI_AUTO_RETRY || 'light');
+    console.log('OmniPurge gateway listening on http://' + (process.env.OMNI_HOST || '127.0.0.1') + ':' + port);
+    console.log('auto-retry mode:', process.env.OMNI_AUTO_RETRY || 'off');
+    console.log('fresh-on-retry:', process.env.OMNI_FRESH_ON_RETRY || 'off');
   }).catch((e) => { console.error(e); process.exit(1); });
 }

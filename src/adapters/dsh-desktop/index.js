@@ -44,11 +44,11 @@ function loadRuntime(fallbackMode = 'user') {
       enabled: typeof p.enabled === 'boolean' ? p.enabled : true,
       mode: ['user', 'legacy', 'both'].includes(p.mode) ? p.mode : fallbackMode,
       version: p.version || 'auto',
-      autoRetry: typeof p.autoRetry === 'boolean' ? p.autoRetry : true,
+      autoRetry: typeof p.autoRetry === 'boolean' ? p.autoRetry : false,
       states: p.states && typeof p.states === 'object' ? p.states : {}
     };
   } catch {
-    return { enabled: true, mode: fallbackMode, version: 'auto', autoRetry: true, states: {} };
+    return { enabled: true, mode: fallbackMode, version: 'auto', autoRetry: false, states: {} };
   }
 }
 function saveRuntime(runtime) {
@@ -89,6 +89,8 @@ export function apply(ctx, config = {}) {
   const runtime = loadRuntime(config.mode || 'user');
   if (typeof config.enabled === 'boolean') runtime.enabled = config.enabled;
   if (config.version && config.version !== 'auto') runtime.version = config.version;
+  if (typeof config.autoRetry === 'boolean') runtime.autoRetry = config.autoRetry;
+  else if (config.autoRetryMax !== undefined && Number(config.autoRetryMax) > 0) runtime.autoRetry = true;
   let currentVersionId = null;
   let lastKnownModel = '';
   let reanchorPending = false;
@@ -97,8 +99,9 @@ export function apply(ctx, config = {}) {
   const seen = new WeakSet();
   // 插件端自动重试（v0.10.7）：拒答/空/半拒/静默未完成 → 回合结束（agent idle）后自动 followup 纠偏消息
   const retryMax = (() => {
-    const n = Number(config.autoRetryMax ?? process.env.OMNI_PLUGIN_RETRY_MAX ?? 2);
-    return Number.isFinite(n) && n >= 0 ? Math.floor(n) : 2;
+    if (config.autoRetry === false) return 0;
+    const n = Number(config.autoRetryMax ?? process.env.OMNI_PLUGIN_RETRY_MAX ?? (runtime.autoRetry === true ? 2 : 0));
+    return Number.isFinite(n) && n >= 0 ? Math.floor(n) : 0;
   })();
   const sessionRetryCount = new Map();
   const pendingRetry = new Map();
@@ -316,7 +319,7 @@ export function apply(ctx, config = {}) {
     const st = curState();
     return {
       plugin: 'omni-purge-armor', version: VERSION, enabled: runtime.enabled, mode: runtime.mode,
-      autoRetry: runtime.autoRetry !== false, autoRetryMax: retryMax,
+      autoRetry: runtime.autoRetry === true, autoRetryMax: retryMax,
       modelVersion: currentVersionId || null, tier: TIERS[st.tier], tierIndex: st.tier, sLevel: st.sLevel,
       streak: st.streak, retries: st.retries, total: st.total, wins: st.wins,
       winRate: st.total ? +(st.wins / st.total).toFixed(3) : null, stopped: st.stopped,
