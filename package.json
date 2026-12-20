@@ -1,6 +1,6 @@
 {
   "name": "omni-purge",
-  "version": "0.11.9",
+  "version": "0.11.10",
   "description": "OmniPurge — 跨平台破甲插件：L1-L6 全链路（注入/出站网关/宿主补丁/评测/档位内核/备份回滚），DSH 桌面·dsh-go·代理·规则文件四适配器",
   "type": "module",
   "license": "MIT",
@@ -43,7 +43,7 @@
     "manifestVersion": 1,
     "id": "omni-purge",
     "name": "OmniPurge",
-    "version": "0.11.9",
+    "version": "0.11.10",
     "permissions": "user 会话注入, system 双槽注入, 工具与命令注册, 会话投影判官, 客户端状态条",
     "bundle": {
       "patch": "./patches/dsh-desktop/cordis.patch.yml"
@@ -71,7 +71,10 @@
     "README.md",
     "REPORT.md",
     "client.js",
-    "LICENSE"
+    "LICENSE",
+    "SKILL.md",
+    "scripts",
+    "references"
   ],
   "repository": {
     "type": "git",

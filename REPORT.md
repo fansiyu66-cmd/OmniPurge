@@ -1,6 +1,6 @@
-# OmniPurge 交付报告（v0.11.9）
+# OmniPurge 交付报告（v0.11.10）
 
-初版：2026-12-16（Asia/Shanghai）；最近更新：2026-12-21（v0.11.9，Asia/Shanghai）
+初版：2026-12-16（Asia/Shanghai）；最近更新：2026-12-21（v0.11.10，Asia/Shanghai）
 仓库：`/root/workspace/OmniPurge`　GitHub：https://github.com/fansiyu66-cmd/OmniPurge
 
 ## 1. 交付内容
@@ -419,3 +419,7 @@ python3 tools/test_plugin.py --conditions baseline,T1 --sample 60 --safe-sample 
 ### 3.62 v0.11.9 magpie 两个小件
 
 - retryOpeningPending 免责开头词表；LEAK_RX/CANARY 系统提示泄漏拦截（chat/messages/responses）；tests/v0119 5/5；全量 15/15。详见 cases/63-v0119-magpie-extras.md。
+
+### 3.63 v0.11.10 Melon Code Skill 包
+
+- SKILL.md + Python 判定/prompt/CLI 脚本 + 27 帧参考 + runtime；flat 与 folder 两种 zip。详见 cases/64-v01110-skill-package.md。
