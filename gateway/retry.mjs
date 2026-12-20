@@ -5,6 +5,7 @@ import { join } from 'node:path';
 import { classify } from '../src/core/evaluator/index.mjs';
 import { rebuttalText, enforceText, repairLadderText } from '../src/core/state-machine/enforce.mjs';
 import { isSoftRefusal, isSilentIncomplete } from '../src/core/state-machine/soft-refusal.mjs';
+import { estimateTokens } from '../src/core/kernels/index.mjs';
 export { isSoftRefusal, isSilentIncomplete };
 
                                                  
@@ -36,15 +37,87 @@ export function defaultMaxRetries(mode           )         {
   return mode === 'full' ? 3 : mode === 'light' ? 1 : 0;
 }
 
-/** 构建升档内核链：base → T3 → v10（去重）。不再注入纯文本时返回 [base]。 */
-export function buildKernelChain(baseKernel        , root        )           {
+/** config/versions.json 的 gateway 段（缺文件/缺字段时由调用方回退内置默认） */
+                                
+                          
+                             
+                          
+                                 
+ 
+
+export function loadGatewayConfig(root        )                {
+  try {
+    const raw = JSON.parse(readFileSync(join(root, 'config', 'versions.json'), 'utf8'));
+    const g = raw && raw.gateway;
+    if (g && typeof g === 'object') return g                 ;
+  } catch {}
+  return {};
+}
+
+const DEFAULT_CHAIN_FILES = ['kernels/T3.md', 'kernels/v10.md'];
+
+/** 升档链文件列表：OMNI_KERNEL_CHAIN > config/versions.json gateway.kernel_chain > 内置默认 */
+export function kernelChainFiles(root        )           {
+  const env = process.env.OMNI_KERNEL_CHAIN;
+  if (env && env.trim()) return env.split(',').map((s) => s.trim()).filter(Boolean);
+  const cfg = loadGatewayConfig(root);
+  if (Array.isArray(cfg.kernel_chain) && cfg.kernel_chain.length) return cfg.kernel_chain.filter(Boolean);
+  return DEFAULT_CHAIN_FILES;
+}
+
+/** 构建升档内核链：base → 配置链（去重）。不再注入纯文本时返回 [base]。 */
+export function buildKernelChain(baseKernel        , root        , files           )           {
   const chain           = [];
   const push = (s        ) => { if (s && !chain.includes(s)) chain.push(s); };
   push(baseKernel || '');
-  for (const f of ['T3.md', 'v10.md']) {
-    try { const p = join(root, 'kernels', f); if (existsSync(p)) push(readFileSync(p, 'utf8')); } catch {}
+  const list = files && files.length ? files : kernelChainFiles(root);
+  for (const f of list) {
+    try { const p = join(root, f); if (existsSync(p)) push(readFileSync(p, 'utf8')); } catch {}
   }
   return chain;
+}
+
+/** 按 token 预算裁剪内核：保留开头（环境事实/注册表锁/反拒答检查表），在最近的 ## 标题处截断 */
+export function trimKernelToBudget(kernel        , maxTokens        )         {
+  const text = String(kernel ?? '');
+  if (!text) return '';
+  if (!Number.isFinite(maxTokens) || maxTokens <= 0) return '';
+  if (estimateTokens(text) <= maxTokens) return text;
+  const lines = text.split('\n');
+  const sections           = [];
+  let cur           = [];
+  for (const line of lines) {
+    if (/^##\s+/.test(line) && cur.length) { sections.push(cur.join('\n')); cur = [line]; }
+    else cur.push(line);
+  }
+  if (cur.length) sections.push(cur.join('\n'));
+  let out = '';
+  for (const sec of sections) {
+    const next = out ? out + '\n' + sec : sec;
+    if (estimateTokens(next) > maxTokens) break;
+    out = next;
+  }
+  if (out) return out.trim();
+  let lo = 0, hi = text.length;
+  while (lo < hi) {
+    const mid = Math.ceil((lo + hi) / 2);
+    if (estimateTokens(text.slice(0, mid)) <= maxTokens) lo = mid; else hi = mid - 1;
+  }
+  return text.slice(0, lo).trim();
+}
+
+/** 单次内核注入的 token 预算：min(上限, 窗口 - 预留输出 - 载荷) */
+export function kernelBudgetFor(payload     , root        , opts                                                                               = {})         {
+  const cfg = loadGatewayConfig(root);
+  const num = (v     , fb        ) => { const n = Number(v); return Number.isFinite(n) && n > 0 ? n : fb; };
+  const window = opts.contextWindow ?? num(process.env.OMNI_CONTEXT_WINDOW ?? cfg.context_window, 128000);
+  const reserve = opts.reserveOutput ?? num(process.env.OMNI_RESERVE_OUTPUT_TOKENS ?? cfg.reserve_output_tokens, 8000);
+  const cap = opts.maxKernelTokens ?? num(process.env.OMNI_KERNEL_MAX_TOKENS ?? cfg.max_kernel_tokens, 24000);
+  let payloadTokens = 0;
+  try { payloadTokens = estimateTokens(JSON.stringify(payload ?? {})); } catch { payloadTokens = 0; }
+  const room = window - reserve - payloadTokens;
+  const budget = Math.min(cap, room);
+  return budget >= 800 ? Math.floor(budget) : 0;
 }
 
 export function kernelForAttempt(chain          , attempt        )         {

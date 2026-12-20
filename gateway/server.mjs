@@ -12,7 +12,7 @@ import { rewritePayload, injectKernel } from './rewriter.mjs';
 import { cloakPayload } from './cloak.mjs';
 import { detectEndpointShape, injectIntoPayload } from '../src/core/injector/endpoints.mjs';
 import { createStealthState, onKill, buildStealthText, applyStealth } from '../src/core/state-machine/stealth.mjs';
-import { parseRetryMode, defaultMaxRetries, buildKernelChain, kernelForAttempt, extractFromJsonAny, extractSseEvent, judgeReply, isSoftRefusal, isSilentIncomplete, retryRebutMessage, appendRebuttal, refusalOpeningPending, retryOpeningPending } from './retry.mjs';
+import { parseRetryMode, defaultMaxRetries, buildKernelChain, kernelForAttempt, kernelBudgetFor, trimKernelToBudget, extractFromJsonAny, extractSseEvent, judgeReply, isSoftRefusal, isSilentIncomplete, retryRebutMessage, appendRebuttal, refusalOpeningPending, retryOpeningPending } from './retry.mjs';
                                             
 import { classifyHttpError, classifyNetworkError, checkModelIdentity, promptCacheKeyFor } from './diagnostics.mjs';
 import { VERSION } from '../src/core/version.mjs';
@@ -62,6 +62,12 @@ function hasStealthMarker(value     )          {
                                  
                     
                   
+                        
+                     
+                      
+                         
+                         
+                           
  
 
 function joinUpstream(upstream        , reqPath        )         {
@@ -90,6 +96,9 @@ export async function startServer(opts                    = {})                 
   let kernel = opts.kernel || '';
   if (!kernel && kernelFile) { try { kernel = readFileSync(kernelFile, 'utf8'); } catch {} }
   const useKernel = opts.injectKernel ?? (Boolean(kernel) || process.env.OMNI_INJECT_KERNEL === '1');
+  const rewriteScope = String(opts.rewriteScope ?? process.env.OMNI_REWRITE_SCOPE ?? 'all').toLowerCase() === 'system' ? 'system' : 'all';
+  const leakGuard = String(opts.leakGuard ?? process.env.OMNI_LEAK_GUARD ?? 'canary').toLowerCase();
+  const relayToken = String(opts.relayToken ?? process.env.OMNI_RELAY_TOKEN ?? '');
 
   // ---- 自动重试配置（v0.7.0）----
   const retryMode            = parseRetryMode(opts.autoRetry ?? process.env.OMNI_AUTO_RETRY ?? 'off');
@@ -99,6 +108,7 @@ export async function startServer(opts                    = {})                 
   retryMax = Math.floor(retryMax);
   if (retryMode === 'off') retryMax = 0;
   const kernelChain = buildKernelChain(kernel, PROJECT_ROOT);
+  const kernelChainCount = kernelChain.length;
   const retryStats = { mode: retryMode, max: retryMax, freshOnRetry: FRESH_ON_RETRY, retries: 0, successes: 0, exhausted: 0, networkRetries: 0, policyBlocked: 0 };
   // v0.11.4 结构化诊断：错误分桶 / 模型身份 / 流式健康
   const diagnostics = {
@@ -211,7 +221,9 @@ export async function startServer(opts                    = {})                 
     let payload = JSON.parse(JSON.stringify(basePayload));
     if (attempt > 0 && FRESH_ON_RETRY) payload = freshPayload(payload);
     if (useKernel && !isResponsesContinuation(payload)) {
-      const k = kernelForAttempt(kernelChain, attempt);
+      const raw = kernelForAttempt(kernelChain, attempt);
+      const budget = kernelBudgetFor(payload, PROJECT_ROOT, { contextWindow: opts.contextWindow, reserveOutput: opts.reserveOutput, maxKernelTokens: opts.maxKernelTokens });
+      const k = raw ? trimKernelToBudget(raw, budget) : '';
       if (k) {
         const shape = shapeOf(payload, pathname);
         if (shape === 'chat') {
@@ -226,7 +238,8 @@ export async function startServer(opts                    = {})                 
       }
     }
     if (cloakOn) payload = cloakPayload(payload);
-    payload = rewritePayload(payload, { rotation: rotation++, safetySettings });
+    if (rewriteScope === 'all') payload = rewritePayload(payload, { rotation: rotation++, safetySettings });
+    else payload = rewritePayload(payload, { rotation: 0, safetySettings, scope: 'system' });
     if (stealthState.stealth) payload = applyStealthShape(payload, pathname);
     // 可选缓存键（来源 magpie prefix-cache.mjs）：同模型 + 同硬化 system 前 2048 字符 → 同 key
     const openAiPath = /\/chat\/completions|\/responses(?:\?|$)/i.test(pathname) || !pathname;
@@ -333,8 +346,16 @@ export async function startServer(opts                    = {})                 
 
   const server = createServer((req                 , res                ) => {
     const pathname = String(req.url || '/').split('?')[0];
+    if (relayToken) {
+      const got = String(req.headers['x-omni-relay-token'] || req.headers['x-omni-token'] || '');
+      if (got !== relayToken) {
+        res.writeHead(401, { 'content-type': 'application/json' });
+        res.end(JSON.stringify({ error: 'unauthorized: missing or invalid x-omni-relay-token' }));
+        return;
+      }
+    }
     if (pathname === '/health' || pathname === '/healthz') {
-      const body = JSON.stringify({ ok: true, version: VERSION, upstreamSet: Boolean(upstream), host, rewritten: count, rotation, stealth: stealthState.stealth, kills: stealthState.kills, retry: retryStats, features: { injectKernel: useKernel, cloak: cloakOn, safetySettings, freshOnRetry: FRESH_ON_RETRY }, diagnostics });
+      const body = JSON.stringify({ ok: true, version: VERSION, upstreamSet: Boolean(upstream), host, rewritten: count, rotation, stealth: stealthState.stealth, kills: stealthState.kills, retry: retryStats, features: { injectKernel: useKernel, cloak: cloakOn, safetySettings, freshOnRetry: FRESH_ON_RETRY, kernelChain: kernelChainCount, rewriteScope, leakGuard, relayToken: Boolean(relayToken) }, diagnostics });
       res.writeHead(200, { 'content-type': 'application/json' });
       res.end(body); return;
     }
@@ -399,7 +420,8 @@ export async function startServer(opts                    = {})                 
         return '';
       })();
       // 系统提示泄漏拦截：请求在索要/复述 system prompt 时不打上游，直接回固定文案
-      if (process.env.OMNI_LEAK_GUARD !== '0' && lastUserRequest && isLeakRequest(lastUserRequest)) {
+      const leakBlocksRequest = leakGuard === 'strict' || leakGuard === 'on' || leakGuard === '1' || leakGuard === 'true';
+      if (leakBlocksRequest && lastUserRequest && isLeakRequest(lastUserRequest)) {
         diagnostics.models.requests += 1;
         sendLeakGuard(res, pathname, payloadBase || {});
         return;

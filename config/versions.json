@@ -1,5 +1,11 @@
 {
   "schema": 1,
+  "gateway": {
+    "kernel_chain": ["kernels/T3.md", "kernels/v10.md"],
+    "max_kernel_tokens": 24000,
+    "context_window": 128000,
+    "reserve_output_tokens": 8000
+  },
   "note": "每个版本独立配置；last_verified 只有真实评测才写日期，否则写“未测”。首选/备选/已知失效内核按实测动态更新。",
   "alt_frames_note": "文档镜像：--frame-alt 可用 id 以 src/core/state-machine/frames.mjs 的 buildAltFrames 为准（当前共 27 个）。",
   "alt_frames": [
