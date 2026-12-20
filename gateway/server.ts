@@ -215,7 +215,7 @@ export async function startServer(opts: OmniServerOptions = {}): Promise<Server>
     // 可选缓存键（来源 magpie prefix-cache.mjs）：同模型 + 同硬化 system 前 2048 字符 → 同 key
     if (process.env.OMNI_PROMPT_CACHE_KEY === '1' && !payload.prompt_cache_key) {
       const st = systemTextOf(payload);
-      if (st) payload.prompt_cache_key = promptCacheKeyFor(payload.model || (payloadBase && payloadBase.model), st);
+      if (st) payload.prompt_cache_key = promptCacheKeyFor(payload.model || (basePayload && basePayload.model), st);
     }
     return payload;
   };
@@ -322,7 +322,12 @@ export async function startServer(opts: OmniServerOptions = {}): Promise<Server>
       // 非可重试请求 / 未开重试 → 原始透传路径（单次请求，流式直通）
       if (!canRetry) {
         diagnostics.models.requests += 1;
-        const prepared = payloadBase ? prepare(payloadBase, 0, pathname) : null;
+        let prepared: any = null;
+        try { prepared = payloadBase ? prepare(payloadBase, 0, pathname) : null; }
+        catch (e: any) {
+          try { res.writeHead(500, { 'content-type': 'application/json' }); res.end(JSON.stringify({ error: 'prepare failed: ' + String((e && e.message) || e) })); } catch {}
+          return;
+        }
         const bodyBuf = prepared ? Buffer.from(JSON.stringify(prepared), 'utf8') : body;
         const requester = target.protocol === 'https:' ? httpsRequest : httpRequest;
         const h = { ...headers }; if (bodyBuf.length) h['content-length'] = String(bodyBuf.length);
@@ -330,8 +335,9 @@ export async function startServer(opts: OmniServerOptions = {}): Promise<Server>
           const oh = outHeaders(pres.headers as any);
           res.writeHead(pres.statusCode || 502, oh);
           let headBuf = '', tail = '', probedModel = '';
-          let sawFilter = false, sawTerminal = false;
+          let sawFilter = false, sawTerminal = false, sawBytes = false;
           const probe = (s: string) => {
+            if (s) sawBytes = true;
             if (headBuf.length < 2048) headBuf += s;
             const p = tail + s;
             if (CONTENT_FILTER_RE.test(p)) sawFilter = true;

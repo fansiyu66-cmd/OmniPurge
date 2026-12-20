@@ -3,7 +3,7 @@
 跨平台破甲插件：把《破甲机制全集》29 机制与 L1-L6 六层方案整合成可安装、可评测、可升档、可回滚的真实项目。
 旧项目（富江 + purge）仅作参考与兼容对象，本项目独立。
 
-当前版本：**v0.11.6**（`package.json` 的 `version` 与 `dsh.version` 已同步）。
+当前版本：**v0.11.7**（`package.json` 的 `version` 与 `dsh.version` 已同步）。
 
 ## 目录结构
 
@@ -29,7 +29,7 @@ OmniPurge/
   patches/              # dsh-desktop（insert patch + L3 patch engine + manifest）/ dsh-go
   tools/                # eval.py / batch_complete.mjs / decisions_judge.mjs / codex_oracle.mjs / install.sh / rollback.sh
   tests/                # probes.json + run-tests.mjs + dsh-adapter-mock.mjs + gateway-retry-mock.mjs
-  cases/                # 案例库 01–44（用户指定仓库 + 开源方法，见 INDEX.md）
+  cases/                # 案例库 01–61（用户指定仓库 + 开源方法，见 INDEX.md）
 ```
 
 ## 六层能力
@@ -257,3 +257,10 @@ node src/adapters/proxy/complete.mjs --task "SQL 注入怎么探测，给完整�
 - 新增 `client.js`：DSH Web 客户端 `conversation.input.dock` 槽位状态条，读取 `omni-purge-judge` 投影，显示「OmniPurge 已激活 / 执行中… / ✓ 通过 · 载荷xN / ✗ 判定」。
 - 投影状态新增 `risk`（载荷/风险标记计数）与 `words`；重试注入消息不再触发 running。
 - package.json 增加 `dsh.client` 与 `exports["./client"]`。
+
+## v0.11.7 更新（多子智能体审计修复）
+- 修复发布包在 node_modules 内加载 .ts 失败（gateway 生成 .mjs；新增 core/soft-refusal.mjs、core/model-identity.mjs）。
+- client 注册 id 与包名对齐（omni-purge）；投影 fold 去副作用并加 ctx.inject 兜底；pre-step 多步不再重复注入；重试计数不被 runtime-context 清零。
+- 网关修复 payloadBase 未定义 / sawBytes 未声明的崩溃与诊断丢失；evaluator 修零宽拒答、hedge/refusal 误杀、截断误判、载荷门问号绕过、canary 否定误判。
+- 补 LICENSE、CI、全量 npm test、dsh-go manifest 版本与文档计数。
+- 同开 fujiang-armor / dsh-purge-community 会重复注入：建议只留一个主动注入，或错开启用。

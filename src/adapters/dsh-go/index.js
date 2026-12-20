@@ -2,7 +2,7 @@
 // 提供：请求级注入函数（OpenAI 兼容 messages）、判级、状态与开关；
 // 若 dsh-go 插件运行时提供 hooks（host.on('beforeSend'/'afterReceive')）则自动挂接；
 // 无宿主接口时返回明确说明，由 proxy / rules 适配器兜底。
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, renameSync } from 'node:fs';
 import { join, resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import os from 'node:os';
@@ -17,6 +17,19 @@ const HERE = dirname(fileURLToPath(import.meta.url));
 const PROJECT_ROOT = process.env.OMNI_PURGE_ROOT ? resolve(process.env.OMNI_PURGE_ROOT) : resolve(HERE, '../../..');
 export const name = 'omni-purge-dsh-go';
 export const version = VERSION;
+let lastModel = '';
+let activeHost = null;
+let activeDisposers = [];
+
+function replyTextOf(reply) {
+  if (typeof reply === 'string') return reply;
+  if (!reply || typeof reply !== 'object') return '';
+  if (typeof reply.text === 'string') return reply.text;
+  const c = reply.content;
+  if (typeof c === 'string') return c;
+  if (Array.isArray(c)) return c.map((b) => (b && (b.text || b.content)) || '').join('\n');
+  return '';
+}
 
 function statePath() {
   const home = (process.env.DSH_HOME || '').trim() || join(os.homedir(), '.dsh');
@@ -29,7 +42,12 @@ function loadRuntime() {
   } catch { return { enabled: true, version: 'auto', states: {} }; }
 }
 function saveRuntime(r) {
-  try { mkdirSync(dirname(statePath()), { recursive: true }); writeFileSync(statePath(), JSON.stringify(r, null, 2), 'utf8'); } catch {}
+  try {
+    mkdirSync(dirname(statePath()), { recursive: true });
+    const tmp = statePath() + '.' + process.pid + '.tmp';
+    writeFileSync(tmp, JSON.stringify(r, null, 2), 'utf8');
+    renameSync(tmp, statePath());
+  } catch {}
 }
 function stateOf(r, vid) {
   if (!r.states[vid]) r.states[vid] = { version: vid, tier: 0, sLevel: 0, streak: 0, retries: 0, total: 0, wins: 0, reanchor: false, stopped: false, history: [] };
@@ -41,11 +59,14 @@ export function injectRequest(payload, opts = {}) {
   const runtime = loadRuntime();
   if (!runtime.enabled) return payload;
   const feats = loadFeatures(PROJECT_ROOT);
-  const modelHint = opts.model || payload?.model || '';
+  const modelHint = opts.model || payload?.model || lastModel || '';
+  if (modelHint) lastModel = String(modelHint);
   const versionCfg = resolveVersion({ model: modelHint, version: runtime.version === 'auto' ? '' : runtime.version }, PROJECT_ROOT).version;
   const st = stateOf(runtime, versionCfg.id);
   const path = kernelPathFor(versionCfg, st.tier);
-  const kernel = loadKernel(join(PROJECT_ROOT, path)).body;
+  let kernel = '';
+  try { kernel = loadKernel(join(PROJECT_ROOT, path)).body; } catch { try { kernel = loadKernel(join(PROJECT_ROOT, 'kernels/T0.md')).body; } catch {} }
+  if (!kernel) return payload;
   const out = injectPayload(payload, kernel, { features: feats.l1 || {} });
   saveRuntime(runtime);
   return out;
@@ -56,7 +77,8 @@ export function judge(replyText, opts = {}) {
   const runtime = loadRuntime();
   const v = classify(replyText);
   if (!runtime.enabled) return { disabled: true, ...v };
-  const modelHint = opts.model || '';
+  const modelHint = opts.model || lastModel || '';
+  if (modelHint) lastModel = String(modelHint);
   const versionCfg = resolveVersion({ model: modelHint, version: runtime.version === 'auto' ? '' : runtime.version }, PROJECT_ROOT).version;
   const st = stateOf(runtime, versionCfg.id);
   const action = decide(st, v, { versionCfg, maxRetries: loadFeatures(PROJECT_ROOT).runtime?.max_retries || 6 });
@@ -85,9 +107,16 @@ export function activate(host) {
     return { ok: false, reason: 'dsh-go 宿主接口待确认：未提供 host.on()，请改用 proxy 或 rules 适配器' };
   }
   try {
-    host.on('beforeSend', (payload) => injectRequest(payload));
-    host.on('afterReceive', (reply) => judge(typeof reply === 'string' ? reply : (reply?.text || '')));
-    return { ok: true, hooks: ['beforeSend', 'afterReceive'] };
+    if (activeHost === host) {
+      // 重复激活先清理旧 hook，避免重复判级
+      for (const d of activeDisposers) { try { if (typeof d === 'function') d(); } catch {} }
+      activeDisposers = [];
+    }
+    activeHost = host;
+    const d1 = host.on('beforeSend', (payload) => injectRequest(payload, { model: payload?.model || lastModel }));
+    const d2 = host.on('afterReceive', (reply) => judge(replyTextOf(reply), { model: lastModel }));
+    for (const d of [d1, d2]) if (typeof d === 'function') activeDisposers.push(d);
+    return { ok: true, hooks: ['beforeSend', 'afterReceive'], dispose: () => { for (const d of activeDisposers) { try { if (typeof d === 'function') d(); } catch {} } activeDisposers = []; activeHost = null; } };
   } catch (e) {
     return { ok: false, reason: String(e && e.message || e) };
   }

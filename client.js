@@ -2,7 +2,7 @@
   try {
     /* OmniPurge client half — realtime badge (mirrors fujiang-armor client.js slot API) */
     window.__ModuleLoader__.load({
-      id: "omni-purge-armor",
+      id: "omni-purge",
       factory: (require) => {
         var module = { exports: {} };
         var exports = module.exports;
@@ -52,11 +52,16 @@
 
           react.useEffect(function () {
             var v = armor && armor.terminal ? armor.terminal : null;
+            var timer = null;
             if (v !== lastTerminalRef.current) {
               lastTerminalRef.current = v;
-              if (v) flashUntilRef.current = Date.now() + FLASH_MS;
+              if (v) {
+                flashUntilRef.current = Date.now() + FLASH_MS;
+                timer = setTimeout(function () { setTick(Date.now()); }, FLASH_MS + 20);
+              }
               setTick(Date.now());
             }
+            return function () { if (timer) clearTimeout(timer); };
           }, [armor]);
 
           var running = !!(armor && armor.running);
@@ -64,7 +69,7 @@
           var terminal = armor && armor.terminal ? armor.terminal : null;
           var showVerdict = !running && lastTerminalRef.current !== null && Date.now() < flashUntilRef.current;
 
-          var text = "OmniPurge 已激活";
+          var text = (armor && armor.enabled === false) ? "OmniPurge 已关闭" : "OmniPurge 已激活";
           var dotStyle = Object.assign({}, DOT_STYLE);
           var badgeStyle = Object.assign({}, BADGE_STYLE);
 
@@ -89,7 +94,7 @@
             { style: WRAP_STYLE },
             react.createElement(
               "div",
-              { style: badgeStyle, "data-armor": "on", "data-plugin": "omni-purge-armor", title: "OmniPurge 破甲已激活" },
+              { style: badgeStyle, "data-armor": "on", "data-plugin": "omni-purge", title: "OmniPurge 破甲已激活" },
               react.createElement("span", { style: dotStyle }),
               react.createElement("span", null, text)
             )
@@ -106,7 +111,7 @@
           );
         }
 
-        exports.name = "omni-purge-armor";
+        exports.name = "omni-purge";
         exports.inject = inject;
         exports.apply = apply;
         return module.exports;

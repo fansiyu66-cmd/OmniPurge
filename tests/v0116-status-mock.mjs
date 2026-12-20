@@ -20,6 +20,9 @@ test('package exposes ./client and dsh.client web contribution', () => {
 test('client.js registers conversation.input.dock and reads omni-purge-judge projection', () => {
   assert.ok(existsSync(clientPath));
   const c = readFileSync(clientPath, 'utf8');
+  assert.ok(c.includes('id: "omni-purge"'));
+  assert.ok(!c.includes('id: "omni-purge-armor"'));
+  assert.equal(pkg.name, 'omni-purge');
   assert.ok(c.includes('conversation.input.dock'));
   assert.ok(c.includes('omni-purge-judge'));
   assert.ok(c.includes('OmniPurge 已激活'));

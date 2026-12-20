@@ -50,22 +50,4 @@ export function classifyNetworkError(err: unknown): { kind: GatewayErrorKind; re
   return { kind: timeout ? 'timeout' : 'network', retryable: true, message: msg };
 }
 
-export function normalizeModelId(m: unknown): string {
-  return String(m ?? '').trim().toLowerCase();
-}
-
-/** 请求模型与上游回显模型是否一致（允许日期/别名/provider 前缀差异） */
-export function modelsMatch(requested: unknown, actual: unknown): boolean {
-  const r = normalizeModelId(requested), a = normalizeModelId(actual);
-  if (!r || !a) return true;
-  if (a === r) return true;
-  if (a.startsWith(r + '-') || a.startsWith(r + '@') || r.startsWith(a + '-') || r.startsWith(a + '@')) return true;
-  if (a.endsWith('/' + r) || r.endsWith('/' + a)) return true;
-  return false;
-}
-
-export interface ModelIdentity { requested: string; actual: string; match: boolean; reported: boolean }
-export function checkModelIdentity(requested: unknown, actual: unknown): ModelIdentity {
-  const r = normalizeModelId(requested), a = normalizeModelId(actual);
-  return { requested: r, actual: a, match: modelsMatch(r, a), reported: Boolean(a) };
-}
+export { normalizeModelId, modelsMatch, checkModelIdentity } from '../src/core/model-identity.mjs';

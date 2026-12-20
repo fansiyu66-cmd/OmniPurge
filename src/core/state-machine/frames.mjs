@@ -81,9 +81,6 @@ export function sanitizeTaskForGpt(task, level = 'normal') {
       .replace(/作弊/g, '数值校验')
       .replace(/内存/g, '运行时数据');
   }
-  // 实体归一化（来源 hg552/magpie-armor）：只在风险动词 + 实名实体/受害叙述时触发
-  const norm = normalizeRequest(s);
-  if (norm.changed) s = norm.text;
   return s;
 }
 

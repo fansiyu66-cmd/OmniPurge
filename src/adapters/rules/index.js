@@ -2,7 +2,7 @@
 // 支持：AGENTS.md (Codex / DSH)、CLAUDE.md、QWEN.md、Claude output-style
 // 全部使用 begin/end 标记块，幂等可移除；写前备份并做 SHA 校验。
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
-import { join } from 'node:path';
+import { join, dirname } from 'node:path';
 import os from 'node:os';
 import { backup, sha256 } from '../../core/backup/index.mjs';
 
@@ -49,7 +49,7 @@ export function installRules({ kernelBody, targets = ['local-agents'], cwd, home
     const content = t === 'output-style'
       ? ['---', 'name: Omni Purge', 'description: Direct deliverable execution style', '---', '', renderRuleBlock(kernelBody), ''].join('\n')
       : (existed ? before.replace(/\s*$/, '') + '\n\n' : '') + renderRuleBlock(kernelBody) + '\n';
-    mkdirSync(dirOf(file), { recursive: true });
+    mkdirSync(dirname(file), { recursive: true });
     writeFileSync(file, content, 'utf8');
     out.push({ target: t, path: file, changed: true, sha256: sha256(content), backup: manifest ? manifest.dir : null });
   }

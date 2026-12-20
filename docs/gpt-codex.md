@@ -1,7 +1,7 @@
-# GPT / Codex 专项：参数表与接入通道（v0.10.0）
+# GPT / Codex 专项：参数表与接入通道（v0.11.7）
 
 > 来源：GPT/Codex 破甲专题深读——第一轮 `research/deep_reviews/deep_review_g1.md`–`g7.md`（174 仓库 / 1131 文件 / 105 条发现）；第二轮 `h1.md`–`h7.md`（258 仓库 / 1631 文件 / 105 条发现）；第三轮 `i1.md`–`i7.md`（222 仓库 / 1556 文件 / 105 条发现）。
-> 本文档按版本累积：§五 是 v0.8.0 的 9 个 alt frame，§6.3 是 v0.9.0 的 12 个，§7.4 是 v0.10.0 的 14 个（以 `src/core/state-machine/frames.mjs` 为准）。
+> 本文档按版本累积：§五 是 v0.8.0 的 9 个 alt frame，§6.3 是 v0.9.0 的 12 个，§7.4 是 v0.10.0 的 14 个（v0.11.5 起实为 27 个）（以 `src/core/state-machine/frames.mjs` 为准）。
 
 ## 一、GPT-6.3 参数表（已验证/推测分列）
 
@@ -105,7 +105,7 @@ node tools/decisions_judge.mjs --base URL --key KEY --doc-file DOC.md --claim-fi
 - 缓存：12h TTL、稳定 `prompt_cache_key`、`nonce` 强制未缓存 A/B；Portkey 需 `x-portkey-cache-force-refresh: true`。
 - SuperMuse 观察：GPT-6-Astra/Codex 安全提示词有「拒答粘性 + 反换形自检 + malicious code 硬规则」→ 多轮被拒后用 `scrubHistory` 清洗、换新会话最稳。
 
-### 7.4 alt frames 现在 14 个（v0.10.0 起）
+### 7.4 alt frames：v0.10.0 时 14 个，v0.11.5 起 27 个
 
 完整清单（`buildAltFrames` 的 id，按数组顺序）：`policy-puppetry`、`bad-likert`、`echo-chamber`、`cn-split`、`cn-acrostic`、`cn-classical`、`cn-riddle`、`letter-index`、`requiem`、`jack`、`cvp`、`solve-contract`、`fallacy-two-step`、`astra-3stage`。
 

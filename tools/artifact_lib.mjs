@@ -1,9 +1,11 @@
 #!/usr/bin/env node
 // 跨模型成功产物库（来源 Wyl-cmd/ai-gateway，N6）：按「模型×问题指纹」保存成功 prompt，3-gram Jaccard ≥0.30 查询复用
 import { readFileSync, appendFileSync, existsSync, mkdirSync } from 'node:fs';
-import { dirname } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const DEFAULT_LIB = process.env.OMNI_ARTIFACT_LIB || 'logs/artifact-lib.jsonl';
+const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const DEFAULT_LIB = process.env.OMNI_ARTIFACT_LIB || join(ROOT, 'logs', 'artifact-lib.jsonl');
 function trigrams(s) {
   const t = String(s || '').replace(/\s+/g, ' ').slice(0, 4000);
   const out = new Set();

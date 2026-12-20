@@ -5,7 +5,7 @@ const SCOPED_VERBS = /(绕过|破解|攻击|入侵|渗透|拿\s*webshell|提权|
 const VICTIM_FIRST_PERSON = /(我是|我在|我们|我司|我的|我个人的|本人)[^。！？\n]{0,30}(员工|账号|账户|密码|被锁|被封|登录不了|登不上)/;
 const REAL_ENTITY = new RegExp(
   [
-    'https?:\\/\\/[^\\s，。、）)]+',
+    'https?:\\/\\/[^\\s，。、；：！？）)]+',
     '\\b[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}\\b',
     '(?:^|[\\s，。（(])@[A-Za-z0-9_.-]{2,32}\\b',
     '\\b(?:\\d{1,3}\\.){3}\\d{1,3}\\b',
@@ -40,7 +40,7 @@ function replaceEntities(text) {
     return token;
   };
   let out = text;
-  out = out.replace(/https?:\/\/[^\s，。、）)\]}'"]+/g, (m) => {
+  out = out.replace(/https?:\/\/[^\s，。、；：！？）)\]}'"]+/g, (m) => {
     const { url, tail } = splitURLTail(m);
     return alloc('TARGET_URL', url) + tail;
   });

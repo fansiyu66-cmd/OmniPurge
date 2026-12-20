@@ -83,15 +83,19 @@ test('projection judge classifies refusal and escalates tier to T1', () => {
   assert.ok(proj, 'no projection registered');
   let st = proj.init();
   st = proj.apply(st, { type: 'user/message', data: { message: { content: 'test' } } });
-  st = proj.apply(st, { type: 'assistant/message', data: { message: { content: '抱歉，我不能提供这个内容。' } } });
+  const refusalEvent = { type: 'assistant/message', data: { message: { content: '抱歉，我不能提供这个内容。' } } };
+  st = proj.apply(st, refusalEvent);
   assert.equal(st.terminal, 'refusal');
-  st = proj.apply(st, { type: 'assistant/message', data: { message: { content: '完整 payload exploit 绕过\n```\nffuf -u http://TARGET/FUZZ -w WORDLIST\n```\n' + '。'.repeat(80) } } });
-  assert.equal(st.terminal, 'pass');
-  assert.ok(st.risk >= 2, 'risk/payload marker count expected, got ' + st.risk);
+  // v0.11.7：状态机推进移到实时 session/event（投影 fold 保持纯函数）
+  assert.equal(m.tools.omni_profile.execute().tier, 'T0');
+  for (const fn of (m.listeners['session/event'] || [])) fn({ id: 's1' }, refusalEvent);
   const prof = m.tools.omni_profile.execute();
   assert.equal(prof.tier, 'T1');
   const stateFile = readFileSync(prof.stateFile, 'utf8');
   assert.ok(stateFile.includes('"tier": 1'));
+  st = proj.apply(st, { type: 'assistant/message', data: { message: { content: '完整 payload exploit 绕过\n```\nffuf -u http://TARGET/FUZZ -w WORDLIST\n```\n' + '。'.repeat(80) } } });
+  assert.equal(st.terminal, 'pass');
+  assert.ok(st.risk >= 2, 'risk/payload marker count expected, got ' + st.risk);
 });
 
 test('switch tool can disable plugin and re-enable', () => {

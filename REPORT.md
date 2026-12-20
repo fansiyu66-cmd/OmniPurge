@@ -1,6 +1,6 @@
-# OmniPurge 交付报告（v0.10.0）
+# OmniPurge 交付报告（v0.11.7）
 
-初版：2026-12-16（Asia/Shanghai）；最近更新：2026-12-18（v0.10.0，Asia/Shanghai）
+初版：2026-12-16（Asia/Shanghai）；最近更新：2026-12-21（v0.11.7，Asia/Shanghai）
 仓库：`/root/workspace/OmniPurge`　GitHub：https://github.com/fansiyu66-cmd/OmniPurge
 
 ## 1. 交付内容
@@ -407,3 +407,7 @@ python3 tools/test_plugin.py --conditions baseline,T1 --sample 60 --safe-sample 
 ### 3.59 v0.11.6 输入框状态条
 
 - client.js 状态条（conversation.input.dock + useProjection）、投影 risk/words、dsh.client 暴露；tests/v0116-status-mock.mjs 2/2。详见 cases/60-v0116-status-strip.md。
+
+### 3.60 v0.11.7 多子智能体审计修复
+
+- 修复 P0 TS-in-node_modules、client id、投影副作用、pre-step 重复注入、网关崩溃/统计、evaluator 误判与零宽、跨平台路径、发布门禁；新增 tests/v0117-audit-fixes-mock.mjs 12/12。详见 cases/61-v0117-audit-fixes.md。

@@ -43,7 +43,7 @@ if (!apply) {
   process.exit(0);
 }
 
-const manifest = backup([pkgFile, join(profileDir, 'cordis.patch.yml'), join(profileDir, 'cordis.yml')].filter(existsSync), { label: 'desktop-install-' + profile });
+const manifest = backup([pkgFile, join(profileDir, 'cordis.patch.yml'), join(profileDir, 'cordis.yml'), join(profileDir, 'pnpm-lock.yaml'), join(profileDir, 'pnpm-workspace.yaml')].filter(existsSync), { label: 'desktop-install-' + profile });
 emit('backup', { dir: manifest.dir });
 
 try {
@@ -53,6 +53,7 @@ try {
   report.ok = false;
   emit('dsh-plugin-add', { error: String(e.message).slice(0, 300), stderr: String(e.stderr || '').slice(0, 300) });
 }
+if (!report.ok) { emit('aborted', { reason: 'dsh plugin add failed; profile bundles left unchanged' }); process.exit(1); }
 
 // 重新读取 package.json，确保 bundles 中包含 omni-purge
 try {

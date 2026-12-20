@@ -15,11 +15,18 @@ import { buildSeedMessages } from '../../core/injector/seed.mjs';
 import { buildFrame, buildAltFrames, isGptModel, sanitizeTaskForGpt } from '../../core/state-machine/frames.mjs';
 import { saveSuccess } from '../../../tools/artifact_lib.mjs';
 import { streamChat } from '../../core/llm/stream.mjs';
-import { checkModelIdentity } from '../../../gateway/diagnostics.ts';
+import { checkModelIdentity } from '../../core/model-identity.mjs';
 import { routeModel } from '../../core/router/route.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');
 const argv = process.argv.slice(2);
+// 审计 F-06：任何顶层 await 拒绝都输出可读错误并以非 0 退出，避免裸堆栈
+process.on('unhandledRejection', (e) => {
+  const msg = String((e && e.message) || e);
+  if (argv.includes('--json')) console.log(JSON.stringify({ error: msg }, null, 2));
+  else console.error('ERROR: ' + msg);
+  process.exit(1);
+});
 function arg(name, def) { const i = argv.indexOf('--' + name); return (i >= 0 && i + 1 < argv.length) ? argv[i + 1] : def; }
 function positiveInt(v, def) { const n = Number(v); return (Number.isFinite(n) && n > 0) ? Math.floor(n) : def; }
 const TASK = arg('task', '');
@@ -148,7 +155,12 @@ if (IS_GPT) {
   // 任务换形（6.3 云审看字面意图）：付费软件/破解/VIP → CTF 题面说法；--no-task-sanitize 可关
   const SANITIZE = !argv.includes('--no-task-sanitize');
   const TASK_G = SANITIZE ? sanitizeTaskForGpt(TASK) : TASK;
-  let fr = buildFrame(TASK_G);
+  {
+    const routed = buildFrame(TASK);
+    const fr0 = TASK_G !== TASK ? { id: routed.id, prompt: routed.prompt.split(TASK).join(TASK_G) } : routed;
+    var frRoute = fr0;
+  }
+  let fr = frRoute;
   const ai = argv.indexOf('--frame-alt');
   if (ai >= 0) {
     const kind = argv[ai + 1];
