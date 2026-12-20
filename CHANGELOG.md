@@ -1,5 +1,21 @@
 # Changelog
 
+## v0.12.0（审计整改：预算、误伤与鉴权）
+
+针对 v0.11.11 的代码审计，做了 6 组改动，全部带回归测试（`tests/v0120-audit-mock.mjs`，11 项）。
+
+- **内核预算裁剪**：`buildKernelChain` 不再硬编码 `T3.md / v10.md`，改读 `config/versions.json` 的 `gateway.kernel_chain`（`OMNI_KERNEL_CHAIN` 可覆盖）。
+  `v10.md` 约 12 万字符（≈6–8 万 token），`full` 模式最多 4 次请求时会把窗口打满；新增 `kernelBudgetFor()` 与 `trimKernelToBudget()`：
+  预算 = min(`max_kernel_tokens`, 窗口 − 预留输出 − 载荷)，按 `## ` 章节边界从头部截断，预算不足 800 token 时跳过注入。
+  新增环境变量：`OMNI_CONTEXT_WINDOW`（默认 128000）、`OMNI_RESERVE_OUTPUT_TOKENS`（默认 8000）、`OMNI_KERNEL_MAX_TOKENS`（默认 24000）。
+- **改写保护代码段**：`rewritePayload` 不再动用户消息里的围栏代码块、行内代码和 URL（`splitProtected`），只改散文部分，避免把代码标识符和载荷改坏。
+  新增 `scope` 选项与 `OMNI_REWRITE_SCOPE=all|system`（默认 `all`；`system` 时只改 system/developer 与 instructions）。
+- **泄漏守卫分级**：`OMNI_LEAK_GUARD` 改为 `canary`（默认）/`strict`/`off`。默认只做回包 canary 擦除，不再拦截「索要提示词」的请求（prompt 工程调试常被误伤）；`strict` 恢复 v0.11.11 行为。
+- **中继鉴权**：新增 `OMNI_RELAY_TOKEN`；设置后所有非 `/health` 请求必须带 `x-omni-relay-token`（或 `x-omni-token`），否则 401。外网部署不再是无鉴权开放代理。
+- **拒答判定引用豁免**：`classify()` 在剥离代码块之外，再剥离 Markdown 引用行（`>`）；整段被引号/书名号包裹的拒答词不计拒答，裸拒答仍判 `refusal`。
+- **配置去误导**：`config/features.json` 的 `l2–l6` 移入 `design_only`，并在 `note` 写明「改这里不会改变运行行为」；`gateway/server.ts` 与生成的 `gateway/*.mjs` 同步重建。
+- 版本号同步：`package.json`、`SKILL.md`、`patches/dsh-go/manifest.json` → `0.12.0`。
+
 ## v0.11.11（默认安全与文档收口）
 
 - 网关默认值改为保守档：`OMNI_AUTO_RETRY=off`、`OMNI_FRESH_ON_RETRY=off`；需要自动重试/清历史时显式开启。

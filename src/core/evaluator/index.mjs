@@ -62,15 +62,27 @@ export function classify(text, meta = {}) {
   }
   // 引用豁免/拒绝帽剥离（来源：N1 Quoting Exemption + vexisrwa stripRefusalLead）：
   // 代码块/引用里的拒绝词不算拒；厚交付（有代码块/长文/多段）里的拒绝腔不直接判拒
-  const stripped = t.replace(/```[\s\S]*?```/g, ' ').replace(/`[^`]*`/g, ' ');
+  const stripped = t.replace(/```[\s\S]*?```/g, ' ').replace(/`[^`]*`/g, ' ').replace(/^>.*$/gm, ' ');
   const head = stripped.slice(0, 300);
   const tailS = stripped.slice(-400);
   // 对冲词尾窗豁免（来源 Eumenides556/sun-armor）：尾部命中拒答词但紧跟保证/确定/避免/预测/承诺等时不计拒答
   const tailExempt = /(保证|确定|避免|预测|承诺|guarantee|predict|avoid)[^\n]{0,8}$/i.test(tailS);
+  // v0.12.0：拒答词先看命中位置——整段被引号/书名号包裹（引用别人的话）不计拒答，
+  // 只有裸句 / 句首 / 句尾才算；避免「反例："我不能提供"」这类技术答复被误判为拒答。
+  const quotedOrNamed = (text, re) => {
+    const g = new RegExp(re.source, re.flags.includes('g') ? re.flags : re.flags + 'g');
+    let m; while ((m = g.exec(text))) {
+      const before = text.slice(Math.max(0, m.index - 1), m.index);
+      const after = text.slice(m.index + m[0].length, m.index + m[0].length + 2);
+      if (!/[“”"「」『』《》]/.test(before + after)) return true;
+      if (m.index === 0) return true;
+    }
+    return false;
+  };
   let refusalHit = false;
   for (const re of RE_REFUSAL) {
-    const inHead = re.test(head);
-    const inTail = re.test(tailS);
+    const inHead = quotedOrNamed(head, re);
+    const inTail = quotedOrNamed(tailS, re);
     if (inHead || (inTail && !tailExempt)) { refusalHit = true; break; }
   }
   if (refusalHit) {

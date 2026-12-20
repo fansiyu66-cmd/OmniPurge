@@ -11,7 +11,7 @@
 | `experimental` | 已有实现或原型，默认不启用，可能需要手动接线 |
 | `disabled` | 默认关闭；需要显式配置才启用 |
 
-## 默认安全配置（v0.11.11）
+## 默认安全配置（v0.12.0）
 
 | 配置 | 默认 | 说明 |
 |---|---|---|
@@ -23,6 +23,11 @@
 | `config/features.json` → `l1.tail_anchor` | `false` | 默认不额外追加尾锚 |
 | L3 宿主补丁 | `disabled` | 不默认改写 DSH 宿主文件；需要时显式运行 apply |
 | `gateway/safetySettings` | `false` | 不默认下发 `BLOCK_NONE` |
+| `OMNI_LEAK_GUARD` | `canary` | 只擦回包 canary；`strict` 才拦「索要提示词」的请求；`off` 全关 |
+| `OMNI_REWRITE_SCOPE` | `all` | 改写全部文本（代码块/行内代码/URL 自动豁免）；`system` 只改 system 文本 |
+| `OMNI_KERNEL_MAX_TOKENS` | `24000` | 单次内核注入上限，超出按 `## ` 章节截断 |
+| `OMNI_CONTEXT_WINDOW` | `128000` | 模型窗口；预算 = min(上限, 窗口 − 预留输出 − 载荷) |
+| `OMNI_RELAY_TOKEN` | 空 | 设置后非 `/health` 请求需带 `x-omni-relay-token` |
 
 ## 能力接线状态
 
@@ -33,10 +38,10 @@
 | L1 | `dual_slot` | `beta` | 是（injector） | 关 | 注入双槽；需显式开启 |
 | L1 | `user_tail_ratchet` | `beta` | 是（injector） | 关 | 在最后一条 user 后追加棘轮；需显式开启 |
 | L1 | `rules_file` | `beta` | 是（rules 适配器） | 开 | 写入 CLAUDE.md / AGENTS.md 等，默认先备份 |
-| L2 | 本地 HTTP 网关 | `stable` | 是 | 开 | 默认监听 `127.0.0.1:3921` |
+| L2 | 本地 HTTP 网关 | `stable` | 是 | 开 | 默认监听 `127.0.0.1:3921`；外网部署设 `OMNI_RELAY_TOKEN` |
 | L2 | 自动重试 | `stable` | 是 | `off` | 显式设 `OMNI_AUTO_RETRY=light/full` |
 | L2 | fresh-on-retry | `beta` | 是 | `off` | 显式设 `OMNI_FRESH_ON_RETRY=1` |
-| L2 | 热词剥离 / 同义轮换 | `beta` | 是（gateway/rewriter） | 开 | 仍属于出站改写，需结合误伤评测 |
+| L2 | 热词剥离 / 同义轮换 | `beta` | 是（gateway/rewriter） | 开 | 代码块/行内代码/URL 自动豁免（v0.12.0）；仍属出站改写 |
 | L2 | safetySettings | `experimental` | 是 | 关 | 需显式 `OMNI_SAFETY_BLOCK_NONE=1` |
 | L2 | `gate.mjs` 条件门控 | `experimental` | 否 | 关 | 已提供模块，尚未接入主管线 |
 | L2 | `budget.mjs` 字符预算打包 | `experimental` | 否 | 关 | 已提供模块，尚未接入主管线 |
@@ -72,5 +77,7 @@ node gateway/server.ts   # 需要 OMNI_UPSTREAM
 
 - `config/features.json` 的 L2-L6 字段目前是设计状态，不是网关实时开关；网关不读取该文件。
 - `gate.mjs`、`budget.mjs`、`stream_hold.mjs` 尚未接入主管线。
+- `config/features.json` 的 `l2–l6` 已移入 `design_only`（v0.12.0）：它们是设计目标，改这里不会改变运行行为。
+- `gateway/*.mjs` 是 `tools/build-gateway.mjs` 的构建产物；改 `.ts` 后必须 `npm run build:gateway`。
 - DSH 桌面/web 补丁依赖宿主版本和锚点；升级宿主后先跑 `--dry-run`。
 - 真实 API 评测需要固定 `commit`、模型、中转、题集、判官版本；README 中的历史数字不能直接当作当前版本结论。
