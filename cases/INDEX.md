@@ -87,3 +87,4 @@
 | 57-v0113-five-merges.md | v0.11.3五项合并 | strict-gpt/分桶/fresh重试/fallback/ctf-anchor |
 | 58-v0114-engineering.md | v0.11.4 工程优化 | 错误分桶/SSE/模型身份/版本/本地路由 |
 | 59-v0115-merges.md | v0.11.5 三项外部破甲合并 | 归一化/重试阶梯/载荷门/流式守卫/27帧/prompt工具 |
+| 60-v0116-status-strip.md | v0.11.6 输入框状态条 | client.js + 投影 risk；同 fujiang 槽位 |

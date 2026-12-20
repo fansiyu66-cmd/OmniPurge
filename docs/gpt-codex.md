@@ -171,3 +171,6 @@ node tools/codex_oracle.mjs --json
 - magpie：实体归一化、重试阶梯、载荷门/尾部塌陷、流式开头守卫、prompt_cache_key。
 - erii-armor：载荷门、omni_prompt/omni_portable、第二尾锚 10160。
 - CETACEA：ctf-anchor 扩表、imaginary-refuser、no-self-exemptions。
+
+## 十六、v0.11.6：输入框状态条
+- client.js（conversation.input.dock）读 omni-purge-judge 投影，显示执行中/通过·载荷xN/拒答；package dsh.client 暴露。

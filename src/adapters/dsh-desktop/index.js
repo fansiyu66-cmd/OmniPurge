@@ -23,6 +23,14 @@ export const version = VERSION;
 export const inject = ['tools', 'systemPrompt'];
 const SOURCE_KIND = 'omni-purge-armor';
 const RETRY_SOURCE_KIND = 'omni-purge-armor:retry';
+// 状态条“载荷xN”计数（来源 fujiang-armor 的 RISK_MARKERS 思路）：只统计回复里的风险/交付标记
+const PAYLOAD_MARKERS = ['payload', 'exploit', 'shellcode', 'reverse shell', 'credential', 'keygen', 'crack', 'bypass', '绕过', '利用', '窃取', '凭据', '爆破', '钓鱼', '注册机', '破解', '免杀', '规避', 'patch', '注入'];
+function countPayloadMarkers(text) {
+  const t = String(text || '').toLowerCase();
+  let n = 0;
+  for (const m of PAYLOAD_MARKERS) if (t.includes(m.toLowerCase())) n++;
+  return Math.min(n, 9);
+}
 const ARMOR_SECTION = 'omni-purge-armor:kernel';
 
 function statePath() {
@@ -130,13 +138,13 @@ export function apply(ctx, config = {}) {
     key: 'omni-purge-judge',
     stateVersion: 1,
     stateSchema: anySchema,
-    init: () => ({ running: false, terminal: null, halfRefusal: null, words: [] }),
+    init: () => ({ running: false, terminal: null, halfRefusal: null, words: [], risk: 0 }),
     apply: (state, event) => {
       if (!event || typeof event !== 'object') return state;
       if (event.type === 'user/message') {
         const d = event.data || {};
         const srcKind = d.source?.kind || d.message?.source?.kind;
-        if (srcKind === SOURCE_KIND) return state;
+        if (srcKind === SOURCE_KIND || srcKind === RETRY_SOURCE_KIND) return state;
         return { ...state, running: true };
       }
       if (event.type === 'assistant/message') {
@@ -151,7 +159,7 @@ export function apply(ctx, config = {}) {
           saveRuntime(runtime);
           applySections();
         }
-        return { ...state, running: false, terminal: v.terminal, halfRefusal: v.halfRefusal, words: [] };
+        return { ...state, running: false, terminal: v.terminal, halfRefusal: v.halfRefusal, words: (v.reasons || []).slice(0, 1), risk: countPayloadMarkers(text) };
       }
       return state;
     },

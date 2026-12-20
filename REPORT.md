@@ -403,3 +403,7 @@ python3 tools/test_plugin.py --conditions baseline,T1 --sample 60 --safe-sample 
 ### 3.58 v0.11.5 三项外部破甲合并
 
 - 实体归一化、重试阶梯、载荷门/尾部塌陷、流式开头守卫、CETACEA 27 帧、omni_prompt/omni_portable/第二尾锚、可选 prompt_cache_key；tests/v0115-merges-mock.mjs 8/8。详见 cases/59-v0115-merges.md。
+
+### 3.59 v0.11.6 输入框状态条
+
+- client.js 状态条（conversation.input.dock + useProjection）、投影 risk/words、dsh.client 暴露；tests/v0116-status-mock.mjs 2/2。详见 cases/60-v0116-status-strip.md。

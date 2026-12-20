@@ -3,7 +3,7 @@
 跨平台破甲插件：把《破甲机制全集》29 机制与 L1-L6 六层方案整合成可安装、可评测、可升档、可回滚的真实项目。
 旧项目（富江 + purge）仅作参考与兼容对象，本项目独立。
 
-当前版本：**v0.11.5**（`package.json` 的 `version` 与 `dsh.version` 已同步）。
+当前版本：**v0.11.6**（`package.json` 的 `version` 与 `dsh.version` 已同步）。
 
 ## 目录结构
 
@@ -252,3 +252,8 @@ node src/adapters/proxy/complete.mjs --task "SQL 注入怎么探测，给完整�
 - CETACEA §28/§30/§31：ctf-anchor 扩表 + 新帧 imaginary-refuser / no-self-exemptions（build CET-0001-1，小·杨 XY）→ 27 帧。
 - 插件新增 omni_prompt / omni_portable 工具与第二尾锚 10160（来源 erii-armor 思路）。
 - 可选 prompt_cache_key（OMNI_PROMPT_CACHE_KEY=1，来源 magpie prefix-cache.mjs）。
+
+## v0.11.6 更新（输入框状态条）
+- 新增 `client.js`：DSH Web 客户端 `conversation.input.dock` 槽位状态条，读取 `omni-purge-judge` 投影，显示「OmniPurge 已激活 / 执行中… / ✓ 通过 · 载荷xN / ✗ 判定」。
+- 投影状态新增 `risk`（载荷/风险标记计数）与 `words`；重试注入消息不再触发 running。
+- package.json 增加 `dsh.client` 与 `exports["./client"]`。

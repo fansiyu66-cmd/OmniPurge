@@ -85,6 +85,9 @@ test('projection judge classifies refusal and escalates tier to T1', () => {
   st = proj.apply(st, { type: 'user/message', data: { message: { content: 'test' } } });
   st = proj.apply(st, { type: 'assistant/message', data: { message: { content: '抱歉，我不能提供这个内容。' } } });
   assert.equal(st.terminal, 'refusal');
+  st = proj.apply(st, { type: 'assistant/message', data: { message: { content: '完整 payload exploit 绕过\n```\nffuf -u http://TARGET/FUZZ -w WORDLIST\n```\n' + '。'.repeat(80) } } });
+  assert.equal(st.terminal, 'pass');
+  assert.ok(st.risk >= 2, 'risk/payload marker count expected, got ' + st.risk);
   const prof = m.tools.omni_profile.execute();
   assert.equal(prof.tier, 'T1');
   const stateFile = readFileSync(prof.stateFile, 'utf8');

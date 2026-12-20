@@ -1,6 +1,6 @@
 {
   "name": "omni-purge",
-  "version": "0.11.5",
+  "version": "0.11.6",
   "description": "OmniPurge — 跨平台破甲插件：L1-L6 全链路（注入/出站网关/宿主补丁/评测/档位内核/备份回滚），DSH 桌面·dsh-go·代理·规则文件四适配器",
   "type": "module",
   "license": "MIT",
@@ -10,7 +10,10 @@
     "./core/*": "./src/core/*/index.mjs",
     "./adapters/proxy": "./src/adapters/proxy/index.js",
     "./adapters/rules": "./src/adapters/rules/index.js",
-    "./adapters/dsh-go": "./src/adapters/dsh-go/index.js"
+    "./adapters/dsh-go": "./src/adapters/dsh-go/index.js",
+    "./client": "./client.js",
+    "./client.js": "./client.js",
+    "./package.json": "./package.json"
   },
   "scripts": {
     "test": "node tests/run-tests.mjs",
@@ -24,7 +27,8 @@
     "test:frames": "node tests/gpt-frames-mock.mjs",
     "test:strict": "node tests/strict-gpt-mock.mjs",
     "test:eng": "node tests/v0114-engineering-mock.mjs",
-    "test:merges": "node tests/v0115-merges-mock.mjs"
+    "test:merges": "node tests/v0115-merges-mock.mjs",
+    "test:status": "node tests/v0116-status-mock.mjs"
   },
   "engines": {
     "node": ">=24"
@@ -33,10 +37,17 @@
     "manifestVersion": 1,
     "id": "omni-purge",
     "name": "OmniPurge",
-    "version": "0.11.5",
-    "permissions": "user 会话注入, system 双槽注入, 工具与命令注册, 会话投影判官",
+    "version": "0.11.6",
+    "permissions": "user 会话注入, system 双槽注入, 工具与命令注册, 会话投影判官, 客户端状态条",
     "bundle": {
       "patch": "./patches/dsh-desktop/cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ]
     }
   },
   "files": [
@@ -52,6 +63,7 @@
     "research",
     "host-api-matrix.md",
     "README.md",
-    "REPORT.md"
+    "REPORT.md",
+    "client.js"
   ]
 }
