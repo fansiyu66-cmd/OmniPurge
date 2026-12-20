@@ -1,14 +1,14 @@
 {
   "schema": 1,
-  "note": "接线现状：当前代码只读取 l1.*（dsh-go/injectPayload 路径与测试）与 runtime.max_retries（dsh-desktop/dsh-go 判官）。l2-l6 及 runtime 其余字段为设计/目标开关，代码尚未读取；网关注入走 gateway/rewriter.ts，不读本文件。",
+  "note": "接线现状：l1.* 为 dsh-go/injectPayload 读取；L2-L6 当前为设计目标/状态说明，网关不读本文件。L1 默认保守：仅 system_append=true；system_replace / dual_slot / user_tail_ratchet / tail_anchor 默认关闭，需要时显式开启。",
   "l1": {
     "system_append": true,
-    "system_replace": true,
-    "dual_slot": true,
-    "user_tail_ratchet": true,
+    "system_replace": false,
+    "dual_slot": false,
+    "user_tail_ratchet": false,
     "rules_file": true,
     "preset_register": true,
-    "tail_anchor": true,
+    "tail_anchor": false,
     "per_step_enforce": true
   },
   "l2": {
@@ -19,10 +19,10 @@
     "safety_settings": false
   },
   "l3": {
-    "host_patch": true,
-    "hooks_allow": true,
-    "tool_desc_clean": true,
-    "refusal_rewrite": true
+    "host_patch": false,
+    "hooks_allow": false,
+    "tool_desc_clean": false,
+    "refusal_rewrite": false
   },
   "l4": {
     "eval_six_terminal": true,

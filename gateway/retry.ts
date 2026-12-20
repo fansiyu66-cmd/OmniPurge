@@ -28,7 +28,8 @@ export function parseRetryMode(v: unknown): RetryMode {
   const s = String(v ?? '').trim().toLowerCase();
   if (s === '0' || s === 'false' || s === 'off' || s === 'no') return 'off';
   if (s === 'full' || s === '2' || s === '3') return 'full';
-  return 'light';
+  if (s === 'light' || s === '1' || s === 'on' || s === 'true' || s === 'yes') return 'light';
+  return 'off';
 }
 
 export function defaultMaxRetries(mode: RetryMode): number {

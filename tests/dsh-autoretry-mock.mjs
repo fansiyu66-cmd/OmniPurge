@@ -113,5 +113,18 @@ await test('autoRetry off disables followup', async () => {
   assert.equal(sent2.length, 0);
 });
 
+
+await test('default autoRetry is off (no followup without explicit enable)', async () => {
+  process.env.DSH_HOME = mkdtempSync(join(tmpdir(), 'omni-dsh-default-'));
+  const m = mockCtx();
+  adapter.apply(m.ctx, { mode: 'user', version: 'gpt-6.3a' });
+  const sent3 = [];
+  const ag3 = { id: 's-default', followup(msg) { sent3.push(msg); } };
+  (m.listeners['session/event'] || []).forEach(fn => fn({ id: 's-default' }, assistant(refusal)));
+  (m.listeners['agent/status'] || []).forEach(fn => fn({ status: 'idle', agent: ag3 }));
+  await flush();
+  assert.equal(sent3.length, 0);
+});
+
 console.log('\n' + pass + ' passed, ' + fail + ' failed');
 process.exit(fail ? 1 : 0);
