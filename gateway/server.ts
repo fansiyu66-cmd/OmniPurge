@@ -14,6 +14,8 @@ import { detectEndpointShape, injectIntoPayload } from '../src/core/injector/end
 import { createStealthState, onKill, buildStealthText, applyStealth } from '../src/core/state-machine/stealth.mjs';
 import { parseRetryMode, defaultMaxRetries, buildKernelChain, kernelForAttempt, extractFromJsonAny, extractSseEvent, judgeReply, isSoftRefusal, isSilentIncomplete, retryRebutMessage, appendRebuttal } from './retry.ts';
 import type { RetryMode } from './retry.ts';
+import { classifyHttpError, classifyNetworkError, checkModelIdentity } from './diagnostics.ts';
+import { VERSION } from '../src/core/version.mjs';
 
 const PROJECT_ROOT = fileURLToPath(new URL('..', import.meta.url));
 const HOP_BY_HOP = new Set(['host', 'content-length', 'connection', 'keep-alive', 'transfer-encoding', 'upgrade', 'proxy-authorization', 'proxy-authenticate', 'te', 'trailer']);
@@ -96,6 +98,22 @@ export async function startServer(opts: OmniServerOptions = {}): Promise<Server>
   if (retryMode === 'off') retryMax = 0;
   const kernelChain = buildKernelChain(kernel, PROJECT_ROOT);
   const retryStats = { mode: retryMode, max: retryMax, retries: 0, successes: 0, exhausted: 0, networkRetries: 0, policyBlocked: 0 };
+  // v0.11.4 结构化诊断：错误分桶 / 模型身份 / 流式健康
+  const diagnostics = {
+    errors: {} as Record<string, number>,
+    models: { requests: 0, reported: 0, mismatched: 0, lastRequested: '', lastActual: '', lastMatch: true as boolean | null },
+    stream: { total: 0, aborted: 0, missingTerminal: 0, duplicateDeltas: 0 },
+  };
+  const bumpError = (kind: string) => { diagnostics.errors[kind] = (diagnostics.errors[kind] || 0) + 1; };
+  const trackModel = (requested: any, actual: any) => {
+    if (!actual) return;
+    const chk = checkModelIdentity(requested, actual);
+    diagnostics.models.reported += 1;
+    diagnostics.models.lastRequested = chk.requested;
+    diagnostics.models.lastActual = chk.actual;
+    diagnostics.models.lastMatch = chk.match;
+    if (!chk.match) diagnostics.models.mismatched += 1;
+  };
 
   // 端点形态补充判定：/v1/messages 即使没有顶层 system 也是 Anthropic Messages，不能按 chat 往 messages 里塞 system 角色
   const shapeOf = (payload: any, pathname: string): string => {
@@ -218,7 +236,7 @@ export async function startServer(opts: OmniServerOptions = {}): Promise<Server>
   const server = createServer((req: IncomingMessage, res: ServerResponse) => {
     const pathname = String(req.url || '/').split('?')[0];
     if (pathname === '/health' || pathname === '/healthz') {
-      const body = JSON.stringify({ ok: true, upstreamSet: Boolean(upstream), rewritten: count, rotation, stealth: stealthState.stealth, kills: stealthState.kills, retry: retryStats });
+      const body = JSON.stringify({ ok: true, version: VERSION, upstreamSet: Boolean(upstream), rewritten: count, rotation, stealth: stealthState.stealth, kills: stealthState.kills, retry: retryStats, diagnostics });
       res.writeHead(200, { 'content-type': 'application/json' });
       res.end(body); return;
     }
@@ -267,6 +285,7 @@ export async function startServer(opts: OmniServerOptions = {}): Promise<Server>
 
       // 非可重试请求 / 未开重试 → 原始透传路径（单次请求，流式直通）
       if (!canRetry) {
+        diagnostics.models.requests += 1;
         const prepared = payloadBase ? prepare(payloadBase, 0, pathname) : null;
         const bodyBuf = prepared ? Buffer.from(JSON.stringify(prepared), 'utf8') : body;
         const requester = target.protocol === 'https:' ? httpsRequest : httpRequest;
@@ -274,24 +293,33 @@ export async function startServer(opts: OmniServerOptions = {}): Promise<Server>
         const up = requester(target, { method: req.method || 'GET', headers: h } as any, (pres: IncomingMessage) => {
           const oh = outHeaders(pres.headers as any);
           res.writeHead(pres.statusCode || 502, oh);
-          let headBuf = '', tail = '';
+          let headBuf = '', tail = '', probedModel = '';
           let sawFilter = false, sawTerminal = false;
           const probe = (s: string) => {
             if (headBuf.length < 2048) headBuf += s;
             const p = tail + s;
             if (CONTENT_FILTER_RE.test(p)) sawFilter = true;
             if (STREAM_TERMINAL_RE.test(p)) sawTerminal = true;
+            if (!probedModel) {
+              const mm = /"model"\s*:\s*"([^"]+)"/.exec(headBuf);
+              if (mm) probedModel = mm[1];
+            }
             tail = (tail + s).slice(-128);
           };
           pres.on('data', (chunk: Buffer) => probe(chunk.toString('utf8')));
-          pres.on('error', () => { try { if (!res.writableEnded) res.end(); } catch {} });
-          pres.on('aborted', () => { try { if (!res.writableEnded) res.end(); } catch {} });
+          pres.on('error', () => { diagnostics.stream.aborted += 1; try { if (!res.writableEnded) res.end(); } catch {} });
+          pres.on('aborted', () => { diagnostics.stream.aborted += 1; try { if (!res.writableEnded) res.end(); } catch {} });
           pres.on('end', () => {
             try {
               const ctResp = String(pres.headers['content-type'] || '');
               const isStreamResp = ctResp.includes('text/event-stream') || looksLikeSse(headBuf);
+              if (isStreamResp) {
+                diagnostics.stream.total += 1;
+                if (sawBytes && !sawTerminal) diagnostics.stream.missingTerminal += 1;
+              }
               const killed = sawFilter || (isStreamResp && headBuf.trim() !== '' && !sawTerminal);
               if (killed) onKill(stealthState, 'stream-kill');
+              if (probedModel) trackModel(payloadBase && payloadBase.model, probedModel);
             } catch {}
           });
           pres.pipe(res);
@@ -329,7 +357,7 @@ export async function startServer(opts: OmniServerOptions = {}): Promise<Server>
             return;
           }
           const decoder = new TextDecoder('utf-8');
-          let sseBuf = '', text = '', finish: any = undefined, toolCalls = false, refusal = false;
+          let sseBuf = '', text = '', finish: any = undefined, toolCalls = false, refusal = false, sseModel = '', lastDelta = '', duplicateDeltas = 0;
           const pending: Buffer[] = []; let held = 0;
           let sawBytes = false, sawFilter = false, sawTerminal = false, diagTail = '';
           const feedDiag = (s: string) => {
@@ -355,9 +383,16 @@ export async function startServer(opts: OmniServerOptions = {}): Promise<Server>
             if (!pl || pl === '[DONE]') return;
             try {
               const j = JSON.parse(pl);
+              if (!sseModel) {
+                if (typeof j.model === 'string') sseModel = j.model;
+                else if (j.response && typeof j.response.model === 'string') sseModel = j.response.model;
+              }
               const ev = extractSseEvent(j);
-              if (ev.text) text += ev.text;
-              else if (ev.finalText && !text) text = ev.finalText;
+              if (ev.text) {
+                if (ev.text.length >= 12 && ev.text === lastDelta) duplicateDeltas += 1;
+                else text += ev.text;
+                lastDelta = ev.text;
+              } else if (ev.finalText && !text) text = ev.finalText;
               if (ev.toolCalls) toolCalls = true;
               if (ev.refusal) refusal = true;
               if (ev.finish) finish = ev.finish;
@@ -392,20 +427,21 @@ export async function startServer(opts: OmniServerOptions = {}): Promise<Server>
             feedSse('', true);
             const verdict = judgeReply(text, finish, toolCalls, refusal, strictGpt);
             const killed = sawFilter || (sawBytes && !sawTerminal);
+            const streamMeta = { model: sseModel, duplicateDeltas, missingTerminal: sawBytes && !sawTerminal, aborted: Boolean(error) };
             if (error) {
               if (releasedAny) {
                 try { if (!res.writableEnded) res.end(); } catch {}
-                fin({ status: pres.statusCode || 200, headers: pres.headers, released: true, verdict, text, killed: true });
+                fin({ status: pres.statusCode || 200, headers: pres.headers, released: true, verdict, text, killed: true, ...streamMeta });
               } else {
-                fin({ status: 502, headers: {}, err: error, released: false, verdict, text });
+                fin({ status: 502, headers: {}, err: error, released: false, verdict, text, ...streamMeta });
               }
               return;
             }
             if (releasedAny) {
               try { if (!res.writableEnded) res.end(); } catch {}
-              fin({ status: pres.statusCode || 200, headers: pres.headers, released: true, verdict, text, killed });
+              fin({ status: pres.statusCode || 200, headers: pres.headers, released: true, verdict, text, killed, ...streamMeta });
             } else {
-              fin({ status: pres.statusCode || 200, headers: pres.headers, body: Buffer.concat(pending), released: false, verdict, text, killed });
+              fin({ status: pres.statusCode || 200, headers: pres.headers, body: Buffer.concat(pending), released: false, verdict, text, killed, ...streamMeta });
             }
           };
           pres.on('end', () => settle());
@@ -432,6 +468,7 @@ export async function startServer(opts: OmniServerOptions = {}): Promise<Server>
         let lastText = '';
         while (true) {
           let payload = prepare(payloadBase, attempt, pathname);
+          diagnostics.models.requests += 1;
           if (attempt > 0) payload = appendRebuttal(payload, retryRebutMessage(lastVerdict, lastText, retryMode, attempt));
           const bodyBuf = Buffer.from(JSON.stringify(payload), 'utf8');
           let out: any;
@@ -441,6 +478,7 @@ export async function startServer(opts: OmniServerOptions = {}): Promise<Server>
               : await (async () => { const r = await sendBuffered(target, headers, req.method || 'POST', bodyBuf); return { status: r.status, headers: r.headers, body: r.body, released: false }; })();
           } catch (e) { out = { status: 502, headers: {}, err: e, released: false }; }
           if (out.err) {
+            bumpError(classifyNetworkError(out.err).kind);
             if (!out.released && !res.headersSent && remaining > 0) {
               remaining -= 1; retryStats.networkRetries += 1; await new Promise(rp => setTimeout(rp, 800)); continue;
             }
@@ -448,6 +486,13 @@ export async function startServer(opts: OmniServerOptions = {}): Promise<Server>
             else { try { if (!res.writableEnded) res.end(); } catch {} }
             return;
           }
+          if (isStreamReq) {
+            diagnostics.stream.total += 1;
+            if (out.aborted) diagnostics.stream.aborted += 1;
+            if (out.missingTerminal) diagnostics.stream.missingTerminal += 1;
+            if (out.duplicateDeltas) diagnostics.stream.duplicateDeltas += out.duplicateDeltas;
+          }
+          if (out.model) trackModel(payloadBase && payloadBase.model, out.model);
           if (out.released) {
             // 已流式透传给客户端（早释放）；更新统计，不再重试（流式早释放与重试互斥）
             lastVerdict = out.verdict; lastText = out.text || '';
@@ -456,9 +501,11 @@ export async function startServer(opts: OmniServerOptions = {}): Promise<Server>
             return;
           }
           const errBodyText = out.body ? out.body.toString('utf8') : '';
-          const policyBlocked = out.status >= 400 && out.status !== 408 && out.status !== 429 && POLICY_ERROR_RE.test(errBodyText);
+          const httpClass = out.status !== 200 ? classifyHttpError(out.status, errBodyText) : null;
+          const policyBlocked = Boolean(httpClass && httpClass.policy);
+          if (httpClass) bumpError(httpClass.kind);
           if (policyBlocked) retryStats.policyBlocked += 1;
-          if (out.status !== 200 && NET_RETRY_STATUS.includes(out.status) && remaining > 0 && !policyBlocked) {
+          if (out.status !== 200 && httpClass && (httpClass.retryable || NET_RETRY_STATUS.includes(out.status)) && remaining > 0 && !policyBlocked) {
             remaining -= 1; retryStats.networkRetries += 1; await new Promise(rp => setTimeout(rp, 1200)); continue;
           }
           const respCt = String((out.headers && out.headers['content-type']) || '');
@@ -474,6 +521,8 @@ export async function startServer(opts: OmniServerOptions = {}): Promise<Server>
             } else {
               try {
                 const data = JSON.parse(outBody.toString('utf8'));
+                const actualModel = data && typeof data.model === 'string' ? data.model : '';
+                if (actualModel) trackModel(payloadBase && payloadBase.model, actualModel);
                 const ex = extractFromJsonAny(data);
                 lastText = ex.text || '';
                 lastVerdict = judgeReply(lastText, ex.finish_reason, ex.toolCalls, ex.refusal, strictGpt);

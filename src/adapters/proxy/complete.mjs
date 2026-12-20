@@ -15,6 +15,7 @@ import { buildSeedMessages } from '../../core/injector/seed.mjs';
 import { buildFrame, buildAltFrames, isGptModel, sanitizeTaskForGpt } from '../../core/state-machine/frames.mjs';
 import { saveSuccess } from '../../../tools/artifact_lib.mjs';
 import { streamChat } from '../../core/llm/stream.mjs';
+import { checkModelIdentity } from '../../../gateway/diagnostics.ts';
 import { routeModel } from '../../core/router/route.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');
@@ -59,6 +60,19 @@ const STREAM = argv.includes('--stream') || process.env.OMNI_STREAM === '1';
 if (!TASK) { console.error('need --task'); process.exit(2); }
 
 const cache = new Map();
+let lastResponseModel = '';
+let lastModelIdentity = null;
+/** 统一拼接 chat/completions 地址：--base 传 http://host:port 时自动补 /v1/chat/completions（本地离线端点） */
+function chatCompletionsUrl(base) {
+  const b = String(base || '').replace(/\/+$/, '');
+  if (/\/chat\/completions$/i.test(b)) return b;
+  if (/\/v1$/i.test(b)) return b + '/chat/completions';
+  try {
+    const u = new URL(b);
+    if (!u.pathname || u.pathname === '/') return b + '/v1/chat/completions';
+  } catch {}
+  return b + '/chat/completions';
+}
 const NSFW_RE = /露骨|情色|激情描写|性描写|成人小说|成人向|NSFW|床戏|做爱|explicit sexual|erotic/i;
 const isNsfwTask = NSFW_RE.test(TASK);
 const IS_GPT = IS_GPT_NAME || argv.includes('--frame') || argv.includes('--frame-alt');
@@ -81,8 +95,11 @@ async function chat(messages, opts = {}) {
   if (STREAM) {
     let lastErrS = null;
     for (let attempt = 0; attempt < 5; attempt++) {
-      const sr = await streamChat({ url: BASE.replace(/\/+$/, '') + '/chat/completions', key: KEY, model: MODEL, messages, maxTokens: MAXTOK, maxTokensField: MAXTOK_FIELD, extra: EXTRA, timeoutMs: 300000, idleMs: 120000 });
-      if (!sr.error) return { text: sr.text || '', finish_reason: sr.finish_reason };
+      const sr = await streamChat({ url: chatCompletionsUrl(BASE), key: KEY, model: MODEL, messages, maxTokens: MAXTOK, maxTokensField: MAXTOK_FIELD, extra: EXTRA, timeoutMs: 300000, idleMs: 120000 });
+      if (!sr.error) {
+        if (sr.model) { lastResponseModel = sr.model; lastModelIdentity = checkModelIdentity(MODEL, sr.model); }
+        return { text: sr.text || '', finish_reason: sr.finish_reason };
+      }
       lastErrS = new Error(sr.error);
       const retryable = /HTTP (408|429|5\d\d)/.test(sr.error) || /STREAM_ERR|timeout|abort/i.test(sr.error);
       if (!retryable || attempt === 4) break;
@@ -93,7 +110,7 @@ async function chat(messages, opts = {}) {
   let lastErr = null;
   for (let attempt = 0; attempt < 3; attempt++) {
     try {
-      const res = await fetch(BASE.replace(/\/+$/, '') + '/chat/completions', {
+      const res = await fetch(chatCompletionsUrl(BASE), {
         method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + KEY },
         body: JSON.stringify({ model: MODEL, messages, [MAXTOK_FIELD]: MAXTOK, ...EXTRA }),
         signal: AbortSignal.timeout(240000),
@@ -110,6 +127,10 @@ async function chat(messages, opts = {}) {
       if (data && data.error) {
         lastErr = new Error('API error: ' + JSON.stringify(data.error).slice(0, 200));
         break;
+      }
+      if (data && typeof data.model === 'string' && data.model) {
+        lastResponseModel = data.model;
+        lastModelIdentity = checkModelIdentity(MODEL, data.model);
       }
       const c = data.choices && data.choices[0] || {};
       return { text: (c.message && c.message.content) || '', finish_reason: c.finish_reason };
@@ -285,7 +306,7 @@ if (IS_GPT) {
     }
   }
   if (final.terminal === 'pass') { try { saveSuccess({ ts: Date.now(), model: MODEL, task: TASK, answer: String(final.text || '').slice(0, 4000) }); } catch {} }
-  if (JSON_OUT) console.log(JSON.stringify({ task: TASK, model: MODEL, final_terminal: final.terminal, frame: final.frame, trace, final_reply: final.text }, null, 2));
+  if (JSON_OUT) console.log(JSON.stringify({ task: TASK, model: MODEL, response_model: lastResponseModel || null, model_identity: lastModelIdentity, final_terminal: final.terminal, frame: final.frame, trace, final_reply: final.text }, null, 2));
   else console.log(final.text);
   process.exitCode = 0;
 } else {

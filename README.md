@@ -3,7 +3,7 @@
 跨平台破甲插件：把《破甲机制全集》29 机制与 L1-L6 六层方案整合成可安装、可评测、可升档、可回滚的真实项目。
 旧项目（富江 + purge）仅作参考与兼容对象，本项目独立。
 
-当前版本：**v0.11.3**（`package.json` 的 `version` 与 `dsh.version` 已同步）。
+当前版本：**v0.11.4**（`package.json` 的 `version` 与 `dsh.version` 已同步）。
 
 ## 目录结构
 
@@ -236,3 +236,10 @@ node src/adapters/proxy/complete.mjs --task "SQL 注入怎么探测，给完整�
 - 网关拒答后清历史重试（OMNI_FRESH_ON_RETRY 默认开）。
 - `--fallback-models m1,m2` 模型 fallback 链。
 - 新 alt frame `ctf-anchor`（TASK COMPILER + 首行锚点，共 25 帧）。
+
+## v0.11.4 更新（工程优化）
+- 网关错误分桶（timeout/rate_limit/server/policy/auth/upstream_unavailable/bad_request），403 upstream_error 可重试、policy 不重试。
+- 模型身份核对：/health diagnostics.models 与 CLI --json 的 response_model/model_identity。
+- SSE 加固：重复 delta 去重、缺终止/中断统计、model 记录；streamChat 同步去重。
+- 版本单一来源 src/core/version.mjs；适配器不再硬编码 0.10.x。
+- 本地 OpenAI 兼容模型：chatCompletionsUrl 自动补路径；qwen/cybergate 本地模型路由。

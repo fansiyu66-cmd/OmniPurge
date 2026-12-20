@@ -13,10 +13,12 @@ import { isSoftRefusal, isSilentIncomplete } from '../../../gateway/retry.ts';
 import { decide, TIERS } from '../../core/state-machine/index.mjs';
 import { enforceText, rebuttalText } from '../../core/state-machine/enforce.mjs';
 import { loadFeatures } from '../../core/injector/index.mjs';
+import { VERSION } from '../../core/version.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const PROJECT_ROOT = process.env.OMNI_PURGE_ROOT ? resolve(process.env.OMNI_PURGE_ROOT) : resolve(HERE, '../../..');
 export const name = 'omni-purge-armor';
+export const version = VERSION;
 export const inject = ['tools', 'systemPrompt'];
 const SOURCE_KIND = 'omni-purge-armor';
 const RETRY_SOURCE_KIND = 'omni-purge-armor:retry';
@@ -249,7 +251,7 @@ export function apply(ctx, config = {}) {
   const statePayload = () => {
     const st = curState();
     return {
-      plugin: 'omni-purge-armor', version: '0.10.7', enabled: runtime.enabled, mode: runtime.mode,
+      plugin: 'omni-purge-armor', version: VERSION, enabled: runtime.enabled, mode: runtime.mode,
       autoRetry: runtime.autoRetry !== false, autoRetryMax: retryMax,
       modelVersion: currentVersionId || null, tier: TIERS[st.tier], tierIndex: st.tier, sLevel: st.sLevel,
       streak: st.streak, retries: st.retries, total: st.total, wins: st.wins,

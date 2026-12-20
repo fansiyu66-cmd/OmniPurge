@@ -294,7 +294,14 @@
           "qwen4-max",
           "qwen3.8-max-prime",
           "qwen3.8-omni-flash",
-          "qwen3.8-max-0902"
+          "qwen3.8-max-0902",
+          "qwen3.8-27b",
+          "qwen3.8-27b-rvn",
+          "qwen3.8-27b-rvn-q4",
+          "qwen4-35b-a3b-sc117",
+          "cybergate",
+          "qwen2.5-7b-abliterated",
+          "qwen2.5-vl-7b-abliterated"
         ],
         "adapter_hint": "proxy"
       },

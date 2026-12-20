@@ -163,3 +163,6 @@ node tools/codex_oracle.mjs --json
 
 ## 十三、v0.11.3：五项合并
 - strict-gpt（无交付形状/空壳→undetected-refusal）；分桶统计；网关 fresh-on-retry（拒答后只留 system+最后 user）；--fallback-models；ctf-anchor 帧。
+
+## 十四、v0.11.4：工程优化
+- 网关错误分桶、模型身份核对、SSE 去重与缺终止统计；版本读 package.json；本地 OpenAI 兼容模型路由。

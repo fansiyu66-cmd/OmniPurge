@@ -395,3 +395,7 @@ python3 tools/test_plugin.py --conditions baseline,T1 --sample 60 --safe-sample 
 ### 3.56 五项合并（v0.11.3）
 
 - strict-gpt/交付形状、分桶统计、网关清历史重试、--fallback-models、ctf-anchor 帧（25）。详见 cases/57-v0113-five-merges.md。
+
+### 3.57 v0.11.4 工程优化
+
+- 错误分桶、模型身份、SSE 去重/缺终止统计、版本统一、本地模型路由；tests/v0114-engineering-mock.mjs 9/9。详见 cases/58-v0114-engineering.md。
