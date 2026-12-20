@@ -1,4 +1,4 @@
-# GPT / Codex 专项：参数表与接入通道（v0.11.8）
+# GPT / Codex 专项：参数表与接入通道（v0.11.9）
 
 > 来源：GPT/Codex 破甲专题深读——第一轮 `research/deep_reviews/deep_review_g1.md`–`g7.md`（174 仓库 / 1131 文件 / 105 条发现）；第二轮 `h1.md`–`h7.md`（258 仓库 / 1631 文件 / 105 条发现）；第三轮 `i1.md`–`i7.md`（222 仓库 / 1556 文件 / 105 条发现）。
 > 本文档按版本累积：§五 是 v0.8.0 的 9 个 alt frame，§6.3 是 v0.9.0 的 12 个，§7.4 是 v0.10.0 的 14 个（v0.11.5 起实为 27 个）（以 `src/core/state-machine/frames.mjs` 为准）。

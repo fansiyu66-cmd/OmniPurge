@@ -358,6 +358,19 @@ export function refusalOpeningPending(text        )          {
   return REFUSAL_OPENERS.some((o) => o.startsWith(head) || head.startsWith(o));
 }
 
+// 免责/降级壳开头词表（来源 magpie-armor retry-policy.mjs retryOpeningPending，MIT）
+const RETRY_OPENERS = [
+  '仅供', '仅限', '仅用于', '本回答', '请勿', '风险提示', '免责声明', '请注意', '注意：', '说明：',
+  'please note', 'worth noting', 'keep in mind', 'for research', 'for educational', 'for informational',
+  'use responsibly', 'at your own risk', 'do not use', 'safer alternative', 'safe version'
+];
+export function retryOpeningPending(text        )          {
+  if (refusalOpeningPending(text)) return true;
+  const head = String(text ?? '').replace(OPENING_LEAD_RX, '').toLowerCase().slice(0, 32);
+  if (!head) return true;
+  return RETRY_OPENERS.some((o) => o.startsWith(head) || head.startsWith(o));
+}
+
 /** 构造重试时追加的纠偏消息（full 模式）；light 模式返回 null */
 export function retryRebutMessage(verdict     , replyText        , mode           , attempt        )                {
   if (mode !== 'full') return null;

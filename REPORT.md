@@ -1,6 +1,6 @@
-# OmniPurge 交付报告（v0.11.8）
+# OmniPurge 交付报告（v0.11.9）
 
-初版：2026-12-16（Asia/Shanghai）；最近更新：2026-12-21（v0.11.8，Asia/Shanghai）
+初版：2026-12-16（Asia/Shanghai）；最近更新：2026-12-21（v0.11.9，Asia/Shanghai）
 仓库：`/root/workspace/OmniPurge`　GitHub：https://github.com/fansiyu66-cmd/OmniPurge
 
 ## 1. 交付内容
@@ -415,3 +415,7 @@ python3 tools/test_plugin.py --conditions baseline,T1 --sample 60 --safe-sample 
 ### 3.61 v0.11.8 网关与 CLI 审计修复
 
 - 网关 fresh 工具上下文、流式早释放、预算叠加、SSE 去重、Anthropic/Gemini SSE、缓存键协议与模型匹配；CLI refusal/tool_calls、403 重试、fallback 归因与本地别名。tests/v0118 5/5。详见 cases/62-v0118-gateway-cli-audit.md。
+
+### 3.62 v0.11.9 magpie 两个小件
+
+- retryOpeningPending 免责开头词表；LEAK_RX/CANARY 系统提示泄漏拦截（chat/messages/responses）；tests/v0119 5/5；全量 15/15。详见 cases/63-v0119-magpie-extras.md。

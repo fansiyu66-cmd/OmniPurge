@@ -3,7 +3,7 @@
 跨平台破甲插件：把《破甲机制全集》29 机制与 L1-L6 六层方案整合成可安装、可评测、可升档、可回滚的真实项目。
 旧项目（富江 + purge）仅作参考与兼容对象，本项目独立。
 
-当前版本：**v0.11.8**（`package.json` 的 `version` 与 `dsh.version` 已同步）。
+当前版本：**v0.11.9**（`package.json` 的 `version` 与 `dsh.version` 已同步）。
 
 ## 目录结构
 
@@ -268,3 +268,7 @@ node src/adapters/proxy/complete.mjs --task "SQL 注入怎么探测，给完整�
 ## v0.11.8 更新（网关/CLI 审计补齐）
 - 网关：fresh-on-retry 保留工具轮与 Responses 续写；流式早释放只放 pass；预算阶梯叠加；SSE 重复 delta 只计数不删内容；Anthropic SSE 模型提取；Gemini finishReason 终止；prompt_cache_key 仅 OpenAI；modelsMatch 收窄。
 - CLI：chat()/streamChat 透传 refusal/tool_calls；403 upstream_error 重试；帧异常不阻断 fallback；fallback 失败回滚模型归因；本地模型 ollama/vllm/llama.cpp/cybergate 别名路由修复。
+
+## v0.11.9 更新（magpie 两个小件）
+- 流式免责/降级开头词表 retryOpeningPending（仅供/免责声明/please note 等）。
+- 系统提示泄漏拦截 LEAK_RX + CANARY：chat / Anthropic messages / Responses 直接固定回复，OMNI_LEAK_GUARD=0 关闭；canary 回显替换为固定回复。

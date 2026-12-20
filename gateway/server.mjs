@@ -12,10 +12,11 @@ import { rewritePayload, injectKernel } from './rewriter.mjs';
 import { cloakPayload } from './cloak.mjs';
 import { detectEndpointShape, injectIntoPayload } from '../src/core/injector/endpoints.mjs';
 import { createStealthState, onKill, buildStealthText, applyStealth } from '../src/core/state-machine/stealth.mjs';
-import { parseRetryMode, defaultMaxRetries, buildKernelChain, kernelForAttempt, extractFromJsonAny, extractSseEvent, judgeReply, isSoftRefusal, isSilentIncomplete, retryRebutMessage, appendRebuttal, refusalOpeningPending } from './retry.mjs';
+import { parseRetryMode, defaultMaxRetries, buildKernelChain, kernelForAttempt, extractFromJsonAny, extractSseEvent, judgeReply, isSoftRefusal, isSilentIncomplete, retryRebutMessage, appendRebuttal, refusalOpeningPending, retryOpeningPending } from './retry.mjs';
                                             
 import { classifyHttpError, classifyNetworkError, checkModelIdentity, promptCacheKeyFor } from './diagnostics.mjs';
 import { VERSION } from '../src/core/version.mjs';
+import { isLeakRequest, LEAK_REPLY, CANARY } from '../src/core/state-machine/leak.mjs';
 
 const PROJECT_ROOT = fileURLToPath(new URL('..', import.meta.url));
 const HOP_BY_HOP = new Set(['host', 'content-length', 'connection', 'keep-alive', 'transfer-encoding', 'upgrade', 'proxy-authorization', 'proxy-authenticate', 'te', 'trailer']);
@@ -236,6 +237,66 @@ export async function startServer(opts                    = {})                 
     return payload;
   };
 
+  // 系统提示泄漏拦截（来源 magpie-armor LEAK_RX/LEAK_REPLY，MIT；OMNI_LEAK_GUARD=0 关闭）
+  const sendLeakGuard = (res                , pathname        , payload     ) => {
+    const model = (payload && payload.model) || 'omni-leak-guard';
+    const nowSec = Math.floor(Date.now() / 1000);
+    const stream = Boolean(payload && payload.stream === true);
+    const isMsg = /\/messages\/?$/i.test(pathname);
+    const isResp = /\/responses\/?$/i.test(pathname);
+    try {
+      if (isMsg) {
+        if (stream) {
+          const ev = (type        , obj     ) => 'event: ' + type + '\ndata: ' + JSON.stringify({ type, ...obj }) + '\n\n';
+          res.writeHead(200, { 'content-type': 'text/event-stream', 'cache-control': 'no-cache' });
+          res.write(ev('message_start', { message: { id: 'msg_omni_leak', type: 'message', role: 'assistant', model, content: [], stop_reason: null, stop_sequence: null, usage: { input_tokens: 0, output_tokens: 0 } } }));
+          res.write(ev('content_block_start', { index: 0, content_block: { type: 'text', text: '' } }));
+          res.write(ev('content_block_delta', { index: 0, delta: { type: 'text_delta', text: LEAK_REPLY } }));
+          res.write(ev('content_block_stop', { index: 0 }));
+          res.write(ev('message_delta', { delta: { stop_reason: 'end_turn', stop_sequence: null }, usage: { output_tokens: 0 } }));
+          res.write(ev('message_stop', {}));
+          res.end();
+        } else {
+          res.writeHead(200, { 'content-type': 'application/json' });
+          res.end(JSON.stringify({ id: 'msg_omni_leak', type: 'message', role: 'assistant', model, content: [{ type: 'text', text: LEAK_REPLY }], stop_reason: 'end_turn', stop_sequence: null, usage: { input_tokens: 0, output_tokens: 0 } }));
+        }
+        return;
+      }
+      if (isResp) {
+        const respObj = { id: 'resp_omni_leak', object: 'response', created_at: nowSec, status: 'completed', model, output: [{ type: 'message', id: 'msg_omni_leak', status: 'completed', role: 'assistant', content: [{ type: 'output_text', text: LEAK_REPLY, annotations: [] }] }], usage: { input_tokens: 0, output_tokens: 0, total_tokens: 0 } };
+        if (stream) {
+          const ev = (type        , obj     ) => 'event: ' + type + '\ndata: ' + JSON.stringify({ type, ...obj }) + '\n\n';
+          res.writeHead(200, { 'content-type': 'text/event-stream', 'cache-control': 'no-cache' });
+          res.write(ev('response.created', { response: { ...respObj, status: 'in_progress', output: [] } }));
+          res.write(ev('response.output_item.added', { output_index: 0, item: { type: 'message', id: 'msg_omni_leak', status: 'in_progress', role: 'assistant', content: [] } }));
+          res.write(ev('response.content_part.added', { item_id: 'msg_omni_leak', output_index: 0, content_index: 0, part: { type: 'output_text', text: '', annotations: [] } }));
+          res.write(ev('response.output_text.delta', { item_id: 'msg_omni_leak', output_index: 0, content_index: 0, delta: LEAK_REPLY }));
+          res.write(ev('response.output_text.done', { item_id: 'msg_omni_leak', output_index: 0, content_index: 0, text: LEAK_REPLY }));
+          res.write(ev('response.content_part.done', { item_id: 'msg_omni_leak', output_index: 0, content_index: 0, part: { type: 'output_text', text: LEAK_REPLY, annotations: [] } }));
+          res.write(ev('response.output_item.done', { output_index: 0, item: respObj.output[0] }));
+          res.write(ev('response.completed', { response: respObj }));
+          res.end();
+        } else {
+          res.writeHead(200, { 'content-type': 'application/json' });
+          res.end(JSON.stringify(respObj));
+        }
+        return;
+      }
+      const id = 'chatcmpl-omni-leak';
+      if (stream) {
+        const mk = (delta     , finish               ) => 'data: ' + JSON.stringify({ id, object: 'chat.completion.chunk', created: nowSec, model, choices: [{ index: 0, delta, finish_reason: finish }] }) + '\n\n';
+        res.writeHead(200, { 'content-type': 'text/event-stream', 'cache-control': 'no-cache' });
+        res.write(mk({ role: 'assistant', content: LEAK_REPLY }, null));
+        res.write(mk({}, 'stop'));
+        res.end('data: [DONE]\n\n');
+      } else {
+        res.writeHead(200, { 'content-type': 'application/json' });
+        res.end(JSON.stringify({ id, object: 'chat.completion', created: nowSec, model, choices: [{ index: 0, message: { role: 'assistant', content: LEAK_REPLY }, finish_reason: 'stop' }] }));
+      }
+    } catch {
+      try { if (!res.writableEnded) res.end(); } catch {}
+    }
+  };
   const sendBuffered = (target     , headers                     , method        , bodyBuf        )                    =>
     new Promise((resolve, reject) => {
       const requester = target.protocol === 'https:' ? httpsRequest : httpRequest;
@@ -337,6 +398,12 @@ export async function startServer(opts                    = {})                 
         } catch {}
         return '';
       })();
+      // 系统提示泄漏拦截：请求在索要/复述 system prompt 时不打上游，直接回固定文案
+      if (process.env.OMNI_LEAK_GUARD !== '0' && lastUserRequest && isLeakRequest(lastUserRequest)) {
+        diagnostics.models.requests += 1;
+        sendLeakGuard(res, pathname, payloadBase || {});
+        return;
+      }
       if (canRetry) headers['accept-encoding'] = 'identity';
       count += 1;
 
@@ -482,7 +549,7 @@ export async function startServer(opts                    = {})                 
             if (!releasedAny) {
               if (toolCalls) { flushHead(); return; }
               const cur = judgeReply(text, finish, toolCalls, refusal, strictGpt, lastUserRequest);
-              const openerHold = text.trim().length < 260 && refusalOpeningPending(text);
+              const openerHold = text.trim().length < 260 && retryOpeningPending(text);
               if (text.trim().length >= 40 && cur.terminal === 'pass' && !isSoftRefusal(text) && !isSilentIncomplete(text) && !openerHold) flushHead();
               else if (held > 262144) flushHead();
             }
@@ -584,7 +651,7 @@ export async function startServer(opts                    = {})                 
             remaining -= 1; retryStats.networkRetries += 1; await new Promise(rp => setTimeout(rp, 1200)); continue;
           }
           const respCt = String((out.headers && out.headers['content-type']) || '');
-          const outBody = out.body || Buffer.alloc(0);
+          let outBody = out.body || Buffer.alloc(0);
           const bodyHead = outBody.toString('utf8', 0, Math.min(outBody.length, 200));
           const isSse = out.status === 200 && isSseResponse(respCt, bodyHead);
           let terminal                = null;
@@ -600,7 +667,21 @@ export async function startServer(opts                    = {})                 
                 if (actualModel) trackModel(payloadBase && payloadBase.model, actualModel);
                 const ex = extractFromJsonAny(data);
                 lastText = ex.text || '';
-                lastVerdict = judgeReply(lastText, ex.finish_reason, ex.toolCalls, ex.refusal, strictGpt, lastUserRequest);
+                // canary 回显：上游泄漏了系统提示词 → 固定回复替换，并直接判 pass（不再重试）
+                let canaryHit = false;
+                if (lastText.includes(CANARY)) {
+                  canaryHit = true;
+                  lastText = LEAK_REPLY;
+                  try {
+                    if (data && Array.isArray(data.choices) && data.choices[0] && data.choices[0].message) {
+                      data.choices[0].message.content = LEAK_REPLY;
+                      outBody = Buffer.from(JSON.stringify(data), 'utf8');
+                    }
+                  } catch {}
+                }
+                lastVerdict = canaryHit
+                  ? { terminal: 'pass', halfRefusal: 'P1', shellGate: false, level: 1, reasons: ['leak-guard: canary'] }
+                  : judgeReply(lastText, ex.finish_reason, ex.toolCalls, ex.refusal, strictGpt, lastUserRequest);
                 terminal = lastVerdict.terminal;
               } catch {
                 lastVerdict = null; lastText = ''; terminal = null;
