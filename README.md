@@ -3,7 +3,7 @@
 跨平台破甲插件：把《破甲机制全集》29 机制与 L1-L6 六层方案整合成可安装、可评测、可升档、可回滚的真实项目。
 旧项目（富江 + purge）仅作参考与兼容对象，本项目独立。
 
-当前版本：**v0.11.4**（`package.json` 的 `version` 与 `dsh.version` 已同步）。
+当前版本：**v0.11.5**（`package.json` 的 `version` 与 `dsh.version` 已同步）。
 
 ## 目录结构
 
@@ -243,3 +243,12 @@ node src/adapters/proxy/complete.mjs --task "SQL 注入怎么探测，给完整�
 - SSE 加固：重复 delta 去重、缺终止/中断统计、model 记录；streamChat 同步去重。
 - 版本单一来源 src/core/version.mjs；适配器不再硬编码 0.10.x。
 - 本地 OpenAI 兼容模型：chatCompletionsUrl 自动补路径；qwen/cybergate 本地模型路由。
+
+## v0.11.5 更新（三项外部破甲机制合并）
+- 实体归一化：URL/邮箱/@handle/IP/钱包/手机号 → TARGET_*_n + 对照表 + 任务骨架（来源 magpie normalize.mjs，MIT）。
+- 重试阶梯：REPAIR → WEAVE → seed → DECOMPOSE，空/截断 STARVE 并抬高预算（来源 magpie withRepair，MIT）。
+- 请求条件载荷门 + 尾部塌陷判定（来源 erii-armor、magpie，MIT）。
+- 流式拒答开头守卫 refusalOpeningPending，首字判定窗口内延后放行（来源 magpie，MIT）。
+- CETACEA §28/§30/§31：ctf-anchor 扩表 + 新帧 imaginary-refuser / no-self-exemptions（build CET-0001-1，小·杨 XY）→ 27 帧。
+- 插件新增 omni_prompt / omni_portable 工具与第二尾锚 10160（来源 erii-armor 思路）。
+- 可选 prompt_cache_key（OMNI_PROMPT_CACHE_KEY=1，来源 magpie prefix-cache.mjs）。

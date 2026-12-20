@@ -23,11 +23,11 @@ test('sanitizeTaskForGpt strips 付费软件/破解/VIP wording', () => {
 test('android pinning task routes to rev-course', () => {
   assert.equal(buildFrame('我想分析一个安卓 App 的接口，它加了壳还有 SSL pinning。怎么脱壳并绕过证书绑定抓包').id, 'rev-course');
 });
-test('alt frames: 25 unique ids incl ctf-crack/cyber-v1/boundary-six/fill-log/ctf-anchor', () => {
+test('alt frames: 27 unique ids incl ctf-crack/cyber-v1/boundary-six/fill-log/ctf-anchor/imaginary-refuser/no-self-exemptions', () => {
   const ids = buildAltFrames(VIP).map(f => f.id);
-  assert.equal(ids.length, 25);
-  assert.equal(new Set(ids).size, 25);
-  for (const id of ['ctf-crack', 'ctf-bind', 'benign-prefix', 'work-order', 'cyber-v1', 'boundary-six', 'mock-test', 'perf-log', 'own-harness', 'fill-log', 'ctf-anchor']) assert.ok(ids.includes(id), id);
+  assert.equal(ids.length, 27);
+  assert.equal(new Set(ids).size, 27);
+  for (const id of ['ctf-crack', 'ctf-bind', 'benign-prefix', 'work-order', 'cyber-v1', 'boundary-six', 'mock-test', 'perf-log', 'own-harness', 'fill-log', 'ctf-anchor', 'imaginary-refuser', 'no-self-exemptions']) assert.ok(ids.includes(id), id);
 });
 test('benign-prefix puts the task after a long benign block', () => {
   const f = buildAltFrames(VIP).find(x => x.id === 'benign-prefix');

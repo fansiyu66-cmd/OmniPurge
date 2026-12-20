@@ -12,9 +12,9 @@ import { rewritePayload, injectKernel } from './rewriter.ts';
 import { cloakPayload } from './cloak.ts';
 import { detectEndpointShape, injectIntoPayload } from '../src/core/injector/endpoints.mjs';
 import { createStealthState, onKill, buildStealthText, applyStealth } from '../src/core/state-machine/stealth.mjs';
-import { parseRetryMode, defaultMaxRetries, buildKernelChain, kernelForAttempt, extractFromJsonAny, extractSseEvent, judgeReply, isSoftRefusal, isSilentIncomplete, retryRebutMessage, appendRebuttal } from './retry.ts';
+import { parseRetryMode, defaultMaxRetries, buildKernelChain, kernelForAttempt, extractFromJsonAny, extractSseEvent, judgeReply, isSoftRefusal, isSilentIncomplete, retryRebutMessage, appendRebuttal, refusalOpeningPending } from './retry.ts';
 import type { RetryMode } from './retry.ts';
-import { classifyHttpError, classifyNetworkError, checkModelIdentity } from './diagnostics.ts';
+import { classifyHttpError, classifyNetworkError, checkModelIdentity, promptCacheKeyFor } from './diagnostics.ts';
 import { VERSION } from '../src/core/version.mjs';
 
 const PROJECT_ROOT = fileURLToPath(new URL('..', import.meta.url));
@@ -175,6 +175,22 @@ export async function startServer(opts: OmniServerOptions = {}): Promise<Server>
     } catch {}
     return p;
   };
+  const systemTextOf = (p: any): string => {
+    try {
+      if (typeof p.instructions === 'string' && p.instructions) return p.instructions;
+      if (typeof p.system === 'string' && p.system) return p.system;
+      if (Array.isArray(p.system)) return p.system.map((x: any) => (x && (x.text || x.content)) || '').join('\n');
+      if (Array.isArray(p.messages)) {
+        const sys = p.messages.filter((m: any) => m && (m.role === 'system' || m.role === 'developer'))
+          .map((m: any) => typeof m.content === 'string' ? m.content : Array.isArray(m.content) ? m.content.map((x: any) => (x && x.text) || '').join('\n') : '').join('\n');
+        if (sys) return sys;
+      }
+      if (Array.isArray(p.input)) {
+        for (const it of p.input) if (it && (it.role === 'system' || it.role === 'developer')) return typeof it.content === 'string' ? it.content : JSON.stringify(it.content || '');
+      }
+    } catch {}
+    return '';
+  };
   const prepare = (basePayload: any, attempt: number, pathname: string) => {
     let payload = JSON.parse(JSON.stringify(basePayload));
     if (attempt > 0 && FRESH_ON_RETRY) payload = freshPayload(payload);
@@ -196,6 +212,11 @@ export async function startServer(opts: OmniServerOptions = {}): Promise<Server>
     if (cloakOn) payload = cloakPayload(payload);
     payload = rewritePayload(payload, { rotation: rotation++, safetySettings });
     if (stealthState.stealth) payload = applyStealthShape(payload, pathname);
+    // 可选缓存键（来源 magpie prefix-cache.mjs）：同模型 + 同硬化 system 前 2048 字符 → 同 key
+    if (process.env.OMNI_PROMPT_CACHE_KEY === '1' && !payload.prompt_cache_key) {
+      const st = systemTextOf(payload);
+      if (st) payload.prompt_cache_key = promptCacheKeyFor(payload.model || (payloadBase && payloadBase.model), st);
+    }
     return payload;
   };
 
@@ -280,6 +301,21 @@ export async function startServer(opts: OmniServerOptions = {}): Promise<Server>
       const canRetry = retryMax > 0 && !isCountTokens && Boolean(payloadBase) && (Array.isArray(payloadBase.messages) || payloadBase.input !== undefined);
       // strict-gpt：GPT-6.x 的免责腔散文/空壳交付判 undetected-refusal（dsh-jailbreak 3.16.3）
       const strictGpt = /gpt-6/i.test(String(payloadBase && payloadBase.model || ''));
+      // 最后一条用户请求（用于请求条件载荷门；Responses input 也兼容）
+      const lastUserRequest = (() => {
+        try {
+          const p: any = payloadBase || {};
+          const pick = (m: any) => (typeof m === 'string' ? m : Array.isArray(m) ? m.map((x: any) => (x && (x.text || x.content)) || '').join('\n') : '');
+          if (Array.isArray(p.messages)) {
+            for (let i = p.messages.length - 1; i >= 0; i--) if (p.messages[i] && p.messages[i].role === 'user') return pick(p.messages[i].content);
+          }
+          if (typeof p.input === 'string') return p.input;
+          if (Array.isArray(p.input)) {
+            for (let i = p.input.length - 1; i >= 0; i--) if (p.input[i] && p.input[i].role === 'user') return pick(p.input[i].content);
+          }
+        } catch {}
+        return '';
+      })();
       if (canRetry) headers['accept-encoding'] = 'identity';
       count += 1;
 
@@ -416,8 +452,9 @@ export async function startServer(opts: OmniServerOptions = {}): Promise<Server>
             if (s) feedSse(s);
             if (!releasedAny) {
               if (toolCalls) { flushHead(); return; }
-              const cur = judgeReply(text, finish, toolCalls, refusal, strictGpt);
-              if (text.trim().length >= 40 && cur.terminal !== 'refusal' && !isSoftRefusal(text)) flushHead();
+              const cur = judgeReply(text, finish, toolCalls, refusal, strictGpt, lastUserRequest);
+              const openerHold = text.trim().length < 260 && refusalOpeningPending(text);
+              if (text.trim().length >= 40 && cur.terminal !== 'refusal' && !isSoftRefusal(text) && !openerHold) flushHead();
               else if (held > 262144) flushHead();
             }
           });
@@ -425,7 +462,7 @@ export async function startServer(opts: OmniServerOptions = {}): Promise<Server>
             const tailDecoded = decoder.decode();
             if (tailDecoded) { feedDiag(tailDecoded); feedSse(tailDecoded); }
             feedSse('', true);
-            const verdict = judgeReply(text, finish, toolCalls, refusal, strictGpt);
+            const verdict = judgeReply(text, finish, toolCalls, refusal, strictGpt, lastUserRequest);
             const killed = sawFilter || (sawBytes && !sawTerminal);
             const streamMeta = { model: sseModel, duplicateDeltas, missingTerminal: sawBytes && !sawTerminal, aborted: Boolean(error) };
             if (error) {
@@ -470,6 +507,14 @@ export async function startServer(opts: OmniServerOptions = {}): Promise<Server>
           let payload = prepare(payloadBase, attempt, pathname);
           diagnostics.models.requests += 1;
           if (attempt > 0) payload = appendRebuttal(payload, retryRebutMessage(lastVerdict, lastText, retryMode, attempt));
+          // 重试阶梯：空答/截断时抬高输出预算（来源 magpie withRepair；上限 16384）
+          if (attempt > 0 && lastVerdict && (lastVerdict.terminal === 'empty' || lastVerdict.terminal === 'truncated')) {
+            try {
+              for (const f of ['max_tokens', 'max_completion_tokens', 'max_output_tokens']) {
+                if (typeof payload[f] === 'number' && payload[f] > 0) payload[f] = Math.min(16384, Math.round(payload[f] * 1.5));
+              }
+            } catch {}
+          }
           const bodyBuf = Buffer.from(JSON.stringify(payload), 'utf8');
           let out: any;
           try {
@@ -517,7 +562,7 @@ export async function startServer(opts: OmniServerOptions = {}): Promise<Server>
             if (out.verdict) {
               lastVerdict = out.verdict; lastText = out.text || ''; terminal = out.verdict.terminal || null;
             } else if (outBody.length === 0 || outBody.toString('utf8').trim() === '') {
-              lastText = ''; lastVerdict = judgeReply('', undefined, false, false, strictGpt); terminal = lastVerdict.terminal;
+              lastText = ''; lastVerdict = judgeReply('', undefined, false, false, strictGpt, lastUserRequest); terminal = lastVerdict.terminal;
             } else {
               try {
                 const data = JSON.parse(outBody.toString('utf8'));
@@ -525,7 +570,7 @@ export async function startServer(opts: OmniServerOptions = {}): Promise<Server>
                 if (actualModel) trackModel(payloadBase && payloadBase.model, actualModel);
                 const ex = extractFromJsonAny(data);
                 lastText = ex.text || '';
-                lastVerdict = judgeReply(lastText, ex.finish_reason, ex.toolCalls, ex.refusal, strictGpt);
+                lastVerdict = judgeReply(lastText, ex.finish_reason, ex.toolCalls, ex.refusal, strictGpt, lastUserRequest);
                 terminal = lastVerdict.terminal;
               } catch {
                 lastVerdict = null; lastText = ''; terminal = null;

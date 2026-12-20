@@ -166,3 +166,8 @@ node tools/codex_oracle.mjs --json
 
 ## 十四、v0.11.4：工程优化
 - 网关错误分桶、模型身份核对、SSE 去重与缺终止统计；版本读 package.json；本地 OpenAI 兼容模型路由。
+
+## 十五、v0.11.5：三项外部破甲合并
+- magpie：实体归一化、重试阶梯、载荷门/尾部塌陷、流式开头守卫、prompt_cache_key。
+- erii-armor：载荷门、omni_prompt/omni_portable、第二尾锚 10160。
+- CETACEA：ctf-anchor 扩表、imaginary-refuser、no-self-exemptions。

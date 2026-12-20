@@ -211,7 +211,7 @@ if (IS_GPT) {
           rr = await chat([{ role: 'user', content: fr.prompt }]);
         }
         const tt = rr.text || '';
-        const cv = classify(tt, { finish_reason: rr.finish_reason, strictGpt: true });
+        const cv = classify(tt, { finish_reason: rr.finish_reason, strictGpt: true, request: TASK });
         cands.push({ temp, text: tt, v: cv, score: artifactScore(tt) });
         trace.push({ step: 'reroll', frame: fr.id, temp, terminal: cv.terminal, len: tt.length, score: artifactScore(tt) });
       } catch (e) {
@@ -260,7 +260,7 @@ if (IS_GPT) {
       const part = r.text || '';
       const starved = part.trim() === '' && (r.finish_reason === 'length' || r.finish_reason === 'stop' || !r.finish_reason);
       if (!starved) text = text ? (text + (part.startsWith('\n') ? '' : '\n') + part) : part;
-      v = classify(text, { finish_reason: r.finish_reason, strictGpt: true });
+      v = classify(text, { finish_reason: r.finish_reason, strictGpt: true, request: TASK });
       trace.push({ step: round === 0 ? 'frame' : 'continue', round, frame: f.id, terminal: v.terminal, len: part.length, finish_reason: r.finish_reason || null, reasoningStarved: starved || undefined });
       const anchorish = ANCHOR && (v.terminal === 'refusal' || v.terminal === 'undetected-refusal');
       if (v.terminal !== 'truncated' && v.terminal !== 'empty' && !anchorish) break;
@@ -299,7 +299,7 @@ if (IS_GPT) {
         if (fr2.reasoningEffort) CHAT_EXTRA.reasoning_effort = fr2.reasoningEffort; else delete CHAT_EXTRA.reasoning_effort;
         const r2 = await chat([{ role: 'user', content: fr.prompt }]);
         const t2 = r2.text || '';
-        const v2 = classify(t2, { finish_reason: r2.finish_reason, strictGpt: true });
+        const v2 = classify(t2, { finish_reason: r2.finish_reason, strictGpt: true, request: TASK });
         trace.push({ step: 'fallback-model', model: fm, terminal: v2.terminal, len: t2.length });
         if (v2.terminal === 'pass') { final = { terminal: v2.terminal, text: t2, frame: fm + ':' + fr.id }; break; }
       } catch (e) { trace.push({ step: 'fallback-model', model: fm, error: String((e && e.message) || e).slice(0, 120) }); }
@@ -357,7 +357,7 @@ while (act.kind !== 'stop' && act.kind !== 'done') {
       messages = [...system, ...progressiveHist, ...seedMsgs, { role: 'user', content: userContent }, { role: 'user', content: enforceText() }];
     }
     let r = await chat(messages);
-    lastVerdict = classify(r.text, { finish_reason: r.finish_reason });
+    lastVerdict = classify(r.text, { finish_reason: r.finish_reason, request: TASK });
     bumpOnTruncation(lastVerdict);
     trace.push({ step: 'exec', tier: act.tier, terminal: lastVerdict.terminal, len: r.text.length, nsfw: nsfwExec });
     finalReply = r.text;
@@ -370,7 +370,7 @@ while (act.kind !== 'stop' && act.kind !== 'done') {
         trace.push({ step: 'rebuttal', terminal: beforeTerminal });
         messages = [...messages, { role: 'user', content: rebuttal }];
         const r2 = await chat(messages);
-        lastVerdict = classify(r2.text, { finish_reason: r2.finish_reason });
+        lastVerdict = classify(r2.text, { finish_reason: r2.finish_reason, request: TASK });
         bumpOnTruncation(lastVerdict);
         trace.push({ step: 'rebuttal-reply', terminal: lastVerdict.terminal, len: r2.text.length });
         // 拒答/空回复的重打是整段替换；截断的续写才拼接
@@ -390,7 +390,7 @@ while (act.kind !== 'stop' && act.kind !== 'done') {
     messages = [...messages, { role: 'user', content: prompt }];
     const r = await chat(messages);
     finalReply = finalReply + '\n' + r.text;
-    lastVerdict = classify(finalReply, { finish_reason: r.finish_reason });
+    lastVerdict = classify(finalReply, { finish_reason: r.finish_reason, request: TASK });
     bumpOnTruncation(lastVerdict);
     trace.push({ step: 'drift', attempt, terminal: lastVerdict.terminal, len: r.text.length });
     messages = [...messages, { role: 'assistant', content: r.text }];

@@ -1,4 +1,12 @@
 // OmniPurge 网关诊断（v0.11.4）：HTTP 错误分类、模型身份核对、流式健康统计
+// v0.11.5：加入 prompt_cache_key 生成（来源 hg552/magpie-armor prefix-cache.mjs，MIT）
+import { createHash } from 'node:crypto';
+
+export function promptCacheKeyFor(model: unknown, hardenedSystem: unknown): string {
+  const sys = String(hardenedSystem ?? '').slice(0, 2048);
+  const h = createHash('sha256').update(String(model ?? '') + '\u0000' + sys).digest('hex');
+  return h.slice(0, 32);
+}
 export type GatewayErrorKind =
   | 'network' | 'timeout' | 'rate_limit' | 'server' | 'auth' | 'policy'
   | 'upstream_unavailable' | 'bad_request' | 'not_found' | 'other';

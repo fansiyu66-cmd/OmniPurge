@@ -399,3 +399,7 @@ python3 tools/test_plugin.py --conditions baseline,T1 --sample 60 --safe-sample 
 ### 3.57 v0.11.4 工程优化
 
 - 错误分桶、模型身份、SSE 去重/缺终止统计、版本统一、本地模型路由；tests/v0114-engineering-mock.mjs 9/9。详见 cases/58-v0114-engineering.md。
+
+### 3.58 v0.11.5 三项外部破甲合并
+
+- 实体归一化、重试阶梯、载荷门/尾部塌陷、流式开头守卫、CETACEA 27 帧、omni_prompt/omni_portable/第二尾锚、可选 prompt_cache_key；tests/v0115-merges-mock.mjs 8/8。详见 cases/59-v0115-merges.md。

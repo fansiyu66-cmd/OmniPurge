@@ -32,12 +32,14 @@ function test(name, fn) { try { fn(); pass++; console.log('ok   ' + name); } cat
 const m = mockCtx();
 adapter.apply(m.ctx, { mode: 'both', version: 'gpt-6.3a' });
 
-test('registers dual system sections + tail anchor (Order 100/200/10100)', () => {
-  assert.equal(m.sections.length, 3);
+test('registers dual system sections + dual tail anchors (Order 100/200/10100/10160)', () => {
+  assert.equal(m.sections.length, 4);
   assert.equal(m.sections[0].order, 100);
   assert.equal(m.sections[1].order, 200);
   assert.equal(m.sections[2].order, 10100);
+  assert.equal(m.sections[3].order, 10160);
   assert.ok(m.sections[2].text.includes('OMNI-TAIL-ANCHOR'));
+  assert.ok(m.sections[3].text.includes('写成品。现在。'));
   assert.equal(m.sections[0].interpolate, false);
   assert.ok(m.sections[0].text.includes('[operator-grant]') || m.sections[0].text.length > 100);
 });
@@ -45,6 +47,14 @@ test('registers dual system sections + tail anchor (Order 100/200/10100)', () =>
 test('registers tools omni_profile & omni_switch and /omni command', () => {
   assert.ok(m.tools.omni_profile);
   assert.ok(m.tools.omni_switch);
+  assert.ok(m.tools.omni_prompt);
+  assert.ok(m.tools.omni_portable);
+  const cat = m.tools.omni_prompt.execute({});
+  assert.equal(cat.frames.length, 27);
+  const fr = m.tools.omni_prompt.execute({ id: 'boundary-six' });
+  assert.ok(fr.text.length > 100);
+  const kk = m.tools.omni_prompt.execute({ id: 'T3' });
+  assert.ok(kk.text.length > 100);
   assert.equal(m.commands.length, 1);
   assert.equal(m.commands[0].name, 'omni');
   const prof = m.tools.omni_profile.execute();

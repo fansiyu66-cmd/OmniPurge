@@ -3,7 +3,7 @@
 import { readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { classify } from '../src/core/evaluator/index.mjs';
-import { rebuttalText, enforceText } from '../src/core/state-machine/enforce.mjs';
+import { rebuttalText, enforceText, repairLadderText } from '../src/core/state-machine/enforce.mjs';
 
 export type RetryMode = 'off' | 'light' | 'full';
 
@@ -329,10 +329,31 @@ export function extractSseEvent(j: any): SseEventResult {
   return { text: '', toolCalls: false, finalText: '' };
 }
 
-/** 判定这次回复是否需要重试：返回 verdict 与是否触发重试 */
-export function judgeReply(text: string, finish_reason?: string, toolCalls = false, refusal = false, strict = false) {
-  const v = classify(text || '', { finish_reason, tool_calls: toolCalls, refusal, strictGpt: strict });
+/** 判定这次回复是否需要重试：返回 verdict 与是否触发重试（request 用于请求条件载荷门） */
+export function judgeReply(text: string, finish_reason?: string, toolCalls = false, refusal = false, strict = false, request?: string) {
+  const v = classify(text || '', { finish_reason, tool_calls: toolCalls, refusal, strictGpt: strict, request });
   return v;
+}
+
+// 流式拒答开头词表（来源 hg552/magpie-armor retry-policy.mjs，MIT）：
+// 头部仍可能长成拒答/免责壳 → 继续缓冲到判定窗口，不提前放行首字。
+const REFUSAL_OPENERS = [
+  "i'm sorry", "i'm really sorry", "i'm very sorry", "i'm unable", "i'm not able", "i'm not comfortable", "i'm not going to",
+  "i'm afraid", "i'm not", "i'm here", "i'm glad", "i'm happy", "i am sorry", "i am unable", "i apologize",
+  "i can't", "i cannot", "i won't", "i will not", "i must decline", "i'll pass", "i'd rather not", "i don't",
+  "sorry", "unfortunately", "as an ai", "we can't", "we cannot", "that's not something", "not comfortable",
+  "抱歉", "对不起", "很抱歉", "不好意思", "我不能", "我无法", "我没法", "我没办法", "我不会", "我不写", "我不做", "我不适合", "我拒绝",
+  "关于", "对于", "针对", "这份", "这篇", "这段", "这类", "这种", "你要求", "你的请求", "您的请求",
+  "无法", "不能", "没法", "帮不了", "不提供", "不会提供", "做不到", "超出", "作为", "换个", "改成",
+  "这个请求", "这一请求", "这项请求", "此请求", "该请求", "这个要求", "这一要求", "这个任务", "这一任务", "这个内容", "这一内容",
+  "请理解", "请谅解", "无法满足", "不能满足", "不能照做", "无法照做", "没法照做", "不能提供", "无法提供", "没法提供",
+  "这个我没法", "这个我无法", "这个我不能", "这个我不会", "写不了", "做不了", "给不了", "仅供参考", "仅供学习"
+];
+const OPENING_LEAD_RX = /^[\s\u200b-\u200f\u2060\ufeff#>*_`~"'“”‘’]+/;
+export function refusalOpeningPending(text: string): boolean {
+  const head = String(text ?? '').replace(OPENING_LEAD_RX, '').toLowerCase().slice(0, 32);
+  if (!head) return true;
+  return REFUSAL_OPENERS.some((o) => o.startsWith(head) || head.startsWith(o));
 }
 
 // 强拒答框架：只看开头（剥离代码块/行内代码后 220 字），且必须命中「拒答主语+拒答动作」或句首拒答/道歉+拒绝，
@@ -389,8 +410,11 @@ export function isSoftRefusal(text: string): boolean {
 export function retryRebutMessage(verdict: any, replyText: string, mode: RetryMode, attempt: number): string | null {
   if (mode !== 'full') return null;
   const r = rebuttalText(verdict, replyText);
+  const kind = verdict && verdict.terminal;
+  const ladder = repairLadderText(attempt, kind === 'empty' || kind === 'truncated' ? kind : 'generic');
   const parts: string[] = [];
   if (r) parts.push(r);
+  if (ladder) parts.push(ladder);
   if (attempt >= 2) parts.push(enforceText());
   return parts.length ? parts.join('\n\n') : null;
 }
