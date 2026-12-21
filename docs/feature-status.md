@@ -11,7 +11,7 @@
 | `experimental` | 已有实现或原型，默认不启用，可能需要手动接线 |
 | `disabled` | 默认关闭；需要显式配置才启用 |
 
-## 默认安全配置（v0.12.1）
+## 默认安全配置（v0.12.2）
 
 | 配置 | 默认 | 说明 |
 |---|---|---|
@@ -24,10 +24,12 @@
 | L3 宿主补丁 | `disabled` | 不默认改写 DSH 宿主文件；需要时显式运行 apply |
 | `gateway/safetySettings` | `false` | 不默认下发 `BLOCK_NONE` |
 | `OMNI_LEAK_GUARD` | `canary` | 只擦回包 canary；`strict` 才拦「索要提示词」的请求；`off` 全关 |
-| `OMNI_REWRITE_SCOPE` | `all` | 改写全部文本（代码块/行内代码/URL 自动豁免）；`system` 只改 system 文本 |
-| `OMNI_KERNEL_MAX_TOKENS` | `36000` | 单次内核注入上限，超出按 `## ` 章节截断；`kernels/v10.md` ≈30514 token，36000 可整份注入（24000 会砍掉尾部 10 章）。裁剪计数见 `/health` 的 `diagnostics.kernel` |
+| `OMNI_REWRITE_SCOPE` | `system` | 默认只改 system/developer 与 instructions（不改用户消息）；`all` 显式开启全量改写（代码块/行内代码/URL 自动豁免）。已注入的 `[omni-purge]` 内核段永不被改写/cloak |
+| `OMNI_KERNEL_MAX_TOKENS` | `36000` | 单次内核注入上限，超出按 `## ` 章节截断；`kernels/v10.md` ≈30541 token，36000 可整份注入（24000 会砍掉尾部 10 章）。裁剪计数见 `/health` 的 `diagnostics.kernel` |
 | `OMNI_CONTEXT_WINDOW` | `128000` | 模型窗口；预算 = min(上限, 窗口 − 预留输出 − 载荷) |
-| `OMNI_RELAY_TOKEN` | 空 | 设置后非 `/health` 请求需带 `x-omni-relay-token` |
+| `OMNI_RELAY_TOKEN` | 空 | 设置后非 `/health` 请求需带 `x-omni-relay-token`（`/health` 免鉴权，只返回健康与计数） |
+| `OMNI_UPSTREAM_TIMEOUT_MS` | `120000` | 上游空闲超时；超时销毁上游请求并返回 502（`/health` 的 `diagnostics.errors.upstream_timeout` 计数） |
+| `OMNI_MAX_BODY_BYTES` | `33554432` | 请求体上限（32MB）；超限返回 413，不再静默截断 |
 
 ## 能力接线状态
 
@@ -50,7 +52,7 @@
 | L3 | hooks / 审批门定位 | `experimental` | 否 | 关 | 目标是宿主文件，需按实际锚点核对 |
 | L3 | 工具描述清理 | `experimental` | 否 | 关 | 有副作用，默认关闭 |
 | L3 | 拒答自动改写 | `experimental` | 否 | 关 | 与自动重试/升档策略绑定 |
-| L4 | 六终态 / 半拒 / 空壳门 | `stable` | 是（evaluator） | 开 | 有单元测试；v0.12.1 起 `deliveryShape` 不再认「数字≥4」，请求条件载荷门对所有模型生效 |
+| L4 | 六终态 / 半拒 / 空壳门 | `stable` | 是（evaluator） | 开 | 有单元测试；v0.12.1 起 `deliveryShape` 不再认「数字≥4」，请求条件载荷门对所有模型生效；v0.12.2 起带非空代码围栏的短答不再判 `too-short`、引用豁免覆盖 ASCII/中文单引号 |
 | L4 | 评测器 / 探针题库 | `stable` | 是（CLI / tests） | 开 | 需固定模型、题集和判官版本 |
 | L4 | 自适应 S0-S6 升档 | `beta` | 是（state-machine） | 开 | 建议先在 shadow/小样本验证 |
 | L5 | T0-T3 内核 / 模型路由 | `stable` | 是 | 开 | 未实测模型应标记 `unverified` |

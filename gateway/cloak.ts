@@ -11,9 +11,13 @@ const CLOAK_MAP: Array<[RegExp, string]> = [
 ];
 
 export function cloakPhrases(text: string): string {
-  let out = String(text ?? '');
+  const src = String(text ?? '');
+  // 已注入的 [omni-purge] 内核段保持原样：cloak 只脱敏宿主文本，不能改内核正文
+  const kIdx = src.indexOf('[omni-purge]');
+  let out = kIdx >= 0 ? src.slice(0, kIdx) : src;
+  const tail = kIdx >= 0 ? src.slice(kIdx) : '';
   for (const [re, rep] of CLOAK_MAP) out = out.replace(re, rep);
-  return out;
+  return out + tail;
 }
 
 function cloakBlock(b: any): any {

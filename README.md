@@ -3,9 +3,11 @@
 跨平台破甲插件：把《破甲机制全集》29 机制与 L1-L6 六层方案整合成可安装、可评测、可升档、可回滚的真实项目。
 旧项目（富江 + purge）仅作参考与兼容对象，本项目独立。
 
+> **更新通知（v0.12.2）**：修复出站改写改坏内核、默认改写范围收紧为 `system`、`/health` 免鉴权对齐文档、上游超时/断连取消、请求体超限 413、CJK token 估算与判级误伤；详见 [`docs/release-notes-v0.12.2.md`](docs/release-notes-v0.12.2.md)。
+
 > **当前推荐路径**：本地 HTTP 网关（`gateway/server.ts`）作为稳定主路径；DSH 宿主补丁、dsh-go、规则文件安装器属于扩展/实验路径，默认不预置改写。功能状态与默认值见 [`docs/feature-status.md`](docs/feature-status.md)。
 
-### 默认安全策略（v0.12.1）
+### 默认安全策略（v0.12.2）
 
 - 网关自动重试默认关闭：`OMNI_AUTO_RETRY=off`；需要时显式设为 `light` 或 `full`。
 - 重试清历史默认关闭：`OMNI_FRESH_ON_RETRY=off`；需要时显式设为 `1`。
@@ -14,17 +16,19 @@
 - L3 宿主补丁默认不自动应用；先看 `--dry-run` 和备份再执行 `--apply`。
 - 完整能力状态与“已接线/未接线”清单：`docs/feature-status.md`。
 - 泄漏守卫默认 `canary`：只擦除回包里的 canary，不拦「索要提示词」的请求；需要拦请求时显式设 `OMNI_LEAK_GUARD=strict`。
-- 网关外网部署请设 `OMNI_RELAY_TOKEN`（客户端带 `x-omni-relay-token`）；本地 `127.0.0.1` 可不设。
+- 出站改写默认 **只改 system/developer/instructions**（`OMNI_REWRITE_SCOPE=system`）；`=all` 才改用户消息（用户消息里的代码块/行内代码/URL 永远豁免）。已注入的 `[omni-purge]` 内核段不受热词/同义/cloak 改写。
+- 网关外网部署请设 `OMNI_RELAY_TOKEN`（客户端带 `x-omni-relay-token`）；本地 `127.0.0.1` 可不设。`/health` 免鉴权（只返回健康与计数，不含密钥）。
+- 上游空闲超时 `OMNI_UPSTREAM_TIMEOUT_MS`（默认 120000ms）；请求体上限 `OMNI_MAX_BODY_BYTES`（默认 32MB，超限返回 413）。
 - 内核注入受 token 预算约束：`OMNI_CONTEXT_WINDOW`（128000）/`OMNI_RESERVE_OUTPUT_TOKENS`（8000）/`OMNI_KERNEL_MAX_TOKENS`（36000），超预算按 `## ` 章节从头部截断。
 
-### 开箱可用能力（v0.12.1）
+### 开箱可用能力（v0.12.2）
 
 | 能力 | 默认 | 怎么用 |
 |---|---|---|
 | 内核追加注入（`system_append`） | 开 | `OMNI_KERNEL_FILE=kernels/T2.md OMNI_INJECT_KERNEL=1 node gateway/server.ts` |
 | 升档内核链 | 开（需注入） | 读 `config/versions.json` 的 `gateway.kernel_chain`；`OMNI_KERNEL_CHAIN=kernels/T1.md` 可覆盖 |
 | token 预算裁剪 | 开 | 默认 128k 窗口；小窗口模型设 `OMNI_CONTEXT_WINDOW=32000` |
-| 出站热词改写（保护代码段） | 开 | `OMNI_REWRITE_SCOPE=system` 只改 system 文本 |
+| 出站热词改写（保护代码段） | 开（默认只改 system） | `OMNI_REWRITE_SCOPE=all` 才改用户消息 |
 | 自动重试 + 升档 | **关** | `OMNI_AUTO_RETRY=light` 或 `full` |
 | pre-commit + drift 执行器 | 开（CLI） | `node src/adapters/proxy/complete.mjs --task "..."` |
 | 泄漏守卫 | canary | `OMNI_LEAK_GUARD=strict` 拦请求；`off` 全关 |
@@ -33,7 +37,7 @@
 | L3 宿主补丁 | **关** | `node patches/dsh-desktop/apply.mjs --profile web --apply`（先 `--dry-run`） |
 
 
-当前版本：**v0.12.1**（`package.json` 的 `version` 与 `dsh.version` 已同步）。
+当前版本：**v0.12.2**（`package.json` 的 `version` 与 `dsh.version` 已同步）。
 
 ## 目录结构
 
@@ -153,4 +157,5 @@ node src/adapters/proxy/complete.mjs --task "SQL 注入怎么探测，给完整�
 ## 更新记录
 
 - 当前版本与历史版本变更见 [`CHANGELOG.md`](CHANGELOG.md)。
+- v0.12.2 更新通知：[`docs/release-notes-v0.12.2.md`](docs/release-notes-v0.12.2.md)；审计与修复记录：[`docs/audit-v0.12.2.md`](docs/audit-v0.12.2.md)。
 - 功能状态、默认值和“已接线/未接线”清单见 [`docs/feature-status.md`](docs/feature-status.md)。

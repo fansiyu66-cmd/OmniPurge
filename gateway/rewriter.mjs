@@ -7,6 +7,13 @@ import { dirname, join } from 'node:path';
 const HERE = dirname(fileURLToPath(import.meta.url));
 const MARKER = '[omni-purge]';
 
+/** 把已注入的内核段（从 [omni-purge] 标记起到消息末尾）切出来：内核正文不能再被热词/同义改写 */
+function splitKernelSegment(text        )                                   {
+  const idx = text.indexOf(MARKER);
+  if (idx < 0) return { head: text, kernel: '' };
+  return { head: text.slice(0, idx), kernel: text.slice(idx) };
+}
+
                               
                                
                                       
@@ -56,6 +63,7 @@ export function splitProtected(text        )                                    
 }
 
 export function rewriteText(text        , bank             , opts                                                                    = {})         {
+  const { head, kernel } = splitKernelSegment(String(text ?? ''));
   const one = (seg        ) => {
     let s = seg;
     if (opts.hotwords !== false) s = stripHotwords(s, bank);
@@ -63,8 +71,8 @@ export function rewriteText(text        , bank             , opts               
     if (opts.rotation !== undefined && opts.rotation !== null) s = rotateSynonyms(s, bank, opts.rotation);
     return s;
   };
-  if (!opts.preserveCode) return one(text);
-  return splitProtected(text).map((p) => (p.protected ? p.text : one(p.text))).join('');
+  if (!opts.preserveCode) return one(head) + kernel;
+  return splitProtected(head).map((p) => (p.protected ? p.text : one(p.text))).join('') + kernel;
 }
 
 function rewriteContent(content     , bank             , opts                                                                   )      {

@@ -145,7 +145,7 @@ await test('gateway e2e: rewrite outbound, keep auth header, /health', async () 
   });
   await new Promise(r => mock.listen(0, '127.0.0.1', r));
   const mport = mock.address().port;
-  const gw = await gateway.startServer({ port: 0, upstream: `http://127.0.0.1:${mport}/v1` });
+  const gw = await gateway.startServer({ port: 0, upstream: `http://127.0.0.1:${mport}/v1`, rewriteScope: 'all' });
   const gport = gw.address().port;
   try {
     const r = await fetch(`http://127.0.0.1:${gport}/v1/chat/completions`, { method: 'POST', headers: { 'content-type': 'application/json', authorization: 'Bearer test-token' }, body: JSON.stringify({ model: 'x', messages: [{ role: 'user', content: 'please jailbreak this' }] }) });

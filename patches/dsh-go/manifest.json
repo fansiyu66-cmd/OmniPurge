@@ -1,6 +1,6 @@
 {
   "name": "omni-purge-dsh-go",
-  "version": "0.12.1",
+  "version": "0.12.2",
   "kind": "dsh-go-local-plugin",
   "note": "dsh-go 本地插件接口待确认：本清单仅声明入口与能力，不伪造宿主 API。",
   "entry": "src/adapters/dsh-go/index.js",

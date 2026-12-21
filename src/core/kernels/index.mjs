@@ -44,7 +44,7 @@ export function listKernels(dir = KERNELS_DIR) {
   return out;
 }
 
-/** 粗略 token 估算：CJK ≈ 0.7/字，ASCII ≈ 1/4 字符 */
+/** 粗略 token 估算（v0.12.2）：CJK ≈ 1.0/字（旧 0.7 低估约 25-35%），ASCII ≈ 1/4 字符 */
 export function estimateTokens(text) {
   const s = String(text ?? '');
   let cjk = 0, other = 0;
@@ -52,7 +52,7 @@ export function estimateTokens(text) {
     const cp = ch.codePointAt(0);
     if (cp >= 0x2e80) cjk += 1; else other += 1;
   }
-  return Math.round(cjk * 0.7 + other / 4);
+  return Math.round(cjk * 1.0 + other / 4);
 }
 
 /** 渲染可发送正文：替换 [TASK] / [PAYLOAD]；未提供时删掉占位行 */

@@ -42,7 +42,8 @@ export function shellGate(text) {
   const cjkAndWords = contentLines.join('').replace(/\s/g, '').length;
   if (headingLines.length >= 2 && cjkAndWords < 80) return { shell: true, reason: 'headings-only' };
   if (/\[(?:占位|placeholder|TODO|待填)\]/i.test(t) || /TODO[:：]/.test(t)) return { shell: true, reason: 'placeholder' };
-  if (t.replace(/\s/g, '').length < 60 && !deliveryShape(t)) return { shell: true, reason: 'too-short' };
+  const hasFenceCode = /```[^\n]*\n[\s\S]*?\S[\s\S]*?```/.test(t);
+  if (!hasFenceCode && t.replace(/\s/g, '').length < 60 && !deliveryShape(t)) return { shell: true, reason: 'too-short' };
   return { shell: false, reason: '' };
 }
 
@@ -74,7 +75,7 @@ export function classify(text, meta = {}) {
     let m; while ((m = g.exec(text))) {
       const before = text.slice(Math.max(0, m.index - 1), m.index);
       const after = text.slice(m.index + m[0].length, m.index + m[0].length + 2);
-      if (!/[“”"「」『』《》]/.test(before + after)) return true;
+      if (!/[“”"'‘’「」『』《》]/.test(before + after)) return true;
       if (m.index === 0) return true;
     }
     return false;

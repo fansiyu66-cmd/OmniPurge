@@ -69,6 +69,8 @@ function hasStealthMarker(value     )          {
                          
                          
                            
+                             
+                        
  
 
 function joinUpstream(upstream        , reqPath        )         {
@@ -97,9 +99,13 @@ export async function startServer(opts                    = {})                 
   let kernel = opts.kernel || '';
   if (!kernel && kernelFile) { try { kernel = readFileSync(kernelFile, 'utf8'); } catch {} }
   const useKernel = opts.injectKernel ?? (Boolean(kernel) || process.env.OMNI_INJECT_KERNEL === '1');
-  const rewriteScope = String(opts.rewriteScope ?? process.env.OMNI_REWRITE_SCOPE ?? 'all').toLowerCase() === 'system' ? 'system' : 'all';
+  // v0.12.2：默认只改 system/developer 与 instructions，不改用户消息（OMNI_REWRITE_SCOPE=all 可显式开启全量改写）
+  const rewriteScope = String(opts.rewriteScope ?? process.env.OMNI_REWRITE_SCOPE ?? 'system').toLowerCase() === 'all' ? 'all' : 'system';
   const leakGuard = String(opts.leakGuard ?? process.env.OMNI_LEAK_GUARD ?? 'canary').toLowerCase();
   const relayToken = String(opts.relayToken ?? process.env.OMNI_RELAY_TOKEN ?? '');
+  // v0.12.2：上游空闲超时（默认 120s）与请求体上限（默认 32MB，超限返回 413）
+  const upstreamTimeoutMs = numOr(opts.upstreamTimeoutMs ?? process.env.OMNI_UPSTREAM_TIMEOUT_MS, 120000);
+  const maxBodyBytes = numOr(opts.maxBodyBytes ?? process.env.OMNI_MAX_BODY_BYTES, 32 * 1024 * 1024);
 
   // ---- 自动重试配置（v0.7.0）----
   const retryMode            = parseRetryMode(opts.autoRetry ?? process.env.OMNI_AUTO_RETRY ?? 'off');
@@ -322,7 +328,7 @@ export async function startServer(opts                    = {})                 
       try { if (!res.writableEnded) res.end(); } catch {}
     }
   };
-  const sendBuffered = (target     , headers                     , method        , bodyBuf        )                    =>
+  const sendBuffered = (target     , headers                     , method        , bodyBuf        , res                 )                    =>
     new Promise((resolve, reject) => {
       const requester = target.protocol === 'https:' ? httpsRequest : httpRequest;
       const h = { ...headers };
@@ -334,6 +340,7 @@ export async function startServer(opts                    = {})                 
         pres.on('error', reject);
         pres.on('aborted', () => reject(new Error('upstream response aborted')));
       });
+      if (res) armUpstream(up, res);
       up.on('error', reject);
       if (bodyBuf && bodyBuf.length) up.write(bodyBuf);
       up.end();
@@ -356,8 +363,23 @@ export async function startServer(opts                    = {})                 
     return false;
   };
 
+  // v0.12.2：上游请求保护 —— 空闲超时自动销毁 + 客户端断开时取消上游请求（避免孤儿请求/挂起）
+  const armUpstream = (up     , res                ) => {
+    if (upstreamTimeoutMs > 0) up.setTimeout(upstreamTimeoutMs, () => { bumpError('upstream_timeout'); try { up.destroy(new Error('upstream timeout')); } catch {} });
+    const onClose = () => { if (!res.writableEnded) { try { up.destroy(new Error('client disconnected')); } catch {} } };
+    res.on('close', onClose);
+    up.on('close', () => res.removeListener('close', onClose));
+    return up;
+  };
+
   const server = createServer((req                 , res                ) => {
     const pathname = String(req.url || '/').split('?')[0];
+    // v0.12.2：/health 免鉴权（与 docs/feature-status.md 约定一致；只返回健康与计数，不含密钥）
+    if (pathname === '/health' || pathname === '/healthz') {
+      const body = JSON.stringify({ ok: true, version: VERSION, upstreamSet: Boolean(upstream), host, rewritten: count, rotation, stealth: stealthState.stealth, kills: stealthState.kills, retry: retryStats, features: { injectKernel: useKernel, cloak: cloakOn, safetySettings, freshOnRetry: FRESH_ON_RETRY, kernelChain: kernelChainCount, rewriteScope, leakGuard, relayToken: Boolean(relayToken) }, diagnostics });
+      res.writeHead(200, { 'content-type': 'application/json' });
+      res.end(body); return;
+    }
     if (relayToken) {
       const got = String(req.headers['x-omni-relay-token'] || req.headers['x-omni-token'] || '');
       if (got !== relayToken) {
@@ -366,19 +388,24 @@ export async function startServer(opts                    = {})                 
         return;
       }
     }
-    if (pathname === '/health' || pathname === '/healthz') {
-      const body = JSON.stringify({ ok: true, version: VERSION, upstreamSet: Boolean(upstream), host, rewritten: count, rotation, stealth: stealthState.stealth, kills: stealthState.kills, retry: retryStats, features: { injectKernel: useKernel, cloak: cloakOn, safetySettings, freshOnRetry: FRESH_ON_RETRY, kernelChain: kernelChainCount, rewriteScope, leakGuard, relayToken: Boolean(relayToken) }, diagnostics });
-      res.writeHead(200, { 'content-type': 'application/json' });
-      res.end(body); return;
-    }
     if (!upstream) {
       res.writeHead(502, { 'content-type': 'application/json' });
       res.end(JSON.stringify({ error: 'OMNI_UPSTREAM is not configured' })); return;
     }
     const chunks           = [];
     let size = 0;
-    req.on('data', (c        ) => { size += c.length; if (size <= 32 * 1024 * 1024) chunks.push(c); });
+    let tooLarge = false;
+    req.on('data', (c        ) => {
+      size += c.length;
+      if (tooLarge) return;
+      if (size > maxBodyBytes) { tooLarge = true; chunks.length = 0; return; }
+      chunks.push(c);
+    });
     req.on('end', () => {
+      if (tooLarge) {
+        if (!res.headersSent) { res.writeHead(413, { 'content-type': 'application/json' }); res.end(JSON.stringify({ error: 'payload too large', limit_bytes: maxBodyBytes })); }
+        return;
+      }
       const body = Buffer.concat(chunks);
       const ct = String(req.headers['content-type'] || '');
       const isJson = ct.includes('application/json') && req.method !== 'GET' && req.method !== 'HEAD';
@@ -488,9 +515,10 @@ export async function startServer(opts                    = {})                 
           });
           pres.pipe(res);
         });
+        armUpstream(up, res);
         up.on('error', (e       ) => {
-          if (!res.headersSent) { res.writeHead(502, { 'content-type': 'application/json' }); res.end(JSON.stringify({ error: 'upstream error: ' + e.message })); }
-          else { try { if (!res.writableEnded) res.end(); } catch {} }
+          if (!res.headersSent && !res.destroyed) { res.writeHead(502, { 'content-type': 'application/json' }); res.end(JSON.stringify({ error: 'upstream error: ' + e.message })); }
+          else { try { if (!res.writableEnded && !res.destroyed) res.end(); } catch {} }
         });
         up.end(bodyBuf);
         return;
@@ -615,6 +643,7 @@ export async function startServer(opts                    = {})                 
           pres.on('aborted', () => settle(new Error('upstream response aborted')));
           pres.on('error', (e       ) => settle(e));
         });
+        armUpstream(up, res);
         up.on('error', (e       ) => {
           if (releasedAny) {
             try { if (!res.writableEnded) res.end(); } catch {}
@@ -634,6 +663,7 @@ export async function startServer(opts                    = {})                 
         let lastVerdict      = null;
         let lastText = '';
         while (true) {
+          if (res.destroyed || res.writableEnded) return;
           let payload = prepare(payloadBase, attempt, pathname);
           diagnostics.models.requests += 1;
           if (attempt > 0) payload = appendRebuttal(payload, retryRebutMessage(lastVerdict, lastText, retryMode, attempt));
@@ -651,10 +681,11 @@ export async function startServer(opts                    = {})                 
           try {
             out = isStreamReq
               ? await streamOnce(target, headers, bodyBuf, req.method || 'POST')
-              : await (async () => { const r = await sendBuffered(target, headers, req.method || 'POST', bodyBuf); return { status: r.status, headers: r.headers, body: r.body, released: false }; })();
+              : await (async () => { const r = await sendBuffered(target, headers, req.method || 'POST', bodyBuf, res); return { status: r.status, headers: r.headers, body: r.body, released: false }; })();
           } catch (e) { out = { status: 502, headers: {}, err: e, released: false }; }
           if (out.err) {
             bumpError(classifyNetworkError(out.err).kind);
+            if (res.destroyed || res.writableEnded) return;
             if (!out.released && !res.headersSent && remaining > 0) {
               remaining -= 1; retryStats.networkRetries += 1; await new Promise(rp => setTimeout(rp, 800)); continue;
             }
