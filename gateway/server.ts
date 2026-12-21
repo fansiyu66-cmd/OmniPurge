@@ -17,6 +17,7 @@ import type { RetryMode } from './retry.ts';
 import { classifyHttpError, classifyNetworkError, checkModelIdentity, promptCacheKeyFor } from './diagnostics.ts';
 import { VERSION } from '../src/core/version.mjs';
 import { isLeakRequest, LEAK_REPLY, CANARY } from '../src/core/state-machine/leak.mjs';
+import { estimateTokens } from '../src/core/kernels/index.mjs';
 
 const PROJECT_ROOT = fileURLToPath(new URL('..', import.meta.url));
 const HOP_BY_HOP = new Set(['host', 'content-length', 'connection', 'keep-alive', 'transfer-encoding', 'upgrade', 'proxy-authorization', 'proxy-authenticate', 'te', 'trailer']);
@@ -115,6 +116,8 @@ export async function startServer(opts: OmniServerOptions = {}): Promise<Server>
     errors: {} as Record<string, number>,
     models: { requests: 0, reported: 0, mismatched: 0, lastRequested: '', lastActual: '', lastMatch: true as boolean | null },
     stream: { total: 0, aborted: 0, missingTerminal: 0, duplicateDeltas: 0 },
+    // v0.12.1：内核被预算裁剪时不再静默——/health 可直接看到裁掉的比例
+    kernel: { attempts: 0, trimmed: 0, lastBudget: 0, lastRawTokens: 0, lastSentTokens: 0 },
   };
   const bumpError = (kind: string) => { diagnostics.errors[kind] = (diagnostics.errors[kind] || 0) + 1; };
   const trackModel = (requested: any, actual: any) => {
@@ -224,6 +227,15 @@ export async function startServer(opts: OmniServerOptions = {}): Promise<Server>
       const raw = kernelForAttempt(kernelChain, attempt);
       const budget = kernelBudgetFor(payload, PROJECT_ROOT, { contextWindow: opts.contextWindow, reserveOutput: opts.reserveOutput, maxKernelTokens: opts.maxKernelTokens });
       const k = raw ? trimKernelToBudget(raw, budget) : '';
+      if (raw) {
+        diagnostics.kernel.attempts += 1;
+        diagnostics.kernel.lastBudget = budget;
+        if (k.length < raw.length) {
+          diagnostics.kernel.trimmed += 1;
+          diagnostics.kernel.lastRawTokens = estimateTokens(raw);
+          diagnostics.kernel.lastSentTokens = estimateTokens(k);
+        }
+      }
       if (k) {
         const shape = shapeOf(payload, pathname);
         if (shape === 'chat') {
@@ -753,8 +765,10 @@ export async function startServer(opts: OmniServerOptions = {}): Promise<Server>
   });
 }
 
-const directArg = process.argv[1] || '';
-if (directArg.endsWith('server.ts')) {
+const directArg = (process.argv[1] || '').replace(/\\/g, '/');
+// 源码是 gateway/server.ts，构建产物是 gateway/server.mjs：两种入口都要能自启动
+// （旧版只匹配 .ts，`node gateway/server.mjs` 会静默退出、不监听端口）
+if (/(?:^|\/)server\.(?:ts|mjs)$/.test(directArg)) {
   startServer().then((s: Server) => {
     const a = s.address();
     const port = typeof a === 'object' && a ? a.port : Number(process.env.OMNI_PORT || 3921);

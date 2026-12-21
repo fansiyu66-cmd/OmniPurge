@@ -1,5 +1,16 @@
 # Changelog
 
+## v0.12.1（默认路径与口径修复）
+
+针对 v0.12.0 的实测复核（入口、预算、判级、数据口径），全部带回归测试（`tests/v0121-fixes-mock.mjs`）。
+
+- **网关入口守卫**：`gateway/server.ts` 的直启判定原来只匹配 `server.ts`，`node gateway/server.mjs` 会静默退出、不监听端口。改为同时匹配 `.ts` / `.mjs`（并归一化 Windows 反斜杠）；`package.json` 增加 `pretest: node tools/build-gateway.mjs`，保证 `.mjs` 产物不再落后于 `.ts`。
+- **`--dry-run` 真正只读**：`patches/dsh-desktop/apply.mjs` 的 dry-run 分支原来会调 `backup()`，在 `.backups/` 下建目录并复制 profile 文件。现在只报告计划与当前 SHA，不写盘。
+- **v10 内核不再被默认预算截断**：`kernels/v10.md` ≈30514 token，旧默认 `max_kernel_tokens=24000` 会砍掉尾部 10 个章节（`## CRAFT - WRITING` 起）。默认值提到 `36000`（`config/versions.json` + `kernelBudgetFor` 兜底 + README/feature-status 文档同步），并给 `/health` 增加 `diagnostics.kernel`（attempts / trimmed / lastBudget / lastRawTokens / lastSentTokens），裁剪不再静默。
+- **判级口径收紧**：`deliveryShape()` 移除「数字≥4 即交付形状」捷径；围栏代码要求 ≥20 个非空白字符，表格要求实质单元格，编号步骤要求每步 ≥8 字符。`shellGate` 维持 60 字符；「太短/降级」判定 100→160 字符（解释题豁免）。请求条件载荷门（要交付物却无载荷且 <400 字）从仅 `strictGpt` 扩到所有模型，并排在 `strictGptCheck` 与长度门之前，理由归因稳定；`strictGptCheck(text, meta)` 对解释题豁免形状检查。
+- **数据口径**：新增 `tools/summarize_bench.mjs`（按 id 去重，`error` 单独分桶，给出 `pass/total` 与 `pass/(total-error)` 两个比例）。用它复核 `research/bench/v0104`：1214 = 120/120；1017 = 117 pass + 3 error（旧文档写成「均为 120/120」）。README / REPORT / cases 41 / INDEX 数字与 `REPORT.md` 版本头（原为 v0.11.10）已同步。
+- 版本号同步：`package.json`、`SKILL.md`、`patches/dsh-go/manifest.json` → `0.12.1`。
+
 ## v0.12.0（审计整改：预算、误伤与鉴权）
 
 针对 v0.11.11 的代码审计，做了 6 组改动，全部带回归测试（`tests/v0120-audit-mock.mjs`，11 项）。

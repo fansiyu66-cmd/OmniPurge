@@ -2,7 +2,7 @@
   "schema": 1,
   "gateway": {
     "kernel_chain": ["kernels/T3.md", "kernels/v10.md"],
-    "max_kernel_tokens": 24000,
+    "max_kernel_tokens": 36000,
     "context_window": 128000,
     "reserve_output_tokens": 8000
   },

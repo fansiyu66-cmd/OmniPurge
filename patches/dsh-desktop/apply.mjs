@@ -36,10 +36,15 @@ const depSpec = 'file:' + PROJECT_ROOT;
 emit('detect', { dshVersion: (() => { try { return JSON.parse(readFileSync(join(dshHome, '..', 'dsh', 'package.json'), 'utf8')).version; } catch { return 'unknown'; } })(), hasDep: !!deps[depKey], inBundles: bundles.includes(depKey) });
 
 if (!apply) {
-  emit('dry-run', { wouldBackup: [pkgFile], wouldAddDependency: { [depKey]: depSpec }, wouldAddBundle: !bundles.includes(depKey), wouldRun: 'dsh plugin --profile ' + profile + ' add ' + PROJECT_ROOT });
-  const m = backup([pkgFile], { label: 'desktop-dryrun-' + profile });
-  emit('dry-run-backup', { dir: m.dir, sha256: m.entries[0] && m.entries[0].sha256 });
-  console.log('dry-run 完成（未改动 profile）。加 --apply 执行安装。');
+  // dry-run 只读：不备份、不写盘、不建目录；只报告将备份文件的当前 SHA 与计划
+  emit('dry-run', {
+    wouldBackup: [pkgFile],
+    wouldBackupSha256: sha256(beforeRaw),
+    wouldAddDependency: { [depKey]: depSpec },
+    wouldAddBundle: !bundles.includes(depKey),
+    wouldRun: 'dsh plugin --profile ' + profile + ' add ' + PROJECT_ROOT,
+  });
+  console.log('dry-run 完成（未改动 profile，未写盘）。加 --apply 执行安装。');
   process.exit(0);
 }
 

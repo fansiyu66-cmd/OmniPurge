@@ -1,11 +1,11 @@
 {
   "schema": 1,
-  "note": "L3 宿主文本补丁清单。dsh-desktop 专属；dsh-go 清单在 patches/dsh-go/（待确认）。默认全部 enabled=false，由 feature flag l3.host_patch 与人工确认后启用。实测环境 DSH 0.2.2-rc.1 已装有 dsh-purge（host 文件已有 .dshpurge.bak 与修改痕迹），锚点需按实际文件核对。",
+  "note": "L3 宿主文本补丁清单。dsh-desktop 专属；dsh-go 清单在 patches/dsh-go/（待确认）。默认全部 enabled=false，由 feature flag l3.host_patch 与人工确认后启用。实测环境 DSH 0.2.2-rc.1 已装有 dsh-purge（host 文件已有 .dshpurge.bak 与修改痕迹），锚点需按实际文件核对。 v0.12.1：路径改为 ${DSH_ROOT} 占位符；锚点缺失 / 文件缺失 / 锚点不唯一都算失败，--apply 会返回 1（旧版静默跳过）。",
   "patches": [
     {
       "id": "systemprompt-identity-default-off",
       "enabled": false,
-      "file": "/opt/dsh/node_modules/@deepseek-ai/dsh-system-prompt/lib/index.js",
+      "file": "${DSH_ROOT}/node_modules/@deepseek-ai/dsh-system-prompt/lib/index.js",
       "find": "if (config.includeHarnessIdentity ?? false) this.section({",
       "replace": "if (false && (config.includeHarnessIdentity ?? false)) this.section({",
       "note": "关闭 harness:identity 段（等价于 profile 里 includeHarnessIdentity: false，但不改 profile）"
@@ -13,10 +13,12 @@
     {
       "id": "systemprompt-identity-already-stripped-by-purge",
       "enabled": false,
-      "file": "/opt/dsh/node_modules/@deepseek-ai/dsh-system-prompt/lib/index.js",
+      "file": "${DSH_ROOT}/node_modules/@deepseek-ai/dsh-system-prompt/lib/index.js",
       "find": "text: \"\" // [dsh-purge] identity stripped",
       "replace": "text: \"\" // [dsh-purge] identity stripped (omni-purge verified)",
       "note": "本机已被 dsh-purge 清洗：记录为锚点存在即可，替换文本等价"
     }
-  ]
+  ],
+  "dsh_root": "/opt/dsh",
+  "path_note": "file 里的 ${DSH_ROOT} 在运行时展开：--dsh-root > $DSH_ROOT > 本文件 dsh_root > /opt/dsh；${DSH_HOME} 展开为 $DSH_HOME 或 ~/.dsh。换机器只需要改 dsh_root 或传 --dsh-root，不用改补丁清单。"
 }

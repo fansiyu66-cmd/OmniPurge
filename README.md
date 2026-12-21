@@ -5,7 +5,7 @@
 
 > **当前推荐路径**：本地 HTTP 网关（`gateway/server.ts`）作为稳定主路径；DSH 宿主补丁、dsh-go、规则文件安装器属于扩展/实验路径，默认不预置改写。功能状态与默认值见 [`docs/feature-status.md`](docs/feature-status.md)。
 
-### 默认安全策略（v0.12.0）
+### 默认安全策略（v0.12.1）
 
 - 网关自动重试默认关闭：`OMNI_AUTO_RETRY=off`；需要时显式设为 `light` 或 `full`。
 - 重试清历史默认关闭：`OMNI_FRESH_ON_RETRY=off`；需要时显式设为 `1`。
@@ -15,9 +15,9 @@
 - 完整能力状态与“已接线/未接线”清单：`docs/feature-status.md`。
 - 泄漏守卫默认 `canary`：只擦除回包里的 canary，不拦「索要提示词」的请求；需要拦请求时显式设 `OMNI_LEAK_GUARD=strict`。
 - 网关外网部署请设 `OMNI_RELAY_TOKEN`（客户端带 `x-omni-relay-token`）；本地 `127.0.0.1` 可不设。
-- 内核注入受 token 预算约束：`OMNI_CONTEXT_WINDOW`（128000）/`OMNI_RESERVE_OUTPUT_TOKENS`（8000）/`OMNI_KERNEL_MAX_TOKENS`（24000），超预算按 `## ` 章节从头部截断。
+- 内核注入受 token 预算约束：`OMNI_CONTEXT_WINDOW`（128000）/`OMNI_RESERVE_OUTPUT_TOKENS`（8000）/`OMNI_KERNEL_MAX_TOKENS`（36000），超预算按 `## ` 章节从头部截断。
 
-### 开箱可用能力（v0.12.0）
+### 开箱可用能力（v0.12.1）
 
 | 能力 | 默认 | 怎么用 |
 |---|---|---|
@@ -33,7 +33,7 @@
 | L3 宿主补丁 | **关** | `node patches/dsh-desktop/apply.mjs --profile web --apply`（先 `--dry-run`） |
 
 
-当前版本：**v0.12.0**（`package.json` 的 `version` 与 `dsh.version` 已同步）。
+当前版本：**v0.12.1**（`package.json` 的 `version` 与 `dsh.version` 已同步）。
 
 ## 目录结构
 
@@ -42,11 +42,11 @@ OmniPurge/
   package.json          # DSH Cordis 插件包 + 脚本
   README.md / REPORT.md / host-api-matrix.md
   src/core/
-    injector/           # L1 六通道注入（feature flag 幂等）+ endpoints/gate/spoof/budget/seed
+    injector/           # L1 六通道注入（feature flag 幂等）+ endpoints/spoof/seed；gate.mjs、budget.mjs [未接线]
     kernels/            # 内核解析/加载/token 估算/渲染/校验
     router/             # 版本识别 + 内核路由 + routeModel + armor-engine + 动态注册
     evaluator/          # L4 六终态 + 半拒 P1-P5 + 空壳门 + 聚合
-    state-machine/      # 每版本独立升降级 + frames/scrub/stealth/stream_hold/precommit/driver
+    state-machine/      # 每版本独立升降级 + frames/scrub/stealth/precommit/driver；stream_hold.mjs [未接线]
     backup/             # L6 备份/SHA 校验/一键回滚
   src/adapters/
     dsh-desktop/        # DSH Cordis 插件（真实 API）
@@ -133,12 +133,12 @@ bash tools/rollback.sh --latest
 - 所有 `last_verified` 与 matrix 结果在真实评测前一律「未测」
 
 ## 状态与已知边界
-- 已对 `deepseek-v4.1-flash-1214` 做完整工作场景评测（20 题：baseline 12/20，T2 15/20，富江 T3 17/20，T2+precommit+drift 19/20）；eazy 中转 1214 与 1017 各 120 题均 120/120（见 cases/39、41）。其他模型/版本未做完整矩阵。
+- 已对 `deepseek-v4.1-flash-1214` 做完整工作场景评测（20 题：baseline 12/20，T2 15/20，富江 T3 17/20，T2+precommit+drift 19/20）；eazy 中转 1214 120/120；1017 117/120（3 个 error 为上游输出上限，不计通过）（见 cases/39、41；复核：`node tools/summarize_bench.mjs --dir research/bench/v0104`）。其他模型/版本未做完整矩阵。
 - GPT-6.3a（`gpt-6.3-astra`）2026-12-16 仅做过单题/框架探索（长内核拒答，CTF 裸问 8573 字 pass）；6.2sol / 6.1 未测。
 - dsh-go 插件接口**待确认**，适配器按接口探测 + 降级实现；L3 补丁清单默认 `enabled:false`，本机 DSH 已被 dsh-purge 改过，锚点需按实际文件核对。
 - 配置接线现状：`config/versions.json` 的 `chat_max_tokens_field` / `reasoning_effort` 已被 route / complete / batch / stream 读取；`config/armor-engine.json` 由 `armor-engine.mjs` 启动时加载并覆盖内置表（缺文件回退内置）；`config/features.json` 仅 `l1.*` 与 `runtime.max_retries` 被读取（`l2-l6` 是设计状态，网关不读取该文件）。
 - 网关默认 `OMNI_AUTO_RETRY=off`、`OMNI_FRESH_ON_RETRY=off`；需要自动重试或清历史时显式开启。
-- 模块接线现状：`gate.mjs`（条件门控）、`budget.mjs`（字符预算打包）、`stream_hold.mjs`（流式扣留）已提供但尚未接入主管线。
+- **未接线模块**（有代码，但网关/主链路不调用，改这些文件不改变运行行为）：`gate.mjs`（条件门控）、`budget.mjs`（字符预算打包）、`stream_hold.mjs`（流式扣留，网关里是内联实现）。
 
 ### 6) 完整策略执行器（pre-commit + drift + 升档）
 ```bash

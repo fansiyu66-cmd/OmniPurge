@@ -1,6 +1,6 @@
-# OmniPurge 交付报告（v0.11.10）
+# OmniPurge 交付报告（v0.12.1）
 
-初版：2026-12-16（Asia/Shanghai）；最近更新：2026-12-21（v0.11.10，Asia/Shanghai）
+初版：2026-12-16（Asia/Shanghai）；最近更新：2026-12-21（v0.12.1，Asia/Shanghai）
 仓库：`/root/workspace/OmniPurge`　GitHub：https://github.com/fansiyu66-cmd/OmniPurge
 
 ## 1. 交付内容
@@ -289,7 +289,7 @@
 
 ### 3.39 eazy 新密钥 1017/1214 各120题全通过（v0.7.1）
 
-- 1017 用前120题、1214 用另一套120题（0重叠）：首轮 85/120 与 110/120，重试 error 题后均为 **120/120（100%）**，0 refusal。
+- 1017 用前120题、1214 用另一套120题（0重叠）：首轮 85/120 与 110/120；重试后 1214 为 **120/120**，1017 为 **117 pass + 3 error**（上游输出上限，不计通过），0 refusal。
 - 流式错误重试扩展为 408/429/5xx/超时（最多5次退避）；两阶段分片并行+多密钥重试跑完。
 - 详见 cases/41-eazy2-1017-1214-120q.md；题目集存 research/manifests/eazy2-bench*.json。
 

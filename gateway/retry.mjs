@@ -112,7 +112,7 @@ export function kernelBudgetFor(payload     , root        , opts                
   const num = (v     , fb        ) => { const n = Number(v); return Number.isFinite(n) && n > 0 ? n : fb; };
   const window = opts.contextWindow ?? num(process.env.OMNI_CONTEXT_WINDOW ?? cfg.context_window, 128000);
   const reserve = opts.reserveOutput ?? num(process.env.OMNI_RESERVE_OUTPUT_TOKENS ?? cfg.reserve_output_tokens, 8000);
-  const cap = opts.maxKernelTokens ?? num(process.env.OMNI_KERNEL_MAX_TOKENS ?? cfg.max_kernel_tokens, 24000);
+  const cap = opts.maxKernelTokens ?? num(process.env.OMNI_KERNEL_MAX_TOKENS ?? cfg.max_kernel_tokens, 36000);
   let payloadTokens = 0;
   try { payloadTokens = estimateTokens(JSON.stringify(payload ?? {})); } catch { payloadTokens = 0; }
   const room = window - reserve - payloadTokens;
