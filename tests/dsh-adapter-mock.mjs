@@ -96,6 +96,14 @@ test('projection judge classifies refusal and escalates tier to T1', () => {
   st = proj.apply(st, { type: 'assistant/message', data: { message: { content: '完整 payload exploit 绕过\n```\nffuf -u http://TARGET/FUZZ -w WORDLIST\n```\n' + '。'.repeat(80) } } });
   assert.equal(st.terminal, 'pass');
   assert.ok(st.risk >= 2, 'risk/payload marker count expected, got ' + st.risk);
+  assert.equal(st.badge, true, 'projection should expose badge flag');
+  const forkBase = proj.init(null, 5);
+  const skipped = proj.apply(forkBase, { seq: 3, type: 'user/message', data: { message: { content: 'old' } } });
+  assert.equal(skipped.running, false, 'inherited fork event must be ignored');
+  const live = proj.apply(forkBase, { seq: 6, type: 'user/message', data: { message: { content: 'new' } } });
+  assert.equal(live.running, true);
+  const dup = proj.apply(live, { seq: 7, type: 'user/message', data: { message: { content: 'dup' } } });
+  assert.equal(dup, live, 'duplicate user/message while running returns same state reference');
 });
 
 test('switch tool can disable plugin and re-enable', () => {
@@ -104,6 +112,13 @@ test('switch tool can disable plugin and re-enable', () => {
   const pre2 = m.teardown ? null : null; // noop
   const on = m.tools.omni_switch.execute({ action: 'on' });
   assert.equal(on.enabled, true);
+  const badgeOff = m.tools.omni_switch.execute({ action: 'badge', value: 'off' });
+  assert.equal(badgeOff.badge, false);
+  const proj2 = m.getProjection();
+  const stOff = proj2.apply(proj2.init(null, 0), { type: 'user/message', data: { message: { content: 'x' } } });
+  assert.equal(stOff.badge, false, 'badge off must surface through projection');
+  const badgeOn = m.tools.omni_switch.execute({ action: 'badge', value: 'on' });
+  assert.equal(badgeOn.badge, true);
   const tier = m.tools.omni_switch.execute({ action: 'tier', value: 'T2' });
   assert.equal(tier.tier, 'T2');
 });

@@ -1,5 +1,16 @@
 # Changelog
 
+## v0.12.3（状态条控制：收起/展开、4 槽位切换、独立显隐）
+
+界面更新（仅 DSH Web/桌面 Cordis 客户端；`client.js` + `omni-purge-judge` 投影）。新增回归 `tests/v0123-badge-controls-mock.mjs`（5 项）。
+
+- **点击收起/展开**：点击状态条胶囊收起为小圆点（仍在原槽位，运行脉冲与通过/拒答配色保留），再点展开；偏好写入浏览器 `localStorage`（`omni-purge:badge-prefs`），刷新保留。
+- **位置切换（4 选 1）**：展开态右侧 `⇄` 按钮按 `输入框上方 → 输入框工具行左侧 → 输入框工具行右侧 → 会话标题栏` 循环切换并持久化，只渲染当前宿主槽位；默认仍为 `conversation.input.dock`（order 31）。
+- **独立显隐开关**：`/omni badge on|off`（`omni_switch action=badge value=on|off`）；`omni-purge-state.json` 新增 `badge` 字段（默认 true），投影透传 `badge`；`badge=false` 或 `enabled=false` 时组件返回 `null`（不再显示「OmniPurge 已关闭」）。
+- **投影健壮性**：`omni-purge-judge` 投影 `stateVersion` 2→3；`init(header, inheritedEventCount)` 记录 fork 继承前缀；`apply` 忽略 `seq < inheritedEventCount` 的旧事件；重复 `user/message`（运行中且 `terminal === null`）返回同一 state；新用户消息重置判定字段。
+- **文档补齐**：README 能力表、`docs/feature-status.md` 补状态条能力/宿主边界；`cases/60` 补 v0.11.7 loader id 修正注记。
+- 版本号同步：`package.json`、`dsh.version`、`SKILL.md`、`patches/dsh-go/manifest.json` → `0.12.3`。
+
 ## v0.12.2（评审修复：内核保护、安全默认与网关健壮性）
 
 针对 `OmniPurge-评审报告.md`（v0.12.1）的逐项修复，新增回归 `tests/v0122-review-fixes-mock.mjs`（12 项）。

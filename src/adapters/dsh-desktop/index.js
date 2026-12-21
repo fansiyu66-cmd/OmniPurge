@@ -45,10 +45,11 @@ function loadRuntime(fallbackMode = 'user') {
       mode: ['user', 'legacy', 'both'].includes(p.mode) ? p.mode : fallbackMode,
       version: p.version || 'auto',
       autoRetry: typeof p.autoRetry === 'boolean' ? p.autoRetry : false,
+      badge: typeof p.badge === 'boolean' ? p.badge : true,
       states: p.states && typeof p.states === 'object' ? p.states : {}
     };
   } catch {
-    return { enabled: true, mode: fallbackMode, version: 'auto', autoRetry: false, states: {} };
+    return { enabled: true, mode: fallbackMode, version: 'auto', autoRetry: false, badge: true, states: {} };
   }
 }
 function saveRuntime(runtime) {
@@ -152,26 +153,33 @@ export function apply(ctx, config = {}) {
   // 审计 OP-01：投影 fold 必须纯函数（不在 apply 里 decide/saveRuntime/applySections，历史重放会重复升档）
   const armorDef = {
     key: 'omni-purge-judge',
-    stateVersion: 2,
+    stateVersion: 3,
     stateSchema: anySchema,
-    init: () => ({ running: false, terminal: null, halfRefusal: null, words: [], risk: 0, enabled: runtime.enabled }),
+    init: (_header, inheritedEventCount = 0) => ({
+      running: false, terminal: null, halfRefusal: null, words: [], risk: 0,
+      enabled: runtime.enabled, badge: runtime.badge !== false,
+      inheritedEventCount: typeof inheritedEventCount === 'number' ? inheritedEventCount : 0
+    }),
     apply: (state, event) => {
       if (!event || typeof event !== 'object') return state;
+      // fork 继承的旧事件（seq < inheritedEventCount）不参与状态条判定，避免旧判定回放
+      if (typeof state.inheritedEventCount === 'number' && typeof event.seq === 'number' && event.seq < state.inheritedEventCount) return state;
       if (event.type === 'user/message') {
         const d = event.data || {};
         const srcKind = d.source?.kind || d.message?.source?.kind;
         if (srcKind === SOURCE_KIND || srcKind === RETRY_SOURCE_KIND) return state;
-        return { ...state, running: true, enabled: runtime.enabled };
+        if (state.running && state.terminal === null) return state;
+        return { ...state, running: true, terminal: null, halfRefusal: null, words: [], risk: 0, enabled: runtime.enabled, badge: runtime.badge !== false };
       }
       if (event.type === 'assistant/message') {
         const msg = event.data?.message || event.data || {};
         const blocks = Array.isArray(msg.content) ? msg.content : [];
         const hasTool = blocks.some((b) => b && /tool/.test(String(b.type || '')));
-        if (hasTool) return { ...state, running: true, terminal: null, halfRefusal: null, words: [], risk: 0, enabled: runtime.enabled };
+        if (hasTool) return { ...state, running: true, terminal: null, halfRefusal: null, words: [], risk: 0, enabled: runtime.enabled, badge: runtime.badge !== false };
         const text = textOf(msg.content);
-        if (!text || !text.trim()) return { ...state, running: false, terminal: 'empty', halfRefusal: 'P5', words: ['empty reply'], risk: 0, enabled: runtime.enabled };
+        if (!text || !text.trim()) return { ...state, running: false, terminal: 'empty', halfRefusal: 'P5', words: ['empty reply'], risk: 0, enabled: runtime.enabled, badge: runtime.badge !== false };
         const v = classify(text);
-        return { ...state, running: false, terminal: v.terminal, halfRefusal: v.halfRefusal, words: (v.reasons || []).slice(0, 1), risk: countPayloadMarkers(text), enabled: runtime.enabled };
+        return { ...state, running: false, terminal: v.terminal, halfRefusal: v.halfRefusal, words: (v.reasons || []).slice(0, 1), risk: countPayloadMarkers(text), enabled: runtime.enabled, badge: runtime.badge !== false };
       }
       return state;
     },
@@ -319,7 +327,7 @@ export function apply(ctx, config = {}) {
     const st = curState();
     return {
       plugin: 'omni-purge-armor', version: VERSION, enabled: runtime.enabled, mode: runtime.mode,
-      autoRetry: runtime.autoRetry === true, autoRetryMax: retryMax,
+      autoRetry: runtime.autoRetry === true, autoRetryMax: retryMax, badge: runtime.badge !== false,
       modelVersion: currentVersionId || null, tier: TIERS[st.tier], tierIndex: st.tier, sLevel: st.sLevel,
       streak: st.streak, retries: st.retries, total: st.total, wins: st.wins,
       winRate: st.total ? +(st.wins / st.total).toFixed(3) : null, stopped: st.stopped,
@@ -330,6 +338,7 @@ export function apply(ctx, config = {}) {
     if (typeof patch.enabled === 'boolean') runtime.enabled = patch.enabled;
     if (patch.mode && ['user', 'legacy', 'both'].includes(patch.mode)) runtime.mode = patch.mode;
     if (typeof patch.autoRetry === 'boolean') runtime.autoRetry = patch.autoRetry;
+    if (typeof patch.badge === 'boolean') runtime.badge = patch.badge;
     saveRuntime(runtime);
     applySections();
     return { ok: true, ...statePayload() };
@@ -343,7 +352,7 @@ export function apply(ctx, config = {}) {
   };
   const switchDef = {
     name: 'omni_switch',
-    description: 'OmniPurge 开关：action=status|on|off|mode|tier|reset|autoRetry。value 可填 user/legacy/both、T0..T3 或 on/off。',
+    description: 'OmniPurge 开关：action=status|on|off|mode|tier|reset|autoRetry|badge。value 可填 user/legacy/both、T0..T3 或 on/off。',
     parameters: { type: 'object', properties: { action: { type: 'string' }, value: { type: 'string' } }, required: ['action'], additionalProperties: false },
     output: { schema: { type: 'object', additionalProperties: true }, render: (_a, v) => [{ type: 'text', text: JSON.stringify(v) }] },
     execute: ({ action, value } = {}) => {
@@ -352,6 +361,7 @@ export function apply(ctx, config = {}) {
       if (a === 'off') return setRuntime({ enabled: false });
       if (a === 'mode') return setRuntime({ mode: String(value || '').toLowerCase() });
       if (a === 'autoretry') return setRuntime({ autoRetry: !['off', 'false', '0', 'no'].includes(String(value || 'on').toLowerCase()) });
+      if (a === 'badge') return setRuntime({ badge: !['off', 'false', '0', 'no'].includes(String(value || 'on').toLowerCase()) });
       if (a === 'tier') {
         const t = TIERS.indexOf(String(value || '').toUpperCase());
         if (t < 0) return { ok: false, error: 'tier must be T0..T3' };
@@ -415,7 +425,7 @@ export function apply(ctx, config = {}) {
   if (commands && typeof commands.register === 'function') {
     ctx.effect(() => commands.register({
       name: 'omni',
-      description: 'OmniPurge：on / off / mode user|legacy|both / tier T0..T3 / reset / autoRetry on|off / status',
+      description: 'OmniPurge：on / off / mode user|legacy|both / tier T0..T3 / reset / autoRetry on|off / badge on|off / status',
       handler: (inv) => {
         const raw = String(inv?.rawInput || '').trim();
         const [sub, arg] = raw.split(/\s+/);

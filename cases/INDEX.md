@@ -92,3 +92,4 @@
 | 62-v0118-gateway-cli-audit.md | v0.11.8 网关/CLI 审计修复 | fresh工具上下文/早释放/预算/SSE/CLI元数据/403/fallback |
 | 63-v0119-magpie-extras.md | v0.11.9 magpie 两个小件 | 免责开头词表 + LEAK_RX/CANARY 泄漏拦截 |
 | 64-v01110-skill-package.md | v0.11.10 Melon Code Skill包 | SKILL.md/Python桥/27帧/两种zip |
+| 65-v0123-badge-controls.md | v0.12.3 状态条控制 | 收起展开/4槽位切换/badge 显隐/投影 fork guard |

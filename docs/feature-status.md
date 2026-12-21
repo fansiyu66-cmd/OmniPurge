@@ -11,7 +11,7 @@
 | `experimental` | 已有实现或原型，默认不启用，可能需要手动接线 |
 | `disabled` | 默认关闭；需要显式配置才启用 |
 
-## 默认安全配置（v0.12.2）
+## 默认安全配置（v0.12.3）
 
 | 配置 | 默认 | 说明 |
 |---|---|---|
@@ -60,10 +60,11 @@
 | L5 | auto-alt 多帧切换 | `beta` | 是（CLI） | 关 | 需显式 `--auto-alt` |
 | L6 | 备份 / SHA / 回滚 | `stable` | 是 | 开 | 回滚后应校验 hash |
 | L6 | 版本单一来源 | `stable` | 是（`src/core/version.mjs`） | 开 | 读取 `package.json` |
+| 客户端 | 状态条（收起/位置/显隐） | `beta` | 是（DSH Web 客户端 `client.js`） | 开 | 默认输入框上方（`conversation.input.dock`，order 31）；点胶囊收起为圆点、`⇄` 在 4 个槽位间循环；偏好存 `localStorage`；`/omni badge on\|off` 或 `omni_switch action=badge` 控制 `badge`（默认 true）；`enabled=false`/`badge=false` 时不渲染；仅 DSH Web/桌面 Cordis 宿主，dsh-go 手机端无客户端半 |
 | 适配器 | 本地网关 | `stable` | 是 | 开 | 推荐主路径 |
 | 适配器 | DSH 桌面/Web 插件 | `beta` | 是 | 开 | 插件端自动重试默认关闭；需要时 `omni_switch autoRetry on` 或显式 `autoRetryMax` |
 | 适配器 | 规则文件安装器 | `beta` | 是 | 开 | 建议只装一个主动注入通道 |
-| 适配器 | dsh-go | `experimental` | 部分 | 关 | 宿主接口待确认，按探测 + 降级实现 |
+| 适配器 | dsh-go | `experimental` | 部分 | 关 | 宿主接口待确认，按探测 + 降级实现；无客户端状态条（`dsh.client` 仅 `web`） |
 | 适配器 | Melon Code Skill 包 | `beta` | 是 | 可选 | 依赖脚本路径和本地 runtime |
 
 ## 验证方式

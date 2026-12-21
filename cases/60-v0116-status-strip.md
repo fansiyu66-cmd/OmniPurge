@@ -1,6 +1,8 @@
 # 案例 60：v0.11.6 输入框状态条（对齐 fujiang-armor 的 conversation.input.dock）
 
 > 2026-12-20。用户截图里的「✓ 通过 · 载荷x2 / 执行中…」来自当前 web profile 里的 `fujiang-armor` 0.9.3（`client.js` 通过 `conversation.input.dock` 槽位 + `useProjection("fujiang-armor")` 显示），不是 OmniPurge 插件。
+>
+> 后续修正：v0.11.7 已将 loader id 对齐包名 `omni-purge`（本文下面仍保留当时写下的 `omni-purge-armor` 原记录）；v0.12.3 起支持点击收起/展开、4 槽位位置切换与 `badge` 显隐开关。
 
 ## 改动
 

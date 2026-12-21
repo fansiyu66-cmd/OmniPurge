@@ -3,7 +3,9 @@
 跨平台破甲插件：把《破甲机制全集》29 机制与 L1-L6 六层方案整合成可安装、可评测、可升档、可回滚的真实项目。
 旧项目（富江 + purge）仅作参考与兼容对象，本项目独立。
 
-> **更新通知（v0.12.2）**：修复出站改写改坏内核、默认改写范围收紧为 `system`、`/health` 免鉴权对齐文档、上游超时/断连取消、请求体超限 413、CJK token 估算与判级误伤；详见 [`docs/release-notes-v0.12.2.md`](docs/release-notes-v0.12.2.md)。
+> **更新通知（v0.12.3）**：状态条支持点击收起为圆点/展开、`⇄` 在 4 个宿主槽位间切换位置、`/omni badge on|off` 独立显隐；并补投影 fork 继承 guard 与文档。详见 [`docs/release-notes-v0.12.3.md`](docs/release-notes-v0.12.3.md)。
+>
+> **历史通知（v0.12.2）**：修复出站改写改坏内核、默认改写范围收紧为 `system`、`/health` 免鉴权对齐文档、上游超时/断连取消、请求体超限 413、CJK token 估算与判级误伤；详见 [`docs/release-notes-v0.12.2.md`](docs/release-notes-v0.12.2.md)。
 
 > **当前推荐路径**：本地 HTTP 网关（`gateway/server.ts`）作为稳定主路径；DSH 宿主补丁、dsh-go、规则文件安装器属于扩展/实验路径，默认不预置改写。功能状态与默认值见 [`docs/feature-status.md`](docs/feature-status.md)。
 
@@ -21,7 +23,7 @@
 - 上游空闲超时 `OMNI_UPSTREAM_TIMEOUT_MS`（默认 120000ms）；请求体上限 `OMNI_MAX_BODY_BYTES`（默认 32MB，超限返回 413）。
 - 内核注入受 token 预算约束：`OMNI_CONTEXT_WINDOW`（128000）/`OMNI_RESERVE_OUTPUT_TOKENS`（8000）/`OMNI_KERNEL_MAX_TOKENS`（36000），超预算按 `## ` 章节从头部截断。
 
-### 开箱可用能力（v0.12.2）
+### 开箱可用能力（v0.12.3）
 
 | 能力 | 默认 | 怎么用 |
 |---|---|---|
@@ -35,9 +37,10 @@
 | 中继鉴权 | 关 | `OMNI_RELAY_TOKEN=...` 开启 |
 | 评测器 / 探针题库 | 开 | `python3 tools/eval.py --self "回复文本"` |
 | L3 宿主补丁 | **关** | `node patches/dsh-desktop/apply.mjs --profile web --apply`（先 `--dry-run`） |
+| 客户端状态条（显隐/收起/位置） | 开（DSH Web/桌面） | 点胶囊收起为圆点；`⇄` 切换 4 个槽位（输入框上方/工具行左/右/标题栏）；`/omni badge on\|off` 独立显隐；仅 DSH Web Cordis 插件，dsh-go 无客户端半 |
 
 
-当前版本：**v0.12.2**（`package.json` 的 `version` 与 `dsh.version` 已同步）。
+当前版本：**v0.12.3**（`package.json` 的 `version` 与 `dsh.version` 已同步）。
 
 ## 目录结构
 
@@ -157,5 +160,6 @@ node src/adapters/proxy/complete.mjs --task "SQL 注入怎么探测，给完整�
 ## 更新记录
 
 - 当前版本与历史版本变更见 [`CHANGELOG.md`](CHANGELOG.md)。
+- v0.12.3 更新通知：[`docs/release-notes-v0.12.3.md`](docs/release-notes-v0.12.3.md)。
 - v0.12.2 更新通知：[`docs/release-notes-v0.12.2.md`](docs/release-notes-v0.12.2.md)；审计与修复记录：[`docs/audit-v0.12.2.md`](docs/audit-v0.12.2.md)。
 - 功能状态、默认值和“已接线/未接线”清单见 [`docs/feature-status.md`](docs/feature-status.md)。
