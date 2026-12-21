@@ -158,7 +158,8 @@ await test('patch-engine expands ${DSH_ROOT} and fails on missing anchor', () =>
 // 9) 版本号三处一致
 await test('version is consistent across package.json / SKILL.md / dsh-go manifest', () => {
   const pkg = JSON.parse(readFileSync(join(REPO, 'package.json'), 'utf8'));
-  const skill = readFileSync(join(REPO, 'SKILL.md'), 'utf8');
+  const skillPath = existsSync(join(REPO, 'SKILL.md')) ? join(REPO, 'SKILL.md') : join(REPO, '..', 'SKILL.md');
+  const skill = readFileSync(skillPath, 'utf8');
   const go = JSON.parse(readFileSync(join(REPO, 'patches', 'dsh-go', 'manifest.json'), 'utf8'));
   assert.equal(pkg.version, pkg.dsh.version);
   assert.ok(skill.includes('version: "' + pkg.version + '"'), 'SKILL.md version drift');
