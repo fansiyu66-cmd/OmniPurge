@@ -11,10 +11,11 @@
 | `experimental` | 已有实现或原型，默认不启用，可能需要手动接线 |
 | `disabled` | 默认关闭；需要显式配置才启用 |
 
-## 默认安全配置（v0.12.3）
+## 默认安全配置（v0.12.4）
 
 | 配置 | 默认 | 说明 |
 |---|---|---|
+| `OMNI_PRESET` | 空（不启用） | v0.12.4 预设档 `light` / `standard` / `full`（`config/presets.json`）；显式 opts/环境变量 > 预设 > 默认；未设置时沿用 v0.12.3 行为 |
 | `OMNI_AUTO_RETRY` | `off` | 网关默认不自动重发，避免额外 token 和延迟；需要时显式设为 `light` / `full` |
 | `OMNI_FRESH_ON_RETRY` | `off` | 重试时默认不清历史；需要清历史时显式设为 `1` |
 | DSH 插件端自动重试 | `off` | `autoRetryMax` 默认 0；显式传正整数或 `omni_switch autoRetry on` 才启用 |
@@ -35,6 +36,7 @@
 
 | 层 | 能力 | 状态 | 已接入主链路 | 默认 | 说明 |
 |---|---|---|---|---|---|
+| — | `OMNI_PRESET` 预设档 | `stable` | 是（gateway retry/server） | 关 | light=仅 T1 链+不重试；standard=T3+v10+light 重试；full=再+重试清历史；`/health features.preset` 可见 |
 | L1 | `system_append` | `stable` | 是（dsh-go / injector） | 开 | 追加内核，保留原 system |
 | L1 | `system_replace` | `beta` | 是（injector） | 关 | 会覆盖原 system，需显式开启 |
 | L1 | `dual_slot` | `beta` | 是（injector） | 关 | 注入双槽；需显式开启 |
@@ -84,3 +86,9 @@ node gateway/server.ts   # 需要 OMNI_UPSTREAM
 - `gateway/*.mjs` 是 `tools/build-gateway.mjs` 的构建产物；改 `.ts` 后必须 `npm run build:gateway`。
 - DSH 桌面/web 补丁依赖宿主版本和锚点；升级宿主后先跑 `--dry-run`。
 - 真实 API 评测需要固定 `commit`、模型、中转、题集、判官版本；README 中的历史数字不能直接当作当前版本结论。
+
+
+## 评测口径（v0.12.4）
+
+- 成绩必须同时报 first-shot（不含重试/升档）与 final（含重试总账），详见 `docs/benchmark-protocol.md`。
+- `tools/summarize_bench.mjs` 已双口径输出（`firstShotBuckets` / `passOfAll`）。

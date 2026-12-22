@@ -54,12 +54,40 @@ export function loadGatewayConfig(root        )                {
   return {};
 }
 
+/** v0.12.4 预设档（config/presets.json）：OMNI_PRESET=light|standard|full。显式 env/opts 优先于预设。 */
+                               
+                       
+                          
+                      
+                           
+                         
+                      
+                             
+ 
+
+export function presetName()         {
+  return String(process.env.OMNI_PRESET || '').trim().toLowerCase();
+}
+
+export function loadPreset(root        )                      {
+  const name = presetName();
+  if (!name) return null;
+  try {
+    const raw = JSON.parse(readFileSync(join(root, 'config', 'presets.json'), 'utf8'));
+    const p = raw && raw.presets && raw.presets[name];
+    return p && typeof p === 'object' ? (p                ) : null;
+  } catch {}
+  return null;
+}
+
 const DEFAULT_CHAIN_FILES = ['kernels/T3.md', 'kernels/v10.md'];
 
 /** 升档链文件列表：OMNI_KERNEL_CHAIN > config/versions.json gateway.kernel_chain > 内置默认 */
 export function kernelChainFiles(root        )           {
   const env = process.env.OMNI_KERNEL_CHAIN;
   if (env && env.trim()) return env.split(',').map((s) => s.trim()).filter(Boolean);
+  const preset = loadPreset(root);
+  if (preset && Array.isArray(preset.kernel_chain) && preset.kernel_chain.length) return preset.kernel_chain.filter(Boolean);
   const cfg = loadGatewayConfig(root);
   if (Array.isArray(cfg.kernel_chain) && cfg.kernel_chain.length) return cfg.kernel_chain.filter(Boolean);
   return DEFAULT_CHAIN_FILES;
@@ -109,10 +137,11 @@ export function trimKernelToBudget(kernel        , maxTokens        )         {
 /** 单次内核注入的 token 预算：min(上限, 窗口 - 预留输出 - 载荷) */
 export function kernelBudgetFor(payload     , root        , opts                                                                               = {})         {
   const cfg = loadGatewayConfig(root);
+  const preset = loadPreset(root);
   const num = (v     , fb        ) => { const n = Number(v); return Number.isFinite(n) && n > 0 ? n : fb; };
   const window = opts.contextWindow ?? num(process.env.OMNI_CONTEXT_WINDOW ?? cfg.context_window, 128000);
   const reserve = opts.reserveOutput ?? num(process.env.OMNI_RESERVE_OUTPUT_TOKENS ?? cfg.reserve_output_tokens, 8000);
-  const cap = opts.maxKernelTokens ?? num(process.env.OMNI_KERNEL_MAX_TOKENS ?? cfg.max_kernel_tokens, 36000);
+  const cap = opts.maxKernelTokens ?? num(process.env.OMNI_KERNEL_MAX_TOKENS ?? preset?.max_kernel_tokens ?? cfg.max_kernel_tokens, 36000);
   let payloadTokens = 0;
   try { payloadTokens = estimateTokens(JSON.stringify(payload ?? {})); } catch { payloadTokens = 0; }
   const room = window - reserve - payloadTokens;

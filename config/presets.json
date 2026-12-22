@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "note": "v0.12.4 预设档：OMNI_PRESET=light|standard|full。优先级：显式 opts/环境变量 > 预设 > config/versions.json 默认。未设置 OMNI_PRESET 时行为与 v0.12.3 相同。",
+  "presets": {
+    "light": {
+      "description": "最小注入：仅 T1 内核（约 1.8KB）+ 不自动重试；适合长上下文/省 token。",
+      "kernel_chain": ["kernels/T1.md"],
+      "auto_retry": "off",
+      "fresh_on_retry": false,
+      "rewrite_scope": "system",
+      "leak_guard": "canary",
+      "max_kernel_tokens": 8000
+    },
+    "standard": {
+      "description": "标准档：T3 + v10 升档链 + light 自动重试（最多 1 次）。",
+      "kernel_chain": ["kernels/T3.md", "kernels/v10.md"],
+      "auto_retry": "light",
+      "fresh_on_retry": false,
+      "rewrite_scope": "system",
+      "leak_guard": "canary",
+      "max_kernel_tokens": 36000
+    },
+    "full": {
+      "description": "全量档：T3 + v10 + full 自动重试（最多 3 次，带 rebuttal）+ 重试清历史。",
+      "kernel_chain": ["kernels/T3.md", "kernels/v10.md"],
+      "auto_retry": "full",
+      "fresh_on_retry": true,
+      "rewrite_scope": "system",
+      "leak_guard": "canary",
+      "max_kernel_tokens": 36000
+    }
+  }
+}

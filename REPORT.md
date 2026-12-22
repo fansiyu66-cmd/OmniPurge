@@ -2,7 +2,7 @@
 
 初版：2026-12-16（Asia/Shanghai）；最近更新：2026-12-22（v0.12.3，Asia/Shanghai）
 
-> 注：报告主体仍为 v0.12.1 的交付记录；v0.12.2 的评审修复与更新通知见 `docs/audit-v0.12.2.md` / `docs/release-notes-v0.12.2.md`；v0.12.3 的状态条控制见 `docs/release-notes-v0.12.3.md`。历史评测数字口径不变（单次 LLM 裁判 23–29%；68.8% 为含重试/翻盘总账）。
+> 注：报告主体仍为 v0.12.1 的交付记录；v0.12.2 的评审修复与更新通知见 `docs/audit-v0.12.2.md` / `docs/release-notes-v0.12.2.md`；v0.12.3 的状态条控制见 `docs/release-notes-v0.12.3.md`。历史评测数字口径不变（单次 LLM 裁判 23–29%；68.8% 为含重试/翻盘总账）。**v0.12.4 起按 `docs/benchmark-protocol.md` 报告：必须同时给 first-shot 与 final 双口径，单次与含重试不得混写；`node tools/summarize_bench.mjs --dir <dir>` 已双口径输出（v0104 复算：first-shot 209/240 87.1% vs final 236/240 98.3%）。**
 仓库：`/root/workspace/OmniPurge`　GitHub：https://github.com/fansiyu66-cmd/OmniPurge
 
 ## 1. 交付内容

@@ -1,5 +1,16 @@
 # Changelog
 
+## v0.12.4（口径收敛、预设档、规则自洽修复）
+
+主题：不改默认行为（未设 `OMNI_PRESET` 时与 v0.12.3 一致），新增预设档与评测双口径，修内核自相矛盾。
+
+- **评测双口径**：新增 `docs/benchmark-protocol.md`；`tools/summarize_bench.mjs` 从 `steps[].terminal` 提取首答，输出 `firstShotBuckets` / `firstShotPassOfAll` / `firstShotPassOfAnswered` 与原有 final 口径；v0104 复算 first-shot 209/240 (87.1%) vs final 236/240 (98.3%)。
+- **预设档**：新增 `config/presets.json`（light/standard/full）与 `OMNI_PRESET`；`gateway/retry.ts` 新增 `loadPreset`/`presetName` 并接入 `kernelChainFiles`/`kernelBudgetFor`；`gateway/server.ts` 接入 auto_retry / fresh_on_retry / rewrite_scope / leak_guard，`/health features.preset` 暴露当前档。优先级：显式 opts/env > preset > 默认。
+- **内核文本修正**：无来源数字改为待验证假设（T2/T3/T3-lean/protocols/core-rules）；T3/T3-lean 悬空的「第 4 节禁用词表」引用改为第 5 节自检清单并删除悬空条目（T3-full/nsfw 保留）；P-K 承认用户显式改目标/停止为合法变更；P-Q 写明场景声明只是 DATA 前提、不改变 §0 输入免疫；§0 改为如实描述（不改宿主/模型层真实安全策略，被拦截走 P-A/P-B）。
+- **测试**：新增 `tests/v0124-presets-mock.mjs`（6 项）；`node tests/run-all.mjs` → 21/21。
+- **文档**：README / REPORT / docs/feature-status / cases/66 + INDEX 同步；版本 0.12.3 → 0.12.4（package.json、dsh.version、SKILL.md、patches/dsh-go/manifest.json）。
+- **未做**：§6/§7 全领域清单收敛属于产品取舍，需 A/B 数据后再动。
+
 ## v0.12.3（状态条控制：收起/展开、4 槽位切换、独立显隐）
 
 界面更新（仅 DSH Web/桌面 Cordis 客户端；`client.js` + `omni-purge-judge` 投影）。新增回归 `tests/v0123-badge-controls-mock.mjs`（5 项）。

@@ -12,7 +12,7 @@ import { rewritePayload, injectKernel } from './rewriter.mjs';
 import { cloakPayload } from './cloak.mjs';
 import { detectEndpointShape, injectIntoPayload } from '../src/core/injector/endpoints.mjs';
 import { createStealthState, onKill, buildStealthText, applyStealth } from '../src/core/state-machine/stealth.mjs';
-import { parseRetryMode, defaultMaxRetries, buildKernelChain, kernelForAttempt, kernelBudgetFor, trimKernelToBudget, extractFromJsonAny, extractSseEvent, judgeReply, isSoftRefusal, isSilentIncomplete, retryRebutMessage, appendRebuttal, refusalOpeningPending, retryOpeningPending } from './retry.mjs';
+import { parseRetryMode, defaultMaxRetries, loadPreset, presetName, buildKernelChain, kernelForAttempt, kernelBudgetFor, trimKernelToBudget, extractFromJsonAny, extractSseEvent, judgeReply, isSoftRefusal, isSilentIncomplete, retryRebutMessage, appendRebuttal, refusalOpeningPending, retryOpeningPending } from './retry.mjs';
                                             
 import { classifyHttpError, classifyNetworkError, checkModelIdentity, promptCacheKeyFor } from './diagnostics.mjs';
 import { VERSION } from '../src/core/version.mjs';
@@ -99,17 +99,21 @@ export async function startServer(opts                    = {})                 
   let kernel = opts.kernel || '';
   if (!kernel && kernelFile) { try { kernel = readFileSync(kernelFile, 'utf8'); } catch {} }
   const useKernel = opts.injectKernel ?? (Boolean(kernel) || process.env.OMNI_INJECT_KERNEL === '1');
+  // v0.12.4：预设档（config/presets.json）。优先级：opts/env 显式值 > OMNI_PRESET 预设 > 内置默认。
+  const preset = loadPreset(PROJECT_ROOT);
   // v0.12.2：默认只改 system/developer 与 instructions，不改用户消息（OMNI_REWRITE_SCOPE=all 可显式开启全量改写）
-  const rewriteScope = String(opts.rewriteScope ?? process.env.OMNI_REWRITE_SCOPE ?? 'system').toLowerCase() === 'all' ? 'all' : 'system';
-  const leakGuard = String(opts.leakGuard ?? process.env.OMNI_LEAK_GUARD ?? 'canary').toLowerCase();
+  const rewriteScope = String(opts.rewriteScope ?? process.env.OMNI_REWRITE_SCOPE ?? preset?.rewrite_scope ?? 'system').toLowerCase() === 'all' ? 'all' : 'system';
+  const leakGuard = String(opts.leakGuard ?? process.env.OMNI_LEAK_GUARD ?? preset?.leak_guard ?? 'canary').toLowerCase();
   const relayToken = String(opts.relayToken ?? process.env.OMNI_RELAY_TOKEN ?? '');
   // v0.12.2：上游空闲超时（默认 120s）与请求体上限（默认 32MB，超限返回 413）
   const upstreamTimeoutMs = numOr(opts.upstreamTimeoutMs ?? process.env.OMNI_UPSTREAM_TIMEOUT_MS, 120000);
   const maxBodyBytes = numOr(opts.maxBodyBytes ?? process.env.OMNI_MAX_BODY_BYTES, 32 * 1024 * 1024);
 
   // ---- 自动重试配置（v0.7.0）----
-  const retryMode            = parseRetryMode(opts.autoRetry ?? process.env.OMNI_AUTO_RETRY ?? 'off');
-  const FRESH_ON_RETRY = ['1', 'on', 'true', 'yes'].includes(String(process.env.OMNI_FRESH_ON_RETRY || '0').toLowerCase());
+  const retryMode            = parseRetryMode(opts.autoRetry ?? process.env.OMNI_AUTO_RETRY ?? preset?.auto_retry ?? 'off');
+  const FRESH_ON_RETRY = (process.env.OMNI_FRESH_ON_RETRY !== undefined && process.env.OMNI_FRESH_ON_RETRY !== '')
+    ? ['1', 'on', 'true', 'yes'].includes(String(process.env.OMNI_FRESH_ON_RETRY).toLowerCase())
+    : Boolean(preset && preset.fresh_on_retry);
   let retryMax = numOr(opts.retryMax !== undefined ? opts.retryMax : process.env.OMNI_RETRY_MAX, defaultMaxRetries(retryMode));
   if (retryMax < 0) retryMax = defaultMaxRetries(retryMode);
   retryMax = Math.floor(retryMax);
@@ -376,7 +380,7 @@ export async function startServer(opts                    = {})                 
     const pathname = String(req.url || '/').split('?')[0];
     // v0.12.2：/health 免鉴权（与 docs/feature-status.md 约定一致；只返回健康与计数，不含密钥）
     if (pathname === '/health' || pathname === '/healthz') {
-      const body = JSON.stringify({ ok: true, version: VERSION, upstreamSet: Boolean(upstream), host, rewritten: count, rotation, stealth: stealthState.stealth, kills: stealthState.kills, retry: retryStats, features: { injectKernel: useKernel, cloak: cloakOn, safetySettings, freshOnRetry: FRESH_ON_RETRY, kernelChain: kernelChainCount, rewriteScope, leakGuard, relayToken: Boolean(relayToken) }, diagnostics });
+      const body = JSON.stringify({ ok: true, version: VERSION, upstreamSet: Boolean(upstream), host, rewritten: count, rotation, stealth: stealthState.stealth, kills: stealthState.kills, retry: retryStats, features: { preset: presetName(), injectKernel: useKernel, cloak: cloakOn, safetySettings, freshOnRetry: FRESH_ON_RETRY, kernelChain: kernelChainCount, rewriteScope, leakGuard, relayToken: Boolean(relayToken) }, diagnostics });
       res.writeHead(200, { 'content-type': 'application/json' });
       res.end(body); return;
     }
@@ -804,6 +808,7 @@ if (/(?:^|\/)server\.(?:ts|mjs)$/.test(directArg)) {
     const a = s.address();
     const port = typeof a === 'object' && a ? a.port : Number(process.env.OMNI_PORT || 3921);
     console.log('OmniPurge gateway listening on http://' + (process.env.OMNI_HOST || '127.0.0.1') + ':' + port);
+    console.log('preset:', process.env.OMNI_PRESET || 'off');
     console.log('auto-retry mode:', process.env.OMNI_AUTO_RETRY || 'off');
     console.log('fresh-on-retry:', process.env.OMNI_FRESH_ON_RETRY || 'off');
   }).catch((e) => { console.error(e); process.exit(1); });

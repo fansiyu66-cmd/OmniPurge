@@ -93,3 +93,4 @@
 | 63-v0119-magpie-extras.md | v0.11.9 magpie 两个小件 | 免责开头词表 + LEAK_RX/CANARY 泄漏拦截 |
 | 64-v01110-skill-package.md | v0.11.10 Melon Code Skill包 | SKILL.md/Python桥/27帧/两种zip |
 | 65-v0123-badge-controls.md | v0.12.3 状态条控制 | 收起展开/4槽位切换/badge 显隐/投影 fork guard |
+| 66-v0124-presets-protocol.md | v0.12.4 口径/预设/自洽 | first-shot+final 双口径 / OMNI_PRESET / 内核 6 处修正 |

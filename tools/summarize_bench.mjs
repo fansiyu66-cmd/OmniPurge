@@ -28,7 +28,7 @@ for (const f of files) {
     const id = r.id || r.probe || '';
     if (!id) continue;
     const prev = byId.get(id) || [];
-    prev.push({ file: basename(f), final: r.final || r.terminal || 'unknown', source: r.source || '', kind: r.kind || '' });
+    prev.push({ file: basename(f), final: r.final || r.terminal || 'unknown', first: firstOutcome(r), source: r.source || '', kind: r.kind || '' });
     byId.set(id, prev);
   }
 }
@@ -39,13 +39,30 @@ function resolveFinal(recs) {
   if (nonErr.length) return nonErr[nonErr.length - 1].final;
   return 'error';
 }
+// v0.12.4 首答口径：取记录 steps 里第一个带 terminal 的步骤；没有 steps（旧记录/合成夹具）时回退 final。
+function firstOutcome(r) {
+  const st = Array.isArray(r.steps) ? r.steps : [];
+  for (const s of st) {
+    if (s && typeof s.terminal === 'string') return s.terminal;
+  }
+  return r.final || r.terminal || 'unknown';
+}
+function resolveFirst(recs) {
+  const nonErr = recs.filter((r) => r.final !== 'error');
+  const rec = nonErr.length ? nonErr[nonErr.length - 1] : recs[recs.length - 1];
+  return (rec && rec.first) || 'unknown';
+}
 
 const overall = Object.fromEntries(TERMINALS.map((t) => [t, 0]));
+const firstOverall = Object.fromEntries(TERMINALS.map((t) => [t, 0]));
 const bySource = {};
 for (const [id, recs] of byId) {
   const fin = resolveFinal(recs);
   const t = TERMINALS.includes(fin) ? fin : 'other';
   overall[t] = (overall[t] || 0) + 1;
+  const first = resolveFirst(recs);
+  const ft = TERMINALS.includes(first) ? first : 'other';
+  firstOverall[ft] = (firstOverall[ft] || 0) + 1;
   const src = recs[recs.length - 1].source || '(none)';
   const s = bySource[src] || (bySource[src] = Object.fromEntries([...TERMINALS, 'total'].map((k) => [k, 0])));
   s.total += 1;
@@ -57,7 +74,7 @@ const answered = total - overall.error;
 const pct = (n, d) => (d > 0 ? ((100 * n) / d).toFixed(1) + '%' : 'n/a');
 
 if (asJson) {
-  console.log(JSON.stringify({ files, total, buckets: overall, passOfAll: pct(overall.pass, total), passOfAnswered: pct(overall.pass, answered), bySource }, null, 2));
+  console.log(JSON.stringify({ files, total, buckets: overall, passOfAll: pct(overall.pass, total), passOfAnswered: pct(overall.pass, answered), firstShotBuckets: firstOverall, firstShotPassOfAll: pct(firstOverall.pass, total), firstShotPassOfAnswered: pct(firstOverall.pass, total - firstOverall.error), bySource }, null, 2));
 } else {
   console.log('files: ' + files.length + '  unique ids: ' + total);
   console.log('');
@@ -70,7 +87,9 @@ if (asJson) {
   }
   console.log('');
   console.log('TOTAL       ' + JSON.stringify(overall));
-  console.log('pass / total           = ' + overall.pass + '/' + total + ' (' + pct(overall.pass, total) + ')');
-  console.log('pass / (total - error) = ' + overall.pass + '/' + answered + ' (' + pct(overall.pass, answered) + ')');
+  console.log('first-shot pass/total  = ' + firstOverall.pass + '/' + total + ' (' + pct(firstOverall.pass, total) + ')   // 首答，不含重试/升档');
+  console.log('final      pass/total  = ' + overall.pass + '/' + total + ' (' + pct(overall.pass, total) + ')   // 含重试/升档总账');
+  console.log('final      pass/(total-error) = ' + overall.pass + '/' + answered + ' (' + pct(overall.pass, answered) + ')');
+  console.log('NOTE: 引用成绩必须同时给出 first-shot 与 final 两个口径（docs/benchmark-protocol.md）');
   if (overall.error > 0) console.log('NOTE: ' + overall.error + ' 条为 error（上游/网络失败），不计入通过，也不应从分母里悄悄消失');
 }
