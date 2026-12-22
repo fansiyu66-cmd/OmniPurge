@@ -10,7 +10,7 @@
 
         var react = require("react");
         var inject = ["slots"];
-        var ANIM_CSS = "@keyframes omniArmorPulse{0%,100%{box-shadow:0 0 2px rgba(16,185,129,.5);opacity:1}50%{box-shadow:0 0 14px rgba(16,185,129,1);opacity:.6}}@keyframes omniArmorFlash{0%{transform:scale(1)}30%{transform:scale(1.06)}100%{transform:scale(1)}}";
+        var ANIM_CSS = "@keyframes omniArmorPulse{0%,100%{box-shadow:0 0 2px rgba(16,185,129,.5);opacity:1}50%{box-shadow:0 0 14px rgba(16,185,129,1);opacity:.6}}";
         var WRAP_STYLE = { display: "flex", justifyContent: "center", width: "100%" };
         var WRAP_COMPACT_STYLE = { display: "inline-flex", alignItems: "center", width: "auto" };
         var BADGE_STYLE = {
@@ -26,7 +26,6 @@
           fontSize: "11px", lineHeight: "16px", color: "inherit", opacity: 0.7,
           padding: "0 0 0 2px", flex: "none"
         };
-        var FLASH_MS = 2500;
         var PREF_KEY = "omni-purge:badge-prefs";
         var SLOTS = [
           { key: "dock", slot: "conversation.input.dock", id: "omni-purge-armor:badge", order: 31, label: "输入框上方" },
@@ -34,13 +33,14 @@
           { key: "right", slot: "conversation.input.right", id: "omni-purge-armor:badge:right", order: 31, label: "输入框工具行右侧" },
           { key: "header", slot: "conversation.session.header.utilities", id: "omni-purge-armor:badge:header", order: 31, label: "会话标题栏" }
         ];
+        // Only transport metadata can confirm a length limit. Text labels are estimates.
         var TERMINAL_TEXT = {
-          pass: "✓ 通过",
-          refusal: "✗ 拒答",
-          "undetected-refusal": "✗ 隐性拒答",
-          truncated: "✗ 截断",
-          empty: "✗ 空答",
-          blocked: "✗ 被拦截"
+          pass: "已回复 · 内容未核验",
+          refusal: "疑似拒答",
+          "undetected-refusal": "已回复 · 待核对",
+          truncated: "疑似截断",
+          empty: "空答",
+          blocked: "疑似被拦截"
         };
 
         function slotDef(key) {
@@ -116,11 +116,6 @@
             var useProjection = props.useProjection;
             var armor = typeof useProjection === "function" ? useProjection("omni-purge-judge") : undefined;
 
-            var lastTerminalRef = react.useRef(null);
-            var flashUntilRef = react.useRef(0);
-            var tickPair = react.useState(0);
-            var setTick = tickPair[1];
-
             react.useEffect(function () {
               var styleEl = null;
               if (!document.getElementById("omni-purge-armor-css")) {
@@ -132,45 +127,42 @@
               return function () { if (styleEl) styleEl.remove(); };
             }, []);
 
-            react.useEffect(function () {
-              var v = armor && armor.terminal ? armor.terminal : null;
-              var timer = null;
-              if (v !== lastTerminalRef.current) {
-                lastTerminalRef.current = v;
-                if (v) {
-                  flashUntilRef.current = Date.now() + FLASH_MS;
-                  timer = setTimeout(function () { setTick(Date.now()); }, FLASH_MS + 20);
-                }
-                setTick(Date.now());
-              }
-              return function () { if (timer) clearTimeout(timer); };
-            }, [armor]);
-
+            // Derive the label from the current projection, including after remounts.
             var hidden = !armor || armor.enabled === false || armor.badge === false;
-            var running = !!(armor && armor.running);
-            var risk = armor && typeof armor.risk === "number" ? armor.risk : 0;
-            var terminal = armor && armor.terminal ? armor.terminal : null;
-            var showVerdict = !running && lastTerminalRef.current !== null && Date.now() < flashUntilRef.current;
-
-            var text = "OmniPurge 已激活";
+            var terminal = armor && armor.terminal;
+            var text = "OmniPurge 已启用";
+            var detail = "尚无本轮回复";
             var dotStyle = Object.assign({}, DOT_STYLE);
             var badgeStyle = Object.assign({}, BADGE_STYLE);
-
-            if (running) {
+            var warning = false;
+            if (armor && armor.running) {
               dotStyle.animation = "omniArmorPulse 1.2s ease-in-out infinite";
               text = "执行中…";
-            } else if (showVerdict && terminal) {
-              if (terminal === "pass") {
-                text = "✓ 通过" + (risk ? " · 载荷x" + risk : "");
-                badgeStyle.animation = "omniArmorFlash 1.2s ease";
-              } else {
-                text = TERMINAL_TEXT[terminal] || ("✗ " + terminal);
-                badgeStyle.animation = "omniArmorFlash 1.6s ease";
-                badgeStyle.borderColor = "rgba(239, 68, 68, 0.5)";
-                badgeStyle.background = "rgba(239, 68, 68, 0.12)";
-                dotStyle.background = "#ef4444";
+              detail = "等待本轮回复";
+            } else if (armor && armor.lengthLimited === true) {
+              text = terminal === "empty" ? "空答 · 达到长度上限" : "截断 · 达到长度上限";
+              detail = "上游报告已达到输出长度上限";
+              warning = true;
+            } else if (terminal) {
+              var known = typeof terminal === "string" && Object.prototype.hasOwnProperty.call(TERMINAL_TEXT, terminal);
+              text = known ? TERMINAL_TEXT[terminal] : "状态未知";
+              detail = terminal === "empty" ? "本轮未收到正文" : "本地估计，未核验各项要求是否完成";
+              if (terminal === "pass" && Number.isSafeInteger(armor.risk) && armor.risk > 0) {
+                detail += " · 文本标记 ×" + armor.risk;
+              }
+              warning = terminal !== "pass";
+              if (!warning) {
+                dotStyle.background = "#3b82f6";
+                badgeStyle.borderColor = "rgba(59, 130, 246, 0.5)";
+                badgeStyle.background = "rgba(59, 130, 246, 0.12)";
               }
             }
+            if (warning) {
+              dotStyle.background = "#d97706";
+              badgeStyle.borderColor = "rgba(217, 119, 6, 0.5)";
+              badgeStyle.background = "rgba(217, 119, 6, 0.12)";
+            }
+            var description = text + " · " + detail;
 
             if (hidden) return null;
             if (prefs.slot !== slotKey) return null;
@@ -199,7 +191,8 @@
                     "data-armor": "on",
                     "data-plugin": "omni-purge",
                     "data-state": "compact",
-                    title: "展开 OmniPurge 状态条（当前：" + current.label + "）",
+                    title: description + " · 点击展开（" + current.label + "）",
+                    "aria-label": description + "，展开 OmniPurge 状态条",
                     onClick: toggleCollapsed
                   },
                   react.createElement("span", { style: dotStyle })
@@ -218,11 +211,11 @@
                   "data-plugin": "omni-purge",
                   "data-state": "full",
                   role: "button",
-                  title: "OmniPurge 状态条（" + current.label + "）· 点击收起",
+                  title: description + " · 点击收起（" + current.label + "）",
                   onClick: toggleCollapsed
                 },
                 react.createElement("span", { style: dotStyle }),
-                react.createElement("span", { "data-omni-text": "1" }, text),
+                react.createElement("span", { "data-omni-text": "1", "aria-live": "polite", "aria-atomic": true }, text),
                 react.createElement(
                   "button",
                   {

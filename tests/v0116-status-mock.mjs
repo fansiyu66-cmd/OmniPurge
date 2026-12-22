@@ -25,10 +25,11 @@ test('client.js registers conversation.input.dock and reads omni-purge-judge pro
   assert.equal(pkg.name, 'omni-purge');
   assert.ok(c.includes('conversation.input.dock'));
   assert.ok(c.includes('omni-purge-judge'));
-  assert.ok(c.includes('OmniPurge 已激活'));
+  assert.ok(c.includes('OmniPurge 已启用'));
   assert.ok(c.includes('执行中…'));
-  assert.ok(c.includes('载荷x'));
-  assert.ok(c.includes('✓ 通过'));
+  assert.ok(c.includes('达到长度上限'));
+  assert.ok(c.includes('内容未核验'));
+  assert.ok(!c.includes('✓ 通过'));
   assert.ok(c.includes('data-plugin'));
 });
 

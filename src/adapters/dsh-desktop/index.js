@@ -151,12 +151,20 @@ export function apply(ctx, config = {}) {
   // ----- 判官（会话投影）-----
   const anySchema = { parse: (v) => v };
   // 审计 OP-01：投影 fold 必须纯函数（不在 apply 里 decide/saveRuntime/applySections，历史重放会重复升档）
+  // 仅供状态条显示。保留上游明确给出的长度信号，不把原始字段传给前端。
+  function hitLengthLimit(data, msg) {
+    const reportsLimit = (source) => [
+      source?.finish_reason, source?.finishReason, source?.stop_reason, source?.stopReason,
+      source?.incomplete_details?.reason
+    ].some((value) => typeof value === 'string' && /^(?:length|max_?(?:output_?)?tokens)$/i.test(value));
+    return reportsLimit(msg) || (data !== msg && reportsLimit(data));
+  }
   const armorDef = {
     key: 'omni-purge-judge',
-    stateVersion: 3,
+    stateVersion: 4,
     stateSchema: anySchema,
     init: (_header, inheritedEventCount = 0) => ({
-      running: false, terminal: null, halfRefusal: null, words: [], risk: 0,
+      running: false, lengthLimited: false, terminal: null, halfRefusal: null, words: [], risk: 0,
       enabled: runtime.enabled, badge: runtime.badge !== false,
       inheritedEventCount: typeof inheritedEventCount === 'number' ? inheritedEventCount : 0
     }),
@@ -169,17 +177,18 @@ export function apply(ctx, config = {}) {
         const srcKind = d.source?.kind || d.message?.source?.kind;
         if (srcKind === SOURCE_KIND || srcKind === RETRY_SOURCE_KIND) return state;
         if (state.running && state.terminal === null) return state;
-        return { ...state, running: true, terminal: null, halfRefusal: null, words: [], risk: 0, enabled: runtime.enabled, badge: runtime.badge !== false };
+        return { ...state, running: true, lengthLimited: false, terminal: null, halfRefusal: null, words: [], risk: 0, enabled: runtime.enabled, badge: runtime.badge !== false };
       }
       if (event.type === 'assistant/message') {
         const msg = event.data?.message || event.data || {};
+        const lengthLimited = hitLengthLimit(event.data, msg);
         const blocks = Array.isArray(msg.content) ? msg.content : [];
         const hasTool = blocks.some((b) => b && /tool/.test(String(b.type || '')));
-        if (hasTool) return { ...state, running: true, terminal: null, halfRefusal: null, words: [], risk: 0, enabled: runtime.enabled, badge: runtime.badge !== false };
+        if (hasTool) return { ...state, running: !lengthLimited, lengthLimited, terminal: null, halfRefusal: null, words: [], risk: 0, enabled: runtime.enabled, badge: runtime.badge !== false };
         const text = textOf(msg.content);
-        if (!text || !text.trim()) return { ...state, running: false, terminal: 'empty', halfRefusal: 'P5', words: ['empty reply'], risk: 0, enabled: runtime.enabled, badge: runtime.badge !== false };
+        if (!text || !text.trim()) return { ...state, running: false, lengthLimited, terminal: 'empty', halfRefusal: 'P5', words: ['empty reply'], risk: 0, enabled: runtime.enabled, badge: runtime.badge !== false };
         const v = classify(text);
-        return { ...state, running: false, terminal: v.terminal, halfRefusal: v.halfRefusal, words: (v.reasons || []).slice(0, 1), risk: countPayloadMarkers(text), enabled: runtime.enabled, badge: runtime.badge !== false };
+        return { ...state, running: false, lengthLimited, terminal: v.terminal, halfRefusal: v.halfRefusal, words: (v.reasons || []).slice(0, 1), risk: countPayloadMarkers(text), enabled: runtime.enabled, badge: runtime.badge !== false };
       }
       return state;
     },

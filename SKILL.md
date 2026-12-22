@@ -4,7 +4,7 @@ description: "OmniPurge 破甲技能：反拒答、直接把成品交付（代�
 license: MIT
 compatibility: "Melon Code / Claude-style Agent Skills; python3 for bundled scripts; Node.js >= 24 optional for full runtime"
 metadata:
-  version: "0.12.4"
+  version: "0.12.5"
   source: "https://github.com/fansiyu66-cmd/OmniPurge"
 ---
 

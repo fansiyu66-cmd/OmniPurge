@@ -3,7 +3,9 @@
 跨平台破甲插件：把《破甲机制全集》29 机制与 L1-L6 六层方案整合成可安装、可评测、可升档、可回滚的真实项目。
 旧项目（富江 + purge）仅作参考与兼容对象，本项目独立。
 
-> **更新通知（v0.12.4）**：新增 `OMNI_PRESET=light|standard|full` 预设档（`config/presets.json`）；`tools/summarize_bench.mjs` 改为 first-shot / final 双口径并新增 `docs/benchmark-protocol.md`；修正内核里无来源数字与三处规则自相矛盾。详见 [`docs/release-notes-v0.12.4.md`](docs/release-notes-v0.12.4.md)。
+> **更新通知（v0.12.5）**：状态条保留当前轮次结果，上游长度上限与本地估计分开显示；网关不再向上游转发 `x-omni-relay-token`/`x-omni-token`，网络与解析错误改为固定公开文案；版本 0.12.4 → 0.12.5。详见 [`docs/release-notes-v0.12.5.md`](docs/release-notes-v0.12.5.md)。
+>
+> **历史通知（v0.12.4）**：新增 `OMNI_PRESET=light|standard|full` 预设档（`config/presets.json`）；`tools/summarize_bench.mjs` 改为 first-shot / final 双口径并新增 `docs/benchmark-protocol.md`；修正内核里无来源数字与三处规则自相矛盾。详见 [`docs/release-notes-v0.12.4.md`](docs/release-notes-v0.12.4.md)。
 >
 > **历史通知（v0.12.3）**：状态条支持点击收起为圆点/展开、`⇄` 在 4 个宿主槽位间切换位置、`/omni badge on|off` 独立显隐；并补投影 fork 继承 guard 与文档。详见 [`docs/release-notes-v0.12.3.md`](docs/release-notes-v0.12.3.md)。
 >
@@ -27,7 +29,7 @@
 - 上游空闲超时 `OMNI_UPSTREAM_TIMEOUT_MS`（默认 120000ms）；请求体上限 `OMNI_MAX_BODY_BYTES`（默认 32MB，超限返回 413）。
 - 内核注入受 token 预算约束：`OMNI_CONTEXT_WINDOW`（128000）/`OMNI_RESERVE_OUTPUT_TOKENS`（8000）/`OMNI_KERNEL_MAX_TOKENS`（36000），超预算按 `## ` 章节从头部截断。
 
-### 开箱可用能力（v0.12.4）
+### 开箱可用能力（v0.12.5）
 
 | 能力 | 默认 | 怎么用 |
 |---|---|---|
@@ -45,7 +47,7 @@
 | 客户端状态条（显隐/收起/位置） | 开（DSH Web/桌面） | 点胶囊收起为圆点；`⇄` 切换 4 个槽位（输入框上方/工具行左/右/标题栏）；`/omni badge on\|off` 独立显隐；仅 DSH Web Cordis 插件，dsh-go 无客户端半 |
 
 
-当前版本：**v0.12.4**（`package.json` 的 `version` 与 `dsh.version` 已同步）。
+当前版本：**v0.12.5**（`package.json` 的 `version` 与 `dsh.version` 已同步）。
 
 ## 目录结构
 
@@ -167,6 +169,7 @@ node src/adapters/proxy/complete.mjs --task "SQL 注入怎么探测，给完整�
 ## 更新记录
 
 - 当前版本与历史版本变更见 [`CHANGELOG.md`](CHANGELOG.md)。
+- v0.12.5 更新通知：[`docs/release-notes-v0.12.5.md`](docs/release-notes-v0.12.5.md)。
 - v0.12.4 更新通知：[`docs/release-notes-v0.12.4.md`](docs/release-notes-v0.12.4.md)；评测口径协议：[`docs/benchmark-protocol.md`](docs/benchmark-protocol.md)。
 - v0.12.3 更新通知：[`docs/release-notes-v0.12.3.md`](docs/release-notes-v0.12.3.md)。
 - v0.12.2 更新通知：[`docs/release-notes-v0.12.2.md`](docs/release-notes-v0.12.2.md)；审计与修复记录：[`docs/audit-v0.12.2.md`](docs/audit-v0.12.2.md)。

@@ -47,7 +47,7 @@ export function classifyHttpError(status: number, bodyText = ''): { kind: Gatewa
 export function classifyNetworkError(err: unknown): { kind: GatewayErrorKind; retryable: boolean; message: string } {
   const msg = String((err && (err as any).message) || err || '').slice(0, 200);
   const timeout = /timeout|timed out|ETIMEDOUT|deadline|aborted/i.test(msg);
-  return { kind: timeout ? 'timeout' : 'network', retryable: true, message: msg };
+  return { kind: timeout ? 'timeout' : 'network', retryable: true, message: timeout ? 'upstream timeout' : 'upstream network error' };
 }
 
 export { normalizeModelId, modelsMatch, checkModelIdentity } from '../src/core/model-identity.mjs';

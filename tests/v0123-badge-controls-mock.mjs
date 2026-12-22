@@ -108,12 +108,41 @@ test('registers four host slots with ids and order 31', () => {
 test('renders idle/running/pass/refusal and hides when disabled or badge off', () => {
   const c = createClient();
   const DOCK = 'conversation.input.dock';
-  assert.ok(textOf(c.mount(DOCK, IDLE)).includes('OmniPurge 已激活'));
+  assert.ok(textOf(c.mount(DOCK, IDLE)).includes('OmniPurge 已启用'));
   assert.ok(textOf(c.mount(DOCK, { ...IDLE, running: true })).includes('执行中…'));
-  assert.ok(textOf(c.mount(DOCK, { ...IDLE, terminal: 'pass', risk: 2 })).includes('✓ 通过 · 载荷x2'));
-  assert.ok(textOf(c.mount(DOCK, { ...IDLE, terminal: 'refusal' })).includes('✗ 拒答'));
+  assert.ok(textOf(c.mount(DOCK, { ...IDLE, terminal: 'pass', risk: 2 })).includes('已回复 · 内容未核验'));
+  assert.ok(textOf(c.mount(DOCK, { ...IDLE, terminal: 'refusal' })).includes('疑似拒答'));
   assert.equal(c.mount(DOCK, { ...IDLE, enabled: false }), null);
   assert.equal(c.mount(DOCK, { ...IDLE, badge: false }), null);
+});
+
+test('estimates remain tentative and length limits take priority', () => {
+  const c = createClient();
+  const label = (terminal, extra = {}) => textOf(c.mount('conversation.input.dock', { ...IDLE, terminal, ...extra }));
+  assert.match(label('undetected-refusal'), /已回复 · 待核对/);
+  assert.match(label('truncated'), /疑似截断/);
+  assert.match(label('pass', { lengthLimited: true }), /截断 · 达到长度上限/);
+  assert.match(label('empty', { lengthLimited: true }), /空答 · 达到长度上限/);
+  assert.match(label('empty'), /空答/);
+  assert.match(label('blocked'), /疑似被拦截/);
+  assert.match(label('pass', { running: true }), /执行中/);
+  for (const unknown of ['constructor', '__proto__', 'private-fixture']) {
+    assert.match(label(unknown), /状态未知/);
+    assert.ok(!label(unknown).includes(unknown));
+  }
+});
+
+test('collapsed result is accessible and contains no raw message text', () => {
+  const c = createClient();
+  c.seedPrefs({ slot: 'dock', collapsed: true });
+  const tree = c.mount('conversation.input.dock', {
+    ...IDLE, terminal: 'pass', lengthLimited: true, words: ['private-fixture']
+  });
+  const compact = flat(tree).find(n => n.props?.['data-state'] === 'compact');
+  assert.equal(textOf(tree), '');
+  assert.match(compact.props['aria-label'], /达到长度上限/);
+  assert.match(compact.props.title, /截断/);
+  assert.ok(!JSON.stringify(tree).includes('private-fixture'));
 });
 
 test('click collapses to compact dot, persists, click again expands', () => {

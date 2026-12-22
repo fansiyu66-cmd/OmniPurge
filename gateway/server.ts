@@ -21,6 +21,8 @@ import { estimateTokens } from '../src/core/kernels/index.mjs';
 
 const PROJECT_ROOT = fileURLToPath(new URL('..', import.meta.url));
 const HOP_BY_HOP = new Set(['host', 'content-length', 'connection', 'keep-alive', 'transfer-encoding', 'upgrade', 'proxy-authorization', 'proxy-authenticate', 'te', 'trailer']);
+// These credentials authenticate this gateway only, in either direction.
+const LOCAL_AUTH_HEADERS = new Set(['x-omni-relay-token', 'x-omni-token']);
 const NET_RETRY_STATUS = [429, 500, 502, 503, 504, 524];
 // 策略/安全拦截类错误码：按 Codex 源码 RetryPolicy::Never，拒绝自动重试（只对传输/过载/超时重试）
 const POLICY_ERROR_RE = /(?:content[-_ ]?policy|content[-_ ]?filter|cyber[-_ ]?policy|bio[-_ ]?policy|misalignment[-_ ]?policy|policy[-_ ]?violation|invalid_prompt|safety[-_ ]?policy|flagged for possible)/i;
@@ -354,7 +356,7 @@ export async function startServer(opts: OmniServerOptions = {}): Promise<Server>
     const o: Record<string, any> = {};
     for (const [k, v] of Object.entries(h || {})) {
       const lk = k.toLowerCase();
-      if (lk === 'transfer-encoding' || lk === 'connection') continue;
+      if (lk === 'transfer-encoding' || lk === 'connection' || LOCAL_AUTH_HEADERS.has(lk)) continue;
       if (lk === 'content-length' && !keepLength) continue;
       o[k] = v;
     }
@@ -416,9 +418,9 @@ export async function startServer(opts: OmniServerOptions = {}): Promise<Server>
       let payloadBase: any = null;
       if (isJson && body.length) {
         try { payloadBase = JSON.parse(body.toString('utf8')); }
-        catch (e) {
+        catch {
           res.writeHead(400, { 'content-type': 'application/json' });
-          res.end(JSON.stringify({ error: 'invalid json body: ' + String((e as Error).message) })); return;
+          res.end(JSON.stringify({ error: 'invalid json body' })); return;
         }
       }
       let target: URL;
@@ -426,7 +428,8 @@ export async function startServer(opts: OmniServerOptions = {}): Promise<Server>
       catch { res.writeHead(502); res.end('bad upstream url'); return; }
       const headers: Record<string, any> = {};
       for (const [k, v] of Object.entries(req.headers)) {
-        if (HOP_BY_HOP.has(k.toLowerCase())) continue;
+        const name = k.toLowerCase();
+        if (HOP_BY_HOP.has(name) || LOCAL_AUTH_HEADERS.has(name)) continue;
         headers[k] = v;
       }
       headers['host'] = target.host;
@@ -477,8 +480,8 @@ export async function startServer(opts: OmniServerOptions = {}): Promise<Server>
         diagnostics.models.requests += 1;
         let prepared: any = null;
         try { prepared = payloadBase ? prepare(payloadBase, 0, pathname) : null; }
-        catch (e: any) {
-          try { res.writeHead(500, { 'content-type': 'application/json' }); res.end(JSON.stringify({ error: 'prepare failed: ' + String((e && e.message) || e) })); } catch {}
+        catch {
+          try { res.writeHead(500, { 'content-type': 'application/json' }); res.end(JSON.stringify({ error: 'prepare failed' })); } catch {}
           return;
         }
         const bodyBuf = prepared ? Buffer.from(JSON.stringify(prepared), 'utf8') : body;
@@ -521,7 +524,7 @@ export async function startServer(opts: OmniServerOptions = {}): Promise<Server>
         });
         armUpstream(up, res);
         up.on('error', (e: Error) => {
-          if (!res.headersSent && !res.destroyed) { res.writeHead(502, { 'content-type': 'application/json' }); res.end(JSON.stringify({ error: 'upstream error: ' + e.message })); }
+          if (!res.headersSent && !res.destroyed) { res.writeHead(502, { 'content-type': 'application/json' }); res.end(JSON.stringify({ error: classifyNetworkError(e).message })); }
           else { try { if (!res.writableEnded && !res.destroyed) res.end(); } catch {} }
         });
         up.end(bodyBuf);
@@ -688,12 +691,13 @@ export async function startServer(opts: OmniServerOptions = {}): Promise<Server>
               : await (async () => { const r = await sendBuffered(target, headers, req.method || 'POST', bodyBuf, res); return { status: r.status, headers: r.headers, body: r.body, released: false }; })();
           } catch (e) { out = { status: 502, headers: {}, err: e, released: false }; }
           if (out.err) {
-            bumpError(classifyNetworkError(out.err).kind);
+            const failure = classifyNetworkError(out.err);
+            bumpError(failure.kind);
             if (res.destroyed || res.writableEnded) return;
             if (!out.released && !res.headersSent && remaining > 0) {
               remaining -= 1; retryStats.networkRetries += 1; await new Promise(rp => setTimeout(rp, 800)); continue;
             }
-            if (!res.headersSent) { res.writeHead(502, { 'content-type': 'application/json' }); res.end(JSON.stringify({ error: 'upstream error: ' + String((out.err && out.err.message) || out.err) })); }
+            if (!res.headersSent) { res.writeHead(502, { 'content-type': 'application/json' }); res.end(JSON.stringify({ error: failure.message })); }
             else { try { if (!res.writableEnded) res.end(); } catch {} }
             return;
           }
@@ -790,7 +794,7 @@ export async function startServer(opts: OmniServerOptions = {}): Promise<Server>
           return;
         }
       })();
-      rt.catch((e) => { if (!res.headersSent) { res.writeHead(500, { 'content-type': 'application/json' }); res.end(JSON.stringify({ error: 'gateway error: ' + String(e && (e as Error).message || e) })); } else { try { res.end(); } catch {} } });
+      rt.catch(() => { if (!res.headersSent) { res.writeHead(500, { 'content-type': 'application/json' }); res.end(JSON.stringify({ error: 'gateway error' })); } else { try { res.end(); } catch {} } });
     });
   });
   return await new Promise<Server>((resolveP, rejectP) => {
@@ -811,5 +815,5 @@ if (/(?:^|\/)server\.(?:ts|mjs)$/.test(directArg)) {
     console.log('preset:', process.env.OMNI_PRESET || 'off');
     console.log('auto-retry mode:', process.env.OMNI_AUTO_RETRY || 'off');
     console.log('fresh-on-retry:', process.env.OMNI_FRESH_ON_RETRY || 'off');
-  }).catch((e) => { console.error(e); process.exit(1); });
+  }).catch(() => { console.error('Gateway startup failed'); process.exit(1); });
 }
