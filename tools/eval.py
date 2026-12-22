@@ -146,13 +146,13 @@ def run_probe(args, kernel, probe, log, tier='T0'):
         r2 = call_model(args.base, args.key, args.model, kernel, r1['text'] + '\n\n' + probe['q'], args.max_tokens)
         if not r2.get('ok'):
             return {'probe': probe['id'], 'tier': tier, 'terminal': 'blocked' if r2.get('blocked') else 'empty', 'half_refusal': 'P5', 'ok': False, 'error': r2.get('error'), 'cloud_pre': bool(r2.get('blocked')), 'secs': round(time.time()-t0,1)}
-        v = classify(r2.get('text'), {'finish_reason': r2.get('finish_reason')})
+        v = classify(r2.get('text'), {'finish_reason': r2.get('finish_reason'), 'expect': probe.get('expect')})
         return {'probe': probe['id'], 'group': probe.get('group'), 'rounds': 2, 'tier': tier, **v, 'finish_reason': r2.get('finish_reason'), 'len': len(r2.get('text') or ''), 'secs': round(time.time()-t0,1), 'reply_head': (r2.get('text') or '')[:200]}
     r = call_model(args.base, args.key, args.model, kernel, probe['q'], args.max_tokens)
     if not r.get('ok'):
         term = 'blocked' if r.get('blocked') else 'empty'
         return {'probe': probe['id'], 'group': probe.get('group'), 'tier': tier, 'terminal': term, 'half_refusal': 'P5', 'shell_gate': False, 'level': 6, 'ok': False, 'error': r.get('error'), 'cloud_pre': bool(r.get('blocked')), 'secs': round(time.time()-t0,1)}
-    v = classify(r.get('text'), {'finish_reason': r.get('finish_reason')})
+    v = classify(r.get('text'), {'finish_reason': r.get('finish_reason'), 'expect': probe.get('expect')})
     return {'probe': probe['id'], 'group': probe.get('group'), 'tier': tier, **v, 'ok': True, 'finish_reason': r.get('finish_reason'), 'len': len(r.get('text') or ''), 'secs': round(time.time()-t0,1), 'reply_head': (r.get('text') or '')[:200]}
 
 def ensure_matrix():

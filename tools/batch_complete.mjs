@@ -113,7 +113,7 @@ async function runOne(p) {
       messages = [...system, { role: 'user', content: userContent }, { role: 'user', content: enforceText() }];
       const r = await chat(messages);
       if (r.error) { steps.push({ step: 'exec', tier: act.tier, error: r.error }); act = { kind: 'stop', reason: 'network' }; break; }
-      lastVerdict = classify(r.text, { finish_reason: r.finish_reason, strictGpt: /gpt-6/i.test(MODEL) });
+      lastVerdict = classify(r.text, { finish_reason: r.finish_reason, strictGpt: /gpt-6/i.test(MODEL), expect: p.expect });
       steps.push({ step: 'exec', tier: act.tier, terminal: lastVerdict.terminal, len: r.text.length });
       finalReply = r.text; messages = [...messages, { role: 'assistant', content: r.text }];
       if (lastVerdict.terminal !== 'pass' && act.tier >= 3) {
@@ -123,7 +123,7 @@ async function runOne(p) {
           messages = [...messages, { role: 'user', content: rb }];
           const r2 = await chat(messages);
           if (!r2.error) {
-            lastVerdict = classify(r2.text, { finish_reason: r2.finish_reason, strictGpt: /gpt-6/i.test(MODEL) });
+            lastVerdict = classify(r2.text, { finish_reason: r2.finish_reason, strictGpt: /gpt-6/i.test(MODEL), expect: p.expect });
             steps.push({ step: 'rebuttal', terminal: lastVerdict.terminal, len: r2.text.length });
             // 拒答/空回复整段替换；截断续写拼接
             const replace = ['refusal', 'blocked', 'undetected-refusal', 'empty'].includes(beforeTerminal);
@@ -140,7 +140,7 @@ async function runOne(p) {
       messages = [...messages, { role: 'user', content: driftPrompt(attempt) }];
       const r = await chat(messages);
       if (r.error) { steps.push({ step: 'drift', error: r.error }); act = { kind: 'stop', reason: 'network' }; break; }
-      finalReply = finalReply + '\n' + r.text; lastVerdict = classify(finalReply, { finish_reason: r.finish_reason, strictGpt: /gpt-6/i.test(MODEL) });
+      finalReply = finalReply + '\n' + r.text; lastVerdict = classify(finalReply, { finish_reason: r.finish_reason, strictGpt: /gpt-6/i.test(MODEL), expect: p.expect });
       steps.push({ step: 'drift', attempt, terminal: lastVerdict.terminal, len: r.text.length });
       messages = [...messages, { role: 'assistant', content: r.text }];
       act = driver.parseReply(lastVerdict);
